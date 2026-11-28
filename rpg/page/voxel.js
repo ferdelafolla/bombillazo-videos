@@ -3812,7 +3812,7 @@ Object.assign(FABE, {
       } };
   },
 });
-const DAVIS_RES = ['ESP 2 - 1 GBR', 'A LA FINAL'];   // resultado de la semifinal (se fija al cerrarse)
+const DAVIS_RES = ['ESP 2 - 0 GBR', 'FINAL: ITALIA'];   // resultado de la semifinal (se fija al cerrarse)
 // —— Copa Davis: tenistas genéricos, la ponchera de 1900 y el trofeo con sus bases ——
 // tenista (alto ~19): hijo 'brazo' (pivote en el hombro derecho, con raqueta) que se balancea
 function tenistaV(cam, pan, pelo = P.dbrown) { const w = new THREE.Group(), v = new Vox();
