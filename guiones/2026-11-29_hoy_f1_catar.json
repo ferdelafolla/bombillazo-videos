@@ -1,23 +1,32 @@
 {
  "id": "2026-11-29_hoy_f1_catar",
- "titulo": "PROVISIONAL",
+ "titulo": "Russell salía primero, pero ganó Antonelli: así fue Catar 🏎️",
  "serie": "HOY",
  "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs no disponible: el conector necesita reconectarse)",
+ "tendencia": "Google Trends ES «fórmula 1» (1000+), 29/11/2026: Gran Premio de Catar",
+ "fuentes": [
+  "GPblog (29/11/2026): Antonelli gana el GP de Catar; Russell, segundo tras los daños; en la segunda parada los mecánicos le quitaron trozos de poliestireno; Pirelli fijó un máximo de 27 vueltas por juego de neumáticos; décima victoria del año de Antonelli",
+  "MotorTime (29/11/2026): Russell enganchó un trozo de corchopán liderando; parada en la vuelta 34 con 10 s perdidos; Antonelli para en la 35 y se pone líder; primera victoria como campeón del mundo; Alonso abandona en la vuelta 37",
+  "The Race y Motorsport Week (29/11/2026): 1 Antonelli, 2 Russell a 31,476 s, 3 Piastri a 33,017 s; Sainz, 15.º",
+  "Formula1.com (11/2026): carrera de 57 vueltas; los neumáticos pueden hacer un máximo de 27 vueltas este fin de semana"
+ ],
  "remate": "¿QUIÉN GANARÁ EN ABU DABI?",
  "rpg": {"gancho_lugar": "lusail", "fin": ["¡SÍGUENOS!", "CADA DÍA EN EL CANAL"],
-  "partidas": [{"lugar": "parrilla_lusail", "era": "snes", "nombre": "LA SALIDA", "nota": "LUSAIL"}, {"lugar": "lusail", "era": "snes", "nombre": "LA CARRERA", "nota": "CATAR"}, {"lugar": "podio_lusail", "era": "snes", "nombre": "EL PODIO", "nota": "CATAR"}]},
+  "partidas": [{"lugar": "parrilla_lusail", "era": "snes", "nombre": "LA SALIDA", "nota": "1-2 MERCEDES"}, {"lugar": "lusail", "era": "snes", "nombre": "LA PARADA", "nota": "VUELTA 35"}, {"lugar": "podio_lusail", "era": "snes", "nombre": "EL PODIO", "nota": "10 VICTORIAS"}]},
  "capitulos": [
   {"id": "gancho", "lugar": "lusail", "escenas": [
-    {"texto": "Russell gana el Gran Premio de Catar de Fórmula Uno.", "tipo": "titulo", "destacar": ["Russell"], "accion": "meta", "texto_grande": "RUSSELL GANA EN CATAR"},
-    {"texto": "¿Cómo lo consiguió?", "tipo": "icono", "destacar": ["consiguió?"], "accion": "carrera"}]},
+    {"texto": "Russell salía primero, pero en Catar ganó Antonelli.", "tipo": "titulo", "destacar": ["Antonelli."], "accion": "meta", "texto_grande": "ANTONELLI GANA EN CATAR"},
+    {"texto": "¿Cómo perdió Russell una carrera que dominaba?", "tipo": "icono", "destacar": ["dominaba?"], "accion": "carrera"}]},
   {"id": "salida", "lugar": "parrilla_lusail", "escenas": [
-    {"texto": "Salía desde la pole, con su compañero a su lado en la primera fila.", "tipo": "icono", "destacar": ["pole,"], "accion": "salida"},
-    {"texto": "Y Mercedes ocupó toda la primera fila de la parrilla.", "tipo": "icono", "destacar": ["Mercedes"], "accion": "pole"}]},
+    {"texto": "Mercedes salía con sus dos coches en la primera fila.", "tipo": "icono", "destacar": ["primera"], "accion": "salida"}]},
   {"id": "carrera", "lugar": "lusail", "escenas": [
-    {"texto": "En la carrera, adelantó por fuera en la recta principal.", "tipo": "icono", "destacar": ["adelantó"], "accion": "adelanto"},
-    {"texto": "Y aguantó hasta la bandera de cuadros.", "tipo": "icono", "destacar": ["bandera"], "accion": "meta"}]},
+    {"texto": "Pero el coche de Russell enganchó un trozo de corcho blanco.", "tipo": "icono", "destacar": ["corcho"], "accion": "carrera"},
+    {"texto": "En su segunda parada tardaron en quitárselo, y Antonelli pasó delante.", "tipo": "icono", "destacar": ["delante."], "accion": "adelanto"}]},
   {"id": "podio", "lugar": "podio_lusail", "escenas": [
-    {"texto": "Curiosidad: es una prueba de texto para el podio con champán.", "tipo": "icono", "destacar": ["podio"], "accion": "podio"},
+    {"texto": "Ganó con treinta y un segundos de ventaja, y Piastri fue tercero.", "tipo": "icono", "destacar": ["treinta"], "accion": "podio", "rotulo": "+31 S"},
+    {"texto": "Es su décima victoria del año, la primera como campeón del mundo.", "tipo": "icono", "destacar": ["décima"], "accion": "podio", "rotulo": "10 VICTORIAS"},
+    {"texto": "Curiosidad: cada juego de ruedas podía dar solo veintisiete vueltas, así que hacían falta dos paradas.", "tipo": "icono", "destacar": ["veintisiete"], "accion": "final", "rotulo": "MÁXIMO 27 VUELTAS"},
     {"texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.", "tipo": "suscribete", "destacar": ["Suscríbete"], "accion": "final"}]}
  ]
 }

@@ -4216,7 +4216,7 @@ function mono26(c1, c2, casco = P.yellow) { const v = new Vox();
   v.box(-1, 4, -1, 1, 6, 1, casco); v.box(-14, 6, -4, -11, 7, 4, c2); v.box(-14, 7, -4, -12, 8, 4, c1); v.box(-13, 2, -1, -12, 6, 1, P.ink); v.set(-14, 3, 0, P.red); v.luz(P.red);
   for (const [x, z] of [[9, -4], [9, 4], [-9, -4], [-9, 4]]) v.box(x - 2, -1, z - 1, x + 2, 3, z + 1, P.ink);
   const w = new THREE.Group(); const g = v.build({ jit: .03 }); g.position.y = 1; w.add(g); return w; }
-const EQ26 = [[P.silver, P.teal], [P.orange, P.ink], [P.navy, P.red], [P.red, P.white], [P.dgreen, P.lime], [P.blue, P.white], [P.white, P.blue], [P.pink, P.navy]];
+const EQ26 = [[P.silver, P.teal], [P.silver, P.teal], [P.orange, P.ink], [P.navy, P.red], [P.red, P.white], [P.dgreen, P.lime], [P.blue, P.white], [P.white, P.blue], [P.pink, P.navy]];
 Object.assign(FAB, {
   mono26: () => { const w = mono26(P.silver, P.teal); w.children[0].rotation.set(.25, -.6, 0); return centra(w); },
   semaforo_f1: () => { const v = new Vox(); v.box(-30, 30, -1, 30, 36, 2, P.ink); v.box(-32, 0, 0, -30, 36, 1, P.steel); v.box(30, 0, 0, 32, 36, 1, P.steel);
@@ -4227,7 +4227,7 @@ Object.assign(FAB, {
 // trazado de Lusail simplificado: lazo de 2π con una recta larga abajo (z > 0) y curvas enlazadas arriba
 const LUS = th => [100 * Math.cos(th), 36 * Math.sin(th) - 12 * Math.sin(2 * th) * (Math.sin(th) < 0 ? 1 : 0) + 4];
 function enLus(m, th, y = 0, off = 0) { const [x, z] = LUS(th), [x2, z2] = LUS(th + .01), a = Math.atan2(-(z2 - z), x2 - x), nx = -Math.sin(a + Math.PI / 2) * 0, nz = 0;
-  m.position.set(x + Math.sin(a) * off, y, z + Math.cos(a) * off); m.rotation.set(0, a, 0); return [x, z, a]; }
+  m.position.set(x + Math.sin(a) * off, y, z + Math.cos(a) * off); m.rotation.set(0, a + Math.PI, 0); return [x, z, a + Math.PI]; }
 Object.assign(FABE, {
   // —— Catar 1: Lusail de noche: torres de focos, grada principal, recta de meta con la bandera y un pelotón ——
   lusail: () => {
@@ -4245,16 +4245,16 @@ Object.assign(FABE, {
     const coches = EQ26.map(([a, b], i) => { const m = mono26(a, b); m.scale.setScalar(.7); s.add(m); return m; });
     const band = actor('bandera_meta', .8); band.position.set(-2, 12, 52); s.add(band);
     const B = new Bloques(200, true); s.add(B.im); const c = cam(46);
-    const peloton = (t, sp = .55, gap = .07) => coches.map((m, i) => enLus(m, Math.PI / 2 - t * sp + i * gap, 0, (i % 2 ? 2.5 : -2.5)));
+    const peloton = (t, sp = .55, gap = .4) => coches.map((m, i) => enLus(m, Math.PI / 2 - t * sp + i * gap, 0, (i % 2 ? 2.5 : -2.5)));
     return { s, c, upd(t) { peloton(t); B.ini(); B.fin(); band.rotation.y = 0; mira(c, [0, 60, 150], [0, 4, 10], .08); },
       acc: {
         // el pelotón pasa por la recta de meta; la cámara sigue al primero
-        carrera(lt, dur, t) { const P0 = peloton(t); B.ini(); B.fin(); const [x, z] = P0[0]; mira(c, [x + 30, 26, z + 64], [x - 10, 3, z], .1); },
+        carrera(lt, dur, t) { const P0 = peloton(t); B.ini(); { const [x0, z0, a0] = P0[0]; B.pon(x0 + Math.cos(a0) * 9, 2.2, z0 - Math.sin(a0) * 9, 3, 1.8, 3, P.white, a0 + .4); } B.fin(); const [x, z] = P0[0]; mira(c, [x + 20, 15, z + 40], [x - 6, 3, z], .1); },
         // adelantamiento: el coche 2 pasa al 1 por fuera en la recta
         adelanto(lt, dur, t) { const k = ss(clamp(lt / dur, 0, 1)), th0 = Math.PI * .95 - lt * .3; coches.forEach((m, i) => m.visible = i < 2);
           const [x, z] = enLus(coches[0], th0, 0, 2.5); enLus(coches[1], th0 + lerp(.06, -.05, k), 0, lerp(2.5, -3.5, ss(clamp(k * 2, 0, 1))) * (k > .8 ? lerp(1, -.7, (k - .8) * 5) : 1)); B.ini(); B.fin(); mira(c, [x + 16, 18, z + 46], [x - 2, 3, z], .1); },
         // llegada: el ganador cruza la meta, la bandera ondea y saltan chispas de fuegos
-        meta(lt, dur, t) { coches.forEach((m, i) => m.visible = true); const th = Math.PI / 2 + .25 - lt * .12; coches.forEach((m, i) => enLus(m, th + i * .1, 0, i % 2 ? 2.5 : -2.5)); const lx = clamp(100 * Math.cos(th), -12, 16);
+        meta(lt, dur, t) { coches.forEach((m, i) => m.visible = true); const th = Math.PI / 2 + .25 - lt * .12; coches.forEach((m, i) => enLus(m, th + i * .14, 0, i % 2 ? 2.5 : -2.5)); const lx = clamp(100 * Math.cos(th), -12, 16);
           band.rotation.y = Math.sin(t * 9) * .5; B.ini(); if (lt > dur * .4) fuegos(B, t, -60, 60, 60, 90, 70, [P.amber, P.yellow, P.cyan, P.white], 6, 2); B.fin(); mira(c, [lx + 22, 16, 2], [lx - 2, 5, 42], .1); },
       } };
   },
@@ -4275,7 +4275,7 @@ Object.assign(FABE, {
       acc: {
         // se encienden las cinco luces y al apagarse salen todos
         salida(lt, dur, t) { const n = lt < 2.5 ? Math.floor(lt / .45) + 1 : 0; luzes(Math.min(5, n)); const go = Math.max(0, lt - 2.6);
-          const d = 9 * go * go; coloca(i => d * (1 - i * .02)); mira(c, [-8, 26, 44 + d], [0, 5, -24 + d], .1); },
+          const d = 9 * go * go; coloca(i => d * (1 - i * .02)); mira(c, [-6, 44, 30 + d], [0, 2, -16 + d], 0); },
         // la primera fila de cerca
         pole(lt, dur, t) { luzes(0); coloca(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-16, 16, q), 14, 12], [0, 3, -16], .1); },
       } };
@@ -4290,8 +4290,8 @@ Object.assign(FABE, {
     v.box(-50, 0, -30, 50, 34, -26, P.dslate); v.box(-52, 34, -32, 52, 36, -24, P.slate); s.add(v.build({ jit: .04 }));
     const pan = pantalla(40, 12, 300, 90); pan.m.position.set(0, 24, -25.4); s.add(pan.m);
     const B = new Bloques(320); s.add(B.im); const L = new Bloques(200, true); s.add(L.im); const c = cam(46);
-    let texto = ['GP DE CATAR']; const pinta = () => rotular(pan, texto, '#fee761', '#181425', 30);
-    const gente = (t, salta) => { const H = [12, 8, 6], X = [0, -14, 14]; for (let i = 0; i < 3; i++) persona(B, X[i], H[i] + (salta && i === 0 ? Math.abs(Math.sin(t * 5)) * 1.5 : 0), 0, [P.silver, P.orange, P.navy][i], { s: 1.6, pelo: PELO[i] }); };
+    let texto = ['GP DE CATAR', '1 ANTONELLI']; const pinta = () => rotular(pan, texto, '#fee761', '#181425', 26);
+    const gente = (t, salta) => { const H = [12, 8, 6], X = [0, -14, 14]; for (let i = 0; i < 3; i++) persona(B, X[i], H[i] + (salta && i === 0 ? Math.abs(Math.sin(t * 5)) * 1.5 : 0), 0, [P.silver, P.silver, P.orange][i], { s: 1.6, pelo: PELO[i] }); };
     const champan = (t) => { for (let i = 0; i < 120; i++) { const ph = (t * 1.2 + hsh(i, 1, 4)) % 1, sx = i % 2 ? 1 : -1; L.pon(sx * (14 - ph * 12) + sx * hsh(i, 3, 4) * 3, 18 + Math.sin(ph * Math.PI) * 10, 2 + hsh(i, 2, 4) * 6, .6, .6, .6, i % 3 ? P.yellow : P.white); } };
     return { s, c, texto: v => { texto = v; }, upd(t) { pinta(); B.ini(); gente(t, false); B.fin(); L.ini(); L.fin(); mira(c, [0, 30, 80], [0, 14, 0], .1); },
       acc: {
