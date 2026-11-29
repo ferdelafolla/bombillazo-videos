@@ -1,0 +1,23 @@
+{
+ "id": "2026-11-29_hoy_f1_catar",
+ "titulo": "PROVISIONAL",
+ "serie": "HOY",
+ "lang": "es",
+ "remate": "¿QUIÉN GANARÁ EN ABU DABI?",
+ "rpg": {"gancho_lugar": "lusail", "fin": ["¡SÍGUENOS!", "CADA DÍA EN EL CANAL"],
+  "partidas": [{"lugar": "parrilla_lusail", "era": "snes", "nombre": "LA SALIDA", "nota": "LUSAIL"}, {"lugar": "lusail", "era": "snes", "nombre": "LA CARRERA", "nota": "CATAR"}, {"lugar": "podio_lusail", "era": "snes", "nombre": "EL PODIO", "nota": "CATAR"}]},
+ "capitulos": [
+  {"id": "gancho", "lugar": "lusail", "escenas": [
+    {"texto": "Russell gana el Gran Premio de Catar de Fórmula Uno.", "tipo": "titulo", "destacar": ["Russell"], "accion": "meta", "texto_grande": "RUSSELL GANA EN CATAR"},
+    {"texto": "¿Cómo lo consiguió?", "tipo": "icono", "destacar": ["consiguió?"], "accion": "carrera"}]},
+  {"id": "salida", "lugar": "parrilla_lusail", "escenas": [
+    {"texto": "Salía desde la pole, con su compañero a su lado en la primera fila.", "tipo": "icono", "destacar": ["pole,"], "accion": "salida"},
+    {"texto": "Y Mercedes ocupó toda la primera fila de la parrilla.", "tipo": "icono", "destacar": ["Mercedes"], "accion": "pole"}]},
+  {"id": "carrera", "lugar": "lusail", "escenas": [
+    {"texto": "En la carrera, adelantó por fuera en la recta principal.", "tipo": "icono", "destacar": ["adelantó"], "accion": "adelanto"},
+    {"texto": "Y aguantó hasta la bandera de cuadros.", "tipo": "icono", "destacar": ["bandera"], "accion": "meta"}]},
+  {"id": "podio", "lugar": "podio_lusail", "escenas": [
+    {"texto": "Curiosidad: es una prueba de texto para el podio con champán.", "tipo": "icono", "destacar": ["podio"], "accion": "podio"},
+    {"texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.", "tipo": "suscribete", "destacar": ["Suscríbete"], "accion": "final"}]}
+ ]
+}
