@@ -1,0 +1,154 @@
+{
+ "id": "2026-11-29_curiosidades_vuelo_nada",
+ "titulo": "¿Por qué un avión voló 8 horas y media para volver a casa? ✈️",
+ "serie": "CURIOSIDADES",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs no disponible: el conector necesita reconectarse)",
+ "tendencia": "Google Trends EE. UU. «qantas boeing 787» (200+), 29/11/2026: el QF21 Melbourne-Dallas volvió a Melbourne tras 8,5 h de vuelo",
+ "fuentes": [
+  "AIRLIVE (28/11/2026): QF21 Melbourne-Dallas/Fort Worth, Boeing 787-9 VH-ZNI, un vehículo de seguridad encontró restos en la pista y las cámaras confirmaron que eran del avión; dio la vuelta cerca de Fiyi unas 4 h después y aterrizó en Melbourne 8 h 32 min después de despegar",
+  "AeroHaber (29/11/2026): mismo vuelo; Qantas: volvió a Melbourne «for engineering support»; avión cerca de Fiyi al detectarse los restos",
+  "Swikblog (29/11/2026, datos de Flightradar24): cambio de rumbo a las 4 h 06 min; 7.496 km en 8 h 28 min",
+  "Boeing 787-9 (ficha técnica): peso máximo al despegue 254.011 kg; peso máximo al aterrizaje 192.777 kg",
+  "Time Out (30/05/2025): Dallas-Melbourne, 14.472 km y unas 17 h 25 min-17 h 35 min, quinto vuelo más largo del mundo"
+ ],
+ "remate": "¿TE HA PASADO A TI?",
+ "rpg": {
+  "gancho_lugar": "tullamarine",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "tullamarine",
+    "era": "snes",
+    "nombre": "LA PIEZA",
+    "nota": "EN LA PISTA"
+   },
+   {
+    "lugar": "pacifico",
+    "era": "snes",
+    "nombre": "FIYI",
+    "nota": "MEDIA VUELTA"
+   },
+   {
+    "lugar": "hangar_peso",
+    "era": "snes",
+    "nombre": "EL PESO",
+    "nota": "193 T"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "tullamarine",
+   "escenas": [
+    {
+     "texto": "Un avión voló ocho horas y media para volver a casa.",
+     "tipo": "titulo",
+     "destacar": [
+      "ocho"
+     ],
+     "accion": "despega",
+     "texto_grande": "8,5 HORAS PARA NADA"
+    },
+    {
+     "texto": "¿Por qué no aterrizó antes?",
+     "tipo": "icono",
+     "destacar": [
+      "antes?"
+     ],
+     "accion": "pregunta"
+    },
+    {
+     "texto": "Al despegar, perdió una pieza: la encontraron en la pista.",
+     "tipo": "icono",
+     "destacar": [
+      "pieza:"
+     ],
+     "accion": "pieza"
+    }
+   ]
+  },
+  {
+   "id": "ruta",
+   "lugar": "pacifico",
+   "escenas": [
+    {
+     "texto": "Era el Melbourne-Dallas de Qantas, este sábado.",
+     "tipo": "icono",
+     "destacar": [
+      "Qantas,"
+     ],
+     "accion": "ruta",
+     "rotulo": "MELBOURNE - DALLAS",
+     "voz": "Era el Melbourne Dallas de Qantas, este sábado."
+    },
+    {
+     "texto": "Pero el avión ya estaba cerca de Fiyi, a cuatro horas.",
+     "tipo": "icono",
+     "destacar": [
+      "Fiyi,"
+     ],
+     "accion": "fiyi"
+    },
+    {
+     "texto": "Y Qantas prefirió volver, donde están sus mecánicos.",
+     "tipo": "icono",
+     "destacar": [
+      "mecánicos."
+     ],
+     "accion": "vuelta"
+    }
+   ]
+  },
+  {
+   "id": "peso",
+   "lugar": "hangar_peso",
+   "escenas": [
+    {
+     "texto": "Además, con tanto combustible, un avión pesa demasiado para aterrizar.",
+     "tipo": "icono",
+     "destacar": [
+      "demasiado"
+     ],
+     "accion": "peso"
+    },
+    {
+     "texto": "Un Dreamliner despega con doscientas cincuenta y cuatro toneladas, pero solo aterriza con ciento noventa y tres.",
+     "voz": "Un Dreamliner despega con doscientas cincuenta y cuatro toneladas, pero solo aterriza con ciento noventa y tres.",
+     "tipo": "icono",
+     "destacar": [
+      "ciento"
+     ],
+     "accion": "bascula"
+    }
+   ]
+  },
+  {
+   "id": "curiosidad",
+   "lugar": "pacifico_noche",
+   "escenas": [
+    {
+     "texto": "Curiosidad: es uno de los vuelos más largos del mundo, de más de diecisiete horas.",
+     "tipo": "icono",
+     "destacar": [
+      "diecisiete"
+     ],
+     "accion": "largo",
+     "rotulo": "MÁS DE 17 H"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

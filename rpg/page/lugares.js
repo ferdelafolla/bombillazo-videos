@@ -417,3 +417,9 @@ Object.assign(BASE, { colegio_noche: hoy, mapa_horas: hoy, mesa_recuento: hoy })
 Object.assign(NOMBRE, { colegio_noche: 'EL COLEGIO', mapa_horas: 'LOS RELOJES', mesa_recuento: 'EL RECUENTO' });
 Object.assign(BASE, { pista_bolonia: hoy, boston_1900: hoy, trofeo_davis: hoy });
 Object.assign(NOMBRE, { pista_bolonia: 'BOLONIA', boston_1900: 'BOSTON, 1900', trofeo_davis: 'EL TROFEO' });
+Object.assign(BASE, { tullamarine: hoy, pacifico: hoy, hangar_peso: hoy, pacifico_noche: hoy });
+Object.assign(NOMBRE, { tullamarine: 'MELBOURNE', pacifico: 'EL PACÍFICO', hangar_peso: 'LA BÁSCULA', pacifico_noche: 'DE NOCHE' });
+Object.assign(BASE, { autovia: hoy, carretera_anos: hoy, comision: hoy, deposito: hoy, oficios: hoy });
+Object.assign(NOMBRE, { autovia: 'LA AUTOVÍA', carretera_anos: 'LOS AÑOS', comision: 'LA COMISIÓN', deposito: 'EL DEPÓSITO', oficios: 'OTROS OFICIOS' });
+Object.assign(BASE, { lusail: hoy, parrilla_lusail: hoy, podio_lusail: hoy });
+Object.assign(NOMBRE, { lusail: 'LUSAIL', parrilla_lusail: 'LA PARRILLA', podio_lusail: 'EL PODIO' });

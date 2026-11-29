@@ -3925,3 +3925,378 @@ Object.assign(FABE, {
       } };
   },
 });
+
+// ———————————————————— 29/11/2026: el vuelo de 8,5 h a ninguna parte, la jubilación de los conductores y la F1 en Catar ————————————————————
+// —— Dreamliner genérico (sin marcas): fuselaje de 50 cubos con el morro hacia +x, alas largas que se curvan hacia arriba y dos motores grandes.
+// Se envuelve en un grupo cuyo hijo [0] es el que se inclina (pitch) con pose().
+function dreamV(sc = 1) { const v = new Vox();
+  for (let x = -25; x <= 25; x++) { const r = x > 19 ? 3 - (x - 19) * .45 : x < -16 ? 3 - (-16 - x) * .26 : 3, yc = x < -16 ? (-16 - x) * .1 : 0;
+    for (let y = -4; y <= 4; y++) for (let z = -4; z <= 4; z++) if ((y - yc) ** 2 + z * z <= r * r + .6) v.set(x, y, z, y < -1 ? P.silver : P.white); }
+  for (let x = -14; x <= 17; x += 2) { v.set(x, 1, 3, P.dslate); v.set(x, 1, -3, P.dslate); }
+  v.box(21, 0, -2, 23, 2, 3, P.ink);                                   // cabina
+  for (let z = -26; z <= 26; z++) { const a = Math.abs(z), xb = 2 - a * .42, cu = a > 4 ? Math.round(((a - 4) / 22) ** 2 * 3) : 0, w = Math.max(2, 7 - a * .2);   // alas en flecha que se curvan
+    for (let x = Math.round(xb - w); x <= Math.round(xb); x++) v.set(x, -1 + cu, z, a > 23 ? P.navy : P.silver); }
+  for (const sz of [-1, 1]) { v.cyl(0, 0, 0, 0, 0, P.white); for (let x = -3; x <= 4; x++) for (let y = -3; y <= 2; y++) for (let z = -3; z <= 2; z++) if (y * y + z * z <= 6.5 + (x < 0 ? 0 : -1)) v.set(x + 2, y - 4, z + sz * 10 + (sz < 0 ? 1 : 0), x === 4 ? P.ink : P.steel); }
+  v.box(-26, 1, -9, -20, 2, 10, P.silver);                             // estabilizador
+  for (let y = 2; y < 12; y++) v.box(-26 + Math.round((y - 2) * .45), y, -1, -19 + Math.round((y - 2) * .1), y + 1, 2, P.navy);   // deriva
+  v.set(-1, 1, 26, P.lime); v.set(-1, 1, -26, P.red); v.luz(P.red, P.lime);
+  const g = v.build({ jit: .04, centrar: true }); const w = new THREE.Group(); w.add(g); w.scale.setScalar(sc); return w; }
+Object.assign(FAB, {
+  dreamliner: () => { const w = dreamV(); w.children[0].rotation.set(.3, -.65, .1); return w; },
+  // coche de seguridad de pista: furgoneta amarilla a cuadros con baliza naranja ('giro')
+  coche_pista: () => { const w = new THREE.Group(), v = new Vox();
+    v.box(-6, 1, -3, 6, 5, 3, (x, y, z) => (y === 2 && ((x + z) & 1)) ? P.ink : P.yellow); v.box(1, 5, -3, 6, 8, 3, P.yellow); v.box(5, 5, -2, 6, 7, 3, P.navy); v.box(1, 6, -3, 5, 7, 3, P.navy);
+    for (const [x, z] of [[-4, -3], [-4, 2], [4, -3], [4, 2]]) v.box(x - 1, 0, z, x + 1, 2, z + 1, P.ink);
+    w.add(v.build({ jit: .04 })); const b = new Vox(); b.box(-1, 0, -1, 1, 1, 1, P.orange); b.set(0, 1, 0, P.amber); b.luz(P.orange, P.amber); const gb = b.build(); gb.position.set(3, 8, 0); gb.name = 'giro'; w.add(gb);
+    const r = new THREE.Group(); r.add(centra(w)); return r; },
+  // camión cisterna de combustible
+  cisterna: () => { const v = new Vox(); v.box(8, 1, -3, 14, 8, 3, P.red); v.box(12, 5, -3, 14, 7, 3, P.navy); v.box(-14, 1, -3, 8, 2, 3, P.dslate);
+    for (let x = -13; x <= 7; x++) for (let y = 0; y <= 6; y++) for (let z = -4; z <= 4; z++) if ((y - 3) ** 2 + z * z <= 12) v.set(x, y + 2, z, x % 5 === 0 ? P.steel : P.silver);
+    for (const x of [-10, -5, 4, 11]) for (const z of [-4, 3]) v.box(x - 1, 0, z, x + 1, 2, z + 1, P.ink);
+    const g = new THREE.Group(); g.add(v.build({ jit: .04, centrar: true })); return g; },
+});
+Object.assign(FABE, {
+  // —— Vuelo 1: el aeropuerto de Melbourne a mediodía; el avión despega y suelta una pieza en la pista ——
+  tullamarine: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x4fa8e8, P.blue, 0x9ad8ff, 0xd8f4ff]); s.fog = new THREE.Fog(0xcfeaff, 160, 420);
+    luces(s, { cielo: 0xe8f4ff, suelo: 0x6b8a50, amb: 1.4, sol: 0xfff3d8, int: 2.3, dir: [-50, 90, 60], sombra: 140 });
+    const v = new Vox();
+    v.box(-200, -1, -110, 200, 0, 60, (x, y, z) => Math.abs(z) <= 8 ? 0x4a4f62 : (((x >> 3) + (z >> 3)) & 1 ? 0x8fb860 : 0x7fa852));
+    for (let x = -200; x < 200; x += 8) v.box(x, -1, 0, x + 4, 0, 1, P.white);
+    for (let x = -200; x < 200; x++) { v.set(x, -1, -8, P.white); v.set(x, -1, 8, P.white); }
+    for (let x = -190; x < -170; x += 2) for (let z = -6; z <= 6; z += 3) v.box(x, -1, z, x + 1, 0, z + 2, P.white);
+    v.box(-90, 0, -70, 30, 12, -50, P.silver); for (let x = -90; x < 30; x++) for (let z = -72; z < -48; z++) v.set(x, 12 + Math.round(Math.sin((x + 90) / 120 * Math.PI) * 4), z, P.steel);   // terminal con techo curvo
+    for (let x = -88; x < 28; x += 3) v.box(x, 2, -50, x + 2, 10, -49, P.cyan);
+    v.cyl(60, -60, 0, 34, 2, P.silver); v.cyl(60, -60, 34, 35, 6, P.slate); v.cyl(60, -60, 35, 40, 6, (x, y, z) => (Math.abs(x) + Math.abs(z)) % 3 === 0 ? P.dslate : P.cyan); v.cyl(60, -60, 40, 41, 7, P.dslate);
+    for (let i = 0; i < 40; i++) { const x = -190 + Math.floor(hsh(i, 9, 2) * 380), z = -104 + Math.floor(hsh(i, 8, 2) * 12); v.box(x, 0, z, x + 6, 6 + Math.floor(hsh(i, 7, 2) * 10), z + 6, hsh(i, 1, 2) > .5 ? P.dgreen : P.green); }
+    v.luz(P.cyan); s.add(v.build({ jit: .05 }));
+    [-60, -20].forEach(x => { const m = dreamV(.5); pose(m, x, 3.2, -38, Math.PI / 2, 0, 0); s.add(m); });
+    const av = dreamV(.5); s.add(av); const coche = actor('coche_pista', .5); s.add(coche); const giro = coche.getObjectByName('giro');
+    const B = new Bloques(80), L = new Bloques(40, true); s.add(B.im, L.im); const c = cam(46);
+    // despegue: carrera de 0 a 3 s, rotación y subida; la pieza cae en x ≈ 20
+    const vuelo = (u) => { if (u < 3) { const x = -110 + 13 * u * u; pose(av, x, 3.2, 0, 0, 0, 0); return [x, 3.2]; }
+      const k = u - 3, x = -110 + 117 + 78 * k, y = 3.2 + 6 * k * k + 4 * k; pose(av, x, y, 0, 0, Math.min(.2, k * .25), 0); return [x, y]; };
+    const pieza = (u) => { if (u < 2.6) return; const k = Math.min(1, (u - 2.6) / .6); B.pon(lerp(-20, 6, k), lerp(2, .5, k), lerp(0, 3, k), 1.6, .8, 1.2, P.steel, u * 3 * (1 - k)); };
+    const base = () => { B.ini(); L.ini(); coche.visible = false; };
+    return { s, c, upd(t) { base(); vuelo(1.5); B.fin(); L.fin(); mira(c, [-40, 26, 110], [-30, 8, 0], .1); },
+      acc: {
+        // gancho: el Dreamliner acelera, despega y se va; una pieza cae a la pista
+        despega(lt, dur, t) { base(); const u = lt * 1.15 + .6, [x, y] = vuelo(u); pieza(u); B.fin(); L.fin(); const cx = clamp(x, -80, 30); mira(c, [cx - 16, 12 + y * .4, 78], [cx, 4 + y * .7, 0], .1); },
+        // el avión, ya pequeño en el cielo, gira hacia el mar; un interrogante sobre la pista
+        pregunta(lt, dur, t) { base(); const a = t * .25; pose(av, 8 + Math.cos(a) * 12, 28 + lt * 1.5, -24 + Math.sin(a) * 8, -a - Math.PI / 2, .05, -.25); B.pon(6, .5, 3, 1.6, .8, 1.2, P.steel); interrB(L, 6, 8 + Math.sin(t * 3) * .6, 3, 1.4, P.yellow); B.fin(); L.fin();
+          const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-10, 0, q), 20, lerp(90, 70, q)], [10, 22, 0], .1); },
+        // el coche de pista llega con la baliza girando hasta la pieza caída
+        pieza(lt, dur, t) { base(); av.position.set(0, -50, 0); coche.visible = true; const k = ss(clamp(lt / (dur * .7), 0, 1)); coche.position.set(lerp(-60, 0, k), 2, 4); coche.rotation.y = 0; giro.rotation.y = t * 8;
+          B.pon(6, .5, 3, 1.6, .8, 1.2, P.steel); if (Math.floor(t * 5) % 2) L.pon(coche.position.x + 1.5, 6.5, 4, 1.6, 1.6, 1.6, P.orange); B.fin(); L.fin(); mira(c, [lerp(-30, -6, k), 14, 46], [lerp(-30, 4, k), 2, 2], .08); },
+      } };
+  },
+  // —— Vuelo 2: mapa del Pacífico Sur (3 cubos por grado): de Melbourne hacia Fiyi, media vuelta y regreso ——
+  pacifico: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x0b2a52, P.navy, 0x2a7ac0]); s.fog = new THREE.Fog(0x123e70, 260, 520);
+    luces(s, { cielo: 0xdff0ff, suelo: 0x124e89, amb: 1.5, sol: 0xfff3d8, int: 1.8, dir: [-40, 120, 60], sombra: 160 });
+    const gx = lon => Math.round((lon - 160) * 3), gz = lat => Math.round(-(lat + 25) * 3);
+    const AUS = [[129, -12], [136, -12], [142, -10.7], [143.5, -14], [145.5, -15], [146, -19], [149, -21], [153, -25], [153.5, -28.5], [152.5, -32], [150.5, -36], [148, -37.8], [146, -39], [144, -38.3], [141, -38.2], [138, -35], [136, -35], [134, -33], [131, -31.5], [126, -32.5], [118, -35], [115, -34], [113.5, -26], [114, -22], [120, -19.5], [123, -16.5], [126, -14], [129, -12]];
+    const NZN = [[172.7, -34.4], [174.5, -35.5], [176, -37.6], [178.5, -37.7], [177, -39.5], [176, -41.3], [174.7, -41.3], [174.5, -39.8], [173.7, -39], [174.5, -37], [172.7, -34.4]];
+    const NZS = [[172.7, -40.5], [174.3, -41.7], [173, -43.5], [171, -45.9], [169, -46.6], [166.5, -46], [168.3, -44], [170.5, -42.8], [172.7, -40.5]];
+    const TAS = [[144.6, -40.7], [148.3, -40.9], [148, -43.2], [146.8, -43.6], [145.2, -42.2], [144.6, -40.7]];
+    const v = new Vox();
+    for (let x = -140; x <= 100; x++) for (let z = -75; z <= 70; z++) { const lon = x / 3 + 160, lat = -z / 3 - 25;
+      const tierra = enPol(lon, lat, AUS) || enPol(lon, lat, NZN) || enPol(lon, lat, NZS) || enPol(lon, lat, TAS) || Math.hypot(lon - 178, lat + 17.8) < 1 || Math.hypot(lon - 179.3, lat + 16.6) < .8;
+      if (tierra) { const h = hsh(x >> 1, 3, z >> 1); v.box(x, 0, z, x + 1, 2, z + 1, h > .7 ? P.tan : h > .25 ? P.green : P.lime); v.set(x, 2, z, h > .6 ? P.sand : P.green); }
+      else v.set(x, 0, z, (hsh(x >> 2, 1, z >> 2) > .5) ? P.blue : 0x0a8ad0); }
+    s.add(v.build({ jit: .04 }));
+    const MEL = [gx(144.8), gz(-37.7)], FJI = [gx(177.5), gz(-17.8)], VUE = [gx(176), gz(-15.5)];
+    const ciud = new Vox(); ciud.box(MEL[0] - 1, 2, MEL[1] - 1, MEL[0] + 2, 6, MEL[1] + 2, P.yellow); ciud.box(FJI[0] - 1, 2, FJI[1] - 1, FJI[0] + 1, 4, FJI[1] + 1, P.cyan); ciud.luz(P.yellow, P.cyan); s.add(ciud.build());
+    const av = dreamV(.32); s.add(av);
+    const R = new Bloques(260, true); s.add(R.im);
+    const et = [pantalla(14, 4, 120, 34), pantalla(12, 4, 100, 34)]; et[0].m.position.set(MEL[0] - 4, 12, MEL[1] + 10); et[1].m.position.set(FJI[0] + 6, 12, FJI[1] - 8); et.forEach(p => s.add(p.m));
+    rotular(et[0], ['MELBOURNE'], '#181425', '#fee761', 18); rotular(et[1], ['FIYI'], '#181425', '#2ce8f5', 22);
+    const c = cam(46);
+    // posición en la ruta: u 0→.46 ida, .46→.56 media vuelta, .56→1 regreso
+    const ruta = u => { if (u < .46) { const k = u / .46; return [lerp(MEL[0], VUE[0], k), lerp(MEL[1], VUE[1], k), Math.atan2(-(VUE[1] - MEL[1]), VUE[0] - MEL[0])]; }
+      const ang0 = Math.atan2(-(VUE[1] - MEL[1]), VUE[0] - MEL[0]);
+      if (u < .56) { const k = (u - .46) / .1, cx = VUE[0] + Math.cos(ang0 - Math.PI / 2) * 6, cz = VUE[1] - Math.sin(ang0 - Math.PI / 2) * 6, a = ang0 + Math.PI / 2 - k * Math.PI;
+        return [cx + Math.cos(a) * 6, cz - Math.sin(a) * 6, ang0 - k * Math.PI]; }
+      const k = (u - .56) / .44, P1 = [VUE[0] + Math.cos(ang0 - Math.PI / 2) * 12, VUE[1] - Math.sin(ang0 - Math.PI / 2) * 12]; return [lerp(P1[0], MEL[0], k), lerp(P1[1], MEL[1], k), ang0 + Math.PI]; };
+    const vuela = (u, rastro = true) => { const [x, z, a] = ruta(u); pose(av, x, 14, z, a, 0, u > .46 && u < .56 ? .5 : 0); R.ini();
+      if (rastro) for (let i = 0; i < 120; i++) { const w = u * i / 120; const [rx, rz] = ruta(w); if (i % 2 === 0) R.pon(rx, 3.2, rz, 1.4, .4, 1.4, w > .46 ? P.orange : P.white); } R.fin(); return [x, z]; };
+    return { s, c, upd(t) { vuela(.3); mira(c, [-10, 190, 150], [-5, 0, 5], .02); },
+      acc: {
+        // la ruta Melbourne → Dallas: el avión sale hacia el noreste dejando una estela
+        ruta(lt, dur) { const u = .4 * ss(clamp(lt / dur, 0, 1)); vuela(u); mira(c, [-12, 180, 150], [-6, 0, 6], .02); },
+        // la cámara baja sobre el avión cerca de Fiyi y lo ve dar media vuelta
+        fiyi(lt, dur) { const u = lerp(.4, .56, ss(clamp(lt / dur, 0, 1))); const [x, z] = vuela(u); const q = ss(clamp(lt / (dur * .6), 0, 1)); mira(c, [lerp(-12, x - 6, q), lerp(180, 80, q), lerp(150, z + 70, q)], [lerp(-6, x, q), 4, lerp(6, z, q)], .04); },
+        // regreso a Melbourne con la estela naranja hasta casa
+        vuelta(lt, dur) { const u = lerp(.56, 1, ss(clamp(lt / dur, 0, 1))); vuela(u); mira(c, [-12, 185, 150], [-6, 0, 6], .02); },
+      } };
+  },
+  // —— Vuelo 3: hangar con báscula: el avión lleno pesa más de lo que puede aterrizar; el combustible baja hasta el límite ——
+  hangar_peso: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x10121c); s.fog = new THREE.Fog(0x10121c, 160, 320);
+    luces(s, { cielo: 0xeef2ff, suelo: 0x3a4466, amb: 1.3, sol: 0xffffff, int: 1.9, dir: [-30, 100, 70], sombra: 90 });
+    const v = new Vox(); v.box(-80, -1, -50, 80, 0, 60, (x, y, z) => ((x >> 4) + (z >> 4)) & 1 ? P.slate : 0x6a7898);
+    v.box(-80, 0, -52, 80, 60, -50, (x, y) => (x % 10 === 0 || y % 12 === 0) ? P.dslate : P.night);
+    for (let x = -76; x < 80; x += 12) v.box(x, 0, -50, x + 2, 60, -48, P.steel);
+    v.box(-40, 0, -14, 40, 2, 14, (x, y, z) => (x === -40 || x === 39 || z === -14 || z === 13) ? P.amber : P.ink);   // plataforma de la báscula
+    v.luz(P.amber); s.add(v.build({ jit: .04 }));
+    const av = dreamV(.75); pose(av, 0, 11, 0, 0, 0, 0); s.add(av);
+    const cis = actor('cisterna', .8); cis.position.set(58, 6, 26); cis.rotation.y = Math.PI; s.add(cis);
+    const pan = pantalla(40, 11, 320, 88); pan.m.position.set(0, 26, -47.4); s.add(pan.m);
+    const B = new Bloques(200, true); s.add(B.im); const c = cam(46);
+    const peso = (kg, lim) => { const ok = kg <= lim + .4; rotular(pan, [`${Math.round(kg)} T`, ok ? 'PUEDE ATERRIZAR' : 'MAXIMO 193 T'], ok ? '#63c74d' : '#e43b44', '#181425', 28); };
+    const llamas = (t, n) => { for (let i = 0; i < n; i++) { const ph = (t * 1.4 + hsh(i, 2, 3)) % 1, sz = i % 2 ? 1 : -1; B.pon(lerp(-8, -30, ph), 6.6 + ph * 6, sz * 7.5 + Math.sin(i) * 1.5, 1.4 - ph, 1.4 - ph, 1.4 - ph, ph < .4 ? P.amber : P.steel); } };
+    return { s, c, upd(t) { peso(254, 193); B.ini(); B.fin(); mira(c, [-30, 50, 130], [0, 14, 0], .1); },
+      acc: {
+        // la cisterna llena los depósitos: la báscula sube a 254 toneladas y se pone en rojo
+        peso(lt, dur, t) { const k = ss(clamp(lt / (dur * .8), 0, 1)); peso(lerp(150, 254, k), 193); B.ini(); for (let i = 0; i < 18; i++) { const ph = (t * 1.2 + i / 18) % 1; B.pon(lerp(50, 10, ph), 7 + Math.sin(ph * Math.PI) * 3, lerp(24, 9, ph), 1, 1, 1, P.amber); } B.fin();
+          av.position.y = 11 - k * .8; const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-40, -20, q), lerp(46, 52, q), lerp(132, 120, q)], [5, 14, 0], .1); },
+        // los motores queman combustible: la cifra baja de 254 a 193 y se pone en verde
+        bascula(lt, dur, t) { const k = ss(clamp(lt / (dur * .85), 0, 1)); peso(lerp(254, 193, k), 193); B.ini(); llamas(t, 60); B.fin(); av.position.y = 10.2 + k * .8;
+          mira(c, [lerp(-20, 10, k), 48, lerp(118, 126, k)], [0, 16, 0], .1); },
+      } };
+  },
+  // —— Vuelo 4: de noche sobre el Pacífico; un reloj de a bordo cuenta las 17 horas de vuelo ——
+  pacifico_noche: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x05060f, P.ink, P.night, 0x2a3a6a]); s.fog = new THREE.Fog(0x141a33, 120, 360);
+    luces(s, { cielo: 0x8aa0e0, suelo: 0x0b1a33, amb: 1.1, sol: 0xc8d4ff, int: 1.4, dir: [40, 80, 30], sombra: 120 });
+    estrellas(s, 360, 260, 0);
+    const mar = new Vox(); for (let x = -120; x < 120; x++) for (let z = -120; z < 40; z++) mar.set(x, 0, z, hsh(x >> 1, 1, z >> 1) > .6 ? 0x16305a : 0x0f2448); const gm = mar.build({ jit: .03, sombra: false }); gm.scale.set(2, 1, 2); gm.position.y = -60; s.add(gm);
+    const nubes = []; for (let i = 0; i < 12; i++) { const n = new Vox(); for (let k = 0; k < 4; k++) n.ball(k * 4 - 6, (k % 2) * 2, 0, 3 + (k % 3), 0x8a9ac8); const g = n.build({ jit: .04 }); g.position.set(-150 + i * 26, -30 - (i % 3) * 6, -40 - (i % 4) * 22); g.scale.setScalar(1.5); s.add(g); nubes.push(g); }
+    const luna = bola(0xfff6d8, 7); luna.position.set(60, 90, -200); s.add(luna);
+    const av = dreamV(.6); s.add(av); const reloj = pantalla(12, 12, 120, 120); reloj.m.position.set(8, 28, -20); s.add(reloj.m);
+    const B = new Bloques(60, true); s.add(B.im); const c = cam(46);
+    const horas = (h) => { relojP(reloj, h, '#fee761'); };
+    return { s, c, upd(t) { nubes.forEach((n, i) => n.position.x = ((-150 + i * 26 - t * 14) % 312 + 312) % 312 - 156); pose(av, 0, 8 + Math.sin(t * .8) * .6, 0, 0, 0, Math.sin(t * .5) * .04); horas(t % 12); B.ini();
+        if (Math.floor(t * 1.5) % 2) { B.pon(0, 8, 19.5, 1, 1, 1, P.lime); B.pon(0, 8, -19.5, 1, 1, 1, P.red); } B.fin(); mira(c, [-40, 26, 110], [0, 18, 0], .1); },
+      acc: {
+        // el reloj de a bordo da diecisiete vueltas de hora mientras el avión cruza el océano
+        largo(lt, dur, t) { horas(clamp(lt / (dur * .85), 0, 1) * 17); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-40, 30, q), lerp(26, 22, q), lerp(110, 104, q)], [0, 18, 0], .1); },
+        final(lt, dur, t) { horas(17); mira(c, [30, 28, 110], [0, 16, 0], .1); },
+      } };
+  },
+});
+// —— Jubilación de los conductores: camión de trailer genérico (morro hacia +x), camión de bomberos y vagoneta de mina ——
+function trailerV(cab, caja) { const v = new Vox();
+  v.box(-20, 2, -4, 6, 12, 4, (x, y) => (y === 11 || x === -20) ? P.silver : caja);           // remolque
+  v.box(8, 2, -4, 16, 8, 4, cab); v.box(9, 8, -4, 15, 13, 4, cab); v.box(14, 9, -3, 15, 12, 4, P.navy); v.box(10, 9, -4, 13, 12, -3, P.navy); v.box(10, 9, 3, 13, 12, 4, P.navy);
+  v.box(16, 3, -4, 17, 6, 4, P.silver); v.set(16, 6, -3, P.yellow); v.set(16, 6, 3, P.yellow); v.box(6, 2, -2, 8, 4, 2, P.ink);
+  for (const x of [-16, -12, 0, 4, 12]) for (const z of [-4, 3]) v.box(x - 1, 0, z, x + 2, 3, z + 1, P.ink);
+  v.luz(P.yellow); const g = v.build({ jit: .04 }); g.position.x = 2; const w = new THREE.Group(); w.add(g); return w; }
+Object.assign(FAB, {
+  trailer: () => { const w = trailerV(P.red, P.white); w.children[0].rotation.y = -.5; return w; },
+  camion_bomberos: () => { const v = new Vox(); v.box(-12, 2, -4, 12, 9, 4, P.red); v.box(6, 9, -4, 12, 12, 4, P.red); v.box(11, 9, -3, 12, 11, 4, P.navy);
+    v.box(-12, 9, -2, 4, 10, 2, P.silver); for (let x = -11; x < 4; x += 2) v.set(x, 10, -2, P.silver), v.set(x, 10, 1, P.silver); v.box(-12, 5, -4, 6, 6, 4, P.white);
+    for (const x of [-8, 7]) for (const z of [-4, 3]) v.box(x - 1, 0, z, x + 2, 3, z + 1, P.ink); v.box(8, 12, -2, 10, 13, 2, P.cyan); v.luz(P.cyan);
+    const g = new THREE.Group(); g.add(v.build({ jit: .04, centrar: true })); return g; },
+  vagoneta: () => { const v = new Vox(); v.box(-6, 2, -4, 6, 8, 4, P.brown); v.box(-5, 3, -3, 5, 8, 3, P.dbrown); v.box(-5, 7, -3, 5, 9, 3, P.ink);
+    for (let i = 0; i < 6; i++) v.set(-4 + i * 1.6, 9, -2 + (i % 3) * 1.5, P.ink); for (const x of [-4, 3]) for (const z of [-4, 3]) v.box(x, 0, z, x + 2, 2, z + 1, P.steel);
+    const g = new THREE.Group(); g.add(v.build({ jit: .05, centrar: true })); return g; },
+});
+Object.assign(FABE, {
+  // —— Conductores 1: autovía al amanecer con camiones en los dos sentidos y un área de descanso ——
+  autovia: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x2a3a6a, P.plum, P.rose, P.amber]); s.fog = new THREE.Fog(0xe8a080, 150, 380);
+    luces(s, { cielo: 0xffd8b0, suelo: 0x6b5e40, amb: 1.3, sol: 0xffc890, int: 2.0, dir: [-80, 40, 30], sombra: 130 });
+    const v = new Vox(); v.box(-200, -1, -120, 200, 0, 60, (x, y, z) => (z >= -14 && z <= 14) ? 0x4a4f62 : (hsh(x >> 3, 1, z >> 3) > .5 ? 0xc8a868 : 0xb89858));
+    for (let x = -200; x < 200; x += 8) { v.box(x, -1, -7, x + 4, 0, -6, P.white); v.box(x, -1, 7, x + 4, 0, 8, P.white); }
+    v.box(-200, 0, -1, 200, 2, 1, P.silver); for (let x = -200; x < 200; x++) { v.set(x, -1, -14, P.white); v.set(x, -1, 14, P.white); }
+    v.box(20, -1, -40, 90, 0, -16, 0x5a5f72); v.box(30, 0, -60, 70, 12, -44, P.sand); v.box(28, 12, -62, 72, 14, -42, P.red); for (let x = 32; x < 70; x += 6) v.box(x, 3, -44, x + 4, 9, -43, P.amber);   // área de servicio
+    for (let i = 0; i < 26; i++) { const x = -190 + Math.floor(hsh(i, 3, 3) * 380), z = -110 + Math.floor(hsh(i, 4, 3) * 40); v.box(x, 0, z, x + 2, 6, z + 2, P.dbrown); v.ball(x + 1, 9, z + 1, 4, P.dgreen); }
+    for (let i = 0; i < 6; i++) { const x = -150 + i * 60; v.box(x, 0, -110, x + 30, 20 + (i % 3) * 8, -100, P.plum); }
+    v.luz(P.amber); s.add(v.build({ jit: .05 }));
+    const sol = bola(0xffe0a0, 12); sol.position.set(-220, 30, -260); s.add(sol);
+    const tr = Array.from({ length: 6 }, (_, i) => { const m = trailerV([P.red, P.blue, P.green, P.orange, P.navy, P.white][i], [P.white, P.silver, P.sand, P.white, P.yellow, P.steel][i]); m.scale.setScalar(.8); s.add(m); return m; });
+    const B = new Bloques(60, true); s.add(B.im); const c = cam(46);
+    const circula = (t, k = 1) => tr.forEach((m, i) => { const dir = i % 2 ? -1 : 1, x = ((i * 70 + t * 22 * dir * k) % 360 + 360) % 360 - 180; m.position.set(x, 0, dir > 0 ? 9 : -9); m.rotation.y = dir > 0 ? 0 : Math.PI; m.visible = true; });
+    return { s, c, upd(t) { circula(t); B.ini(); B.fin(); mira(c, [-30, 30, 90], [0, 6, 0], .1); },
+      acc: {
+        // camiones que pasan; la cámara sigue a uno de cerca
+        camiones(lt, dur, t) { circula(t); B.ini(); B.fin(); const x = tr[0].position.x; mira(c, [x - 26, 18, 84], [x + 4, 6, 4], .1); },
+        // un camión entra en el área de descanso y para; aparece un interrogante encima
+        pregunta(lt, dur, t) { circula(t); const m = tr[0], k = ss(clamp(lt / (dur * .8), 0, 1)); m.position.set(lerp(-20, 50, k), 0, lerp(9, -28, ss(clamp((k - .3) / .5, 0, 1)))); m.rotation.y = 0;
+          B.ini(); interrB(B, m.position.x + 4, 20 + Math.sin(t * 3) * .6, m.position.z, 1.3, P.yellow); B.fin(); mira(c, [24, 40, 96], [44, 8, -22], .1); },
+      } };
+  },
+  // —— Conductores 2: la carretera de los años: el camión avanza hito a hito y la meta «jubilación» se acerca ——
+  carretera_anos: () => {
+    const s = new THREE.Scene(); s.background = cielo([P.blue, 0x7fc8f0, 0xd8f0ff]); s.fog = new THREE.Fog(0xd0ecff, 160, 360);
+    luces(s, { cielo: 0xeaf6ff, suelo: 0x6b8a50, amb: 1.4, sol: 0xfff3d8, int: 2.2, dir: [-40, 90, 60], sombra: 140 });
+    const v = new Vox(); v.box(-200, -1, -80, 200, 0, 170, (x, y, z) => Math.abs(z) <= 7 ? 0x4a4f62 : (((x >> 4) + (z >> 4)) & 1 ? 0x8fb860 : 0x7fa852));
+    for (let x = -200; x < 200; x += 8) v.box(x, -1, 0, x + 4, 0, 1, P.yellow); s.add(v.build({ jit: .05 }));
+    const tr = trailerV(P.red, P.white); tr.scale.setScalar(.8); s.add(tr);
+    const hitos = []; for (let i = 0; i < 9; i++) { const p = pantalla(6, 4, 48, 32); p.m.position.set(-80 + i * 25, 9, -10); s.add(p.m); hitos.push(p); }
+    const meta = pantalla(24, 6, 220, 56); s.add(meta.m); rotular(meta, ['JUBILACIÓN'], '#181425', '#fee761', 30);
+    const B = new Bloques(80); s.add(B.im); const c = cam(46);
+    const escena = (ano, mx, t) => { hitos.forEach((p, i) => rotular(p, [String(i + 1)], i < ano ? '#181425' : '#c0cbdc', i < ano ? '#63c74d' : '#3a4466', 22));
+      B.ini(); B.pon(mx - 12, 7, -9, .8, 14, .8, P.ink); B.pon(mx + 12, 7, -9, .8, 14, .8, P.ink); for (let i = 0; i < 12; i++) B.pon(mx - 11 + i * 2, 1, 0, 2, .3, 14, i % 2 ? P.white : P.ink); B.fin();
+      meta.m.position.set(mx, 16, -9); };
+    return { s, c, upd(t) { tr.position.set(-90, 0, 3); escena(0, 150, t); mira(c, [-40, 34, 120], [20, 8, 0], .1); },
+      acc: {
+        // la petición: el camión sale y la cámara presenta la carretera con la meta al fondo
+        peticion(lt, dur, t) { const k = clamp(lt / dur, 0, 1); const x = lerp(-110, -80, k); tr.position.set(x, 0, 3); escena(0, 150, t); mira(c, [x - 34 + 10 * ss(k), 30, 96], [x + 14, 8, 0], .1); },
+        // coeficientes: por cada hito que pasa el camión, la meta se desliza hacia él
+        coeficientes(lt, dur, t) { const k = ss(clamp(lt / (dur * .9), 0, 1)), x = lerp(-80, 70, k), ano = Math.floor((x + 80) / 25) + 1, mx = lerp(150, 110, k);
+          tr.position.set(x, 0, 3); escena(Math.min(9, ano), mx, t); const cx = (x + mx) / 2; mira(c, [cx - 30, 36, 130], [cx, 8, 0], .1); },
+      } };
+  },
+  // —— Conductores 3: la sala de la comisión: mesa larga, carpetas que llegan, gráficas en la pantalla y el calendario de diciembre ——
+  comision: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x1a1626); s.fog = new THREE.Fog(0x1a1626, 140, 260);
+    luces(s, { cielo: 0xfff4e0, suelo: 0x3e2731, amb: 1.3, sol: 0xfff1d6, int: 1.8, dir: [-30, 90, 60], sombra: 70 });
+    const v = new Vox(); v.box(-80, -1, -40, 80, 0, 120, (x, y, z) => (z % 4 === 0 ? P.dbrown : P.brown)); v.box(-60, 0, -42, 60, 50, -40, (x, y) => y % 10 === 0 ? P.tan : P.sand);
+    v.box(-30, 0, -6, 30, 6, 6, P.dbrown); v.box(-31, 6, -7, 31, 7, 7, P.umber);
+    for (let i = 0; i < 6; i++) { v.box(-25 + i * 10, 0, -12, -21 + i * 10, 5, -9, P.navy); v.box(-25 + i * 10, 0, 9, -21 + i * 10, 5, 12, P.navy); }
+    s.add(v.build({ jit: .04 }));
+    const pan = pantalla(34, 20, 200, 118); pan.m.position.set(-14, 22, -39.4); s.add(pan.m);
+    const cal = pantalla(16, 18, 120, 135); cal.m.position.set(28, 22, -39.4); s.add(cal.m);
+    const B = new Bloques(260); s.add(B.im); const c = cam(46);
+    const gente = (t) => { for (let i = 0; i < 6; i++) { persona(B, -23 + i * 10, 2, -11, ROPA[i], { pelo: PELO[i % 5], ag: .25 }); persona(B, -23 + i * 10, 2, 11, ROPA[i + 6], { pelo: PELO[(i + 2) % 5], ag: .25 }); } };
+    const graf = (k) => { const key = 'g' + Math.round(k * 20); if (pan._k === key) return; pan._k = key; const { g, cv, tex } = pan; g.fillStyle = '#f4f4f4'; g.fillRect(0, 0, 200, 118);
+      g.fillStyle = '#181425'; g.font = 'bold 13px monospace'; g.fillText('DUREZA Y RIESGOS', 10, 18); const hs = [.5, .7, .6, .85, .75, .95];
+      hs.forEach((h, i) => { const hh = h * 80 * clamp(k * 1.4 - i * .12, 0, 1); g.fillStyle = i % 2 ? '#e43b44' : '#feae34'; g.fillRect(14 + i * 30, 110 - hh, 20, hh); }); tex.needsUpdate = true; };
+    const calendario = (dias) => { const key = dias.join(','); if (cal._k === key) return; cal._k = key; const { g, cv, tex } = cal; g.fillStyle = '#ffffff'; g.fillRect(0, 0, 120, 135); g.fillStyle = '#e43b44'; g.fillRect(0, 0, 120, 26);
+      g.fillStyle = '#ffffff'; g.font = 'bold 14px monospace'; g.textAlign = 'center'; g.fillText('DICIEMBRE', 60, 18); g.font = '11px monospace';
+      for (let d = 1; d <= 31; d++) { const col = (d) % 7, fil = Math.floor(d / 7), x = 9 + col * 16, y = 40 + fil * 19; if (dias.includes(d)) { g.fillStyle = '#63c74d'; g.fillRect(x - 7, y - 10, 15, 14); } g.fillStyle = '#181425'; g.fillText(String(d), x, y); }
+      g.textAlign = 'left'; tex.needsUpdate = true; };
+    const carpetas = (n, t) => { for (let i = 0; i < n; i++) B.pon(-20 + i * 8, 7.4 + (i % 2) * .3, 0, 5, .5, 3.6, [P.amber, P.blue, P.lime, P.rose, P.cyan][i % 5]); };
+    return { s, c, upd(t) { B.ini(); gente(t); carpetas(5, t); B.fin(); graf(0); calendario([]); mira(c, [0, 46, 92], [4, 14, -10], .08); },
+      acc: {
+        // llegan las carpetas a la mesa y las barras de la gráfica crecen
+        estudio(lt, dur, t) { B.ini(); gente(t); carpetas(Math.min(5, Math.floor(lt / (dur * .5) * 5) + 1), t); B.fin(); graf(clamp(lt / dur, 0, 1)); calendario([]);
+          const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-30, -14, q), 44, lerp(96, 84, q)], [-10, 16, -14], .08); },
+        // la cámara va al calendario: el 9 y el 15 se marcan en verde
+        reunion(lt, dur, t) { B.ini(); gente(t); carpetas(5, t); B.fin(); graf(1); calendario(lt > dur * .35 ? (lt > dur * .55 ? [9, 15] : [9]) : []);
+          const q = ss(clamp(lt / (dur * .6), 0, 1)); mira(c, [lerp(0, 24, q), lerp(46, 36, q), lerp(92, 60, q)], [lerp(4, 28, q), lerp(14, 20, q), lerp(-10, -38, q)], lerp(.08, .04, q)); },
+      } };
+  },
+  // —— Conductores 4: depósito de camiones de noche: se paran uno a uno; calendario de huelga en la nave ——
+  deposito: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x07060e, P.ink, P.night]); s.fog = new THREE.Fog(0x141a33, 120, 300);
+    luces(s, { cielo: 0x9aa8e0, suelo: 0x181425, amb: 1.0, sol: 0xc8d4ff, int: 1.2, dir: [30, 80, 50], sombra: 110 });
+    estrellas(s, 220, 220, 30);
+    const v = new Vox(); v.box(-120, -1, -80, 120, 0, 170, (x, y, z) => (x % 14 === 0 && z > -30) ? P.white : 0x3a3f52); v.box(-70, 0, -60, 70, 26, -46, P.slate); v.box(-72, 26, -62, 72, 28, -44, P.dslate);
+    for (let x = -64; x < 64; x += 16) v.box(x, 0, -46, x + 12, 18, -45, P.night); s.add(v.build({ jit: .05 }));
+    const tr = Array.from({ length: 7 }, (_, i) => { const m = trailerV([P.red, P.blue, P.green, P.orange, P.navy, P.white, P.crimson][i], P.white); m.scale.setScalar(.7); m.rotation.y = -Math.PI / 2; m.position.set(-42 + i * 14, 0, -16); s.add(m); return m; });
+    const cal = pantalla(26, 9, 220, 76); cal.m.position.set(0, 29, -43.6); s.add(cal.m); rotular(cal, ['HUELGA', '23 Y 24 DIC'], '#ffffff', '#a22633', 26);
+    const L = new Bloques(40, true); s.add(L.im); const c = cam(46);
+    const faros = (n, t) => { L.ini(); tr.forEach((m, i) => { if (i >= n) { L.pon(m.position.x - 2.6, 4.6, m.position.z + 13, 1, 1, .4, P.yellow); L.pon(m.position.x + 2.6, 4.6, m.position.z + 13, 1, 1, .4, P.yellow); } }); L.fin(); };
+    return { s, c, upd(t) { faros(0, t); mira(c, [0, 40, 104], [0, 12, -16], .08); },
+      acc: {
+        // los faros de los camiones se apagan uno a uno y aparece el cartel de la huelga
+        huelga(lt, dur, t) { faros(Math.min(7, Math.floor(lt / (dur * .7) * 7)), t); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-30, 20, q), lerp(36, 42, q), lerp(100, 108, q)], [0, 14, -18], .08); },
+      } };
+  },
+  // —— Conductores 5: parque de bomberos y bocamina, dos oficios que ya se jubilan antes ——
+  oficios: () => {
+    const s = new THREE.Scene(); s.background = cielo([P.blue, 0x7fc8f0, 0xd8f0ff]); s.fog = new THREE.Fog(0xd0ecff, 150, 320);
+    luces(s, { cielo: 0xeaf6ff, suelo: 0x6b5e40, amb: 1.4, sol: 0xfff3d8, int: 2.2, dir: [-40, 90, 60], sombra: 120 });
+    const v = new Vox(); v.box(-90, -1, -70, 90, 0, 170, (x, y, z) => x < 0 ? 0x5a5f72 : (hsh(x >> 2, 2, z >> 2) > .5 ? 0x8a7258 : 0x7a6248));
+    v.box(-56, 0, -50, -6, 26, -30, P.crimson); v.box(-58, 26, -52, -4, 28, -28, P.dslate); for (const x of [-52, -36, -20]) v.box(x, 0, -30, x + 14, 16, -29, P.ink);   // parque de bomberos
+    for (let y = 0; y < 34; y++) for (let x = -6; x < 64; x++) { const d = Math.abs(x - 29); if (y < 34 - d * .8) v.set(x, y, -50, hsh(x, y, 5) > .5 ? P.dbrown : P.umber); }   // monte
+    for (let y = 0; y < 14; y++) for (let x = 22; x < 36; x++) if ((x - 29) ** 2 / 49 + (y / 14) ** 2 < 1) { v.del(x, y, -50); v.set(x, y, -51, P.ink); }
+    v.box(21, 0, -49, 23, 14, -48, P.brown); v.box(35, 0, -49, 37, 14, -48, P.brown); v.box(21, 14, -49, 37, 16, -48, P.brown);
+    for (let z = -48; z < 40; z += 3) v.box(27, 0, z, 31, 1, z + 1, P.dbrown); v.box(27, 1, -48, 28, 1.5, 40, P.steel); v.box(30, 1, -48, 31, 1.5, 40, P.steel);
+    s.add(v.build({ jit: .05 }));
+    const bom = actor('camion_bomberos', .9); s.add(bom); const vag = actor('vagoneta', .9); s.add(vag);
+    const B = new Bloques(40, true); s.add(B.im); const c = cam(46);
+    const mueve = (t, k) => { bom.position.set(-13, 5, lerp(-22, 8, k)); bom.rotation.y = -Math.PI / 2; vag.position.set(29, 5, lerp(-40, 8, k)); vag.rotation.y = Math.PI / 2;
+      B.ini(); if (Math.floor(t * 5) % 2) B.pon(bom.position.x, 12.5, bom.position.z + 2, 1.5, 1, 1.5, P.cyan); B.fin(); };
+    return { s, c, upd(t) { mueve(t, .5); mira(c, [0, 50, 120], [6, 8, -10], .1); },
+      acc: {
+        // sale el camión de bomberos y la vagoneta sale de la mina
+        oficios(lt, dur, t) { mueve(t, ss(clamp(lt / dur, 0, 1))); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-14, 10, q), 50, 122], [6, 8, -10], .1); },
+        final(lt, dur, t) { mueve(t, 1); mira(c, [10, 52, 124], [6, 8, -8], .1); },
+      } };
+  },
+});
+// —— F1 en Catar: monoplaza de 2026 (genérico, sin marcas, morro hacia +x, más estrecho y con alerones móviles), semáforo de salida y bandera de cuadros ——
+function mono26(c1, c2, casco = P.yellow) { const v = new Vox();
+  v.box(-11, 1, -2, 10, 3, 2, c1); v.box(10, 1, -1, 16, 2, 1, c1); v.box(15, 0, -5, 18, 1, 5, c2); v.box(15, 1, -5, 17, 2, -4, c2); v.box(15, 1, 4, 17, 2, 5, c2);
+  v.box(-5, 1, -3, 4, 3, 3, c1); v.box(-5, 3, -2, 1, 5, 2, c1); v.box(-2, 3, -1, 2, 4, 1, P.ink); v.box(-2, 6, -1, 3, 7, 1, P.ink); v.box(2, 4, 0, 3, 6, 1, P.ink);
+  v.box(-1, 4, -1, 1, 6, 1, casco); v.box(-14, 6, -4, -11, 7, 4, c2); v.box(-14, 7, -4, -12, 8, 4, c1); v.box(-13, 2, -1, -12, 6, 1, P.ink); v.set(-14, 3, 0, P.red); v.luz(P.red);
+  for (const [x, z] of [[9, -4], [9, 4], [-9, -4], [-9, 4]]) v.box(x - 2, -1, z - 1, x + 2, 3, z + 1, P.ink);
+  const w = new THREE.Group(); const g = v.build({ jit: .03 }); g.position.y = 1; w.add(g); return w; }
+const EQ26 = [[P.silver, P.teal], [P.orange, P.ink], [P.navy, P.red], [P.red, P.white], [P.dgreen, P.lime], [P.blue, P.white], [P.white, P.blue], [P.pink, P.navy]];
+Object.assign(FAB, {
+  mono26: () => { const w = mono26(P.silver, P.teal); w.children[0].rotation.set(.25, -.6, 0); return centra(w); },
+  semaforo_f1: () => { const v = new Vox(); v.box(-30, 30, -1, 30, 36, 2, P.ink); v.box(-32, 0, 0, -30, 36, 1, P.steel); v.box(30, 0, 0, 32, 36, 1, P.steel);
+    const g = new THREE.Group(); g.add(v.build({ jit: .03, centrar: true })); return g; },
+  bandera_meta: () => { const v = new Vox(); v.box(0, 0, 0, 1, 30, 1, P.silver); for (let x = 1; x < 15; x++) for (let y = 20; y < 30; y++) v.set(x, y, 0, ((x >> 1) + (y >> 1)) & 1 ? P.ink : P.white);
+    const g = new THREE.Group(); g.add(v.build({ jit: .02, centrar: true })); return g; },
+});
+// trazado de Lusail simplificado: lazo de 2π con una recta larga abajo (z > 0) y curvas enlazadas arriba
+const LUS = th => [100 * Math.cos(th), 36 * Math.sin(th) - 12 * Math.sin(2 * th) * (Math.sin(th) < 0 ? 1 : 0) + 4];
+function enLus(m, th, y = 0, off = 0) { const [x, z] = LUS(th), [x2, z2] = LUS(th + .01), a = Math.atan2(-(z2 - z), x2 - x), nx = -Math.sin(a + Math.PI / 2) * 0, nz = 0;
+  m.position.set(x + Math.sin(a) * off, y, z + Math.cos(a) * off); m.rotation.set(0, a, 0); return [x, z, a]; }
+Object.assign(FABE, {
+  // —— Catar 1: Lusail de noche: torres de focos, grada principal, recta de meta con la bandera y un pelotón ——
+  lusail: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x05060f, 0x141030, 0x2a1a40]); s.fog = new THREE.Fog(0x1a1430, 180, 420);
+    luces(s, { cielo: 0xf4f0ff, suelo: 0x3e2731, amb: 1.25, sol: 0xfff1d6, int: 1.9, dir: [-30, 100, 60], sombra: 150 });
+    estrellas(s, 220, 260, 40);
+    const v = new Vox(); v.box(-170, -1, -110, 170, 0, 170, (x, y, z) => hsh(x >> 2, 4, z >> 2) > .5 ? 0xc8a070 : 0xb89060);
+    for (let i = 0; i < 1600; i++) { const th = i / 1600 * Math.PI * 2, [x, z] = LUS(th), [x2, z2] = LUS(th + .004), a = Math.atan2(z2 - z, x2 - x), nx = -Math.sin(a), nz = Math.cos(a);
+      for (let o = -7; o <= 7; o++) { const col = Math.abs(o) === 7 ? ((i >> 2) & 1 ? P.red : P.white) : 0x3a3f52; v.set(x + nx * o, -1, z + nz * o, col); v.set(x + nx * o, 0, z + nz * o, col); } }
+    for (let o = -6; o <= 6; o++) for (let k = 0; k < 3; k++) v.set(0 + k, 0, 40 + o, ((o + k) & 1) ? P.ink : P.white);   // línea de meta (th = π/2 → x 0, z 40)
+    for (let k = 0; k < 8; k++) v.box(-60, k * 3, 56 + k * 3, 60, k * 3 + 3, 59 + k * 3, P.dslate); v.box(-62, 24, 80, 62, 26, 84, P.slate);   // grada
+    for (const [x, z] of [[-120, 0], [120, 0], [-60, -50], [60, -50], [-80, 60], [80, 60], [0, -20]]) { v.box(x, 0, z, x + 2, 38, z + 2, P.steel); v.box(x - 3, 38, z - 1, x + 5, 41, z + 3, P.white); }
+    v.luz(P.white); s.add(v.build({ jit: .04 }));
+    const pub = new Bloques(400); s.add(pub.im); pub.ini(); for (let k = 0; k < 8; k++) for (let i = 0; i < 40; i++) pub.pon(-58 + i * 3, k * 3 + 4, 57.5 + k * 3, 1.6, 2, 1.6, ROPA[(i * 7 + k * 3) % 12]); pub.fin();
+    const coches = EQ26.map(([a, b], i) => { const m = mono26(a, b); m.scale.setScalar(.7); s.add(m); return m; });
+    const band = actor('bandera_meta', .8); band.position.set(-2, 12, 52); s.add(band);
+    const B = new Bloques(200, true); s.add(B.im); const c = cam(46);
+    const peloton = (t, sp = .55, gap = .07) => coches.map((m, i) => enLus(m, Math.PI / 2 - t * sp + i * gap, 0, (i % 2 ? 2.5 : -2.5)));
+    return { s, c, upd(t) { peloton(t); B.ini(); B.fin(); band.rotation.y = 0; mira(c, [0, 60, 150], [0, 4, 10], .08); },
+      acc: {
+        // el pelotón pasa por la recta de meta; la cámara sigue al primero
+        carrera(lt, dur, t) { const P0 = peloton(t); B.ini(); B.fin(); const [x, z] = P0[0]; mira(c, [x + 30, 26, z + 64], [x - 10, 3, z], .1); },
+        // adelantamiento: el coche 2 pasa al 1 por fuera en la recta
+        adelanto(lt, dur, t) { const k = ss(clamp(lt / dur, 0, 1)), th0 = Math.PI * .95 - lt * .3; coches.forEach((m, i) => m.visible = i < 2);
+          const [x, z] = enLus(coches[0], th0, 0, 2.5); enLus(coches[1], th0 + lerp(.06, -.05, k), 0, lerp(2.5, -3.5, ss(clamp(k * 2, 0, 1))) * (k > .8 ? lerp(1, -.7, (k - .8) * 5) : 1)); B.ini(); B.fin(); mira(c, [x + 16, 18, z + 46], [x - 2, 3, z], .1); },
+        // llegada: el ganador cruza la meta, la bandera ondea y saltan chispas de fuegos
+        meta(lt, dur, t) { coches.forEach((m, i) => m.visible = true); const th = Math.PI / 2 + .45 - lt * .32; coches.forEach((m, i) => enLus(m, th + i * .1, 0, i % 2 ? 2.5 : -2.5));
+          band.rotation.y = Math.sin(t * 9) * .5; B.ini(); if (lt > dur * .4) fuegos(B, t, -60, 60, 60, 90, 70, [P.amber, P.yellow, P.cyan, P.white], 6, 2); B.fin(); mira(c, [26, 22, 96], [0, 10, 42], .1); },
+      } };
+  },
+  // —— Catar 2: parrilla de salida con el semáforo: cinco luces rojas que se encienden y se apagan ——
+  parrilla_lusail: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x05060f, 0x141030, 0x2a1a40]); s.fog = new THREE.Fog(0x1a1430, 160, 360);
+    luces(s, { cielo: 0xf4f0ff, suelo: 0x3e2731, amb: 1.3, sol: 0xfff1d6, int: 2.0, dir: [-30, 100, 60], sombra: 120 });
+    const v = new Vox(); v.box(-30, -1, -200, 30, 0, 80, (x, y, z) => Math.abs(x) >= 14 ? (Math.abs(x) === 14 ? P.white : 0xc8a070) : 0x3a3f52);
+    for (let k = 0; k < 10; k++) for (const sx of [-1, 1]) v.box(sx * 6 - 3, 0, -k * 22 - (sx > 0 ? 11 : 0), sx * 6 + 3, .3, -k * 22 - (sx > 0 ? 11 : 0) + 1, P.white);
+    for (let x = -14; x < 14; x++) for (let k = 0; k < 2; k++) v.set(x, 0, 12 + k, ((x + k) & 1) ? P.ink : P.white);
+    v.box(-80, 0, -200, -32, 30, 80, P.dslate); s.add(v.build({ jit: .04 }));
+    const gant = actor('semaforo_f1', .6); gant.position.set(0, 20, 20); s.add(gant);
+    const coches = []; for (let k = 0; k < 10; k++) for (let j = 0; j < 2; j++) { const i = k * 2 + j, [a, b] = EQ26[(i >> 1) % EQ26.length]; const m = mono26(a, b); m.scale.setScalar(.6); m.rotation.y = Math.PI / 2; s.add(m); coches.push([m, (j ? 6 : -6), -k * 22 - (j ? 11 : 0) - 6]); }
+    const L = new Bloques(30, true); s.add(L.im); const c = cam(46);
+    const luzes = (n) => { L.ini(); for (let i = 0; i < 5; i++) { const x = -12 + i * 6; L.pon(x, 22, 21.2, 3.4, 3.4, .5, i < n ? P.red : 0x3a1a20); } L.fin(); };
+    const coloca = (avz) => coches.forEach(([m, x, z], i) => m.position.set(x, 0, z + (avz ? avz(i) : 0)));
+    return { s, c, upd(t) { coloca(); luzes(0); mira(c, [-30, 30, 60], [0, 4, -20], .1); },
+      acc: {
+        // se encienden las cinco luces y al apagarse salen todos
+        salida(lt, dur, t) { const n = lt < 2.5 ? Math.floor(lt / .45) + 1 : 0; luzes(Math.min(5, n)); const go = Math.max(0, lt - 2.6);
+          coloca(i => 9 * go * go * (1 - i * .02)); mira(c, [-24, 22, lerp(40, 20, ss(clamp(go, 0, 1)))], [0, 5, -24 + go * 6], .1); },
+        // la primera fila de cerca
+        pole(lt, dur, t) { luzes(0); coloca(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-26, 24, q), 16, 26], [0, 3, -12], .1); },
+      } };
+  },
+  // —— Catar 3: el podio bajo los focos con champán y fuegos ——
+  podio_lusail: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x05060f, 0x141030, 0x2a1a40]); s.fog = new THREE.Fog(0x1a1430, 140, 300);
+    luces(s, { cielo: 0xf4f0ff, suelo: 0x3e2731, amb: 1.35, sol: 0xfff1d6, int: 2.1, dir: [-20, 90, 70], sombra: 70 });
+    estrellas(s, 200, 240, 30);
+    const v = new Vox(); v.box(-70, -1, -40, 70, 0, 120, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? 0x3a3f52 : 0x4a4f62);
+    v.box(-7, 0, -6, 7, 12, 6, P.white); v.box(-21, 0, -6, -7, 8, 6, P.silver); v.box(7, 0, -6, 21, 6, 6, P.silver);
+    v.box(-50, 0, -30, 50, 34, -26, P.dslate); v.box(-52, 34, -32, 52, 36, -24, P.slate); s.add(v.build({ jit: .04 }));
+    const pan = pantalla(40, 12, 300, 90); pan.m.position.set(0, 24, -25.4); s.add(pan.m);
+    const B = new Bloques(320); s.add(B.im); const L = new Bloques(200, true); s.add(L.im); const c = cam(46);
+    let texto = ['GP DE CATAR']; const pinta = () => rotular(pan, texto, '#fee761', '#181425', 30);
+    const gente = (t, salta) => { const H = [12, 8, 6], X = [0, -14, 14]; for (let i = 0; i < 3; i++) persona(B, X[i], H[i] + (salta && i === 0 ? Math.abs(Math.sin(t * 5)) * 1.5 : 0), 0, [P.silver, P.orange, P.navy][i], { s: 1.6, pelo: PELO[i] }); };
+    const champan = (t) => { for (let i = 0; i < 120; i++) { const ph = (t * 1.2 + hsh(i, 1, 4)) % 1, sx = i % 2 ? 1 : -1; L.pon(sx * (14 - ph * 12) + sx * hsh(i, 3, 4) * 3, 18 + Math.sin(ph * Math.PI) * 10, 2 + hsh(i, 2, 4) * 6, .6, .6, .6, i % 3 ? P.yellow : P.white); } };
+    return { s, c, texto: v => { texto = v; }, upd(t) { pinta(); B.ini(); gente(t, false); B.fin(); L.ini(); L.fin(); mira(c, [0, 30, 80], [0, 14, 0], .1); },
+      acc: {
+        podio(lt, dur, t) { pinta(); B.ini(); gente(t, true); B.fin(); L.ini(); if (lt > .6) champan(t); fuegos(L, t, -40, 40, 50, 70, -20, [P.amber, P.yellow, P.cyan], 5, 2); L.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-18, 12, q), 28, lerp(74, 70, q)], [0, 16, 0], .1); },
+        final(lt, dur, t) { pinta(); B.ini(); gente(t, true); B.fin(); L.ini(); champan(t); L.fin(); mira(c, [12, 30, 84], [0, 14, 0], .1); },
+      } };
+  },
+});
