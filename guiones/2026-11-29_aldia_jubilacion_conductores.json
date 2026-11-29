@@ -1,0 +1,67 @@
+{
+ "id": "2026-11-29_aldia_jubilacion_conductores",
+ "titulo": "¿Podrán los camioneros jubilarse antes? 🚛",
+ "serie": "AL DÍA",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs no disponible: el conector necesita reconectarse)",
+ "tendencia": "Google Trends ES «transporte por carretera» (200+), 29/11/2026: nuevo paso en la jubilación anticipada de los conductores y huelga de CCOO el 23 y 24 de diciembre",
+ "fuentes": [
+  "FeSMC-UGT (26/11/2026): la Seguridad Social propone celebrar el 9 o el 15 de diciembre la primera reunión de la Comisión de Evaluación; los expedientes se presentaron en octubre de 2025; la reunión no supone aún la aprobación de los coeficientes",
+  "Hablando en Plata (27/11/2026): mismas fechas (9 o 15 de diciembre) y mismo procedimiento",
+  "trans.info (18/11/2026): procedimiento del Real Decreto 402/2025: informe de la comisión (siniestralidad, dureza, riesgos), alegaciones, borrador de real decreto y Consejo de Ministros",
+  "trans.info (19/11/2026): CETM y sindicatos presentaron la solicitud el 20/10/2025; CCOO convoca huelga desde las 00:00 del 23/12 hasta las 23:59 del 24/12/2026; edad media de los conductores, unos 55 años (CCOO)",
+  "Google Trends / noticias (29/11/2026): «CCOO mantiene la huelga en el transporte profesional el 23 y 24 de diciembre»",
+  "Seguridad Social: los coeficientes reductores ya se aplican, entre otros, a bomberos (RD 383/2008) y a la minería del carbón (RD 2366/1984)"
+ ],
+ "remate": "¿QUÉ OFICIO AÑADIRÍAS?",
+ "rpg": {
+  "gancho_lugar": "autovia",
+  "fin": ["¡SÍGUENOS!", "CADA DÍA EN EL CANAL"],
+  "partidas": [
+   {"lugar": "autovia", "era": "snes", "nombre": "LA EDAD", "nota": "55 AÑOS"},
+   {"lugar": "comision", "era": "snes", "nombre": "LA COMISIÓN", "nota": "9 O 15 DIC"},
+   {"lugar": "deposito", "era": "snes", "nombre": "LA HUELGA", "nota": "23-24 DIC"}
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "autovia",
+   "escenas": [
+    {"texto": "Los camioneros españoles tienen de media unos cincuenta y cinco años.", "tipo": "titulo", "destacar": ["cincuenta"], "accion": "camiones", "texto_grande": "55 AÑOS DE MEDIA"},
+    {"texto": "¿Podrán jubilarse antes que el resto?", "tipo": "icono", "destacar": ["antes"], "accion": "pregunta"}
+   ]
+  },
+  {
+   "id": "piden",
+   "lugar": "carretera_anos",
+   "escenas": [
+    {"texto": "Empresas y sindicatos lo pidieron en octubre de dos mil veinticinco.", "tipo": "icono", "destacar": ["octubre"], "accion": "peticion", "rotulo": "OCTUBRE 2025"},
+    {"texto": "Piden coeficientes reductores: que cada año al volante adelante un poco la jubilación.", "tipo": "icono", "destacar": ["adelante"], "accion": "coeficientes"}
+   ]
+  },
+  {
+   "id": "comision",
+   "lugar": "comision",
+   "escenas": [
+    {"texto": "Pero antes, una comisión debe estudiar la dureza y los riesgos del oficio.", "tipo": "icono", "destacar": ["comisión"], "accion": "estudio"},
+    {"texto": "La Seguridad Social ha propuesto reunirla el nueve o el quince de diciembre.", "tipo": "icono", "destacar": ["quince"], "accion": "reunion"}
+   ]
+  },
+  {
+   "id": "huelga",
+   "lugar": "deposito",
+   "escenas": [
+    {"texto": "Mientras, Comisiones Obreras mantiene la huelga del veintitrés y veinticuatro de diciembre.", "tipo": "icono", "destacar": ["huelga"], "accion": "huelga"}
+   ]
+  },
+  {
+   "id": "curiosidad",
+   "lugar": "oficios",
+   "escenas": [
+    {"texto": "Curiosidad: los bomberos y los mineros ya se jubilan antes con este sistema.", "tipo": "icono", "destacar": ["bomberos"], "accion": "oficios", "rotulo": ["BOMBEROS", "MINEROS"]},
+    {"texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.", "tipo": "suscribete", "destacar": ["Suscríbete"], "accion": "final"}
+   ]
+  }
+ ]
+}

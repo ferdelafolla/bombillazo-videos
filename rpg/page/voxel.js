@@ -4254,8 +4254,8 @@ Object.assign(FABE, {
         adelanto(lt, dur, t) { const k = ss(clamp(lt / dur, 0, 1)), th0 = Math.PI * .95 - lt * .3; coches.forEach((m, i) => m.visible = i < 2);
           const [x, z] = enLus(coches[0], th0, 0, 2.5); enLus(coches[1], th0 + lerp(.06, -.05, k), 0, lerp(2.5, -3.5, ss(clamp(k * 2, 0, 1))) * (k > .8 ? lerp(1, -.7, (k - .8) * 5) : 1)); B.ini(); B.fin(); mira(c, [x + 16, 18, z + 46], [x - 2, 3, z], .1); },
         // llegada: el ganador cruza la meta, la bandera ondea y saltan chispas de fuegos
-        meta(lt, dur, t) { coches.forEach((m, i) => m.visible = true); const th = Math.PI / 2 + .45 - lt * .32; coches.forEach((m, i) => enLus(m, th + i * .1, 0, i % 2 ? 2.5 : -2.5));
-          band.rotation.y = Math.sin(t * 9) * .5; B.ini(); if (lt > dur * .4) fuegos(B, t, -60, 60, 60, 90, 70, [P.amber, P.yellow, P.cyan, P.white], 6, 2); B.fin(); mira(c, [26, 22, 96], [0, 10, 42], .1); },
+        meta(lt, dur, t) { coches.forEach((m, i) => m.visible = true); const th = Math.PI / 2 + .25 - lt * .12; coches.forEach((m, i) => enLus(m, th + i * .1, 0, i % 2 ? 2.5 : -2.5)); const lx = clamp(100 * Math.cos(th), -12, 16);
+          band.rotation.y = Math.sin(t * 9) * .5; B.ini(); if (lt > dur * .4) fuegos(B, t, -60, 60, 60, 90, 70, [P.amber, P.yellow, P.cyan, P.white], 6, 2); B.fin(); mira(c, [lx + 22, 16, 2], [lx - 2, 5, 42], .1); },
       } };
   },
   // —— Catar 2: parrilla de salida con el semáforo: cinco luces rojas que se encienden y se apagan ——
@@ -4275,9 +4275,9 @@ Object.assign(FABE, {
       acc: {
         // se encienden las cinco luces y al apagarse salen todos
         salida(lt, dur, t) { const n = lt < 2.5 ? Math.floor(lt / .45) + 1 : 0; luzes(Math.min(5, n)); const go = Math.max(0, lt - 2.6);
-          coloca(i => 9 * go * go * (1 - i * .02)); mira(c, [-24, 22, lerp(40, 20, ss(clamp(go, 0, 1)))], [0, 5, -24 + go * 6], .1); },
+          const d = 9 * go * go; coloca(i => d * (1 - i * .02)); mira(c, [-8, 26, 44 + d], [0, 5, -24 + d], .1); },
         // la primera fila de cerca
-        pole(lt, dur, t) { luzes(0); coloca(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-26, 24, q), 16, 26], [0, 3, -12], .1); },
+        pole(lt, dur, t) { luzes(0); coloca(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-16, 16, q), 14, 12], [0, 3, -16], .1); },
       } };
   },
   // —— Catar 3: el podio bajo los focos con champán y fuegos ——
