@@ -4300,3 +4300,384 @@ Object.assign(FABE, {
       } };
   },
 });
+
+// ———————————————————— 30/11/2026: el eclipse de 2027, la participación del 29-N y las cajas Día y Noche ————————————————————
+// —— Eclipse: Luna con cráteres, Sol con corona y gafas de eclipse ——
+Object.assign(FAB, {
+  luna_crater: () => { const v = new Vox(); v.ball(0, 0, 0, 9, (x, y, z) => { const h = hsh(x >> 1, y >> 1, z >> 1); return h > .82 ? P.slate : h > .45 ? P.steel : P.silver; });
+    for (const [x, y, z, r] of [[3, 4, 7, 2.2], [-4, -2, 7.5, 1.8], [5, -4, 6, 1.5], [-2, 5, 7, 1.3]]) v.ball(x, y, z, r, P.slate);
+    const g = new THREE.Group(); g.add(v.build({ jit: .05, centrar: true })); return g; },
+  sol_corona: () => { const v = new Vox(); v.ball(0, 0, 0, 8, (x, y) => (y > 3 && x < -2) ? P.white : P.yellow);
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; for (let r = 10; r < 13 + (i % 2) * 2; r++) v.set(Math.cos(a) * r, Math.sin(a) * r, 0, i % 2 ? P.amber : P.orange); }
+    v.luz(P.yellow, P.white, P.amber, P.orange); const g = new THREE.Group(); g.add(v.build({ jit: .03, centrar: true })); return g; },
+  gafas_eclipse: () => { const v = new Vox(); v.box(-11, -4, 0, 11, 4, 1, (x, y) => (Math.hypot(x + 5.5, y) < 3.4 || Math.hypot(x - 5.5, y) < 3.4) ? P.ink : (y === 3 ? P.orange : P.white));
+    v.box(-11, 1, -14, -10, 3, 0, P.white); v.box(10, 1, -14, 11, 3, 0, P.white); v.set(-1, -4, 0, P.white); v.del(0, -4, 0); v.del(-1, -4, 0);
+    const g = v.build({ jit: .03, centrar: true }); g.rotation.set(.2, -.5, 0); const w = new THREE.Group(); w.add(g); return w; },
+});
+// disco de eclipse para pantallas: sol amarillo con la Luna (fracción k de recorrido) y la corona en la totalidad
+function discoEclipse(P2, k, rS = 1, rL = 1.04, fondo = '#0b1530') { const { g, cv, tex } = P2, W2 = cv.width, H2 = cv.height, R0 = Math.min(W2, H2) * .3;
+  g.fillStyle = fondo; g.fillRect(0, 0, W2, H2); const cx = W2 / 2, cy = H2 / 2;
+  if (k > .97) { g.fillStyle = '#e8f0ff'; for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; g.fillRect(cx + Math.cos(a) * R0 * rS * 1.25 - 2, cy + Math.sin(a) * R0 * rS * 1.25 - 2, 4, 4); } }
+  g.fillStyle = '#fee761'; g.beginPath(); g.arc(cx, cy, R0 * rS, 0, 6.283); g.fill();
+  g.fillStyle = '#181425'; g.beginPath(); g.arc(cx + (1 - k) * R0 * 2.6, cy, R0 * rL, 0, 6.283); g.fill(); tex.needsUpdate = true; }
+Object.assign(FABE, {
+  // —— Eclipse 1: playa de Cádiz por la mañana; la Luna se come el Sol y el día se vuelve noche ——
+  playa_eclipse: () => {
+    const s = new THREE.Scene(); const DIA = 0x58b4ee, NOC = 0x0a0f24; s.background = new THREE.Color(DIA); s.fog = new THREE.Fog(0xbfe4ff, 150, 420);
+    const hemi = new THREE.HemisphereLight(0xe8f4ff, 0x9a8a60, 1.4), sol = new THREE.DirectionalLight(0xfff3d8, 2.3); sol.position.set(0, 90, -120); sol.castShadow = true; Object.assign(sol.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90, far: 400 }); sol.shadow.mapSize.set(1024, 1024); s.add(hemi, sol);
+    const st = estrellas(s, 260, 300, 20); st.material.transparent = true;
+    const v = new Vox();
+    v.box(-160, -1, -40, 160, 0, 90, (x, y, z) => z < -28 ? (hsh(x >> 1, 1, z) > .5 ? P.white : P.sand) : (hsh(x, 2, z) > .8 ? P.tan : P.sand));
+    for (let x = -260; x < 260; x++) for (let z = -260; z < -40; z++) if (((x ^ z) & 3) === 0 || z > -60) v.set(x, -1, z, hsh(x >> 2, 3, z >> 2) > .55 ? P.blue : 0x0a8ad0);
+    for (const [x, z, col] of [[-50, -12, P.red], [34, -8, P.blue], [62, -24, P.lime]]) { v.box(x, 0, z, x + 1, 12, z + 1, P.white); v.ball(x, 12, z, 6, (a, b) => b < 0 ? null : ((a + 9) >> 2) % 2 ? col : P.white, .45); }
+    for (const [x, z] of [[-60, 40], [70, 30]]) { v.box(x, 0, z, x + 2, 22, z + 2, P.dbrown); v.ball(x, 22, z, 5, P.dgreen, .6); }
+    for (const k of [...v.m.keys()]) if (v.m.get(k) == null) v.m.delete(k);
+    s.add(v.build({ jit: .05 }));
+    const SOL = new THREE.Group(); const disco = bola(0xfee761, 14); const cor = new THREE.Mesh(new THREE.RingGeometry(14.5, 26, 32), new THREE.MeshBasicMaterial({ color: 0xe8f0ff, transparent: true, opacity: 0 })); SOL.add(cor, disco); SOL.position.set(0, 86, -200); s.add(SOL);
+    const luna = bola(0x15121e, 14.6); s.add(luna);
+    const B = new Bloques(160), L = new Bloques(40, true); s.add(B.im, L.im); const c = cam(46);
+    const gente = (alza, t) => { B.ini(); for (let i = 0; i < 9; i++) { const x = -44 + i * 11 + (i % 2) * 3, z = -22 + (i % 3) * 5; persona(B, x, 0, z, ROPA[i % ROPA.length], { s: 1.7, pelo: PELO[i % 5] });
+        if (alza) B.pon(x + 1.3, 9.4 + Math.sin(t * 3 + i) * .3, z, .8, 3, .8, P.skin); } B.fin(); };
+    // k: fracción tapada (0 → 1); la oscuridad llega de golpe al final
+    const pinta = (k, t) => { luna.position.set(lerp(36, 0, k), 86, -196); const d = ss(clamp((k - .8) / .2, 0, 1));
+      s.background.setHex(DIA).lerp(new THREE.Color(NOC), d); s.fog.color.setHex(0xbfe4ff).lerp(new THREE.Color(0x141a33), d); hemi.intensity = lerp(1.4, .35, d); sol.intensity = lerp(2.3, .05, d);
+      st.material.opacity = d; cor.material.opacity = k > .985 ? .55 + Math.sin(t * 4) * .1 : 0; };
+    return { s, c, upd(t) { pinta(0, t); gente(false, t); L.ini(); L.fin(); mira(c, [0, 6, 60], [0, 14, -60], 0); },
+      acc: {
+        // gancho: la Luna entra por la derecha y tapa el Sol; la playa se queda de noche
+        apaga(lt, dur, t) { const k = ss(clamp((lt + .35) / (dur * .9), 0, 1)); pinta(k, t); gente(k > .9, t); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-6, 0, q), 6, lerp(64, 56, q)], [0, 15, -60], 0); },
+        // totalidad: la corona brilla y un interrogante aparece sobre el mar
+        pregunta(lt, dur, t) { pinta(1, t); gente(true, t); L.ini(); interrB(L, 34, 40 + Math.sin(t * 3) * .8, -70, 2.2, P.yellow); L.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [0, 6, lerp(56, 48, q)], [0, 15, -60], 0); },
+      } };
+  },
+  // —— Eclipse 2: el Sol, la órbita de la Tierra y la Luna; una ventana muestra el cielo visto desde la Tierra ——
+  orbitas: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x07060e); estrellas(s, 420, 320, -200);
+    s.add(new THREE.AmbientLight(0x404060, 1.2)); const pl = new THREE.PointLight(0xfff1c0, 30000, 0, 1.6); pl.position.set(-60, 0, -40); s.add(pl);
+    const sol = actor('sol_corona', 1.6); sol.position.set(-60, 0, -40); s.add(sol);
+    const tv = new Vox(); tv.ball(0, 0, 0, 7, (x, y, z) => { const h = hsh(x >> 1, y >> 1, (z >> 1) + 3); return Math.abs(y) > 5 ? P.white : h > .62 ? P.green : h > .55 ? P.tan : P.blue; });
+    const tierra = tv.build({ jit: .04, centrar: true }); s.add(tierra);
+    const luna = actor('luna_crater', .28); s.add(luna);
+    const cono = new THREE.Mesh(new THREE.ConeGeometry(2.6, 1, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .55, side: THREE.DoubleSide, depthWrite: false })); s.add(cono);
+    const B = new Bloques(260, true); s.add(B.im);
+    const ven = pantalla(9, 9, 120, 120); s.add(ven.m); const c = cam(46);
+    // órbita de la Tierra exagerada: cerca (perihelio) a la izquierda-delante, lejos (afelio) al fondo-derecha
+    const orb = u => [ -60 + Math.cos(u) * 95 + 25, 0, -40 + Math.sin(u) * 60 ];
+    const coloca = (u, ul, dl) => { const [x, y, z] = orb(u); tierra.position.set(x, y, z); tierra.rotation.y += .01;
+      const dir = new THREE.Vector3(-60 - x, 0, -40 - z).normalize(); const a = ul; const lx = x + dir.x * dl * Math.cos(a) - dir.z * dl * Math.sin(a), lz = z + dir.z * dl * Math.cos(a) + dir.x * dl * Math.sin(a);
+      luna.position.set(lx, 0, lz); luna.rotation.y += .01; return { x, z, lx, lz, dir }; };
+    const sombra = (o, on, ancho) => { cono.visible = on; if (!on) return; const L2 = Math.hypot(o.x - o.lx, o.z - o.lz); cono.scale.set(ancho, L2, ancho); cono.position.set((o.x + o.lx) / 2, 0, (o.z + o.lz) / 2);
+      cono.rotation.set(0, 0, 0); cono.lookAt(o.lx, 0, o.lz); cono.rotateX(Math.PI / 2); };
+    const puntos = (u1) => { B.ini(); for (let i = 0; i < 90; i++) { const w = i / 90 * Math.PI * 2, [x, , z] = orb(w); B.pon(x, 0, z, .8, .8, .8, Math.abs(((w - u1) % 6.283 + 6.283) % 6.283) < .1 ? P.yellow : P.dslate); } B.fin(); };
+    const ventana = (o, k, rS, rL) => { c.updateMatrixWorld(); ven.m.position.copy(c.localToWorld(new THREE.Vector3(5.2, 6.5, -40))); ven.m.quaternion.copy(c.quaternion); discoEclipse(ven, k, rS, rL); };
+    return { s, c, upd(t) { const o = coloca(2.2, 0, 16); puntos(2.2); sombra(o, false); ven.m.visible = false; mira(c, [o.x + 30, 40, o.z + 90], [o.x - 20, 6, o.z - 10], .12); },
+      acc: {
+        // la Luna gira alrededor de la Tierra hasta ponerse delante del Sol: su sombra cae sobre la Tierra
+        alinea(lt, dur, t) { const k = ss(clamp(lt / (dur * .8), 0, 1)); const o = coloca(2.2, lerp(1.6, 0, k), 16); puntos(2.2); sombra(o, k > .95, 1); ven.m.visible = true; mira(c, [o.x + 24, 36, o.z + 80], [o.x - 14, 8, o.z - 6], .1); ventana(o, k, 1, 1.04); },
+        // la Tierra recorre su órbita hasta el punto más lejano: en la ventana el Sol se encoge
+        sol_lejos(lt, dur, t) { const k = ss(clamp(lt / (dur * .85), 0, 1)), u = lerp(2.2, 6.0, k); const o = coloca(u, 0, 16); puntos(u); sombra(o, false); ven.m.visible = true; mira(c, [lerp(20, 60, k), lerp(70, 90, k), lerp(110, 120, k)], [-25, 0, -40], .1); ventana(o, 0, lerp(1.15, .85, k), .9); },
+        // la Luna se acerca a la Tierra: en la ventana se ve más grande y tapa el Sol con margen; la sombra se ensancha
+        luna_cerca(lt, dur, t) { const k = ss(clamp(lt / (dur * .8), 0, 1)); const o = coloca(6.0, 0, lerp(22, 11, k)); puntos(6.0); sombra(o, true, lerp(.6, 1.6, k)); ven.m.visible = true; mira(c, [o.x + 26, 34, o.z + 74], [o.x - 12, 8, o.z - 6], .1); ventana(o, 1, .85, lerp(.8, 1.08, k)); },
+      } };
+  },
+  // —— Eclipse 3: mapa del Mediterráneo (2 cubos por grado); la sombra de la Luna cruza de Gibraltar a Egipto ——
+  franja_sombra: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x0b2a52, P.navy, 0x2a7ac0]); s.fog = new THREE.Fog(0x123e70, 300, 560);
+    luces(s, { cielo: 0xdff0ff, suelo: 0x124e89, amb: 1.5, sol: 0xfff3d8, int: 1.8, dir: [-40, 120, 60], sombra: 160 });
+    const gx = lon => (lon - 12) * 2, gz = lat => -(lat - 33) * 2;
+    const IBE = [[-9.3, 43], [-8, 43.7], [-1.8, 43.4], [3.2, 42.3], [3.2, 41.9], [.9, 41], [-.3, 39.5], [.2, 38.8], [-.7, 37.6], [-2.1, 36.7], [-4.4, 36.7], [-5.6, 36], [-6.3, 36.8], [-7.4, 37.2], [-8.9, 37], [-8.8, 38.7], [-9.5, 39.4], [-8.7, 41.2], [-8.9, 42.2], [-9.3, 43]];
+    const ITA = [[7.5, 43.8], [8.8, 44.4], [10.2, 43.9], [11, 42.5], [12.3, 41.7], [14, 40.8], [15.6, 40], [16.2, 38], [15.7, 37.9], [16.1, 39], [17.1, 39], [18.5, 40.1], [18, 40.6], [16, 41.4], [14.2, 42.4], [13.6, 43.5], [12.3, 44.6], [12.4, 45.5], [7, 46], [7.5, 43.8]];
+    const BAL = [[19.4, 41.9], [19.5, 40.3], [21, 38.4], [22.2, 36.5], [23.2, 37.9], [24, 38.2], [22.6, 40.5], [24, 40.9], [26, 40.8], [26.6, 40.3], [26.2, 39.5], [26.9, 38.4], [27.3, 37], [28.2, 36.7], [30.5, 36.3], [32, 36.1], [34.6, 36.8], [36, 36.5], [37, 46], [19.4, 46]];
+    const AFR = [[-13, 21], [-13, 27.8], [-9.8, 29.5], [-9.6, 30.4], [-9.8, 31.5], [-8.5, 33.3], [-6.8, 34], [-5.9, 35.8], [-5.3, 35.9], [-4.4, 35.2], [-2, 35.1], [1, 36.5], [3.2, 36.8], [6.5, 37.1], [9.8, 37.3], [11, 36.9], [10.3, 36], [11.1, 35.2], [10.2, 34.3], [10.5, 33.6], [11.5, 33.1], [15.2, 32.3], [15.7, 31.5], [18.9, 30.3], [20, 30.9], [19.9, 31.9], [20.6, 32.6], [22.5, 32.8], [25, 31.9], [27.3, 31.4], [29, 30.9], [31, 31.5], [32.3, 31.2], [34.2, 31.3], [34.9, 29.5], [34.3, 28], [33.6, 27.6], [35.5, 24], [36.5, 21], [-13, 21]];
+    const ORI = [[34.2, 31.3], [35, 33], [35.9, 35.5], [37, 36.5], [37, 21], [38, 21], [37.5, 23], [35.8, 27.5], [34.9, 29.5]];
+    const tierra = (lon, lat) => enPol(lon, lat, IBE) || enPol(lon, lat, ITA) || enPol(lon, lat, BAL) || enPol(lon, lat, AFR) || enPol(lon, lat, ORI) || (lat > 43.3 && lon > -1.8) || (lat > 43.1 && lon > 3 && lon < 8) || Math.hypot(lon - 14, lat - 37.5) < 1.1 || Math.hypot(lon - 9, lat - 40) < .9 || Math.hypot(lon - 2.9, lat - 39.6) < .5;
+    const v = new Vox(); const TC = [];
+    for (let x = -50; x <= 52; x++) for (let z = -26; z <= 26; z++) { const lon = x / 2 + 12, lat = -z / 2 + 33;
+      if (tierra(lon, lat)) { const h = hsh(x >> 1, 3, z >> 1), des = lat < 31 && lon > -9; v.box(x, 0, z, x + 1, 2, z + 1, des ? (h > .5 ? P.tan : P.sand) : (h > .3 ? P.green : P.lime)); TC.push([x, z]); }
+      else v.set(x, 0, z, (hsh(x >> 1, 1, z >> 1) > .5) ? P.blue : 0x0a8ad0); }
+    s.add(v.build({ jit: .04 }));
+    // camino de la sombra (lon, lat)
+    const RUTA = [[-14, 37.2], [-5.5, 36], [3, 35.6], [10, 34.4], [20, 31.8], [28, 28.2], [32.6, 25.6], [38, 21.5]].map(([a, b]) => [gx(a), gz(b)]);
+    const en = u => { const n = RUTA.length - 1, f = clamp(u, 0, .9999) * n, i = Math.floor(f), k = f - i; return [lerp(RUTA[i][0], RUTA[i + 1][0], k), lerp(RUTA[i][1], RUTA[i + 1][1], k)]; };
+    const B = new Bloques(900, true), S = new Bloques(200, true); s.add(B.im, S.im);
+    const et = [pantalla(14, 4, 150, 40), pantalla(12, 4, 130, 40), pantalla(12, 4, 130, 40)]; et.forEach(p => s.add(p.m));
+    rotular(et[0], ['LUXOR'], '#181425', '#fee761', 24); rotular(et[1], ['CEUTA'], '#181425', '#2ce8f5', 24); rotular(et[2], ['CÁDIZ'], '#181425', '#2ce8f5', 24);
+    et[0].m.position.set(gx(32.6) + 2, 9, gz(25.7) - 6); et[1].m.position.set(gx(-5.3) + 6, 9, gz(35.9) + 6); et[2].m.position.set(gx(-6.3) - 4, 12, gz(36.5) - 6);
+    const solB = new Vox(); solB.ball(0, 0, 0, 4, P.yellow); solB.luz(P.yellow); const solM = solB.build();
+    const c = cam(46);
+    // u: posición de la sombra; deja la franja recorrida marcada en oscuro
+    const pinta = (u, t) => { B.ini(); for (let i = 0; i <= 140; i++) { const w = u * i / 140, [x, z] = en(w); for (let a = -2; a <= 2; a++) B.pon(x, 2.3, z + a * .9, 1.1, .3, 1, P.night); } B.fin();
+      const [x, z] = en(u); S.ini(); for (let a = -6; a <= 6; a++) for (let b = -6; b <= 6; b++) { const d = Math.hypot(a, b); if (d < 6.5) S.pon(x + a, 2.6, z + b, 1, .3, 1, d < 2.6 ? P.ink : P.dslate); } S.fin();
+      solM.position.set(x, 24 + Math.sin(t) * .5, z - 10); et.forEach(p => p.m.lookAt(c.position)); };
+    return { s, c, upd(t) { pinta(.3, t); mira(c, [0, 150, 120], [0, 0, 0], .05); et.forEach(p => p.m.lookAt(c.position)); },
+      acc: {
+        // la sombra avanza hasta Egipto y la cámara baja sobre Luxor: allí el Sol está casi encima
+        egipto(lt, dur, t) { const k = ss(clamp(lt / (dur * .8), 0, 1)), u = lerp(.5, .78, k); const [x, z] = en(u); const q = ss(clamp(lt / dur, 0, 1));
+          mira(c, [lerp(10, x + 6, q), lerp(150, 70, q), lerp(120, z + 70, q)], [lerp(5, x, q), 0, lerp(0, z, q)], .05); pinta(u, t); },
+        // vuelta al principio: la sombra entra por el Atlántico y cruza el sur de España, Ceuta y Melilla
+        espana(lt, dur, t) { const k = ss(clamp(lt / (dur * .85), 0, 1)), u = lerp(.02, .3, k); const [x, z] = en(u);
+          mira(c, [gx(-4) + 6, 80, gz(36) + 76], [gx(-4), 0, gz(36)], .05); pinta(u, t); },
+      } };
+  },
+  // —— Eclipse 4: azotea en Madrid; la gente mira con gafas el Sol tapado al 70 % ——
+  mirador_eclipse: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x4a8ac8); s.fog = new THREE.Fog(0x8ab8e0, 140, 380);
+    luces(s, { cielo: 0xdfeaff, suelo: 0x6a5a50, amb: 1.1, sol: 0xfff1d0, int: 1.6, dir: [0, 90, -120], sombra: 90 });
+    const v = new Vox(); v.box(-70, -1, -30, 70, 0, 70, (x, y, z) => ((x >> 2) + (z >> 2)) & 1 ? P.brown : P.tan); v.box(-70, 0, -30, 70, 4, -28, P.silver);
+    for (let i = 0; i < 30; i++) { const x = -160 + i * 11, h = 20 + Math.floor(hsh(i, 2, 5) * 30); v.box(x, -40, -80 - (i % 3) * 14, x + 9, h, -72 - (i % 3) * 14, (a, y) => y % 4 === 0 && a % 3 === 0 ? P.amber : (i % 2 ? P.sand : P.tan)); }
+    v.box(40, 0, 10, 52, 8, 22, P.slate); v.box(42, 8, 12, 50, 12, 20, P.steel);   // caseta de la azotea
+    s.add(v.build({ jit: .05 }));
+    const disco = bola(0xfee761, 12), luna = bola(0x2a3a6a, 12.3); disco.position.set(0, 70, -190); s.add(disco, luna);
+    const gaf = actor('gafas_eclipse', .6); gaf.position.set(10, 36, -40); s.add(gaf);
+    const B = new Bloques(120), c = cam(46); s.add(B.im);
+    const pinta = (k, t) => { luna.position.set(lerp(30, 7.5, k), 70 + lerp(3, 1.5, k), -186); const d = k * .35; s.background.setHex(0x4a8ac8).lerp(new THREE.Color(0x1a2a4a), d);
+      B.ini(); for (let i = 0; i < 7; i++) { const x = -30 + i * 10, z = -14 + (i % 2) * 6; persona(B, x, 0, z, ROPA[(i + 3) % ROPA.length], { s: 1.6, pelo: PELO[(i + 1) % 5] }); B.pon(x, 8.95, z + 1.4, 2.9, .9, .4, P.ink); B.pon(x + 1.2, 8.7, z + 1.1, .7, 3, .7, P.skin); } B.fin();
+      gaf.rotation.y = Math.sin(t * .8) * .5; gaf.position.y = 36 + Math.sin(t * 1.4) * .6; };
+    return { s, c, upd(t) { pinta(1, t); mira(c, [0, 8, 62], [0, 16, -60], 0); },
+      acc: {
+        // la Luna tapa el 70 % del Sol: la gente lo mira con gafas de eclipse
+        setenta(lt, dur, t) { pinta(ss(clamp(lt / (dur * .7), 0, 1)), t); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-8, 4, q), 8, lerp(66, 58, q)], [0, 16, -60], 0); },
+        final(lt, dur, t) { pinta(1 - ss(clamp(lt / dur, 0, 1)) * .6, t); mira(c, [4, 8, 58], [0, 16, -60], 0); },
+      } };
+  },
+});
+// —— 29-N: acta de escrutinio, sobre de correo aéreo (voto desde el extranjero) y pulsador de escaño ——
+Object.assign(FAB, {
+  acta: () => { const v = new Vox(); v.box(-7, 0, -9, 7, 1, 9, P.white); for (let z = -6; z <= 6; z += 2) v.box(-5, 1, z, z % 4 ? 3 : 5, 2, z + 1, P.slate);
+    v.ball(4, 1, 6, 2.2, P.crimson, .3); v.box(-7, 1, -9, 7, 2, -8, P.navy); const g = v.build({ jit: .03, centrar: true }); g.rotation.set(.9, .3, 0); const w = new THREE.Group(); w.add(g); return w; },
+  sobre_aereo: () => { const v = new Vox(); v.box(-9, -6, 0, 9, 6, 1, (x, y) => (x === -9 || x === 8 || y === -6 || y === 5) ? (((x + y) >> 1) & 1 ? P.red : P.navy) : P.sand);
+    for (let i = 0; i < 9; i++) { v.set(-8 + i, 5 - Math.round(i * .6), 1, P.tan); v.set(8 - i, 5 - Math.round(i * .6), 1, P.tan); } v.box(4, 1, 1, 7, 4, 2, P.blue);
+    const g = v.build({ jit: .03, centrar: true }); g.rotation.set(.1, -.4, .1); const w = new THREE.Group(); w.add(g); return w; },
+  pulsador: () => { const v = new Vox(); v.box(-9, 0, -4, 9, 3, 4, P.dbrown); v.box(-8, 3, -3, 8, 4, 3, P.ink);
+    [[-5, P.lime], [0, P.red], [5, P.white]].forEach(([x, col]) => v.box(x - 1, 4, -1, x + 2, 5, 2, col)); v.luz(P.lime, P.red);
+    const g = v.build({ jit: .03, centrar: true }); g.rotation.set(.6, -.3, 0); const w = new THREE.Group(); w.add(g); return w; },
+});
+// asientos de un hemiciclo propio: 350 en 9 filas de un abanico de 200°, ordenados de izquierda a derecha
+const ASIENTOS = (() => { const o = []; let q = 350; for (let f = 0; f < 9; f++) { const r = 18 + f * 4.2, n = f === 8 ? q : Math.round(350 * r / (9 * 18 + 4.2 * 36)); q -= n;
+  for (let i = 0; i < n; i++) { const a = -1.75 + 3.5 * (i + .5) / n; o.push([Math.sin(a) * r, f * 1.5, -Math.cos(a) * r * .9, a]); } } return o.sort((A, B2) => A[3] - B2[3]); })();
+Object.assign(FABE, {
+  // —— 29-N 1: colegio electoral al atardecer; la cola entra a votar y el contador de participación sube ——
+  colas_voto: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x2a2050, P.plum, P.rose, P.amber]); s.fog = new THREE.Fog(0x7a4a6a, 150, 360);
+    luces(s, { cielo: 0xffd8c0, suelo: 0x4a3a50, amb: 1.2, sol: 0xffc890, int: 1.9, dir: [-60, 50, 70], sombra: 100 });
+    const v = new Vox(); v.box(-120, -1, -40, 120, 0, 120, (x, y, z) => z > 18 ? 0x4a4f62 : (((x >> 2) + (z >> 2)) & 1 ? P.silver : P.steel));
+    v.box(-48, 0, -40, 48, 34, -26, (x, y) => (y % 9 === 0) ? P.white : P.tan);
+    for (let x = -42; x < 44; x += 10) for (let y = 4; y < 32; y += 9) if (!(x > -8 && x < 8 && y < 12)) v.box(x, y, -26, x + 5, y + 5, -25, P.amber);
+    v.box(-6, 0, -26, 6, 11, -25, P.dbrown); v.box(-50, 34, -42, 50, 36, -24, P.brown);
+    for (const x of [-70, 70]) { v.box(x, 0, -10, x + 1, 18, -9, P.ink); v.box(x - 1, 18, -11, x + 2, 19, -8, P.amber); }
+    v.luz(P.amber); s.add(v.build({ jit: .05 }));
+    const pan = pantalla(24, 8, 300, 100); pan.m.position.set(0, 20, -24.6); s.add(pan.m);
+    const B = new Bloques(260), L = new Bloques(60, true); s.add(B.im, L.im); const c = cam(46);
+    const cont = p => rotular(pan, [`${p.toFixed(1).replace('.', ',')} %`], '#fee761', '#181425', 64);
+    // la cola: 26 personas en zigzag que avanzan hacia la puerta
+    const cola = (t, vel) => { B.ini(); for (let i = 0; i < 26; i++) { const u = ((i * 3.2 - t * vel) % 83 + 83) % 83; let x, z;
+        if (u < 25) { x = 0; z = -22 + u; } else if (u < 52) { x = -(u - 25) * 1.6; z = 3 + ((u - 25) % 2) * .2; } else { x = -43 + (u - 52) * 1.6; z = 12; }
+        if (u < 1.2) continue; persona(B, x, 0, z, ROPA[i % ROPA.length], { s: 1.15, pelo: PELO[i % 5], movil: i % 4 === 0 ? P.cyan : undefined }); if (i % 5 === 2) B.pon(x + 1.2, 2.5, z + .4, .4, 1.2, 1.6, P.white); } B.fin(); };
+    return { s, c, upd(t) { pan.m.visible = true; cont(79.5); cola(t, 2.2); L.ini(); L.fin(); mira(c, [26, 18, 86], [0, 18, -10], .1); },
+      acc: {
+        // gancho: la cola entra al colegio y el contador sube hasta 79,5 %
+        colas(lt, dur, t) { cont(79.5 * ss(clamp((lt + .5) / (dur * .9), 0, 1))); cola(t, 2.6); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(30, 18, q), 18, lerp(90, 80, q)], [0, 18, -10], .1); },
+        // las columnas de participación de cada elección: la de hoy alcanza a la de 1982
+        record(lt, dur, t) { cont(79.5); pan.m.visible = false; cola(t, 2.2); L.ini(); const H = [79.97, 70.5, 69.7, 76.4, 77.4, 68.7, 75.7, 73.8, 68.9, 69.7, 66.5, 71.8, 66.2, 66.6, 79.5];
+          H.forEach((h, i) => { const k = i === H.length - 1 ? ss(clamp((lt - .4) / (dur * .6), 0, 1)) : 1, hh = (h - 50) * .9 * k; const x = -21 + i * 3; L.pon(x, 2 + hh / 2, 30, 2.2, hh, 2.2, i === 0 ? P.amber : i === H.length - 1 ? P.lime : P.steel); });
+          L.pon(0, 2 + 29.97 * .9, 30.2, 56, .4, .4, P.white); L.fin(); mira(c, [0, 26, 150], [0, 18, 26], .02); },
+        // un interrogante grande sobre la puerta del colegio
+        pregunta(lt, dur, t) { cont(79.5); pan.m.visible = false; cola(t, 2.2); L.ini(); interrB(L, 0, 14 + Math.sin(t * 3) * .5, -18, 1.6, P.yellow); L.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(18, 6, q), 18, lerp(80, 66, q)], [0, 16, -18], .1); },
+      } };
+  },
+  // —— 29-N 2: la junta electoral; el recuento provisional en la tele y el oficial con el voto del extranjero ——
+  junta_recuento: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x1a1420); s.fog = new THREE.Fog(0x1a1420, 120, 260);
+    luces(s, { cielo: 0xfff0dd, suelo: 0x3a2a30, amb: 1.3, sol: 0xfff3e0, int: 1.8, dir: [-20, 90, 60], sombra: 80 });
+    const v = new Vox(); v.box(-70, -1, -40, 70, 0, 60, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.dbrown : P.brown);
+    v.box(-70, 0, -42, 70, 50, -40, (x, y) => y < 12 ? P.umber : (x % 14 === 0 ? P.tan : P.sand)); for (let x = -64; x < 70; x += 14) v.box(x, 0, -40, x + 3, 50, -38, P.brown);
+    v.box(-34, 0, -6, 34, 8, 6, P.dbrown); v.box(-35, 8, -7, 35, 9, 7, P.tan);   // mesa larga de la junta
+    s.add(v.build({ jit: .05 }));
+    const tele = pantalla(34, 19, 340, 190); tele.m.position.set(0, 30, -37.5); s.add(tele.m);
+    const cal = pantalla(12, 12, 120, 120); cal.m.position.set(46, 26, -37.5); s.add(cal.m);
+    rotular(cal, ['VIERNES', '4'], '#181425', '#ffffff', 26);
+    const acta = actor('acta', .5); s.add(acta); const av = actor('sobre_aereo', .45); s.add(av);
+    const B = new Bloques(260), L = new Bloques(80, true); s.add(B.im, L.im); const c = cam(46);
+    const gente = (t) => { B.ini(); for (let i = 0; i < 5; i++) { const x = -24 + i * 12; persona(B, x, 0, -11, ROPA[(i + 4) % ROPA.length], { s: 1.6, pelo: PELO[i % 5] }); B.pon(x + Math.sin(t * 3 + i) * .6, 9.6, -4, 3, .3, 4, P.white); } };
+    const prov = (t, k) => { const { g, cv, tex } = tele; g.fillStyle = '#124e89'; g.fillRect(0, 0, 340, 190); g.fillStyle = '#ffffff'; g.font = 'bold 30px monospace'; g.textAlign = 'center'; g.fillText('PROVISIONAL', 170, 42);
+      const cols = ['#e43b44', '#0099db', '#63c74d', '#feae34', '#b55088', '#c0cbdc']; for (let i = 0; i < 6; i++) { const h = (30 + 90 * hsh(i, 5, 1)) * (1 + Math.sin(t * 2 + i) * .02 * k); g.fillStyle = cols[i]; g.fillRect(24 + i * 50, 175 - h, 36, h); } tex.needsUpdate = true; };
+    return { s, c, upd(t) { gente(t); B.fin(); L.ini(); L.fin(); prov(t, 1); acta.visible = av.visible = false; mira(c, [0, 26, 86], [0, 20, -10], .08); },
+      acc: {
+        // la tele de anoche: barras que aún bailan, con el rótulo PROVISIONAL parpadeando; un acta llega a la mesa
+        provisional(lt, dur, t) { gente(t); B.fin(); prov(t, 6); acta.visible = true; const k = ss(clamp(lt / (dur * .7), 0, 1)); acta.position.set(lerp(-50, -6, k), lerp(30, 11, k), lerp(20, 0, k)); acta.rotation.y = (1 - k) * 4;
+          L.ini(); if (Math.floor(t * 3) % 2) L.pon(0, 41.5, -37, 30, 1, .4, P.yellow); L.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-10, 0, q), 26, lerp(92, 82, q)], [0, 22, -12], .08); },
+        // los sobres del extranjero llegan volando a la mesa y se apilan; el calendario marca el viernes 4
+        extranjero(lt, dur, t) { gente(t); for (let i = 0; i < 14; i++) { const ph = clamp((lt - i * .22) / 1.1, 0, 1); if (ph <= 0) continue; const x = lerp(-80 + (i % 3) * 20, -26 + (i % 6) * 10, ss(ph)), y = lerp(50, 9.6 + Math.floor(i / 6) * .8, ss(ph)) + Math.sin(ph * Math.PI) * 8, z = lerp(40, 2, ss(ph));
+            B.pon(x, y, z, 6, ph < 1 ? 4 : .6, ph < 1 ? .5 : 4, P.sand, (1 - ph) * 3); B.pon(x, y + (ph < 1 ? 0 : .05), z + (ph < 1 ? .05 : 0), 6.3, ph < 1 ? .8 : .65, ph < 1 ? .55 : 4.2, P.red, (1 - ph) * 3); } B.fin();
+          av.visible = true; const a = t * .9; av.position.set(16 + Math.cos(a) * 4, 30 + Math.sin(a * 2) * 2, 14); av.rotation.y = a; prov(t, 0); L.ini(); L.fin();
+          const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-6, 8, q), 28, 86], [2, 18, -6], .08); },
+      } };
+  },
+  // —— 29-N 3: el pleno del 23 de diciembre; los 350 escaños se llenan y se cuentan 176 síes ——
+  pleno_176: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x1d0f14); s.fog = new THREE.Fog(0x1d0f14, 130, 300);
+    luces(s, { cielo: 0xfff0e0, suelo: 0x4a2a2a, amb: 1.4, sol: 0xfff3e0, int: 1.7, dir: [0, 100, 60], sombra: 90 });
+    const v = new Vox(); v.box(-80, -1, -70, 80, 0, 50, P.crimson);
+    for (let f = 0; f < 9; f++) { const r0 = 16 + f * 4.2; for (let x = -60; x <= 60; x++) for (let z = -60; z <= 10; z++) { const d = Math.hypot(x, z / .9); if (d >= r0 && d < r0 + 4.2 && Math.atan2(x, -z / .9) > -1.8 && Math.atan2(x, -z / .9) < 1.8) v.box(x, 0, z, x + 1, f * 1.5, z + 1, P.dbrown); } }
+    v.box(-12, 0, 6, 12, 5, 12, P.brown); v.box(-12, 5, 6, 12, 6, 12, P.tan);   // mesa de la presidencia
+    v.box(-80, 0, -72, 80, 60, -70, (x, y) => (x % 10 === 0) ? P.amber : P.umber); s.add(v.build({ jit: .05 }));
+    const pan = pantalla(30, 12, 300, 120); pan.m.position.set(0, 46, -66); 
+    const B = new Bloques(360), c = cam(46); s.add(B.im);
+    // n: diputados sentados (por orden); si: cuántos han votado sí (luz verde)
+    const pinta = (n, si, t) => { B.ini(); ASIENTOS.forEach(([x, y, z], i) => { if (i < n) { const col = i < si ? P.lime : ROPA[i % ROPA.length]; B.pon(x, y + 1.6, z, 1.6, 3.2, 1.2, col); B.pon(x, y + 3.8, z, 1.3, 1.3, 1.2, i < si ? P.lime : P.skin); } else B.pon(x, y + .6, z, 1.6, 1.2, 1.4, P.red); }); B.fin(); };
+    const marc = (si) => rotular(pan, [`${si} SÍ`, si >= 176 ? 'MAYORÍA ABSOLUTA' : 'HACEN FALTA 176'], si >= 176 ? '#63c74d' : '#fee761', '#181425', 40);
+    return { s, c, upd(t) { pinta(350, 0, t); marc(0); mira(c, [0, 70, 72], [0, 4, -24], .05); },
+      acc: {
+        // los 350 diputados ocupan su escaño en una ola de izquierda a derecha
+        escanos(lt, dur, t) { const n = Math.round(350 * ss(clamp(lt / (dur * .85), 0, 1))); pinta(n, 0, t); marc(0); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-30, 0, q), lerp(60, 70, q), lerp(80, 72, q)], [0, 4, -24], .05); },
+        // votación: los síes se encienden en verde hasta 176
+        mayoria(lt, dur, t) { const si = Math.round(176 * ss(clamp(lt / (dur * .8), 0, 1))); pinta(350, si, t); marc(si); mira(c, [0, 72, 70], [0, 6, -26], .05); },
+      } };
+  },
+  // —— 29-N 4: pulsadores de un escaño; primera votación sin 176 y, 48 horas después, más síes que noes ——
+  pulsadores: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x1d0f14); s.fog = new THREE.Fog(0x1d0f14, 100, 240);
+    luces(s, { cielo: 0xfff0e0, suelo: 0x4a2a2a, amb: 1.4, sol: 0xfff3e0, int: 1.8, dir: [-20, 90, 70], sombra: 70 });
+    const v = new Vox(); v.box(-60, -1, -50, 60, 0, 50, P.crimson); v.box(-60, 0, -52, 60, 50, -50, P.umber);
+    v.box(-40, 0, 0, 40, 10, 12, P.dbrown); v.box(-41, 10, -1, 41, 11, 13, P.tan); s.add(v.build({ jit: .05 }));
+    const pul = []; for (let i = 0; i < 3; i++) { const p = actor('pulsador', .55); p.children[0].children[0].rotation.set(.5, 0, 0); p.position.set(-24 + i * 24, 13.5, 6); s.add(p); pul.push(p); }
+    const pan = pantalla(34, 19, 320, 176); pan.m.position.set(-2, 25, -48); s.add(pan.m);
+    const reloj = pantalla(10, 10, 120, 120); reloj.m.position.set(20, 27, -47.8); s.add(reloj.m);
+    const L = new Bloques(40, true); s.add(L.im); const c = cam(46);
+    const barras = (si, no, tit, ok) => { const { g, cv, tex } = pan; g.fillStyle = '#181425'; g.fillRect(0, 0, 320, 176); g.fillStyle = ok ? '#63c74d' : '#ffffff'; g.font = 'bold 22px monospace'; g.textAlign = 'center'; g.fillText(tit, 160, 30);
+      g.fillStyle = '#63c74d'; g.fillRect(20, 60, si * 1.5, 40); g.fillStyle = '#e43b44'; g.fillRect(20, 116, no * 1.5, 40); g.fillStyle = '#ffffff'; g.font = 'bold 20px monospace'; g.textAlign = 'left'; g.fillText('SÍ ' + Math.round(si), 26, 88); g.fillText('NO ' + Math.round(no), 26, 144); tex.needsUpdate = true; };
+    const luz = (t, col) => { L.ini(); pul.forEach((p, i) => { if (Math.floor(t * 2 + i) % 2) L.pon(p.position.x + (col === P.lime ? -2.8 : 0), 15.5, 6.5, 1.6, 1, 1.6, col); }); L.fin(); };
+    return { s, c, upd(t) { barras(170, 180, '1.ª VOTACIÓN', false); relojP(reloj, 0, '#ffffff'); luz(t, P.lime); reloj.m.visible = false; mira(c, [0, 34, 70], [0, 18, -10], .08); },
+      acc: {
+        // primera votación: 170 síes no llegan; el reloj corre 48 horas; segunda: más síes que noes
+        simple(lt, dur, t) { const k1 = clamp(lt / (dur * .3), 0, 1), k2 = clamp((lt - dur * .3) / (dur * .3), 0, 1), k3 = clamp((lt - dur * .6) / (dur * .3), 0, 1);
+          reloj.m.visible = true; relojP(reloj, k2 * 48 % 12, '#ffffff');
+          if (k2 <= 0) barras(170 * ss(k1), 140 * ss(k1), 'NO LLEGA A 176', false); else if (k3 <= 0) barras(170, 140, `+${Math.round(k2 * 48)} HORAS`, false); else barras(170, 140 + 0 * k3, 'MÁS SÍES QUE NOES', true);
+          luz(t, k3 > 0 ? P.lime : P.red); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [0, 34, lerp(76, 68, q)], [0, 20, -12], .08); },
+        final(lt, dur, t) { barras(170, 140, 'MÁS SÍES QUE NOES', true); luz(t, P.lime); mira(c, [6, 34, 66], [0, 20, -12], .08); },
+      } };
+  },
+});
+// —— Día y Noche: caja de día (sol), caja de noche (luna), consola de bolsillo genérica; cartas genéricas con emblemas ——
+function emblema(g, tipo, cx, cy, r) { g.save(); g.translate(cx, cy); const C = (col) => (g.fillStyle = col);
+  if (tipo === 'sol') { C('#feae34'); for (let i = 0; i < 8; i++) { g.save(); g.rotate(i * Math.PI / 4); g.fillRect(-r * .12, -r, r * .24, r * .4); g.restore(); } C('#fee761'); g.beginPath(); g.arc(0, 0, r * .55, 0, 6.283); g.fill(); }
+  else if (tipo === 'luna') { C('#fee761'); g.beginPath(); g.arc(0, 0, r * .7, 0, 6.283); g.fill(); C(g._fondo || '#262b44'); g.beginPath(); g.arc(r * .35, -r * .2, r * .6, 0, 6.283); g.fill(); C('#ffffff'); g.fillRect(r * .5, r * .5, 3, 3); g.fillRect(-r * .8, -r * .7, 3, 3); }
+  else if (tipo === 'agua') { C('#2ce8f5'); g.beginPath(); g.moveTo(0, -r * .8); g.quadraticCurveTo(r * .7, r * .1, 0, r * .7); g.quadraticCurveTo(-r * .7, r * .1, 0, -r * .8); g.fill(); }
+  else if (tipo === 'rayo') { C('#fee761'); g.beginPath(); g.moveTo(r * .2, -r * .8); g.lineTo(-r * .4, r * .1); g.lineTo(0, r * .1); g.lineTo(-r * .2, r * .8); g.lineTo(r * .45, -r * .15); g.lineTo(r * .05, -r * .15); g.fill(); }
+  else if (tipo === 'fuego') { C('#e43b44'); g.beginPath(); g.moveTo(0, -r * .85); g.quadraticCurveTo(r * .8, 0, 0, r * .75); g.quadraticCurveTo(-r * .8, 0, 0, -r * .85); g.fill(); C('#feae34'); g.beginPath(); g.arc(0, r * .3, r * .3, 0, 6.283); g.fill(); }
+  else if (tipo === 'hoja') { C('#63c74d'); g.beginPath(); g.ellipse(0, 0, r * .35, r * .75, .6, 0, 6.283); g.fill(); C('#265c42'); g.fillRect(-1, -r * .6, 2, r * 1.2); }
+  else if (tipo === 'hielo') { C('#ffffff'); for (let i = 0; i < 3; i++) { g.save(); g.rotate(i * Math.PI / 3); g.fillRect(-2, -r * .8, 4, r * 1.6); g.restore(); } }
+  else if (tipo === 'lazo') { C('#f6757a'); g.beginPath(); g.arc(-r * .3, -r * .15, r * .3, 0, 6.283); g.arc(r * .3, -r * .15, r * .3, 0, 6.283); g.fill(); g.beginPath(); g.moveTo(-r * .58, 0); g.lineTo(r * .58, 0); g.lineTo(0, r * .7); g.fill(); }
+  else { C('#ffffff'); g.font = `bold ${r * 1.4 | 0}px monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', 0, 0); }
+  g.restore(); }
+const FONDO_EMB = { sol: '#f77622', luna: '#262b44', agua: '#124e89', rayo: '#3a4466', fuego: '#733e39', hoja: '#265c42', hielo: '#0099db', lazo: '#68386c', '?': '#5a6988' };
+// carta genérica: marco de vóxeles + cara pintada (no representa ningún personaje)
+function cartaV(tipo, sc = 1) { const w = new THREE.Group(), v = new Vox(); v.box(-5, -7, 0, 5, 7, 1, (x, y) => (Math.abs(x) === 5 || x === 4 || y === -7 || y === 6) ? P.amber : P.white); w.add(v.build({ jit: .02 }));
+  const p = pantalla(8, 11.5, 64, 92); p.g._fondo = FONDO_EMB[tipo]; p.g.fillStyle = FONDO_EMB[tipo]; p.g.fillRect(0, 0, 64, 92); emblema(p.g, tipo, 32, 40, 24); p.g.fillStyle = '#ffffff'; p.g.fillRect(8, 74, 48, 6); p.tex.needsUpdate = true; p.m.position.set(0, 0, 1.05); w.add(p.m);
+  const d = new Vox(); d.box(-5, -7, 0, 5, 7, 1, (x, y) => ((x + y) & 1) ? P.navy : P.blue); const back = d.build({ jit: .02 }); back.position.z = -1; w.add(back); w.scale.setScalar(sc); return w; }
+function cajaV(sol) { const v = new Vox(), cA = sol ? P.amber : P.navy, cB = sol ? P.yellow : P.plum, emb = sol ? P.orange : P.yellow;
+  v.box(-9, 0, -4, 9, 14, 4, (x, y) => (y === 13 || y === 0) ? cB : cA);
+  if (sol) { v.ball(0, 7, 4, 3, emb, 1); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; v.set(Math.cos(a) * 5, 7 + Math.sin(a) * 5, 4, P.yellow); } }
+  else { v.ball(0, 7, 4, 3.5, emb, 1); v.ball(1.8, 8, 5, 3, cA, 1); for (const [x, y] of [[-6, 11], [6, 3], [5, 11]]) v.set(x, y, 4, P.white); }
+  v.box(-9, 14, -4, 9, 16, 4, cB); v.box(-2, 15, 4, 2, 16, 5, P.white); return v; }
+Object.assign(FAB, {
+  caja_dia: () => { const g = cajaV(true).build({ jit: .03, centrar: true }); g.rotation.set(.15, -.4, 0); const w = new THREE.Group(); w.add(g); return w; },
+  caja_noche: () => { const g = cajaV(false).build({ jit: .03, centrar: true }); g.rotation.set(.15, .4, 0); const w = new THREE.Group(); w.add(g); return w; },
+  consola_bolsillo: () => { const v = new Vox(); v.box(-18, -9, -2, 18, 9, 2, (x, y) => y === 8 ? P.silver : P.steel); v.box(-10, -6, 2, 10, 8, 3, P.dslate);
+    v.box(-15, -3, 2, -12, 0, 3, P.ink); v.box(-16, -2, 2, -11, -1, 3, P.ink); v.box(-14, -4, 2, -13, 1, 3, P.ink);   // cruceta
+    v.box(12, -1, 2, 14, 1, 4, P.crimson); v.box(15, 1, 2, 17, 3, 4, P.crimson); v.box(-4, -8, 2, -1, -7, 3, P.dslate); v.box(1, -8, 2, 4, -7, 3, P.dslate);
+    const w = new THREE.Group(); w.add(v.build({ jit: .03 })); return w; },
+});
+Object.assign(FABE, {
+  // —— Día y Noche 1: tienda de cartas; las dos cajas en el mostrador, una ventana de día y otra de noche ——
+  tienda_cartas: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x221a2e); s.fog = new THREE.Fog(0x221a2e, 120, 260);
+    luces(s, { cielo: 0xfff4e0, suelo: 0x3a2a40, amb: 1.4, sol: 0xfff3e0, int: 1.8, dir: [-20, 80, 70], sombra: 80 });
+    const v = new Vox(); v.box(-70, -1, -40, 70, 0, 60, (x, y, z) => ((x >> 2) + (z >> 2)) & 1 ? P.tan : P.sand);
+    v.box(-70, 0, -42, 70, 56, -40, P.rose); for (const y of [16, 28, 40]) v.box(-66, y, -40, 66, y + 1, -32, P.dbrown);   // estanterías
+    v.box(-30, 0, 0, 30, 10, 10, P.dbrown); v.box(-31, 10, -1, 31, 11, 11, P.brown);   // mostrador
+    s.add(v.build({ jit: .05 }));
+    const venD = pantalla(22, 12, 110, 60), venN = pantalla(22, 12, 110, 60); venD.m.position.set(-34, 48, -39.5); venN.m.position.set(34, 48, -39.5); s.add(venD.m, venN.m);
+    [[venD, '#58b4ee', 'sol'], [venN, '#0a0f24', 'luna']].forEach(([p, f, e]) => { p.g.fillStyle = f; p.g.fillRect(0, 0, 110, 60); p.g._fondo = f; emblema(p.g, e, 55, 28, 20); p.tex.needsUpdate = true; });
+    const cal = pantalla(10, 10, 120, 120); cal.m.position.set(0, 48, -39.5); 
+    const dia = actor('caja_dia', .9), noc = actor('caja_noche', .9); s.add(dia, noc);
+    const B = new Bloques(200), L = new Bloques(60, true); s.add(B.im, L.im); const c = cam(46);
+    const est = (n) => { B.ini(); let i = 0; for (const y of [17, 29, 41]) for (let x = -62; x < 62; x += 7) { if (i++ >= n) break; if (Math.abs(x) < 12 && y === 41) continue; const sol = (i % 2) === 0; B.pon(x + 2, y + 4, -36, 5, 8, 4, sol ? P.amber : P.navy); B.pon(x + 2, y + 4, -33.9, 2, 2, .2, sol ? P.yellow : P.yellow); } B.fin(); };
+    const pon = (k, t) => { const a = Math.sin(t * .8) * .3; dia.position.set(-12, 11 + 8 * k, 4); noc.position.set(12, 11 + 8 * k, 4); dia.rotation.y = a + (1 - k) * 3; noc.rotation.y = -a - (1 - k) * 3; dia.scale.setScalar(.9 * Math.max(.05, k)); noc.scale.setScalar(.9 * Math.max(.05, k)); };
+    return { s, c, upd(t) { est(30); pon(1, t); L.ini(); L.fin(); mira(c, [0, 26, 74], [0, 22, -6], .1); },
+      acc: {
+        // gancho: las dos cajas aparecen girando sobre el mostrador
+        cajas(lt, dur, t) { est(30); pon(1, t); L.ini(); L.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [0, 26, lerp(70, 64, q)], [0, 22, -6], .1); },
+        // la estantería se llena de cajas de día y de noche; el calendario marca el 6 de noviembre
+        estanteria(lt, dur, t) { est(Math.round(54 * ss(clamp(lt / (dur * .8), 0, 1)))); pon(1, t); L.ini(); L.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-20, 10, q), 34, 92], [0, 30, -20], .06); },
+        // un interrogante entre las dos cajas
+        pregunta(lt, dur, t) { est(54); pon(1, t); L.ini(); interrB(L, 0, 20 + Math.sin(t * 3) * .5, 4, 1.2, P.yellow); L.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [0, 26, lerp(66, 56, q)], [0, 22, -2], .1); },
+      } };
+  },
+  // —— Día y Noche 2: mesa de juego; de cada caja sale su carta, y una carta misteriosa une las dos ——
+  mesa_cartas: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x14101c); s.fog = new THREE.Fog(0x14101c, 110, 240);
+    luces(s, { cielo: 0xfff4e0, suelo: 0x2a2030, amb: 1.2, sol: 0xfff3e0, int: 1.9, dir: [-10, 90, 50], sombra: 70 });
+    const v = new Vox(); v.box(-70, -1, -50, 70, 0, 60, P.umber); v.box(-36, 0, -16, 36, 12, 16, P.dbrown); v.box(-37, 12, -17, 37, 13, 17, (x, y, z) => (Math.abs(x) > 33 || Math.abs(z) > 13) ? P.brown : P.dgreen);
+    s.add(v.build({ jit: .05 }));
+    const dia = actor('caja_dia', .6), noc = actor('caja_noche', .6); dia.position.set(-17, 18, -4); noc.position.set(17, 18, -4); s.add(dia, noc);
+    const cS = cartaV('sol', 1.1), cL = cartaV('luna', 1.1), cQ = cartaV('?', 1.1); s.add(cS, cL, cQ);
+    const L = new Bloques(80, true); s.add(L.im); const c = cam(46);
+    const sube = (m, x0, x1, k, t, i) => { m.position.set(lerp(x0, x1, k), lerp(16, 24, k) + Math.sin(t * 1.5 + i) * .4, lerp(-4, 4, k)); m.rotation.set(-.15, lerp(Math.PI, 0, k) + Math.sin(t + i) * .12, 0); m.visible = k > .02; };
+    return { s, c, upd(t) { sube(cS, -17, -9, 1, t, 0); sube(cL, 17, 9, 1, t, 1); cQ.visible = false; L.ini(); L.fin(); mira(c, [0, 40, 96], [0, 22, 0], .1); },
+      acc: {
+        // de cada caja sube su carta y se da la vuelta: el sol y la luna
+        dos_cartas(lt, dur, t) { const k1 = ss(clamp(lt / (dur * .4), 0, 1)), k2 = ss(clamp((lt - dur * .35) / (dur * .4), 0, 1)); sube(cS, -17, -9, k1, t, 0); sube(cL, 17, 9, k2, t, 1); cQ.visible = false; L.ini(); L.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-8, 6, q), 40, 98], [0, 22, 0], .1); },
+        // en medio aparece una carta misteriosa y dos caminos de luz van a cada carta
+        mismo(lt, dur, t) { sube(cS, -17, -11, 1, t, 0); sube(cL, 17, 11, 1, t, 1); const k = ss(clamp(lt / (dur * .4), 0, 1)); cQ.visible = true; cQ.position.set(0, lerp(14, 30, k), 0); cQ.rotation.set(0, Math.sin(t * 1.2) * .3, 0); cQ.scale.setScalar(1.1 * Math.max(.05, k));
+          L.ini(); if (lt > dur * .35) for (let i = 0; i < 12; i++) { const ph = (t * .8 + i / 12) % 1; for (const sx of [-1, 1]) L.pon(sx * lerp(3, 12, ph), lerp(26, 24, ph), 1, .9, .9, .9, sx < 0 ? P.yellow : P.cyan); } L.fin(); mira(c, [0, 40, 100], [0, 24, 0], .1); },
+      } };
+  },
+  // —— Día y Noche 3: una consola de bolsillo gigante en un cuarto; su pantalla tiene reloj, día y noche ——
+  consola_reloj: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x1a1626); s.fog = new THREE.Fog(0x1a1626, 120, 260);
+    const hemi = new THREE.HemisphereLight(0xfff4e0, 0x3a2a40, 1.3), sol = new THREE.DirectionalLight(0xfff3e0, 1.8); sol.position.set(-30, 80, 70); sol.castShadow = true; Object.assign(sol.shadow.camera, { left: -70, right: 70, top: 70, bottom: -70, far: 300 }); s.add(hemi, sol);
+    const v = new Vox(); v.box(-70, -1, -40, 70, 0, 60, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.brown : P.tan); v.box(-70, 0, -42, 70, 60, -40, P.navy);
+    v.box(-30, 0, -14, 30, 10, 6, P.dbrown); v.box(-31, 10, -15, 31, 11, 7, P.brown); s.add(v.build({ jit: .05 }));
+    const ven = pantalla(26, 18, 130, 90); ven.m.position.set(-36, 40, -39.5); s.add(ven.m);
+    const con = actor('consola_bolsillo', 1); con.position.set(0, 21, -6); con.rotation.x = -.12; s.add(con);
+    const scr = pantalla(19.6, 13.6, 196, 136); scr.m.position.set(0, 21 + 1 * Math.cos(.12), -6 + 3.1); scr.m.rotation.x = -.12; s.add(scr.m);
+    const cS = cartaV('sol', .9), cL = cartaV('luna', .9); s.add(cS, cL);
+    const L = new Bloques(120, true); s.add(L.im); const c = cam(46);
+    // h: hora del día (0-24) en la pantalla, la ventana y la luz del cuarto
+    const hora = (h) => { const dia = h >= 7 && h < 19, k = dia ? Math.sin((h - 7) / 12 * Math.PI) : 0; const cielo2 = dia ? colLerp(0xf7a050, 0x58b4ee, k) : new THREE.Color(0x0a0f24);
+      for (const [p, W2, H2] of [[scr, 196, 136], [ven, 130, 90]]) { const { g, tex } = p; g.fillStyle = '#' + cielo2.getHexString(); g.fillRect(0, 0, W2, H2); g._fondo = g.fillStyle; const a = ((h - 6) / 12) * Math.PI;
+        emblema(g, dia ? 'sol' : 'luna', W2 / 2 - Math.cos(dia ? a : a - Math.PI) * W2 * .35, H2 * .75 - Math.sin(dia ? a : a - Math.PI) * H2 * .5, H2 * .14);
+        g.fillStyle = dia ? '#3e8948' : '#193c3e'; g.fillRect(0, H2 * .78, W2, H2 * .22); g.fillStyle = dia ? '#b86f50' : '#3e2731'; g.fillRect(W2 * .62, H2 * .58, W2 * .16, H2 * .2); g.fillStyle = dia ? '#e43b44' : '#68386c'; g.fillRect(W2 * .6, H2 * .52, W2 * .2, H2 * .07);
+        if (!dia) { g.fillStyle = '#fee761'; g.fillRect(W2 * .67, H2 * .63, W2 * .04, H2 * .06); } if (p === scr) { g.fillStyle = '#181425'; g.fillRect(4, 4, 70, 24); g.fillStyle = '#ffffff'; g.font = 'bold 20px monospace'; g.textAlign = 'left'; g.fillText(`${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor(h % 1 * 60)).padStart(2, '0')}`, 8, 23); }
+        tex.needsUpdate = true; }
+      hemi.intensity = dia ? 1.3 : .6; sol.intensity = dia ? 1.8 : .25; };
+    const orbe = (x, y, k, t, col) => { L.ini(); const r = 2 + k * 1.5; for (let i = 0; i < 10; i++) { const a = t * 3 + i * .63; L.pon(x + Math.cos(a) * r, y + Math.sin(a * 1.3) * r * .6, Math.sin(a) * r, .9, .9, .9, i % 2 ? P.white : col); } L.pon(x, y, 0, 2, 2, 2, P.white); L.fin(); };
+    return { s, c, upd(t) { hora(12); cS.visible = cL.visible = false; L.ini(); L.fin(); mira(c, [0, 30, 90], [0, 26, -4], .1); },
+      acc: {
+        // el reloj de la consola corre un día entero: amanece, atardece y se hace de noche
+        reloj(lt, dur, t) { hora((8 + 22 * clamp(lt / dur, 0, 1)) % 24); cS.visible = cL.visible = false; L.ini(); L.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-10, 6, q), 30, lerp(92, 82, q)], [0, 26, -4], .1); },
+        // de día, una bola de luz se convierte en la carta del sol; de noche, en la de la luna
+        evoluciona(lt, dur, t) { const m = dur / 2, dia = lt < m, u = dia ? lt / m : (lt - m) / m; hora(dia ? 12 : 23); const k = ss(clamp((u - .45) / .4, 0, 1));
+          const carta = dia ? cS : cL, x = dia ? -12 : 12; (dia ? cL : cS).visible = !dia; if (!dia) { cS.position.set(-12, 41, 0); cS.rotation.set(0, Math.sin(t) * .2, 0); cS.scale.setScalar(.7); }
+          carta.visible = k > .02; carta.position.set(x, 41 + Math.sin(t * 2) * .4, 0); carta.rotation.set(0, (1 - k) * 6 + Math.sin(t) * .2, 0); carta.scale.setScalar(.9 * Math.max(.05, k));
+          if (k < 1) orbe(x, 41, 1 - k, t, dia ? P.yellow : P.cyan); else { L.ini(); L.fin(); } mira(c, [0, 34, 96], [0, 30, -4], .1); },
+      } };
+  },
+  // —— Día y Noche 4: mesa redonda; ocho cartas con ocho emblemas se levantan alrededor de una carta misteriosa ——
+  ocho_caminos: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x120e1a); s.fog = new THREE.Fog(0x120e1a, 110, 240);
+    luces(s, { cielo: 0xfff4e0, suelo: 0x2a2030, amb: 1.2, sol: 0xfff3e0, int: 1.9, dir: [-10, 90, 50], sombra: 70 });
+    const v = new Vox(); v.box(-70, -1, -50, 70, 0, 60, P.umber); v.cyl(0, 0, 0, 10, 6, P.dbrown); v.cyl(0, 0, 10, 12, 30, (x, y, z) => Math.hypot(x, z) > 27 ? P.brown : P.dgreen); s.add(v.build({ jit: .05 }));
+    const T = ['agua', 'rayo', 'fuego', 'sol', 'luna', 'hoja', 'hielo', 'lazo'], cs = T.map(e => { const m = cartaV(e, .95); s.add(m); return m; }), cq = cartaV('?', 1); s.add(cq);
+    const L = new Bloques(80, true); s.add(L.im); const c = cam(46);
+    const pinta = (n, t, gira) => { cs.forEach((m, i) => { const a = i / 8 * Math.PI * 2 + gira, k = ss(clamp(n - i, 0, 1)); m.visible = k > .02; m.position.set(Math.sin(a) * 20, 12 + 7 * k, Math.cos(a) * 20 * .8); m.rotation.set(0, a + (1 - k) * 3, 0); m.scale.setScalar(.95 * Math.max(.05, k)); });
+      cq.position.set(0, 22 + Math.sin(t * 2) * .6, 0); cq.rotation.y = t * .8; L.ini(); for (let i = 0; i < Math.floor(n); i++) { const a = i / 8 * Math.PI * 2 + gira; for (let j = 1; j < 6; j++) L.pon(Math.sin(a) * j * 3, 13, Math.cos(a) * j * 3 * .8, .7, .3, .7, P.yellow); } L.fin(); };
+    return { s, c, upd(t) { pinta(8, t, t * .15); mira(c, [0, 44, 66], [0, 16, 0], .08); },
+      acc: {
+        // las ocho cartas se levantan una a una alrededor de la carta misteriosa
+        ocho(lt, dur, t) { pinta(8.5 * clamp(lt / (dur * .8), 0, 1), t, t * .1); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-14, 0, q), lerp(56, 50, q), lerp(100, 92, q)], [0, 18, 0], .06); },
+        final(lt, dur, t) { pinta(8, t, t * .25); mira(c, [0, 50, 92], [0, 18, 0], .06); },
+      } };
+  },
+});

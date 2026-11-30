@@ -1,0 +1,147 @@
+{
+ "id": "2026-11-30_hoy_pokemon_dia_noche",
+ "titulo": "¿Por qué Pokémon tiene una caja de Día y otra de Noche? ☀️🌙",
+ "serie": "HOY",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs no disponible: el conector necesita reconectarse)",
+ "tendencia": "Google Trends EE. UU. «pokemon 30th anniversary» (500+), 29/11/2026: noticias del 30 aniversario y de las cajas Day & Night",
+ "fuentes": [
+  "Screen Rant (30/11/2026): las cajas Day & Night (Pokémon TCG 30th Celebration Ultra Premium Collection) traen cartas promocionales de Espeon y Umbreon",
+  "Screen Rant (26/10/2026) y PokeDutch (15/10/2026): salida el 6 de noviembre de 2026; versión Day con Espeon ex y Night con Umbreon ex",
+  "Bulbapedia, Eeveelution: en Oro y Plata Eevee con mucha amistad evoluciona a Espeon de día y a Umbreon de noche; Eevee tiene 8 evoluciones, la familia más numerosa",
+  "CBR (27/11/2026): Pokémon celebra el 30 aniversario con nuevos lanzamientos de estilo retro"
+ ],
+ "remate": "¿DÍA O NOCHE?",
+ "rpg": {
+  "gancho_lugar": "tienda_cartas",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "tienda_cartas",
+    "era": "snes",
+    "nombre": "LAS CAJAS",
+    "nota": "6 NOV"
+   },
+   {
+    "lugar": "consola_reloj",
+    "era": "snes",
+    "nombre": "EL RELOJ",
+    "nota": "DÍA Y NOCHE"
+   },
+   {
+    "lugar": "ocho_caminos",
+    "era": "snes",
+    "nombre": "OCHO",
+    "nota": "EVOLUCIONES"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "tienda_cartas",
+   "escenas": [
+    {
+     "texto": "Pokémon cumple treinta años con dos cajas: Día y Noche.",
+     "tipo": "titulo",
+     "destacar": [
+      "Noche."
+     ],
+     "accion": "cajas",
+     "texto_grande": "¿DÍA O NOCHE?"
+    },
+    {
+     "texto": "Salieron este mes, el seis de noviembre.",
+     "tipo": "icono",
+     "destacar": [
+      "seis"
+     ],
+     "accion": "estanteria",
+     "rotulo": "6 DE NOVIEMBRE"
+    },
+    {
+     "texto": "¿Pero por qué una de día y otra de noche?",
+     "tipo": "icono",
+     "destacar": [
+      "noche?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "cartas",
+   "lugar": "mesa_cartas",
+   "escenas": [
+    {
+     "texto": "Cada caja trae una carta especial: Espeon en la de día y Umbreon en la de noche.",
+     "tipo": "icono",
+     "destacar": [
+      "Umbreon"
+     ],
+     "accion": "dos_cartas",
+     "voz": "Cada caja trae una carta especial: Éspeon en la de día y Úmbreon en la de noche."
+    },
+    {
+     "texto": "Y los dos evolucionan del mismo Pokémon: Eevee.",
+     "tipo": "icono",
+     "destacar": [
+      "Eevee."
+     ],
+     "accion": "mismo",
+     "voz": "Y los dos evolucionan del mismo Pokémon: Ívi."
+    }
+   ]
+  },
+  {
+   "id": "reloj",
+   "lugar": "consola_reloj",
+   "escenas": [
+    {
+     "texto": "Los juegos Oro y Plata trajeron un reloj con día y noche.",
+     "tipo": "icono",
+     "destacar": [
+      "reloj"
+     ],
+     "accion": "reloj"
+    },
+    {
+     "texto": "Si Eevee, con mucha amistad, subía de nivel de día, era Espeon; de noche, Umbreon.",
+     "tipo": "icono",
+     "destacar": [
+      "noche,"
+     ],
+     "accion": "evoluciona",
+     "voz": "Si Ívi, con mucha amistad, subía de nivel de día, era Éspeon; de noche, Úmbreon."
+    }
+   ]
+  },
+  {
+   "id": "curiosidad",
+   "lugar": "ocho_caminos",
+   "escenas": [
+    {
+     "texto": "Curiosidad: Eevee tiene ocho evoluciones distintas, más que ningún otro Pokémon.",
+     "tipo": "icono",
+     "destacar": [
+      "ocho"
+     ],
+     "accion": "ocho",
+     "rotulo": "8 EVOLUCIONES",
+     "voz": "Curiosidad: Ívi tiene ocho evoluciones distintas, más que ningún otro Pokémon."
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

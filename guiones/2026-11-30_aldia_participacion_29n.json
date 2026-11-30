@@ -1,0 +1,152 @@
+{
+ "id": "2026-11-30_aldia_participacion_29n",
+ "titulo": "29-N: la participación más alta desde 1982. ¿Y ahora qué? 🗳️",
+ "serie": "AL DÍA",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs no disponible: el conector necesita reconectarse)",
+ "tendencia": "Google Trends España «rac1» (500+) y «cadena cope» (200+), 29/11/2026: seguimiento de los resultados de las elecciones generales del 29-N",
+ "fuentes": [
+  "EFE (30/11/2026, en Infobae): participación provisional del 79,52 %, la más alta del siglo XXI, solo por debajo de 1982 (79,97 %)",
+  "Europa Press (30/11/2026): 79,53 % a falta del voto del extranjero; escrutinio general y voto CERA desde el viernes 4 de diciembre",
+  "El Español (29/11/2026): el voto CERA se cuenta el 4 de diciembre en las juntas electorales provinciales",
+  "Real Decreto 806/2026 (BOE 06/10/2026): las nuevas Cortes se constituyen el 23 de diciembre a las 10:00",
+  "Constitución, art. 99: investidura con mayoría absoluta (176) en la primera votación o mayoría simple 48 horas después"
+ ],
+ "remate": "¿Y TÚ, VOTASTE?",
+ "rpg": {
+  "gancho_lugar": "colas_voto",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "colas_voto",
+    "era": "snes",
+    "nombre": "EL 29-N",
+    "nota": "79,5 %"
+   },
+   {
+    "lugar": "junta_recuento",
+    "era": "snes",
+    "nombre": "EL VIERNES",
+    "nota": "RECUENTO"
+   },
+   {
+    "lugar": "pleno_176",
+    "era": "snes",
+    "nombre": "LA VOTACIÓN",
+    "nota": "176"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "colas_voto",
+   "escenas": [
+    {
+     "texto": "Ayer votó casi el ochenta por ciento del censo.",
+     "tipo": "titulo",
+     "destacar": [
+      "ochenta"
+     ],
+     "accion": "colas",
+     "texto_grande": "79,5 % VOTÓ"
+    },
+    {
+     "texto": "Es la participación más alta desde mil novecientos ochenta y dos.",
+     "tipo": "icono",
+     "destacar": [
+      "ochenta"
+     ],
+     "accion": "record",
+     "rotulo": [
+      "LA MÁS ALTA",
+      "DESDE 1982"
+     ],
+     "voz": "Es la participación más alta desde mil novecientos ochenta y dos."
+    },
+    {
+     "texto": "¿Y ahora qué pasa con esos votos?",
+     "tipo": "icono",
+     "destacar": [
+      "votos?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "recuento",
+   "lugar": "junta_recuento",
+   "escenas": [
+    {
+     "texto": "El recuento de anoche era provisional.",
+     "tipo": "icono",
+     "destacar": [
+      "provisional."
+     ],
+     "accion": "provisional"
+    },
+    {
+     "texto": "Pero el viernes empieza el recuento oficial, con el voto desde el extranjero.",
+     "tipo": "icono",
+     "destacar": [
+      "extranjero."
+     ],
+     "accion": "extranjero"
+    }
+   ]
+  },
+  {
+   "id": "cortes",
+   "lugar": "pleno_176",
+   "escenas": [
+    {
+     "texto": "El veintitrés de diciembre, los trescientos cincuenta diputados ocupan su escaño.",
+     "tipo": "icono",
+     "destacar": [
+      "escaño."
+     ],
+     "accion": "escanos",
+     "rotulo": [
+      "23 DE",
+      "DICIEMBRE"
+     ]
+    },
+    {
+     "texto": "Y para ser presidente hacen falta ciento setenta y seis síes en la primera votación.",
+     "tipo": "icono",
+     "destacar": [
+      "setenta"
+     ],
+     "accion": "mayoria",
+     "rotulo": "176 SÍES"
+    }
+   ]
+  },
+  {
+   "id": "curiosidad",
+   "lugar": "pulsadores",
+   "escenas": [
+    {
+     "texto": "Curiosidad: si no los consigue, cuarenta y ocho horas después le basta con más síes que noes.",
+     "tipo": "icono",
+     "destacar": [
+      "noes."
+     ],
+     "accion": "simple"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

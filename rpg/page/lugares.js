@@ -423,3 +423,6 @@ Object.assign(BASE, { autovia: hoy, carretera_anos: hoy, comision: hoy, deposito
 Object.assign(NOMBRE, { autovia: 'LA AUTOVÍA', carretera_anos: 'LOS AÑOS', comision: 'LA COMISIÓN', deposito: 'EL DEPÓSITO', oficios: 'OTROS OFICIOS' });
 Object.assign(BASE, { lusail: hoy, parrilla_lusail: hoy, podio_lusail: hoy });
 Object.assign(NOMBRE, { lusail: 'LUSAIL', parrilla_lusail: 'LA PARRILLA', podio_lusail: 'EL PODIO' });
+// 30/11/2026: eclipse de 2027, participación del 29-N y cajas Día y Noche
+Object.assign(BASE, { playa_eclipse: hoy, orbitas: hoy, franja_sombra: hoy, mirador_eclipse: hoy, colas_voto: hoy, junta_recuento: hoy, pleno_176: hoy, pulsadores: hoy, tienda_cartas: hoy, mesa_cartas: hoy, consola_reloj: hoy, ocho_caminos: hoy });
+Object.assign(NOMBRE, { playa_eclipse: 'CÁDIZ', orbitas: 'EL ESPACIO', franja_sombra: 'LA SOMBRA', mirador_eclipse: 'MADRID', colas_voto: 'EL 29-N', junta_recuento: 'LA JUNTA', pleno_176: 'EL CONGRESO', pulsadores: 'LA VOTACIÓN', tienda_cartas: 'LA TIENDA', mesa_cartas: 'LAS CARTAS', consola_reloj: 'EL RELOJ', ocho_caminos: 'OCHO CAMINOS' });

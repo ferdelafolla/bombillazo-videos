@@ -1,0 +1,145 @@
+{
+ "id": "2026-11-30_curiosidades_eclipse_2027",
+ "titulo": "¿Por qué el eclipse de 2027 durará más de 6 minutos? 🌑",
+ "serie": "CURIOSIDADES",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs no disponible: el conector necesita reconectarse)",
+ "tendencia": "Google Trends México «eclipse solar» (100+), 29-30/11/2026: noticias sobre el eclipse total del 2 de agosto de 2027, de más de 6 minutos",
+ "fuentes": [
+  "IGN, Eclipse total de Sol del 2 de agosto de 2027 (astronomia.ign.es): máximo 6 min 23 s; en España total en Ceuta (4 min 48 s), Melilla (4 min 34 s), casi toda la provincia de Cádiz (2 min 54 s en Cádiz), parte de Málaga y el sur de Granada y Almería, hacia las 10:45-10:50; en el resto de España se tapa al menos el 70 %",
+  "Helioclipse (08/11/2026): máximo de 6 min 23 s al sureste de Luxor (Egipto), con el Sol a unos 82° de altura; la Luna relativamente cerca y la Tierra poco después del afelio (Sol algo más pequeño)",
+  "Noticias del 29-30/11/2026 en la tendencia: «Más de 6 minutos de noche en pleno día: el eclipse total de agosto de 2027 cruzará Europa, África y Oriente Medio»"
+ ],
+ "remate": "¿LO VERÁS?",
+ "rpg": {
+  "gancho_lugar": "playa_eclipse",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "playa_eclipse",
+    "era": "snes",
+    "nombre": "EL ECLIPSE",
+    "nota": "2 AGO 2027"
+   },
+   {
+    "lugar": "orbitas",
+    "era": "snes",
+    "nombre": "LA LUNA",
+    "nota": "MÁS CERCA"
+   },
+   {
+    "lugar": "franja_sombra",
+    "era": "snes",
+    "nombre": "LA SOMBRA",
+    "nota": "6 MIN 23 S"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "playa_eclipse",
+   "escenas": [
+    {
+     "texto": "El eclipse de 2027 apagará el día más de seis minutos.",
+     "tipo": "titulo",
+     "destacar": [
+      "seis"
+     ],
+     "accion": "apaga",
+     "texto_grande": "6 MINUTOS DE NOCHE"
+    },
+    {
+     "texto": "¿Por qué este dura tanto?",
+     "tipo": "icono",
+     "destacar": [
+      "tanto?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "porque",
+   "lugar": "orbitas",
+   "escenas": [
+    {
+     "texto": "La Luna tapa al Sol cuando pasa justo por delante.",
+     "tipo": "icono",
+     "destacar": [
+      "delante."
+     ],
+     "accion": "alinea"
+    },
+    {
+     "texto": "Pero en agosto la Tierra está lejos del Sol, y el Sol se ve más pequeño.",
+     "tipo": "icono",
+     "destacar": [
+      "pequeño."
+     ],
+     "accion": "sol_lejos"
+    },
+    {
+     "texto": "Y la Luna pasará cerca de la Tierra: se verá más grande y lo tapará con margen.",
+     "tipo": "icono",
+     "destacar": [
+      "grande"
+     ],
+     "accion": "luna_cerca"
+    }
+   ]
+  },
+  {
+   "id": "franja",
+   "lugar": "franja_sombra",
+   "escenas": [
+    {
+     "texto": "Además, en Egipto el Sol estará casi encima, y allí durará seis minutos y veintitrés segundos.",
+     "tipo": "icono",
+     "destacar": [
+      "veintitrés"
+     ],
+     "accion": "egipto",
+     "rotulo": "6 MIN 23 S"
+    },
+    {
+     "texto": "En España será total en el sur: en Ceuta, casi cinco minutos.",
+     "tipo": "icono",
+     "destacar": [
+      "Ceuta,"
+     ],
+     "accion": "espana"
+    }
+   ]
+  },
+  {
+   "id": "curiosidad",
+   "lugar": "mirador_eclipse",
+   "escenas": [
+    {
+     "texto": "Curiosidad: será el dos de agosto, y en toda España se tapará al menos el setenta por ciento del Sol.",
+     "tipo": "icono",
+     "destacar": [
+      "setenta"
+     ],
+     "accion": "setenta",
+     "rotulo": [
+      "2 DE AGOSTO",
+      "2027"
+     ]
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}
