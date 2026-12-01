@@ -1,0 +1,138 @@
+{
+ "id": "2026-12-01_curiosidades_calendario_festivos",
+ "titulo": "¿Por qué los festivos cambian de día cada año? 📅",
+ "serie": "CURIOSIDADES",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs no disponible: el conector necesita reconectarse)",
+ "tendencia": "Google Trends España «calendario laboral» (100+), 30/11-01/12/2026: noticias de El País y Expansión sobre el puente de diciembre, con el 6 de diciembre en domingo",
+ "fuentes": [
+  "Cálculo de calendario gregoriano: 365 = 52 × 7 + 1; 366 = 52 × 7 + 2. 6/12/2025 sábado, 6/12/2026 domingo, 6/12/2027 lunes, 6/12/2028 miércoles (comprobado con Python datetime)",
+  "Años con el mismo calendario que 2026 (empieza en jueves, no bisiesto): 2015, 2026, 2037 (comprobado con Python datetime); el ciclo gregoriano completo dura 400 años = 146.097 días = 20.871 semanas exactas",
+  "Demócrata (14/11/2026) y Cuestiones Laborales (calendario 2026, BOE 28/10/2025): el Día de la Constitución (6 de diciembre) cae en domingo en 2026"
+ ],
+ "remate": "¿LO SABÍAS?",
+ "rpg": {
+  "gancho_lugar": "plaza_calendario",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "plaza_calendario",
+    "era": "snes",
+    "nombre": "EL DOMINGO",
+    "nota": "6 DIC 2026"
+   },
+   {
+    "lugar": "anillo_dias",
+    "era": "snes",
+    "nombre": "365 DÍAS",
+    "nota": "52 SEM + 1"
+   },
+   {
+    "lugar": "calendarios_gemelos",
+    "era": "snes",
+    "nombre": "GEMELOS",
+    "nota": "2015 = 2026"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "plaza_calendario",
+   "escenas": [
+    {
+     "texto": "Este año, el Día de la Constitución cae en domingo.",
+     "tipo": "titulo",
+     "destacar": [
+      "domingo."
+     ],
+     "accion": "domingo",
+     "texto_grande": "¡FESTIVO EN DOMINGO!"
+    },
+    {
+     "texto": "¿Por qué los festivos cambian de día cada año?",
+     "tipo": "icono",
+     "destacar": [
+      "año?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "vueltas",
+   "lugar": "anillo_dias",
+   "escenas": [
+    {
+     "texto": "Un año tiene trescientos sesenta y cinco días, y una semana, siete.",
+     "tipo": "icono",
+     "destacar": [
+      "siete."
+     ],
+     "accion": "anillo"
+    },
+    {
+     "texto": "Pero trescientos sesenta y cinco entre siete no da exacto: sobra un día.",
+     "tipo": "icono",
+     "destacar": [
+      "sobra"
+     ],
+     "accion": "sobra",
+     "rotulo": "52 SEMANAS + 1 DÍA"
+    }
+   ]
+  },
+  {
+   "id": "saltos",
+   "lugar": "tira_anos",
+   "escenas": [
+    {
+     "texto": "Por eso cada fecha avanza un día: el seis de diciembre fue sábado el año pasado, y este año, domingo.",
+     "tipo": "icono",
+     "destacar": [
+      "domingo."
+     ],
+     "accion": "avanza"
+    },
+    {
+     "texto": "Y después de un bisiesto, salta dos.",
+     "tipo": "icono",
+     "destacar": [
+      "dos."
+     ],
+     "accion": "salta",
+     "rotulo": "2028: MIÉRCOLES"
+    }
+   ]
+  },
+  {
+   "id": "curiosidad",
+   "lugar": "calendarios_gemelos",
+   "escenas": [
+    {
+     "texto": "Curiosidad: el calendario de este año es idéntico al de dos mil quince, y volverá en dos mil treinta y siete.",
+     "tipo": "icono",
+     "destacar": [
+      "quince,"
+     ],
+     "accion": "gemelos",
+     "rotulo": [
+      "2015 = 2026",
+      "= 2037"
+     ]
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

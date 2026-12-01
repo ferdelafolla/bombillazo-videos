@@ -4681,3 +4681,351 @@ Object.assign(FABE, {
       } };
   },
 });
+
+// ———————————————————— 01/12/2026: los festivos que cambian de día, el puente de diciembre y la Copa en Almendralejo ————————————————————
+const DIAS_L = ['L', 'M', 'X', 'J', 'V', 'S', 'D'], MESES_L = ['ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO', 'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'];
+const dowL = (y, m, d) => (new Date(y, m, d).getDay() + 6) % 7;   // 0 = lunes … 6 = domingo
+// hoja de calendario mensual en una pantalla; marcas = { día: color de fondo }; flecha = [de, a]
+function mesCal(P2, y, m, marcas = {}, o = {}) { const k = `${y}|${m}|${JSON.stringify(marcas)}|${o.titulo || ''}|${o.flecha || ''}|${o.fondo || ''}`; if (P2._k === k) return; P2._k = k;
+  const { g, cv, tex } = P2, W2 = cv.width, H2 = cv.height, cab = H2 * .18, fil = H2 * .11, cw = W2 / 7, rh = (H2 - cab - fil) / 6;
+  g.fillStyle = o.fondo || '#ffffff'; g.fillRect(0, 0, W2, H2); g.fillStyle = '#a22633'; g.fillRect(0, 0, W2, cab);
+  g.fillStyle = '#ffffff'; g.font = `bold ${Math.round(cab * .55)}px monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.titulo || `${MESES_L[m]} ${y}`, W2 / 2, cab / 2);
+  g.font = `bold ${Math.round(fil * .7)}px monospace`; DIAS_L.forEach((l, i) => { g.fillStyle = i === 6 ? '#e43b44' : '#3a4466'; g.fillText(l, cw * (i + .5), cab + fil / 2); });
+  const n = new Date(y, m + 1, 0).getDate(), d0 = dowL(y, m, 1); g.font = `bold ${Math.round(rh * .55)}px monospace`;
+  const pos = d => { const j = d0 + d - 1; return [cw * (j % 7 + .5), cab + fil + rh * (Math.floor(j / 7) + .5)]; };
+  for (let d = 1; d <= n; d++) { const [x, yy] = pos(d), col = (d0 + d - 1) % 7;
+    if (marcas[d]) { g.fillStyle = marcas[d]; g.fillRect(x - cw * .46, yy - rh * .46, cw * .92, rh * .92); g.fillStyle = '#ffffff'; } else g.fillStyle = col === 6 ? '#e43b44' : '#181425';
+    g.fillText(String(d), x, yy); }
+  if (o.flecha) { const [a, b] = o.flecha.map(pos); g.strokeStyle = '#f77622'; g.lineWidth = Math.max(3, rh * .12); g.beginPath(); g.moveTo(a[0], a[1] + rh * .38); g.quadraticCurveTo((a[0] + b[0]) / 2, a[1] + rh * .9, b[0], b[1] + rh * .38); g.stroke(); }
+  tex.needsUpdate = true; }
+// posición en el mundo del centro de un día en una pantalla de calendario (centro cx, cy; tamaño w × h)
+function celdaCal(y, m, d, cx, cy, w, h) { const cab = h * .18, fil = h * .11, cw = w / 7, rh = (h - cab - fil) / 6, j = dowL(y, m, 1) + d - 1;
+  return [cx - w / 2 + cw * (j % 7 + .5), cy + h / 2 - cab - fil - rh * (Math.floor(j / 7) + .5)]; }
+// cifras grandes de bloques (DIG) en un plano vertical
+function cifraB(B, txt, x, y, z, s, col) { [...txt].forEach((ch, n) => { const f = DIG[ch]; if (!f) return; for (let j = 0; j < 5; j++) for (let i = 0; i < 3; i++) if (f[j * 3 + i] === '1') B.pon(x + (n * 4 + i - (txt.length * 4 - 1) / 2) * s, y + (2 - j) * s, z, s, s, s, col); }); }
+
+// —— Calendario: taco de calendario de mesa y la Tierra con su anillo de días ——
+Object.assign(FAB, {
+  taco_calendario: () => { const v = new Vox(); v.box(-8, 0, -3, 8, 18, 3, (x, y, z) => y > 13 ? P.crimson : (z === 2 && y < 13 && (y % 2 === 0) ? P.silver : P.white));
+    for (let x = -6; x <= 6; x += 3) v.box(x, 18, -1, x + 1, 20, 1, P.steel);
+    const f = DIG['6']; for (let j = 0; j < 5; j++) for (let i = 0; i < 3; i++) if (f[j * 3 + i] === '1') v.box(-3 + i * 2, 11 - j * 2, 3, -1 + i * 2, 13 - j * 2, 4, P.red);
+    v.box(-6, 15, 3, 6, 17, 4, P.white); v.box(-8, -1, -4, 8, 0, 4, P.dslate);
+    const g = v.build({ jit: .03, centrar: true }); g.rotation.set(.15, -.45, 0); const w = new THREE.Group(); w.add(g); return w; },
+  tierra_dias: () => { const v = new Vox(); v.ball(0, 0, 0, 7, (x, y, z) => { const h = hsh((x + 9) >> 1, (y + 9) >> 1, (z + 9) >> 1); return Math.abs(y) > 5.6 ? P.white : h > .6 ? P.green : h > .52 ? P.sand : P.blue; });
+    const g = v.build({ jit: .04, centrar: true }); const w = new THREE.Group(); w.add(g); return w; },
+});
+Object.assign(FABE, {
+  // —— Calendario 1: plaza con un calendario gigante en la fachada; un 6 de bloques cae en la columna del domingo ——
+  plaza_calendario: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x3a8ad8, 0x6ab8f0, 0xbfe4ff]); s.fog = new THREE.Fog(0xbfe4ff, 160, 380);
+    luces(s, { cielo: 0xe8f4ff, suelo: 0x8a7a60, amb: 1.25, sol: 0xfff1d6, int: 2.0, dir: [-50, 90, 80], sombra: 110 });
+    const v = new Vox(); v.box(-110, -1, -60, 110, 0, 160, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.sand : P.tan);
+    v.box(-40, 0, -40, 40, 70, -28, (x, y) => (y % 10 === 0) ? P.white : P.tan);
+    for (let x = -36; x < 38; x += 9) for (let y = 56; y < 68; y += 10) v.box(x, y, -28, x + 5, y + 6, -27, P.navy);
+    v.box(-27, 13, -28, 27, 54, -27, P.dbrown); v.box(-42, 70, -42, 42, 72, -26, P.brown);
+    for (const x of [-34, 34]) { v.box(x, 0, -26, x + 4, 12, -22, P.white); }
+    for (const [x, z] of [[-70, 10], [70, 20], [-66, 70], [64, 80]]) { v.box(x, 0, z, x + 2, 14, z + 2, P.dbrown); v.ball(x + 1, 17, z + 1, 6, P.green, .8); }
+    s.add(v.build({ jit: .05 }));
+    const CW = 50, CH = 38, CX = 0, CY = 33.5, CZ = -26.6; const cal = pantalla(CW, CH, 368, 280); cal.m.position.set(CX, CY, CZ); s.add(cal.m);
+    const taco = actor('taco_calendario', .9); taco.position.set(-44, 9, -8); s.add(taco);
+    const B = new Bloques(240), L = new Bloques(160, true); s.add(B.im, L.im); const c = cam(46);
+    const gente = (t, mira) => { B.ini(); for (let i = 0; i < 12; i++) { const fase = (t * .05 + i * .083) % 1, x = mira ? -40 + i * 7 : -70 + ((i * 37 + fase * 140) % 140), z = mira ? 18 + (i % 3) * 6 : 10 + (i % 4) * 14;
+        persona(B, x, 0, z - 14, ROPA[i % ROPA.length], { s: 1.7, pelo: PELO[i % 5] }); } B.fin(); };
+    const caida = (k, col) => { const [x, y] = celdaCal(2026, 11, 6, CX, CY, CW, CH); L.ini(); if (k > 0) cifraB(L, '6', x, lerp(y + 60, y, k), CZ + 1.5, 1.05, col); L.fin(); };
+    return { s, c, upd(t) { mesCal(cal, 2026, 11, { 6: '#e43b44' }); gente(t, false); caida(1, P.yellow); taco.rotation.y = Math.sin(t * .7) * .3; mira(c, [10, 30, 160], [10, 41, -26], .02); },
+      acc: {
+        // gancho: un 6 gigante cae del cielo y aterriza en la columna del domingo
+        domingo(lt, dur, t) { const k = clamp((lt + .3) / 1.2, 0, 1), b = k < 1 ? k * k : 1; mesCal(cal, 2026, 11, k >= 1 ? { 6: '#e43b44' } : {}); caida(b, P.yellow); gente(t, k >= 1); taco.rotation.y = Math.sin(t * .7) * .3;
+          const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(2, 12, q), 30, lerp(166, 156, q)], [10, 41, -26], .02); },
+        // el 6 va saltando de columna, año tras año, y sale un interrogante
+        pregunta(lt, dur, t) { const ys = [2024, 2025, 2026, 2027], y = ys[Math.floor(lt / .6) % 4]; mesCal(cal, y, 11, { 6: '#e43b44' }, { titulo: `DICIEMBRE ${y}` });
+          const [x, yy] = celdaCal(y, 11, 6, CX, CY, CW, CH); L.ini(); cifraB(L, '6', x, yy + Math.abs(Math.sin(lt * Math.PI / .6)) * 3, CZ + 1.5, 1.05, P.yellow); interrB(L, 0, 58 + Math.sin(t * 3) * .6, -20, 1.6, P.yellow); L.fin();
+          gente(t, true); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [12, 30, lerp(156, 150, q)], [10, 40, -26], .02); },
+      } };
+  },
+  // —— Calendario 2: la Tierra da la vuelta al Sol dejando 365 cubos de colores (uno por día); luego forman 52 semanas y sobra uno ——
+  anillo_dias: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x07060e); estrellas(s, 420, 320, -200);
+    s.add(new THREE.AmbientLight(0x505070, 1.4)); const pl = new THREE.PointLight(0xfff1c0, 9000, 0, 1.6); pl.position.set(0, 4, 0); s.add(pl);
+    const solv = new Vox(); solv.ball(0, 0, 0, 7, (x, y) => (y > 3 && x < -2) ? P.white : P.yellow); solv.luz(P.yellow, P.white); const sol = solv.build({ centrar: true }); sol.position.set(0, 4, 0); s.add(sol);
+    const tierra = actor('tierra_dias', .85); s.add(tierra);
+    const D = new Bloques(380, true); s.add(D.im); const c = cam(46); const R0 = 32;
+    const colDia = i => { const d = (3 + i) % 7; return d === 6 ? P.red : d === 5 ? P.orange : [P.blue, P.cyan, P.lime, P.teal, P.navy][d]; };
+    const enAnillo = i => { const a = i / 365 * Math.PI * 2 + Math.PI / 2; return [Math.cos(a) * R0, 4, -Math.sin(a) * R0 * .82]; };
+    const enMuro = i => { if (i === 364) return [0, 33, 6]; const w = Math.floor(i / 7), d = i % 7, b = w < 26 ? 0 : 1; return [-17.5 + (w % 26) * 1.36, 24 - d * 1.36 - b * 11.5, 4]; };
+    const pinta = (n, k, t) => { D.ini(); for (let i = 0; i < Math.min(365, n); i++) { const p = enAnillo(i), q = enMuro(i), kk = ss(clamp(k * 1.25 - (i / 365) * .25, 0, 1));
+        const x = lerp(p[0], q[0], kk), y = lerp(p[1], q[1], kk) + Math.sin(kk * Math.PI) * 10, z = lerp(p[2], q[2], kk); const extra = i === 364 && k > .95;
+        D.pon(x, y + (extra ? Math.abs(Math.sin(t * 4)) * 2 : 0), z, extra ? 2.2 : 1.1, extra ? 2.2 : 1.1, extra ? 2.2 : 1.1, extra ? P.yellow : colDia(i)); } D.fin(); };
+    const orbita = u => { const a = u * Math.PI * 2 + Math.PI / 2; tierra.position.set(Math.cos(a) * R0, 4, -Math.sin(a) * R0 * .82); tierra.rotation.y = u * 40; };
+    return { s, c, upd(t) { orbita(0); pinta(365, 0, t); sol.rotation.y = t * .2; mira(c, [0, 96, 140], [0, 0, 0], .1); },
+      acc: {
+        // la Tierra recorre su órbita y deja un cubo por día: el domingo en rojo
+        anillo(lt, dur, t) { const u = clamp(lt / (dur * .92), 0, 1); orbita(u); pinta(Math.floor(u * 365), 0, t); sol.rotation.y = t * .2; const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-20, 10, q), lerp(100, 94, q), lerp(136, 142, q)], [0, 0, 0], .1); },
+        // los 365 cubos vuelan y forman 52 columnas de 7; sobra uno que salta en amarillo
+        sobra(lt, dur, t) { const k = clamp(lt / (dur * .7), 0, 1); orbita(1); tierra.visible = k < .2; pinta(365, k, t); sol.visible = k < .3; const q = ss(clamp(lt / (dur * .6), 0, 1));
+          mira(c, [lerp(0, 2, q), lerp(96, 12, q), lerp(140, 118, q)], [lerp(0, 2, q), lerp(0, 10, q), 0], lerp(.1, -.04, q)); },
+      } };
+  },
+  // —— Calendario 3: una fila de días por año; el taco con el 6 salta de columna en columna ——
+  tira_anos: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x58b4ee, 0x9ad4f8, 0xdff2ff]); s.fog = new THREE.Fog(0xdff2ff, 120, 300);
+    luces(s, { cielo: 0xf0f8ff, suelo: 0x5a8a40, amb: 1.3, sol: 0xfff3d8, int: 1.9, dir: [-40, 80, 60], sombra: 110 });
+    const AN = [2025, 2026, 2027, 2028, 2029], zr = k => 30 - k * 20, xc = c => -20 + c * 5;
+    const v = new Vox(); v.box(-80, -1, -120, 80, 0, 140, (x, y, z) => hsh(x >> 2, 1, z >> 2) > .5 ? P.lime : P.green);
+    AN.forEach((a, k) => { for (let cc = 0; cc < 7; cc++) v.box(xc(cc) - 1, 0, zr(k) - 2, xc(cc) + 3, 1, zr(k) + 3, cc === 6 ? P.red : cc === 5 ? P.orange : P.white); v.box(-24, 0, zr(k) - 3, 24, 0.5 | 0, zr(k) + 4, P.sand); });
+    s.add(v.build({ jit: .04 }));
+    const et = AN.map((a, k) => { const p = pantalla(9, 4, 90, 40); p.m.position.set(-28, 4, zr(k)); rotular(p, [String(a)], a === 2028 ? '#181425' : '#ffffff', a === 2028 ? '#fee761' : '#3a4466', 26); s.add(p.m); return p; });
+    const letras = pantalla(42, 4, 420, 40); letras.m.rotation.x = -Math.PI / 2; letras.m.position.set(-4, 1.1, zr(0) + 6.5); s.add(letras.m);
+    { const { g, cv, tex } = letras; g.fillStyle = '#3a4466'; g.fillRect(0, 0, cv.width, cv.height); g.font = 'bold 28px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; DIAS_L.forEach((l, i) => { g.fillStyle = i === 6 ? '#e43b44' : '#ffffff'; g.fillText(l, (xc(i) + 1 + 4 + 21) / 42 * 420, 20); }); tex.needsUpdate = true; }
+    const taco = actor('taco_calendario', .3); s.add(taco); const L = new Bloques(60, true); s.add(L.im); const c = cam(46);
+    const COL = [5, 6, 0, 2, 3]; const pt = k => [xc(COL[k]) + 1, zr(k) + .5];
+    const salto = (k0, k1, u, alto) => { const a = pt(k0), b = pt(k1), w = ss(u); taco.position.set(lerp(a[0], b[0], w), 5 + Math.sin(u * Math.PI) * alto, lerp(a[1], b[1], w)); taco.rotation.set(0, u * Math.PI * 2, 0); };
+    const brillo = (k, cc, col) => { L.pon(xc(cc) + 1, 1.3, zr(k) + .5, 4.2, .4, 5.2, col); };
+    const sigue = (z, x) => { mira(c, [-6, 74, z + 100], [-6, 2, z + 2], .02); et.forEach(p => p.m.lookAt(c.position.x, 4, c.position.z)); };
+    return { s, c, upd(t) { salto(1, 1, 0, 0); L.ini(); L.fin(); sigue(zr(1), 0); },
+      acc: {
+        // 2025: sábado → 2026: domingo (un solo paso)
+        avanza(lt, dur, t) { const u = clamp((lt - .8) / 1.4, 0, 1); salto(0, 1, u, 10); L.ini(); brillo(0, 5, P.yellow); if (u >= 1) brillo(1, 6, P.yellow); L.fin(); sigue(lerp(zr(0), zr(1), ss(u)), 0); },
+        // 2027: lunes; y tras el bisiesto, 2028: miércoles (salta el martes, que parpadea)
+        salta(lt, dur, t) { const u1 = clamp(lt / 1, 0, 1), u2 = clamp((lt - 1.3) / 1.4, 0, 1); if (u2 <= 0) salto(1, 2, u1, 8); else salto(2, 3, u2, 9);
+          L.ini(); brillo(1, 6, P.yellow); if (u1 >= 1) brillo(2, 0, P.yellow); if (u2 > 0 && u2 < 1 && Math.floor(t * 8) % 2) brillo(3, 1, P.cyan); if (u2 >= 1) brillo(3, 2, P.yellow); L.fin();
+          sigue(lerp(zr(1), zr(3), ss(clamp(lt / (dur * .8), 0, 1))), 0); },
+      } };
+  },
+  // —— Calendario 4: dos calendarios de enero (2015 y 2026) se juntan y encajan; sube el de 2037 ——
+  calendarios_gemelos: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x2a2240); s.fog = new THREE.Fog(0x2a2240, 140, 300);
+    luces(s, { cielo: 0xfff0e0, suelo: 0x3a2a40, amb: 1.2, sol: 0xfff1d6, int: 1.7, dir: [20, 80, 90], sombra: 90 });
+    const v = new Vox(); v.box(-90, -1, -40, 90, 0, 120, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.dbrown : P.brown); v.box(-90, 0, -40, 90, 60, -36, (x, y) => y % 12 === 0 ? P.amber : P.plum);
+    v.box(30, 0, 16, 42, 8, 28, P.silver); s.add(v.build({ jit: .05 }));
+    const W0 = 20, H0 = 18; const mk = () => { const g = new THREE.Group(); const fv = new Vox(); fv.box(-11, -10, -1, 11, 10, 0, P.umber); g.add(fv.build({ jit: .02, centrar: true })); const p = pantalla(W0, H0, 280, 252); p.m.position.z = .6; g.add(p.m); s.add(g); return { g, p }; };
+    const A = mk(), Bc = mk(), Cc = mk(); mesCal(A.p, 2015, 0, {}, { titulo: 'ENERO 2015' }); mesCal(Bc.p, 2026, 0, {}, { titulo: 'ENERO 2026' }); mesCal(Cc.p, 2037, 0, {}, { titulo: 'ENERO 2037' });
+    const taco = actor('taco_calendario', .55); taco.position.set(36, 14, 22); s.add(taco);
+    const F = new Bloques(40, true); s.add(F.im); const c = cam(46);
+    const pinta = (k, k2, t, flash) => { A.g.position.set(lerp(-31, -19, k), 22, lerp(-20, -21, k)); Bc.g.position.set(lerp(-6, -19, k), 22, lerp(-20, -19.4, k)); Cc.g.position.set(4, lerp(-12, 22, k2), -20); Cc.g.visible = k2 > 0;
+      mesCal(Bc.p, 2026, 0, flash ? Object.fromEntries(Array.from({ length: 31 }, (_, i) => [i + 1, '#63c74d'])) : {}, { titulo: 'ENERO 2026' }); taco.rotation.y = t * .6; F.ini(); F.fin(); };
+    return { s, c, upd(t) { pinta(1, 1, t, false); mira(c, [0, 26, 100], [0, 24, -20], -.02); },
+      acc: {
+        gemelos(lt, dur, t) { const k = ss(clamp((lt - .4) / 1.6, 0, 1)), k2 = ss(clamp((lt - 2.6) / 1.6, 0, 1)); pinta(k, k2, t, k >= 1 && k2 < .5 && Math.floor(lt * 6) % 2 === 0); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-12, -4, q), 26, lerp(104, 100, q)], [lerp(-12, -4, q), 24, -20], -.02); },
+        final(lt, dur, t) { pinta(1, 1, t, false); mira(c, [Math.sin(t * .3) * 8, 26, 100], [0, 24, -20], -.02); },
+      } };
+  },
+});
+
+// —— Puente de diciembre: chincheta, despertador y maleta ——
+Object.assign(FAB, {
+  chincheta: () => { const v = new Vox(); v.ball(0, 10, 0, 3.2, P.red); v.box(-.5 | 0, 0, 0, 1, 7, 1, P.silver); v.cyl(0, 0, 6, 7, 2.2, P.crimson);
+    const g = v.build({ jit: .03 }); const w = new THREE.Group(); w.add(g); return w; },
+  despertador: () => { const v = new Vox(); for (let x = -7; x <= 7; x++) for (let y = -7; y <= 7; y++) { const r = Math.hypot(x, y); if (r <= 7.4) v.box(x, y + 9, -2, x + 1, y + 10, 3, r > 6.2 ? P.red : P.white); }
+    for (let y = 0; y < 5; y++) v.set(0, 9 + y, 3, P.ink); for (let x = 0; x < 4; x++) v.set(x, 9, 3, P.ink); v.ball(-5, 17, 0, 2.2, P.amber); v.ball(5, 17, 0, 2.2, P.amber); v.box(-6, 0, 0, -4, 3, 1, P.ink); v.box(4, 0, 0, 6, 3, 1, P.ink);
+    const g = v.build({ jit: .03, centrar: true }); g.rotation.set(.1, -.4, 0); const w = new THREE.Group(); w.add(g); return w; },
+  maleta: () => { const v = new Vox(); v.box(-6, 0, -2, 6, 14, 3, (x, y) => (x === -3 || x === 3) ? P.amber : P.navy); v.box(-2, 14, 0, 2, 17, 1, P.ink); v.box(-1, 14, 0, 1, 16, 1, P.navy); v.box(-5, -2, 0, -3, 0, 1, P.ink); v.box(3, -2, 0, 5, 0, 1, P.ink);
+    const g = v.build({ jit: .03, centrar: true }); g.rotation.set(.1, -.5, 0); const w = new THREE.Group(); w.add(g); return w; },
+});
+// comunidades autónomas aproximadas: cada cubo de tierra va a la capital más cercana (con peso para las pequeñas)
+const CCAA = { gal: [-7.9, 42.75, 1], ast: [-5.9, 43.3, 1.5], can: [-4.0, 43.15, 1.9], pvs: [-2.6, 43.05, 1.7], nav: [-1.6, 42.75, 1.45], rio: [-2.45, 42.3, 2.2], ara: [-.7, 41.5, .95], cat: [1.4, 41.8, 1],
+  cyl: [-4.6, 41.8, .9], mad: [-3.7, 40.45, 2.2], clm: [-3.0, 39.5, 1], val: [-.45, 39.5, 1.2], ext: [-6.15, 39.2, 1], and: [-4.6, 37.5, .85], mur: [-1.45, 38.0, 1.5] };
+const FEST7 = ['and', 'ara', 'ast', 'can', 'cyl', 'ext', 'mad', 'mur', 'rio', 'mel'];
+const ccaaDe = (lon, lat) => { let b = null, bd = 1e9; for (const k in CCAA) { const [x, y, w] = CCAA[k], d = Math.hypot((lon - x) * .78, lat - y) * w; if (d < bd) { bd = d; b = k; } } return b; };
+Object.assign(FABE, {
+  // —— Puente 1: mapa de España por comunidades; las que tienen festivo el lunes 7 se levantan en amarillo con una chincheta ——
+  mapa_festivos: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x0b1a3a, 0x124e89, 0x2a7ac0]); s.fog = new THREE.Fog(0x124e89, 220, 420);
+    luces(s, { cielo: 0xe0ecff, suelo: 0x124e89, amb: 1.35, sol: 0xfff1d6, int: 1.9, dir: [-40, 90, 70], sombra: 70 });
+    const gx = lon => (lon + 3) * 3, gz = lat => (40.2 - lat) * 3;
+    const v = new Vox(); v.box(-60, -2, -40, 60, -1, 70, (x, y, z) => hsh(x >> 1, 0, z >> 1) > .85 ? P.blue : P.navy); s.add(v.build({ jit: .05 }));
+    const CEL = [];   // [x, z, región, borde]
+    const reg = {}; for (let x = -22; x <= 22; x++) for (let z = -13; z <= 16; z++) { const lon = x / 3 - 3, lat = 40.2 - z / 3; if (enPol(lon, lat, ESP) && !enPol(lon, lat, POR)) reg[`${x},${z}`] = ccaaDe(lon, lat); }
+    for (const k in reg) { const [x, z] = k.split(',').map(Number), r = reg[k]; const borde = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => reg[`${x + a},${z + b}`] && reg[`${x + a},${z + b}`] !== r); CEL.push([x, z, r, borde]); }
+    ISLAS.forEach(([lo, la, rr], i) => { const can = i < 7, cx = can ? (lo + 18.3) * 3 - 21 : gx(lo), cz = can ? (29.4 - la) * 3 + 14 : gz(la), r = Math.max(1, rr * .75);
+      for (let x = Math.floor(cx - r); x <= cx + r; x++) for (let z = Math.floor(cz - r); z <= cz + r; z++) if (Math.hypot(x - cx, z - cz) <= r) CEL.push([x, z, can ? 'cnr' : 'bal', false]); });
+    for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) CEL.push([Math.round(gx(-2.94)) + a, Math.round(gz(35.29)) + b, 'mel', false]);
+    CEL.push([Math.round(gx(-5.32)), Math.round(gz(35.89)), 'ceu', false]);
+    const marco = new Vox(); for (let x = -23; x <= -2; x++) for (let z = 11; z <= 21; z++) if (x === -23 || x === -2 || z === 11 || z === 21) marco.set(x, 0, z, P.white); s.add(marco.build({ jit: 0 }));
+    const BASEC = { gal: P.green, ast: P.lime, can: P.green, pvs: P.lime, nav: P.green, rio: P.dgreen, ara: P.lime, cat: P.green, cyl: P.lime, mad: P.dgreen, clm: P.green, val: P.lime, ext: P.green, and: P.lime, mur: P.dgreen, bal: P.lime, cnr: P.lime, mel: P.green, ceu: P.green };
+    const CAP = { ...Object.fromEntries(Object.entries(CCAA).map(([k, [lo, la]]) => [k, [gx(lo), gz(la)]])), mel: [gx(-2.94) + 1, gz(35.29) + 1] };
+    const pins = FEST7.map(() => { const m = actor('chincheta', .26); s.add(m); return m; });
+    const B = new Bloques(900), Q = new Bloques(60, true); s.add(B.im, Q.im); const c = cam(46);
+    // nivel[r]: 0 normal, 0..1 sube en amarillo; todo: 0..1 toda España en lima
+    const pinta = (nivel, todo, t) => { B.ini(); CEL.forEach(([x, z, r, borde]) => { const k = nivel[r] || 0, w = clamp(todo * 1.6 - (x + 25) / 50 * .6, 0, 1); const h = 2 + k * 2.5 + w * 1.5;
+        let col = BASEC[r]; if (k > .5) col = P.yellow; if (w > .5) col = k > .5 ? P.amber : P.yellow; if (borde) col = k > .5 || w > .5 ? P.orange : P.dslate;
+        B.pon(x + .5, h / 2 - 1, z + .5, 1, h, 1, col); }); B.fin();
+      FEST7.forEach((r, i) => { const k = nivel[r] || 0, [x, z] = CAP[r]; pins[i].visible = k > .05; pins[i].position.set(x + .5, 4.2 + 2.5 * k + (1 - ss(k)) * 18, z + .5); }); };
+    const vista = (q) => mira(c, [lerp(1, 4, q), lerp(112, 108, q), lerp(64, 58, q)], [3, 0, 3], .1);
+    const todos = k => Object.fromEntries(FEST7.map(r => [r, k]));
+    return { s, c, upd(t) { pinta(todos(1), 0, t); Q.ini(); Q.fin(); vista(0); },
+      acc: {
+        // gancho: nueve comunidades (y Melilla) se levantan; el resto se queda abajo
+        medio_mapa(lt, dur, t) { const n = {}; FEST7.forEach((r, i) => { n[r] = ss(clamp((lt + .4 - i * .18) / .5, 0, 1)); }); pinta(n, 0, t); Q.ini(); Q.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(1, 4, q), 112, lerp(70, 64, q)], [3, 0, 3], .03); },
+        pregunta(lt, dur, t) { pinta(todos(1), 0, t); Q.ini(); interrB(Q, 0, 22 + Math.sin(t * 3) * .6, -4, 1.4, P.yellow); Q.fin(); mira(c, [4, 112, 64], [3, 0, 3], .03); },
+        // una a una, al oír su nombre
+        nueve(lt, dur, t) { const n = {}; FEST7.forEach((r, i) => { n[r] = ss(clamp((lt - .3 - i * dur * .085) / .45, 0, 1)); }); pinta(n, 0, t); Q.ini(); Q.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-2, 5, q), 110, lerp(60, 64, q)], [3, 0, 3], .1); },
+        // el martes 8: se ilumina toda España, de oeste a este
+        martes(lt, dur, t) { pinta(todos(1), clamp(lt / (dur * .7), 0, 1), t); Q.ini(); Q.fin(); vista(1); },
+      } };
+  },
+  // —— Puente 2: despacho con un calendario de pared; el 6 cae en domingo y una mesa de 17 comunidades decide si lo pasa al lunes ——
+  despacho_festivo: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x3a4466); s.fog = new THREE.Fog(0x3a4466, 150, 320);
+    luces(s, { cielo: 0xfff4e0, suelo: 0x4a3a40, amb: 1.25, sol: 0xfff1d6, int: 1.6, dir: [30, 90, 80], sombra: 90 });
+    const v = new Vox(); v.box(-80, -1, -40, 80, 0, 110, (x, y, z) => ((x >> 2) + (z >> 3)) & 1 ? P.tan : P.brown); v.box(-80, 0, -40, 80, 60, -34, (x, y) => y < 12 ? P.slate : P.sand);
+    for (const x of [-60, 52]) { v.box(x, 18, -34, x + 10, 40, -33, P.cyan); v.box(x - 1, 17, -34, x + 11, 18, -32, P.white); }
+    v.box(-30, 0, -6, 30, 9, 6, P.dbrown); v.box(-31, 9, -7, 31, 10, 7, P.brown);   // mesa larga
+    s.add(v.build({ jit: .05 }));
+    const CW = 34, CH = 28, CX = 0, CY = 30, CZ = -33.2; const cal = pantalla(CW, CH, 340, 280); cal.m.position.set(CX, CY, CZ); s.add(cal.m);
+    const des = actor('despertador', .55); des.position.set(-22, 15, 0); s.add(des);
+    const B = new Bloques(200), L = new Bloques(80, true); s.add(B.im, L.im); const c = cam(46);
+    const SI = [0, 1, 2, 3, 5, 7, 9, 12, 14, 16];   // 10 de los 17 sitios dicen que sí (9 comunidades + Melilla)
+    const mesa = (k, t) => { B.ini(); for (let i = 0; i < 18; i++) { const fila = i < 9 ? -1 : 1, x = -26 + (i % 9) * 6.5, z = fila * 12; persona(B, x, 0, z, ROPA[i % ROPA.length], { s: 1.55, ag: .35, pelo: PELO[i % 5] });
+        if (SI.includes(i)) { const a = ss(clamp(k * 10 - SI.indexOf(i) * .8, 0, 1)); if (a > 0) { B.pon(x + 1.6, 6 + a * 4, z, .7, 3 + a * 2, .7, P.skin); B.pon(x + 1.6, 9.5 + a * 5, z, 2.2, 1.6, .3, P.yellow); } } } B.fin(); };
+    return { s, c, upd(t) { mesCal(cal, 2026, 11, { 6: '#e43b44' }); mesa(0, t); des.rotation.z = 0; mira(c, [4, 56, 106], [0, 16, -10], .1); },
+      acc: {
+        // la hoja pasa de noviembre a diciembre y el 6 se marca en la columna del domingo
+        domingo(lt, dur, t) { const pas = lt > .9; mesCal(cal, 2026, pas ? 11 : 10, pas && lt > 1.6 ? { 6: '#e43b44' } : {}); cal.m.rotation.x = lt < .9 ? -ss(clamp((lt - .4) / .5, 0, 1)) * 1.4 : -1.4 * (1 - ss(clamp((lt - .9) / .5, 0, 1)));
+          mesa(0, t); des.rotation.z = Math.sin(t * 30) * .04; L.ini(); if (lt > 1.6) { const [x, y] = celdaCal(2026, 11, 6, CX, CY, CW, CH); interrB(L, x + 6, y + 6 + Math.sin(t * 3) * .4, CZ + 2, .55, P.yellow); } L.fin();
+          const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-4, 4, q), lerp(30, 28, q), lerp(80, 66, q)], [0, 28, -30], .03); },
+        // en la mesa, 10 de los 18 sitios levantan la tarjeta: el festivo pasa del 6 al 7
+        deciden(lt, dur, t) { const k = clamp(lt / (dur * .85), 0, 1); mesCal(cal, 2026, 11, k > .5 ? { 6: '#e43b44', 7: '#f77622' } : { 6: '#e43b44' }, { flecha: k > .5 ? [6, 7] : '' }); cal.m.rotation.x = 0; mesa(k, t);
+          const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(14, 4, q), 50, lerp(134, 128, q)], [0, 24, -12], .06); },
+      } };
+  },
+  // —— Puente 3: andén al amanecer; el panel enciende sábado, domingo, lunes y martes, y la gente sube al tren con maletas ——
+  estacion_puente: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x2a2050, 0x68386c, 0xf77622, 0xfeae34]); s.fog = new THREE.Fog(0xb06a60, 160, 360);
+    luces(s, { cielo: 0xffe0c0, suelo: 0x4a3a50, amb: 1.2, sol: 0xffc890, int: 1.9, dir: [80, 40, 60], sombra: 110 });
+    const v = new Vox(); v.box(-140, -2, -60, 140, -1, 140, P.dslate); v.box(-140, -1, -12, 140, 3, 14, (x, y, z) => z > 11 ? P.yellow : P.silver);   // andén
+    for (const z of [-26, -20]) v.box(-140, -1, z, 140, 0, z + 1, P.steel); for (let x = -140; x < 140; x += 4) v.box(x, -1.5 | 0, -28, x + 2, -1, -17, P.dbrown);
+    for (const x of [-50, 0, 50]) { v.box(x, 3, -2, x + 2, 26, 0, P.slate); } v.box(-70, 26, -12, 70, 28, 8, P.slate);
+    s.add(v.build({ jit: .05 }));
+    const tv = new Vox(); for (let k = 0; k < 3; k++) { const x0 = -60 + k * 34; tv.box(x0, 0, -5, x0 + 32, 14, 5, (x, y) => y === 5 ? P.red : (y > 7 && y < 12 && x % 4 !== 0) ? P.navy : P.white); for (const dx of [8, 22]) tv.box(x0 + dx, 1, 5, x0 + dx + 3, 12, 6, P.slate); }
+    tv.box(42, 0, -5, 48, 12, 5, P.white); tv.box(46, 4, -5, 49, 11, 5, P.navy); const tren = tv.build({ jit: .03 }); s.add(tren);
+    const pan = pantalla(46, 9, 460, 90); pan.m.position.set(0, 20, 8.2); s.add(pan.m);
+    const D4 = ['SÁB 5', 'DOM 6', 'LUN 7', 'MAR 8']; const panel = n => { const k = Math.floor(n * 4); if (pan._k === k) return; pan._k = k; const { g, cv, tex } = pan; g.fillStyle = '#181425'; g.fillRect(0, 0, cv.width, cv.height); g.font = 'bold 30px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      D4.forEach((d, i) => { const on = i < n; g.fillStyle = on ? '#feae34' : '#3a4466'; g.fillRect(8 + i * 113, 12, 104, 66); g.fillStyle = on ? '#181425' : '#8b9bb4'; g.fillText(d, 60 + i * 113, 46); }); tex.needsUpdate = true; };
+    const mal = [0, 1, 2, 3, 4, 5].map(() => { const m = actor('maleta', .32); s.add(m); return m; });
+    const B = new Bloques(80), c = cam(46); s.add(B.im);
+    const viajeros = (u, t) => { B.ini(); for (let i = 0; i < 6; i++) { const w = clamp(u * 1.4 - i * .08, 0, 1), x0 = -40 + i * 14, x = x0, z = lerp(12, 4, w), dentro = w >= 1; const vis = !dentro;
+        if (vis) persona(B, x, 3, z, ROPA[(i + 2) % ROPA.length], { s: 1.7, pelo: PELO[i % 5] }); mal[i].visible = vis; mal[i].position.set(x + 3, 6, z + .5); } B.fin(); };
+    return { s, c, upd(t) { panel(4); tren.position.x = 0; viajeros(0, t); mira(c, [6, 26, 122], [0, 18, 0], .1); },
+      acc: {
+        cuatro(lt, dur, t) { panel(clamp(lt / (dur * .7), 0, 1) * 4 + .01); tren.position.x = 0; viajeros(clamp((lt - 1) / (dur * .8), 0, 1), t); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(16, 4, q), 26, lerp(128, 120, q)], [0, 22, 0], .1); },
+        final(lt, dur, t) { panel(4); viajeros(1, t); tren.position.x = ss(clamp(lt / (dur + 1), 0, 1)) * 160; mira(c, [4, 26, 120], [0, 22, 0], .1); },
+      } };
+  },
+});
+
+// —— Copa en Almendralejo: autobús de equipo, copa genérica y bufanda ——
+Object.assign(FAB, {
+  autobus: () => { const v = new Vox(); v.box(-14, 1, -4, 14, 10, 4, (x, y, z) => y > 5 && y < 9 && x > -12 && x < 12 ? P.ink : (y === 4 ? P.white : (y < 4 ? P.green : P.dgreen)));
+    v.box(13, 2, -4, 14, 9, 4, P.ink); for (const x of [-9, 9]) { v.box(x - 2, 0, -5, x + 2, 3, -4, P.ink); v.box(x - 2, 0, 4, x + 2, 3, 5, P.ink); } v.box(14, 2, -3, 15, 3, -1, P.yellow); v.box(14, 2, 1, 15, 3, 3, P.yellow); v.luz(P.yellow);
+    const g = v.build({ jit: .03, centrar: true }); const w = new THREE.Group(); w.add(g); return w; },
+  copa_rey: () => { const v = new Vox(); v.cyl(0, 0, 0, 3, 6, P.umber); v.cyl(0, 0, 3, 5, 3, P.amber); v.cyl(0, 0, 5, 10, 1.5, P.amber);
+    for (let y = 10; y < 22; y++) v.cyl(0, 0, y, y + 1, 3 + Math.sin((y - 10) / 12 * Math.PI) * 3.5, (x, yy, z) => (y > 18) ? P.yellow : P.amber); for (let y = 0; y < 6; y++) { v.set(-7 - (y > 0 && y < 5 ? 1 : 0), 13 + y, 0, P.yellow); v.set(7 + (y > 0 && y < 5 ? 1 : 0), 13 + y, 0, P.yellow); }
+    v.cyl(0, 0, 22, 24, 4, P.yellow); v.ball(0, 26, 0, 2, P.yellow);
+    const g = v.build({ jit: .04, centrar: true }); const w = new THREE.Group(); w.add(g); return w; },
+  bufanda: () => { const v = new Vox(); for (let x = -12; x <= 12; x++) v.box(x, Math.round(Math.sin(x / 4) * 1.5), 0, x + 1, Math.round(Math.sin(x / 4) * 1.5) + 3, 1, ((x + 20) >> 2) % 2 ? P.green : P.white);
+    for (const x of [-13, 13]) for (let i = -1; i <= 1; i++) v.set(x, Math.round(Math.sin(x / 4) * 1.5) + 1 + i, 0, P.white);
+    const g = v.build({ jit: .03, centrar: true }); g.rotation.set(.2, -.3, .15); const w = new THREE.Group(); w.add(g); return w; },
+});
+// estadio pequeño de bloques: césped con líneas, gradas a los cuatro lados y cuatro torres de focos
+function estadioPeq(v, W2, D2, hg, colG) { v.box(-W2, -1, -D2, W2, 0, D2, (x, y, z) => (Math.abs(x) === W2 - 3 || Math.abs(z) === D2 - 3 || z === 0 || Math.abs(Math.hypot(x, z) - 6) < .5) && Math.abs(x) <= W2 - 3 && Math.abs(z) <= D2 - 3 ? P.white : (((z + D2) >> 2) & 1 ? P.green : P.lime));
+  for (let k = 0; k < hg; k++) { const c2 = k % 2 ? colG : P.silver; v.box(-W2 - 1 - k * 2, k * 2, -D2 - 1 - k * 2, W2 + 1 + k * 2, k * 2 + 2, -D2 - k * 2, c2); v.box(-W2 - 1 - k * 2, k * 2, D2 + k * 2, W2 + 1 + k * 2, k * 2 + 2, D2 + 1 + k * 2, c2);
+    v.box(-W2 - 1 - k * 2, k * 2, -D2 - k * 2, -W2 - k * 2, k * 2 + 2, D2 + k * 2, c2); v.box(W2 + k * 2, k * 2, -D2 - k * 2, W2 + 1 + k * 2, k * 2 + 2, D2 + k * 2, c2); }
+  const o = hg * 2 + 3, T = []; for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const x = sx * (W2 + o), z = sz * (D2 + o); v.box(x, 0, z, x + 1, 34, z + 1, P.steel); v.box(x - 3, 34, z - 1, x + 4, 37, z + 2, P.silver); T.push([x + .5, 35.5, z + .5]); } return T; }
+Object.assign(FABE, {
+  // —— Copa 1: el estadio de Almendralejo entre viñedos; llega el autobús verde y blanco ——
+  almendralejo: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x4a90d8, 0x8ac4f0, 0xffe0b0]); s.fog = new THREE.Fog(0xffe8c8, 170, 400);
+    luces(s, { cielo: 0xfff4e0, suelo: 0x8a6a40, amb: 1.25, sol: 0xffe2b0, int: 2.0, dir: [-70, 60, 50], sombra: 120 });
+    const v = new Vox(); v.box(-150, -2, -140, 150, -1, 160, (x, y, z) => (z > 40 && z < 52) ? P.dslate : ((x % 6 === 0 || x % 6 === 1) && z % 3 !== 0 && Math.abs(x) > 50 ? P.dgreen : P.tan));
+    for (let x = -150; x < 150; x += 8) v.box(x, -1, 45, x + 4, 0 | 0, 47, P.white);
+    v.box(-150, -1, 40, 150, -1 + 1, 52, P.dslate);
+    const ofs = new Vox(); const T = estadioPeq(ofs, 30, 20, 5, P.blue); ofs.box(-12, 0, 30, 12, 9, 34, P.white); ofs.box(-4, 0, 34, 4, 6, 35, P.navy);
+    const est = ofs.build({ jit: .05 }); est.position.set(0, -1, -10); s.add(v.build({ jit: .05 }), est);
+    const cart = pantalla(22, 4, 220, 40); cart.m.position.set(0, 12, 25.1); s.add(cart.m); rotular(cart, ['ESTADIO'], '#ffffff', '#124e89', 24);
+    const bus = actor('autobus', 1.15); s.add(bus); const L = new Bloques(60, true), B = new Bloques(140); s.add(L.im, B.im); const c = cam(46);
+    const fans = (t) => { B.ini(); for (let i = 0; i < 16; i++) { const x = -50 + i * 6.5, z = 30 + (i % 3) * 3, verde = i % 4 === 0; persona(B, x, -1, z, verde ? P.green : P.blue, { s: 1.6, pelo: PELO[i % 5] });
+        B.pon(x, 7.2 + Math.abs(Math.sin(t * 4 + i)) * .8, z + .9, 3.4, .8, .4, verde ? P.white : P.cyan); } B.fin(); };
+    const busEn = (x) => { bus.position.set(x, 5.8, 46); bus.rotation.y = 0; };
+    return { s, c, upd(t) { busEn(16); fans(t); L.ini(); L.fin(); mira(c, [-36, 66, 170], [8, 6, 10], .1); },
+      acc: {
+        llegada(lt, dur, t) { const k = ss(clamp((lt + .6) / (dur * .85), 0, 1)); busEn(lerp(110, 16, k)); fans(t); L.ini(); L.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-20, -36, q), lerp(62, 66, q), lerp(164, 170, q)], [lerp(26, 8, q), 6, 12], .1); },
+        pregunta(lt, dur, t) { busEn(16); fans(t); L.ini(); interrB(L, 0, 30 + Math.sin(t * 3) * .8, -8, 2, P.yellow); L.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-36, -26, q), 66, lerp(170, 162, q)], [6, 8, 4], .1); },
+      } };
+  },
+  // —— Copa 2: la escalera de categorías; un solo partido y el grande baja a jugar a casa del pequeño ——
+  pizarra_copa: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x193c3e); s.fog = new THREE.Fog(0x193c3e, 150, 320);
+    luces(s, { cielo: 0xeaffff, suelo: 0x262b44, amb: 1.3, sol: 0xfff1d6, int: 1.8, dir: [-30, 90, 80], sombra: 80 });
+    const v = new Vox(); v.box(-90, -1, -50, 90, 0, 120, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.dslate : P.slate); v.box(-90, 0, -50, 90, 70, -44, P.teal);
+    const ESC = [[24, -30], [17, -18], [10, -6], [3, 6]]; ESC.forEach(([h, z], i) => v.box(-34, 0, z - 6, 4, h, z + 6, i % 2 ? P.silver : P.white));
+    v.box(14, 0, 0, 34, 6, 14, P.sand); v.box(14, 6, 0, 34, 7, 14, P.lime); v.box(13, 0, -1, 15, 9, 15, P.blue); v.box(33, 0, -1, 35, 9, 15, P.blue);   // campo pequeño (casa del modesto)
+    s.add(v.build({ jit: .05 }));
+    const et = pantalla(14, 4, 160, 40); et.m.position.set(-15, 31, -37); s.add(et.m); rotular(et, ['PRIMERA'], '#181425', '#fee761', 24);
+    const pz = pantalla(56, 20, 448, 160); pz.m.position.set(0, 48, -43.4); s.add(pz.m);
+    const piz = (n) => { const k = n; if (pz._k === k) return; pz._k = k; const { g, cv, tex } = pz; g.fillStyle = '#265c42'; g.fillRect(0, 0, cv.width, cv.height); g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.strokeRect(6, 6, cv.width - 12, cv.height - 12);
+      g.font = 'bold 40px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff';
+      if (n === 0) { g.fillText('IDA  +  VUELTA', cv.width / 2, cv.height / 2); } else { g.globalAlpha = .4; g.fillText('IDA  +  VUELTA', cv.width / 2, 52); g.globalAlpha = 1; g.strokeStyle = '#e43b44'; g.lineWidth = 7; g.beginPath(); g.moveTo(60, 52); g.lineTo(cv.width - 60, 52); g.stroke(); g.fillStyle = '#fee761'; g.fillText('PARTIDO ÚNICO', cv.width / 2, 115); }
+      tex.needsUpdate = true; };
+    const casa = pantalla(14, 3.5, 140, 35); casa.m.position.set(24, 13, 7); s.add(casa.m);
+    const B = new Bloques(120), L = new Bloques(60, true); s.add(B.im, L.im); const c = cam(46);
+    const ficha = (x, y, z, cA, cB) => { for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) if (a * a + b * b <= 10) B.pon(x + a, y + .8, z + b, 1, 1.6, 1, (a + 4) % 2 ? cA : cB); };
+    const balon = (x, y, z) => { B.pon(x, y, z, 2, 2, 2, P.white); B.pon(x + .4, y + .4, z + 1.01, .7, .7, .1, P.ink); B.pon(x - .5, y - .3, z + 1.01, .6, .6, .1, P.ink); };
+    const pinta = (u, luz, t) => { B.ini(); const top = [-15, 24, -30], dst = [24, 7, 7]; const x = lerp(top[0], dst[0], ss(u)), z = lerp(top[2], dst[2], ss(u)), y = lerp(top[1], dst[1], u) + Math.sin(u * Math.PI) * 14;
+      ficha(x, y, z, P.green, P.white); ficha(-15, 10, -6, P.blue, P.navy); B.fin(); rotular(casa, [luz ? 'EN CASA' : ''], '#181425', luz ? '#fee761' : '#3a4466', 22); casa.m.visible = luz; };
+    return { s, c, upd(t) { piz(1); pinta(0, false, t); L.ini(); L.fin(); mira(c, [10, 56, 150], [0, 26, -12], .05); },
+      acc: {
+        // en la pizarra se tacha la vuelta: solo hay un partido; un balón bota sobre la mesa
+        unico(lt, dur, t) { piz(lt > 1.2 ? 1 : 0); pinta(0, false, t); L.ini(); L.fin(); B.ini(); ficha(-15, 24, -30, P.green, P.white); ficha(-15, 10, -6, P.blue, P.navy); balon(24, 8 + Math.abs(Math.sin(t * 4)) * 6, 7); B.fin();
+          const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(0, 8, q), lerp(52, 56, q), lerp(150, 154, q)], [0, lerp(30, 26, q), -14], .05); },
+        // la ficha verde baja la escalera y va al campo pequeño, que se ilumina «EN CASA»
+        regla(lt, dur, t) { const u = clamp((lt - .5) / (dur * .7), 0, 1); piz(1); pinta(u, u > .95, t); L.ini(); if (u > .95) for (let i = 0; i < 4; i++) L.pon(14 + i * 6.5, 10 + Math.sin(t * 6 + i) * .5, 0, 1.5, 1.5, 1.5, P.yellow); L.fin();
+          const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(8, 12, q), lerp(56, 52, q), lerp(158, 172, q)], [lerp(0, 4, q), 22, -10], .05); },
+      } };
+  },
+  // —— Copa 3: el estadio de noche; se encienden los focos a las nueve y, al subir la cámara, salen otros 27 estadios encendidos ——
+  estadio_almendralejo: () => {
+    const s = new THREE.Scene(); const NOC = 0x0b0f24; s.background = new THREE.Color(NOC); s.fog = new THREE.Fog(NOC, 200, 520); estrellas(s, 180, 300, 30);
+    const hemi = new THREE.HemisphereLight(0x9fb4e8, 0x202030, .5); s.add(hemi); const sp = new THREE.DirectionalLight(0xfff8e8, .2); sp.position.set(0, 120, 60); sp.castShadow = true; Object.assign(sp.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, far: 400 }); s.add(sp);
+    const v = new Vox(); v.box(-260, -2, -260, 260, -1, 200, (x, y, z) => hsh(x >> 3, 2, z >> 3) > .5 ? 0x1a2a20 : 0x14201a); s.add(v.build({ jit: .05 }));
+    const ev = new Vox(); const T = estadioPeq(ev, 30, 20, 5, P.blue); s.add(ev.build({ jit: .05 }));
+    const conos = T.map(([x, y, z]) => { const m = conoLuz(0xfff4c0, 40, 14); m.position.set(x, y, z); m.lookAt(0, 0, 0); m.rotateX(-Math.PI / 2); m.visible = false; s.add(m); return m; });
+    const focos = new Bloques(8, true); s.add(focos.im);
+    const sb = pantalla(16, 6, 160, 60); sb.m.position.set(0, 18, -33); s.add(sb.m); rotular(sb, ['21:00'], '#fee761', '#181425', 40);
+    const B = new Bloques(600), L = new Bloques(200, true); s.add(B.im, L.im); const c = cam(46);
+    const OTROS = Array.from({ length: 27 }, (_, i) => { const a = hsh(i, 5, 1) * Math.PI * 2, r = 70 + hsh(i, 6, 2) * 100; return [Math.cos(a) * r, Math.sin(a) * r * .7 - 60]; });
+    const grada = (t, k) => { B.ini(); for (let i = 0; i < 220; i++) { const lado = i % 4, j = Math.floor(i / 4), fila = j % 4, p = (j >> 2) / 14; const verde = lado === 1 && p > .3 && p < .7;
+        let x, z, y = fila * 2 + 2.5; if (lado < 2) { x = lerp(-28, 28, p); z = (lado ? 1 : -1) * (21.5 + fila * 2); } else { z = lerp(-18, 18, p); x = (lado === 2 ? -1 : 1) * (31.5 + fila * 2); }
+        B.pon(x, y + (k > .5 ? Math.abs(Math.sin(t * 5 + i)) * .5 : 0), z, 1.2, 1.6, 1.2, verde ? (i % 2 ? P.green : P.white) : (i % 2 ? P.blue : P.navy)); } B.fin(); };
+    const enciende = (n, t) => { focos.ini(); T.forEach(([x, y, z], i) => { const on = i < n; conos[i].visible = on; focos.pon(x, y, z, 7.2, 3.2, 3.2, on ? P.white : P.dslate); }); focos.fin(); const k = n / 4; hemi.intensity = .5 + k * 1.1; sp.intensity = .2 + k * 1.6; };
+    const otros = (n, t) => { L.ini(); OTROS.forEach(([x, z], i) => { if (i >= n) return; for (let a = 0; a < 16; a++) { const w = a / 16 * Math.PI * 2; L.pon(x + Math.cos(w) * 8, 1.5, z + Math.sin(w) * 5.5, 2.4, 3, 2.4, P.yellow); } L.pon(x, .4, z, 11, .6, 7, P.lime); L.pon(x, 6, z, .8, 10, .8, P.white); }); L.fin(); };
+    return { s, c, upd(t) { enciende(4, t); grada(t, 1); otros(0, t); mira(c, [0, 46, 92], [0, 4, 0], .06); },
+      acc: {
+        gran_noche(lt, dur, t) { enciende(Math.min(4, Math.floor((lt + .2) / .6)), t); grada(t, lt > 2.4 ? 1 : 0); otros(0, t); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-26, 10, q), lerp(40, 46, q), lerp(90, 88, q)], [0, 6, 0], .06); },
+        veintiocho(lt, dur, t) { enciende(4, t); grada(t, 1); const q = ss(clamp(lt / (dur * .6), 0, 1)); otros(Math.floor(clamp((lt - .6) / (dur * .7), 0, 1) * 27), t); mira(c, [0, lerp(46, 200, q), lerp(92, 170, q)], [0, 0, lerp(0, -30, q)], .06); },
+      } };
+  },
+  // —— Copa 4: la sala de la Copa; la copa en su pedestal y el cuadro de dieciseisavos con 28 huecos y 4 dorados ——
+  vestuario_copa: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x181425); s.fog = new THREE.Fog(0x181425, 150, 320);
+    luces(s, { cielo: 0xfff0d0, suelo: 0x2a2030, amb: 1.0, sol: 0xfff1d6, int: 1.8, dir: [0, 90, 70], sombra: 80 });
+    const v = new Vox(); v.box(-90, -1, -40, 90, 0, 110, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.umber : P.dbrown); v.box(-90, 0, -40, 90, 70, -34, P.plum);
+    v.cyl(0, 6, 0, 8, 7, P.silver); v.cyl(0, 6, 8, 9, 8, P.white); s.add(v.build({ jit: .05 }));
+    const copa = actor('copa_rey', 1); copa.position.set(0, 21, 6); s.add(copa);
+    const buf = actor('bufanda', .8); buf.position.set(30, 10, 10); s.add(buf);
+    const cu = pantalla(56, 21, 560, 208); cu.m.position.set(0, 41, -33.3); s.add(cu.m);
+    const cuadro = (n, k4) => { const key = `${n}|${k4}`; if (cu._k === key) return; cu._k = key; const { g, cv, tex } = cu; g.fillStyle = '#181425'; g.fillRect(0, 0, cv.width, cv.height);
+      g.font = 'bold 26px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.fillText('DIECISEISAVOS', cv.width / 2, 22);
+      for (let i = 0; i < 32; i++) { const x = 18 + (i % 16) * 33, y = 54 + Math.floor(i / 16) * 76, oro = i % 8 === 7; g.fillStyle = oro ? (k4 ? '#fee761' : '#3a4466') : (i - Math.floor(i / 8) < n ? '#0099db' : '#3a4466'); g.fillRect(x, y, 26, 62); } tex.needsUpdate = true; };
+    const L = new Bloques(120, true), B = new Bloques(40); s.add(L.im, B.im); const c = cam(46);
+    const SC = [[P.red, P.white], [P.blue, P.white], [P.navy, P.red], [P.white, P.blue]];
+    const cuatro = (k, t) => { B.ini(); SC.forEach(([a, b], i) => { const x = -28 + i * 10 + (i > 1 ? 26 : 0), y = 8 + Math.sin(t * 2 + i) * .5 + k * 4; B.pon(x, y, 12, 5, 6, 1, a); B.pon(x, y - 1, 12.6, 3, 2, .3, b); if (k > .5) B.pon(x, y + 3.6, 12, 3, 1.2, 1, P.yellow); }); B.fin(); };
+    return { s, c, upd(t) { cuadro(28, true); copa.rotation.y = t * .5; cuatro(1, t); L.ini(); L.fin(); mira(c, [0, 34, 124], [0, 30, -10], .04); },
+      acc: {
+        // el cuadro se llena con los 28 ganadores y, al final, se encienden los cuatro huecos dorados de la Supercopa
+        supercopa(lt, dur, t) { const n = Math.floor(clamp(lt / (dur * .6), 0, 1) * 28), k4 = lt > dur * .7; cuadro(n, k4); copa.rotation.y = t * .5; cuatro(k4 ? 1 : 0, t); L.ini(); L.fin();
+          const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-10, 4, q), 34, lerp(128, 120, q)], [0, 30, -12], .04); },
+        final(lt, dur, t) { cuadro(28, true); copa.rotation.y = t * .5; cuatro(1, t); L.ini(); L.fin(); mira(c, [Math.sin(t * .3) * 8, 34, 120], [0, 30, -10], .04); },
+      } };
+  },
+});

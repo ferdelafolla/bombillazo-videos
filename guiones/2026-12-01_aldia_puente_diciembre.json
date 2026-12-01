@@ -1,0 +1,134 @@
+{
+ "id": "2026-12-01_aldia_puente_diciembre",
+ "titulo": "¿Dónde es festivo el lunes 7 de diciembre? 🗓️",
+ "serie": "AL DÍA",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs no disponible: el conector necesita reconectarse)",
+ "tendencia": "Google Trends España «calendario laboral» (100+), 30/11-01/12/2026: El País y Expansión, «¿En qué comunidades autónomas es festivo el lunes 7 de diciembre?»",
+ "fuentes": [
+  "Demócrata (14/11/2026): nueve comunidades, además de Melilla, trasladan la fiesta al lunes 7; el martes 8 (Inmaculada) es festivo en toda España; puente de cuatro días sin pedir vacaciones donde el lunes es festivo",
+  "Cuestiones Laborales, calendario laboral 2026 (según el BOE de 28/10/2025): lunes 7 de diciembre festivo en Andalucía, Aragón, Asturias, Cantabria, Castilla y León, Comunidad de Madrid, Extremadura, La Rioja, Región de Murcia y Melilla; 8 de diciembre, fiesta nacional",
+  "El País y Expansión (30/11/2026): puente de diciembre, comunidades donde es festivo el lunes 7"
+ ],
+ "remate": "¿TIENES PUENTE?",
+ "rpg": {
+  "gancho_lugar": "mapa_festivos",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "mapa_festivos",
+    "era": "snes",
+    "nombre": "EL MAPA",
+    "nota": "9 + MELILLA"
+   },
+   {
+    "lugar": "despacho_festivo",
+    "era": "snes",
+    "nombre": "EL DOMINGO",
+    "nota": "6 DIC"
+   },
+   {
+    "lugar": "estacion_puente",
+    "era": "snes",
+    "nombre": "EL PUENTE",
+    "nota": "SÁB 5 → MAR 8"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "mapa_festivos",
+   "escenas": [
+    {
+     "texto": "El lunes siete será festivo solo en nueve comunidades.",
+     "tipo": "titulo",
+     "destacar": [
+      "nueve"
+     ],
+     "accion": "medio_mapa",
+     "texto_grande": "¿LUNES 7 FESTIVO?"
+    },
+    {
+     "texto": "¿Por qué en unas sí y en otras no?",
+     "tipo": "icono",
+     "destacar": [
+      "no?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "domingo",
+   "lugar": "despacho_festivo",
+   "escenas": [
+    {
+     "texto": "El seis de diciembre, Día de la Constitución, cae este año en domingo.",
+     "tipo": "icono",
+     "destacar": [
+      "domingo."
+     ],
+     "accion": "domingo"
+    },
+    {
+     "texto": "Y cada comunidad decide si pasa esa fiesta al lunes.",
+     "tipo": "icono",
+     "destacar": [
+      "lunes."
+     ],
+     "accion": "deciden"
+    }
+   ]
+  },
+  {
+   "id": "mapa",
+   "lugar": "mapa_festivos",
+   "escenas": [
+    {
+     "texto": "Lo pasan Andalucía, Aragón, Asturias, Cantabria, Castilla y León, Extremadura, Madrid, Murcia y La Rioja, además de Melilla.",
+     "tipo": "icono",
+     "destacar": [
+      "Melilla."
+     ],
+     "accion": "nueve"
+    },
+    {
+     "texto": "Y el martes ocho, la Inmaculada, es festivo en toda España.",
+     "tipo": "icono",
+     "destacar": [
+      "toda"
+     ],
+     "accion": "martes",
+     "rotulo": "MARTES 8: TODA ESPAÑA"
+    }
+   ]
+  },
+  {
+   "id": "curiosidad",
+   "lugar": "estacion_puente",
+   "escenas": [
+    {
+     "texto": "Curiosidad: allí, quien libra el fin de semana tendrá cuatro días seguidos, de sábado a martes.",
+     "tipo": "icono",
+     "destacar": [
+      "cuatro"
+     ],
+     "accion": "cuatro",
+     "rotulo": "SÁB 5 → MAR 8"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

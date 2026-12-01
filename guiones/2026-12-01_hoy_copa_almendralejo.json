@@ -1,0 +1,135 @@
+{
+ "id": "2026-12-01_hoy_copa_almendralejo",
+ "titulo": "¿Por qué el Betis juega hoy en Almendralejo? ⚽",
+ "serie": "HOY",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs no disponible: el conector necesita reconectarse)",
+ "tendencia": "Google Trends México «copa del rey» (500+), 30/11-01/12/2026: Marca y AS sobre el Extremadura-Betis de la segunda eliminatoria",
+ "fuentes": [
+  "El Pespunte (23/11/2026): el Real Betis visitará al CD Extremadura en la segunda ronda, a partido único en el campo del equipo de menor categoría",
+  "Fútbol por la Tele (25/11/2026, act. 28/11): 28 eliminatorias a partido único del martes 1 al jueves 3 de diciembre; Extremadura-Betis el martes 1 a las 21:00 en el Francisco de la Hera de Almendralejo; los ganadores se unen en dieciseisavos a los cuatro equipos de la Supercopa",
+  "Fomoera (01/12/2026) y Récord (30/11/2026): Extremadura-Betis, martes 1 de diciembre, 21:00 (hora peninsular), partido único"
+ ],
+ "remate": "¿SORPRESA?",
+ "rpg": {
+  "gancho_lugar": "almendralejo",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "almendralejo",
+    "era": "snes",
+    "nombre": "ALMENDRALEJO",
+    "nota": "MAR 1, 21:00"
+   },
+   {
+    "lugar": "pizarra_copa",
+    "era": "snes",
+    "nombre": "LA REGLA",
+    "nota": "PARTIDO ÚNICO"
+   },
+   {
+    "lugar": "vestuario_copa",
+    "era": "snes",
+    "nombre": "LA SUPERCOPA",
+    "nota": "DIECISEISAVOS"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "almendralejo",
+   "escenas": [
+    {
+     "texto": "Hoy el Betis juega en Almendralejo, y no es casualidad.",
+     "tipo": "titulo",
+     "destacar": [
+      "Almendralejo,"
+     ],
+     "accion": "llegada",
+     "texto_grande": "EL BETIS, EN ALMENDRALEJO"
+    },
+    {
+     "texto": "¿Por qué un equipo de Primera visita a uno más modesto?",
+     "tipo": "icono",
+     "destacar": [
+      "modesto?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "regla",
+   "lugar": "pizarra_copa",
+   "escenas": [
+    {
+     "texto": "En esta ronda de la Copa del Rey se juega a partido único.",
+     "tipo": "icono",
+     "destacar": [
+      "único."
+     ],
+     "accion": "unico"
+    },
+    {
+     "texto": "Y la regla dice que juega en casa el equipo de menor categoría.",
+     "tipo": "icono",
+     "destacar": [
+      "menor"
+     ],
+     "accion": "regla"
+    }
+   ]
+  },
+  {
+   "id": "noche",
+   "lugar": "estadio_almendralejo",
+   "escenas": [
+    {
+     "texto": "Así, los pequeños tienen su gran noche: el Extremadura recibe al Betis a las nueve.",
+     "tipo": "icono",
+     "destacar": [
+      "nueve."
+     ],
+     "accion": "gran_noche",
+     "rotulo": "21:00"
+    },
+    {
+     "texto": "Hay veintiocho partidos así entre el martes y el jueves.",
+     "tipo": "icono",
+     "destacar": [
+      "veintiocho"
+     ],
+     "accion": "veintiocho",
+     "rotulo": "28 PARTIDOS"
+    }
+   ]
+  },
+  {
+   "id": "curiosidad",
+   "lugar": "vestuario_copa",
+   "escenas": [
+    {
+     "texto": "Curiosidad: los cuatro equipos de la Supercopa no juegan esta ronda; se estrenan en dieciseisavos.",
+     "tipo": "icono",
+     "destacar": [
+      "dieciseisavos."
+     ],
+     "accion": "supercopa",
+     "rotulo": "DIECISEISAVOS"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}
