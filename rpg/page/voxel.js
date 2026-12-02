@@ -5029,3 +5029,301 @@ Object.assign(FABE, {
       } };
   },
 });
+
+// ———————————————————— 02/12/2026: granizo en verano, huelga docente en Madrid y «Vengadores: Doomsday» ————————————————————
+// —— Granizo: piedra de granizo partida (capas), avioneta antigranizo y parra ——
+Object.assign(FAB, {
+  piedra_granizo: () => { const v = new Vox(); v.ball(0, 0, 0, 9, (x, y, z) => (Math.floor(Math.hypot(x, y, z) / 1.7) % 2) ? P.white : 0x9fd6ee);
+    for (const k of [...v.m.keys()]) { if (+k.split(',')[2] > 0) v.m.delete(k); }
+    const g = v.build({ jit: .04, centrar: true }); g.rotation.set(.2, -.45, 0); const w = new THREE.Group(); w.add(g); return w; },
+  avioneta: () => { const v = new Vox();
+    for (let x = -11; x <= 10; x++) { const r = x > 6 ? 2 - (x - 6) * .35 : x < -5 ? 2 - (-5 - x) * .2 : 2; for (let y = -2; y <= 2; y++) for (let z = -2; z <= 2; z++) if (y * y + z * z <= r * r + .5) v.set(x, y, z, y === 0 ? P.red : P.white); }
+    v.box(4, 1, -1, 7, 3, 2, P.navy); v.box(-1, 0, -14, 3, 1, 15, P.white); for (const z of [-6, 6]) { v.box(0, -2, z - 1, 6, 1, z + 2, P.silver); v.box(6, -2, z - 2, 7, 2, z + 3, P.ink); }
+    for (const z of [-13, 13]) v.box(0, -1, z, 3, 0, z + 1, P.orange); v.box(-12, 0, -5, -9, 1, 6, P.white); for (let y = 1; y < 6; y++) v.box(-12, y, 0, -9 + (y > 3 ? -1 : 0), y + 1, 1, P.red);
+    v.luz(P.orange); const g = v.build({ jit: .03, centrar: true }); const w = new THREE.Group(); w.add(g); return w; },
+  parra: () => { const v = new Vox(); v.box(0, 0, 0, 1, 7, 1, P.dbrown); v.box(-6, 7, 0, 7, 8, 1, P.dbrown);
+    v.ball(0, 10, 0, 5, (x, y, z) => hsh(x, y, z) > .7 ? P.lime : P.green, .7); for (const [x, z] of [[-3, 3], [2, 4], [4, -2]]) { v.ball(x, 6, z, 1.4, P.plum); v.set(x, 4, z, P.plum); }
+    const g = v.build({ jit: .06, centrar: true }); const w = new THREE.Group(); w.add(g); return w; },
+});
+// granizo cayendo: cubos blancos que rebotan en el suelo
+function granizoB(B, x0, x1, z0, z1, y1, t, n, v = 55, s = .8) { for (let i = 0; i < n; i++) { const x = x0 + hsh(i, 21, 1) * (x1 - x0), z = z0 + hsh(i, 22, 2) * (z1 - z0);
+  const u = (t * v * (.85 + hsh(i, 23, 3) * .3) + hsh(i, 24, 4) * (y1 + 6)) % (y1 + 6); let y = y1 - u; if (y < .5) y = .5 + Math.abs(Math.sin((-y) * .5)) * 2.5; B.pon(x, y, z, s, s, s, i % 5 ? P.white : 0xcfefff); } }
+Object.assign(FABE, {
+  // —— Granizo 1: viñedo de Mendoza con los Andes detrás; la tormenta tapa el sol y cae granizo que blanquea el suelo ——
+  vinedo_granizo: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x5a6a88); s.fog = new THREE.Fog(0x6a7890, 150, 380);
+    const d = luces(s, { cielo: 0xd8e6ff, suelo: 0x6a5a40, amb: 1.05, sol: 0xfff0d0, int: 1.3, dir: [-60, 80, 50], sombra: 110 });
+    const v = new Vox(); v.box(-170, -2, -160, 170, 0, 200, (x, y, z) => P.tan);
+    for (const [cx, w, h] of [[-120, 70, 70], [-50, 60, 58], [20, 80, 88], [95, 60, 64], [160, 60, 52]]) for (let y = 0; y < h; y++) { const r = (1 - y / h) * w / 2; v.box(Math.round(cx - r), y, -160, Math.round(cx + r), y + 1, -152, y > h * .7 ? P.white : (y > h * .4 ? P.steel : P.slate)); }
+    for (let x = -70; x <= 70; x += 12) { v.box(x, 0, -90, x + 3, 6, 70, (xx, y, z) => y < 2 ? P.dbrown : (hsh(xx, y, z) > .85 ? P.plum : (hsh(xx, z, y) > .5 ? P.green : P.dgreen))); for (let z = -90; z < 70; z += 16) v.box(x + 1, 0, z, x + 2, 8, z + 1, P.umber); }
+    s.add(v.build({ jit: .06 }));
+    const par = [[-18, 8, 78], [20, 8, 84]].map(([x, y, z]) => { const m = actor('parra', 1.15); m.position.set(x, y, z); s.add(m); return m; });
+    const sol = new THREE.Mesh(new THREE.SphereGeometry(9, 12, 8), new THREE.MeshBasicMaterial({ color: 0xfff1a0 })); sol.position.set(60, 120, -140); s.add(sol);
+    const N = new Bloques(60), G = new Bloques(900, true), A = new Bloques(1400), L = new Bloques(60, true); s.add(N.im, G.im, A.im, L.im); const c = cam(46);
+    const tiempo = (nub, gr, acum, t) => { const k = nub; s.background.setHex(0x8ac4f0).lerp(new THREE.Color(0x3e4660), k); s.fog.color.copy(s.background); d.intensity = lerp(2.2, .9, k); sol.position.y = 120 - k * 30;
+      N.ini(); for (let i = 0; i < 6; i++) nubarron(N, lerp(-200, -120 + i * 50, ss(clamp(k * 1.2 - i * .05, 0, 1))), 92 + (i % 2) * 8, -60 - (i % 3) * 20, 34, colLerp(0xffffff, 0x4a5068, k), i, colLerp(0xdddddd, 0x262b44, k)); N.fin();
+      G.ini(); if (gr > 0) granizoB(G, -60, 60, -40, 72, 70, t, Math.round(900 * gr)); G.fin();
+      A.ini(); const na = Math.round(1400 * acum); for (let i = 0; i < na; i++) { const x = -70 + hsh(i, 31, 1) * 140, z = -60 + hsh(i, 32, 2) * 170; A.pon(x, .3, z, 1.4, .6, 1.4, i % 3 ? P.white : 0xdff4ff); } A.fin();
+      par.forEach((m, i) => m.rotation.z = Math.sin(t * 3 + i) * .04 * gr); };
+    return { s, c, upd(t) { tiempo(1, 1, .5, t); L.ini(); L.fin(); mira(c, [0, 26, 120], [0, 16, 10], .1); },
+      acc: {
+        granizada(lt, dur, t) { tiempo(1, 1, clamp(.15 + lt / dur * .55, 0, 1), t); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-12, 8, q), lerp(28, 22, q), lerp(126, 112, q)], [0, lerp(18, 14, q), 10], .1); },
+        pregunta(lt, dur, t) { tiempo(1, 1, .7, t); L.ini(); interrB(L, -6, 26 + Math.sin(t * 3) * .8, 30, 1.5, P.yellow); L.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(8, 0, q), 22, lerp(112, 100, q)], [0, 22, 0], .08); },
+      } };
+  },
+  // —— Granizo 2: la nube de tormenta en corte, con la escala de altura: el aire sube, arriba hace -20, la piedra da vueltas y crece ——
+  torre_tormenta: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x1a2a5a, 0x3a5a9a, 0x8ac4f0, 0xffd8a0]); s.fog = new THREE.Fog(0x8aa8d0, 200, 420);
+    luces(s, { cielo: 0xeaf2ff, suelo: 0x8a6a40, amb: 1.25, sol: 0xffeed0, int: 1.7, dir: [-50, 80, 90], sombra: 130 });
+    const v = new Vox(); v.box(-140, -2, -120, 140, 0, 200, (x, y, z) => (Math.abs(x) < 26 && z < 30) ? P.orange : (((x >> 3) + (z >> 3)) & 1 ? P.tan : P.sand));
+    for (let x = -60; x <= 60; x += 12) if (Math.abs(x) > 20) v.box(x, 0, -10, x + 3, 5, 20, P.green);
+    // la nube (solo la mitad de atrás: se ve por dentro)
+    for (let y = 22; y < 104; y++) { const top = y >= 90, r = (top ? 40 - (y - 90) * 1.4 : 22 + Math.sin((y - 22) / 68 * Math.PI) * 8 + (y < 30 ? (30 - y) * .6 : 0)) + (hsh(y, 3, 9) - .5) * 3;
+      for (let x = -Math.round(r); x <= r; x++) { const dz = Math.round(Math.sqrt(Math.max(0, r * r - x * x)) * .45) + 2; const col = y < 34 ? P.slate : (y > 80 ? P.white : P.silver);
+        const z1 = -Math.floor(hsh(x >> 2, y >> 2, 5) * 3); v.box(x, y, -dz, x + 1, y + 1, z1, (xx, yy, zz) => zz === z1 - 1 ? (y < 34 ? P.dslate : y > 80 ? 0xdfefff : P.steel) : col); } }
+    // escala de altura a la izquierda: 10 unidades = 1 km, del rojo (calor) al azul (frío)
+    for (let y = 0; y < 104; y++) v.set(-62, y, 6, colLerp(0xe43b44, 0x2ce8f5, (y - 10) / 70).getHex()); for (let y = 0; y <= 100; y += 10) v.box(-64, y, 6, -60, y + 1, 7, P.white);
+    s.add(v.build({ jit: .05 }));
+    const et = [0, 5, 10].map(k => { const p2 = pantalla(12, 4, 120, 40); p2.m.position.set(-72, k * 10 + 1, 6.5); rotular(p2, [`${k} KM`], '#ffffff', '#262b44', 26); s.add(p2.m); return p2; });
+    const pie = actor('piedra_granizo', .22); s.add(pie);
+    const U = new Bloques(260, true), D = new Bloques(200, true), F = new Bloques(160, true); s.add(U.im, D.im, F.im); const c = cam(46);
+    // corriente ascendente: rayas que suben por el centro, naranjas abajo y blancas arriba
+    const sube = (t, k) => { U.ini(); for (let i = 0; i < 220 * k; i++) { const x = -12 + hsh(i, 41, 1) * 24, z = 3 + hsh(i, 42, 2) * 6, y = (t * 34 * (.8 + hsh(i, 43, 3) * .4) + hsh(i, 44, 4) * 95) % 95;
+      U.pon(x + Math.sin(y * .1 + i) * 1.5, y, z, .35, 3.2, .35, colLerp(0xf77622, 0xffffff, clamp(y / 60, 0, 1))); } U.fin(); };
+    // gotas que suben y se congelan; giran en el bucle de la nube
+    const gotas = (t, k) => { D.ini(); for (let i = 0; i < 180 * k; i++) { const a = t * .9 + hsh(i, 51, 1) * 6.28, rx = 10 + hsh(i, 52, 2) * 12, ry = 14 + hsh(i, 53, 3) * 8, cy = 70;
+      const x = Math.cos(a) * rx * (i % 2 ? 1 : -1), y = cy + Math.sin(a) * ry; D.pon(x, y, 5 + hsh(i, 54, 4) * 4, 1.3, 1.3, 1.3, y > 64 ? P.white : P.cyan); } D.fin(); };
+    const frio = (k, t) => { F.ini(); for (let i = 0; i < 150 * k; i++) { const x = -48 + hsh(i, 61, 1) * 96, y = 84 + hsh(i, 62, 2) * 18; F.pon(x, y + Math.sin(t * 2 + i) * .4, 2 + hsh(i, 63, 3) * 6, 1, 1, 1, i % 2 ? 0xdff4ff : P.cyan); } F.fin(); };
+    // la piedra: bucle (sube por el centro, sale de lado, baja y vuelve a entrar)
+    const bucle = (u) => { const a = u * 6.28; return [Math.sin(a) * 13, 66 + Math.cos(a) * 16, 9]; };
+    const piedra = (u, sc, rot) => { const [x, y, z] = bucle(u); pie.position.set(x, y, z); pie.scale.setScalar(sc); pie.rotation.y = rot; };
+    return { s, c, upd(t) { sube(t, 1); gotas(t, 0); frio(0, t); piedra(t * .2, .22, t); pie.visible = false; mira(c, [0, 52, 150], [0, 52, 0], .08); },
+      acc: {
+        sube_aire(lt, dur, t) { sube(t, 1); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(10, 0, q), lerp(14, 56, q), lerp(70, 185, q)], [0, lerp(12, 56, q), 0], .06); },
+        frio_arriba(lt, dur, t) { sube(t, 1); frio(clamp(lt / 1.2, 0, 1), t); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-16, -6, q), lerp(98, 102, q), lerp(140, 124, q)], [lerp(-16, -6, q), 98, 0], .08); },
+        sostiene(lt, dur, t) { sube(t, 1); frio(1, t); gotas(t, clamp(lt / 1, 0, 1)); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(6, 0, q), 70, lerp(100, 92, q)], [0, 66, 0], .1); },
+        capas(lt, dur, t) { sube(t, .7); frio(1, t); gotas(t, .6); pie.visible = true; const u = lt / dur * 1.6; piedra(u, lerp(.18, .6, ss(clamp(lt / dur, 0, 1))), -.3 + Math.sin(t) * .3);
+          const [x, y] = bucle(u); mira(c, [x * .6, y + 4, 52], [x * .8, y + 1, 0], .1); },
+        cae(lt, dur, t) { sube(t, .25); frio(1, t); gotas(t, .3); pie.visible = true; const k = clamp(lt / (dur * .8), 0, 1), y0 = 50, y = lerp(y0, 3.5, k * k); pie.position.set(13, y, 9); pie.scale.setScalar(.6); pie.rotation.y = t * 3;
+          mira(c, [lerp(10, 22, k), lerp(46, 22, k), lerp(70, 86, k)], [12, lerp(48, 12, k), 0], .1); },
+      } };
+  },
+  // —— Granizo 3: aeródromo del sur de Mendoza; una avioneta vuela bajo la tormenta soltando bengalas de yoduro de plata ——
+  pista_antigranizo: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x2a3050, 0x4a5870, 0x8a98a8, 0xd8c8a0]); s.fog = new THREE.Fog(0x8a90a0, 170, 400);
+    luces(s, { cielo: 0xe0e8ff, suelo: 0x7a6a50, amb: 1.2, sol: 0xfff0d8, int: 1.6, dir: [-60, 80, 60], sombra: 130 });
+    const v = new Vox(); v.box(-180, -2, -160, 180, 0, 220, (x, y, z) => (((x >> 4) + (z >> 4)) & 1) ? P.tan : (z > 40 ? P.green : P.sand));
+    v.box(-150, 0, 50, 150, 1, 66, (x, y, z) => (z === 57 && x % 10 < 5) ? P.white : P.dslate); v.box(-90, 0, 0, -50, 14, 30, P.silver); v.box(-92, 14, -2, -48, 16, 32, P.slate); v.box(-82, 0, 30, -58, 11, 31, P.ink);
+    for (let x = 30; x < 140; x += 14) v.box(x, 0, -30, x + 4, 7, 40, (xx, y, z) => hsh(xx, y, z) > .5 ? P.green : P.dgreen);
+    s.add(v.build({ jit: .05 }));
+    const av = actor('avioneta', 1), av2 = actor('avioneta', 1); s.add(av, av2); pose(av2, -40, 3.5, 22, -.4, 0, 0);
+    const N = new Bloques(90), Fl = new Bloques(240, true); s.add(N.im, Fl.im); const c = cam(46);
+    const nube = (t) => { N.ini(); for (let i = 0; i < 9; i++) nubarron(N, -120 + i * 30, 72 + (i % 3) * 6, -20 - (i % 2) * 30, 30, 0x5a6988, i, 0x3a4466); N.fin(); };
+    const P0 = (u) => [lerp(-110, 110, u), 40 + Math.sin(u * 6) * 2, 10 + Math.sin(u * 3) * 10];
+    const vuela = (u, t, k) => { const [x, y, z] = P0(u), [x2, , z2] = P0(u + .01); pose(av, x, y, z, Math.atan2(-(z2 - z), x2 - x), 0, Math.sin(t * 1.5) * .08);
+      Fl.ini(); for (let j = 1; j < 120 * k; j++) { const uu = u - j * .004; if (uu < 0) break; const [a, b, cc] = P0(uu), sz = hsh(j, 71, 1) > .5 ? 1 : .7; for (const dz of [-13, 13]) Fl.pon(a - 1 + Math.sin(j) * .5, b - 1 + j * .12, cc + dz * .9, sz, sz, sz, j % 3 ? P.amber : P.yellow); } Fl.fin(); return [x, y, z]; };
+    return { s, c, upd(t) { nube(t); vuela(.5, t, 1); mira(c, [0, 34, 120], [0, 36, 0], .1); },
+      acc: {
+        siembra(lt, dur, t) { nube(t); const u = lerp(.08, .75, lt / dur), [x, y, z] = vuela(u, t, 1); mira(c, [x - 30, y - 6, z + 82], [x - 8, y + 4, z], .08); },
+        final(lt, dur, t) { nube(t); const u = lerp(.75, 1, clamp(lt / (dur + 2), 0, 1)), [x, y, z] = vuela(u, t, 1); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(x - 30, x - 40, q), lerp(34, 44, q), lerp(z + 82, z + 150, q)], [lerp(x - 8, x + 8, q), 36, 0], .08); },
+      } };
+  },
+});
+
+// —— Huelga docente: camiseta verde, pupitre y pancarta ——
+Object.assign(FAB, {
+  camiseta_verde: () => { const v = new Vox(); v.box(-5, 0, 0, 5, 12, 1, P.green); v.box(-9, 7, 0, -5, 12, 1, P.green); v.box(5, 7, 0, 9, 12, 1, P.green);
+    v.box(-2, 11, 0, 2, 12, 1, P.white); v.del(-1, 11, 0); v.del(0, 11, 0); for (const [x, y] of [[-3, 6], [-2, 6], [-1, 6], [0, 6], [1, 6], [2, 6], [-3, 4], [-1, 4], [1, 4], [3, 4]]) v.set(x, y, 1, P.white);
+    const g = v.build({ jit: .03, centrar: true }); const w = new THREE.Group(); w.add(g); return w; },
+  pupitre: () => { const v = new Vox(); v.box(-4, 6, -3, 4, 7, 3, P.tan); for (const x of [-4, 3]) for (const z of [-3, 2]) v.box(x, 0, z, x + 1, 6, z + 1, P.steel);
+    v.box(-3, 4, 4, 3, 5, 8, P.blue); v.box(-3, 5, 7, 3, 10, 8, P.blue); for (const x of [-3, 2]) v.box(x, 0, 4, x + 1, 4, 5, P.steel); v.box(-3, 0, 7, -2, 4, 8, P.steel); v.box(2, 0, 7, 3, 4, 8, P.steel);
+    const g = v.build({ jit: .04, centrar: true }); const w = new THREE.Group(); w.add(g); return w; },
+  pancarta: () => { const v = new Vox(); for (const x of [-11, 11]) v.box(x, 0, 0, x + 1, 20, 1, P.dbrown); v.box(-10, 11, 0, 11, 19, 1, (x, y) => (y === 11 || y === 18 || x === -10 || x === 10) ? P.white : P.green);
+    for (let x = -7; x <= 7; x += 2) { v.box(x, 14, 1, x + 1, 16, 2, P.white); } const g = v.build({ jit: .03, centrar: true }); const w = new THREE.Group(); w.add(g); return w; },
+});
+Object.assign(FABE, {
+  // —— Huelga 1: el colegio público, el contador de semanas en la verja y los docentes de verde con pancartas ——
+  patio_huelga: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x4a90d8, 0x8ac4f0, 0xdff0ff]); s.fog = new THREE.Fog(0xcfe4f8, 170, 380);
+    luces(s, { cielo: 0xf0f6ff, suelo: 0x6a6a70, amb: 1.25, sol: 0xfff2dc, int: 1.9, dir: [-60, 80, 70], sombra: 110 });
+    const v = new Vox(); v.box(-160, -2, -120, 160, 0, 200, (x, y, z) => z > 20 && z < 60 ? P.slate : (((x >> 2) + (z >> 2)) & 1 ? P.silver : P.steel));
+    v.box(-64, 0, -46, 64, 34, -34, (x, y, z) => (y % 9 === 0) ? P.sand : P.brown);
+    for (let y = 3; y < 33; y += 9) for (let x = -58; x < 58; x += 8) if (!(Math.abs(x) < 6 && y < 10)) v.box(x, y, -34, x + 5, y + 5, -33, P.cyan);
+    v.box(-5, 0, -34, 5, 9, -33, P.dbrown); v.box(-66, 34, -48, 66, 36, -32, P.slate);
+    for (let x = -60; x <= 60; x += 2) v.box(x, 0, -12, x + 1, 7, -11, P.white); v.box(-60, 7, -12, 61, 8, -11, P.white);
+    for (const x of [-90, 90]) { v.box(x, 0, -20, x + 2, 16, -18, P.dbrown); v.ball(x + 1, 20, -19, 6, P.green); }
+    s.add(v.build({ jit: .05 }));
+    const let1 = pantalla(40, 5, 400, 50); let1.m.position.set(0, 30, -32.9); rotular(let1, ['COLEGIO PÚBLICO'], '#ffffff', '#124e89', 34); s.add(let1.m);
+    const pan = [-16, 2, 20].map(x => { const m = actor('pancarta', 1.1); m.position.set(x, 11, 14); s.add(m); return m; });
+    const B = new Bloques(220), L = new Bloques(260, true); s.add(B.im, L.im); const c = cam(46);
+    const gente = (k, t) => { B.ini(); for (let i = 0; i < 30; i++) { const fila = i % 3, x0 = -42 + (i / 3 | 0) * 9 + fila * 3, z = 14 + fila * 7, x = x0 + (1 - k) * 120, bob = Math.abs(Math.sin(t * 5 + i)) * .5 * (k < 1 ? 1 : .3);
+        persona(B, x, bob, z, i % 7 === 3 ? P.lime : P.green, { s: 1.6, pelo: PELO[i % 5] }); } B.fin(); pan.forEach((m, j) => { m.position.x = -16 + j * 18 + (1 - k) * 120; m.position.y = 4 + Math.sin(t * 3 + j) * .4; m.position.z = 18; }); };
+    const semanas = (n, t) => { L.ini(); for (let i = 0; i < 8; i++) { const x = -22.4 + i * 6.4, on = i < n; L.pon(x, 12, -10.2, 5.6, 7, 1, on ? P.green : P.slate); if (on || i === Math.floor(n)) cifraB(L, String(i + 1), x, 12, -9.5, .95, on ? P.white : P.steel); } return L; };
+    return { s, c, upd(t) { gente(1, t); semanas(8, t); L.fin(); mira(c, [0, 24, 112], [0, 16, -6], .1); },
+      acc: {
+        huelga(lt, dur, t) { gente(ss(clamp((lt + .6) / (dur * .8), 0, 1)), t); semanas(Math.min(8, 1 + lt / (dur * .7) * 7.99), t); L.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-14, 4, q), lerp(46, 40, q), lerp(116, 108, q)], [0, 12, -10], .06); },
+        pregunta(lt, dur, t) { gente(1, t); semanas(8, t); interrB(L, 0, 22 + Math.sin(t * 3) * .6, 4, 1.3, P.yellow); L.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(4, 10, q), lerp(40, 38, q), lerp(108, 100, q)], [0, 12, -10], .06); },
+      } };
+  },
+  // —— Huelga 2: el aula; dos rejillas de horas en la pizarra (sobran 2 y 3), pupitres que se vacían y monedas en la mesa ——
+  aula_horas: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0xf2e8d0); s.fog = new THREE.Fog(0xf2e8d0, 170, 320);
+    luces(s, { cielo: 0xfff8ec, suelo: 0x8a7050, amb: 1.35, sol: 0xfff2dc, int: 1.6, dir: [-80, 90, 60], sombra: 90 });
+    const v = new Vox(); v.box(-60, -2, -44, 60, 0, 120, (x, y, z) => ((x + z) >> 2) & 1 ? P.tan : P.sand); v.box(-60, 0, -46, 60, 50, -44, P.sand); v.box(-62, 0, -46, -60, 50, 120, P.sand);
+    for (let z = -30; z < 90; z += 22) v.box(-62, 14, z, -60, 34, z + 14, P.cyan); v.box(-40, 10, -44, 40, 38, -43, P.dgreen); v.box(-41, 9, -44, 41, 10, -41, P.dbrown);
+    v.box(28, 0, -32, 46, 8, -22, P.brown); s.add(v.build({ jit: .04 }));
+    const des = []; for (let f = 0; f < 5; f++) for (let k = 0; k < 6; k++) { const m = actor('pupitre', .9); m.position.set(-35 + k * 14, 4.6, -6 + f * 14); s.add(m); des.push(m); }
+    const et = [['SECUNDARIA', -13.4], ['PRIMARIA', 12.6]].map(([n, x]) => { const p2 = pantalla(16, 3, 200, 38); p2.m.position.set(x, 12.5, -42.8); rotular(p2, [n], '#ffffff', '#265c42', 26); s.add(p2.m); return p2; });
+    const H = new Bloques(60, true), B = new Bloques(200), M = new Bloques(160); s.add(H.im, B.im, M.im); const c = cam(46);
+    const rejilla = (k, t) => { H.ini(); for (const [x0, n, quita, col] of [[-21, 19, 2, P.amber], [5, 25, 3, P.cyan]]) for (let i = 0; i < n; i++) { const fila = i / 5 | 0, colm = i % 5, sale = i >= n - quita;
+        let x = x0 + colm * 3.8, y = 31 - fila * 3.8, z = -42.5; if (sale) { const u = clamp(k * 1.5 - (i - (n - quita)) * .15, 0, 1); x -= u * u * 70; y += Math.sin(u * 3) * 8; z += u * 30; if (u >= 1) continue; }
+        H.pon(x, y, z, 3.1, 3.1, 1.2, sale && k > 0 ? (Math.sin(t * 20) > 0 ? P.red : col) : col); } H.fin(); };
+    const alumnos = (k, t) => { B.ini(); for (let i = 0; i < 30; i++) { const m = des[i], sale = i % 2 === 1, u = sale ? clamp(k * 1.6 - (i / 30) * .6, 0, 1) : 0; if (u >= 1) continue;
+        const x = lerp(m.position.x, 52, u), z = lerp(m.position.z + 4, 100, u * u); persona(B, x, u > 0 ? 0 : 1, z, ROPA[i % ROPA.length], { s: 1.3, ag: u > 0 ? 0 : .5, pelo: PELO[i % 5] }); } B.fin(); };
+    const dinero = (k, t) => { M.ini(); const n = Math.round(24 * k); for (let i = 0; i < n; i++) monedaB(M, 32 + (i % 2) * 6 + (i % 4 > 1 ? 0 : 0), 8.5 + (i >> 1) * .55, -27 + (i % 4 > 1 ? 3 : -2), P.amber, 1.1); M.fin(); };
+    return { s, c, upd(t) { rejilla(1, t); alumnos(0, t); dinero(0, t); mira(c, [0, 24, 62], [0, 22, -42], .02); },
+      acc: {
+        horas(lt, dur, t) { rejilla(clamp((lt - .8) / (dur * .6), 0, 1), t); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-6, 2, q), 24, lerp(66, 58, q)], [0, 22, -42], .02); },
+        ratios(lt, dur, t) { rejilla(1, t); alumnos(clamp((lt - .3) / (dur * .85), 0, 1), t); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-10, 0, q), lerp(78, 84, q), lerp(96, 104, q)], [6, 0, 14], .06); },
+        sueldo(lt, dur, t) { rejilla(1, t); alumnos(1, t); dinero(clamp((lt - .2) / (dur * .6), 0, 1), t); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(10, 20, q), 24, lerp(18, 10, q)], [36, 10, -26], .1); },
+      } };
+  },
+  // —— Huelga 3: la Consejería; escalera de 6 tramos de 6 años con monedas, y la Mesa Sectorial con el 3 de diciembre ——
+  consejeria: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x4a90d8, 0x8ac4f0, 0xe8f4ff]); s.fog = new THREE.Fog(0xd8e8f8, 180, 400);
+    luces(s, { cielo: 0xf0f6ff, suelo: 0x707070, amb: 1.25, sol: 0xfff2dc, int: 1.9, dir: [-60, 90, 70], sombra: 130 });
+    const v = new Vox(); v.box(-170, -2, -140, 200, 0, 200, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.silver : P.steel);
+    v.box(-70, 0, -80, 70, 36, -64, P.sand); for (let x = -60; x <= 60; x += 10) v.box(x - 2, 0, -64, x + 2, 32, -60, P.white); v.box(-72, 32, -66, 72, 36, -58, P.white);
+    for (let y = 36; y < 48; y++) { const r = 72 - (y - 36) * 6; v.box(-r, y, -66, r, y + 1, -60, P.white); } v.box(-6, 0, -64, 6, 14, -63, P.dbrown);
+    for (let i = 0; i < 6; i++) v.box(-36 + i * 12, 0, -10, -24 + i * 12, (i + 1) * 4, 10, i % 2 ? P.silver : P.white);
+    v.box(70, 0, -8, 110, 7, 8, P.brown); for (let x = 74; x < 108; x += 7) { v.box(x, 0, -14, x + 4, 5, -10, P.navy); v.box(x, 5, -14, x + 4, 10, -13, P.navy); v.box(x, 0, 10, x + 4, 5, 14, P.navy); v.box(x, 5, 13, x + 4, 10, 14, P.navy); }
+    v.box(58, 0, 18, 66, 12, 26, P.cyan); v.box(58, 12, 18, 66, 13, 26, P.slate); s.add(v.build({ jit: .04 }));
+    const tr = [0, 1, 2, 3, 4, 5].map(i => { const p2 = pantalla(8, 3, 120, 44); p2.m.position.set(-30 + i * 12, (i + 1) * 4 - 2, 10.1); rotular(p2, ['6 AÑOS'], '#181425', '#feae34', 26); s.add(p2.m); return p2; });
+    const tot = pantalla(18, 5, 260, 70); tot.m.position.set(30, 34, 0); s.add(tot.m); rotular(tot, ['36 AÑOS'], '#ffffff', '#a22633', 46);
+    const cal = pantalla(20, 20, 280, 280); cal.m.position.set(92, 17, -14); s.add(cal.m); mesCal(cal, 2026, 11, { 3: '#e43b44' }, { titulo: 'DICIEMBRE' });
+    const M = new Bloques(200), B = new Bloques(40), S = new Bloques(40, true); s.add(M.im, B.im, S.im); const c = cam(46);
+    const sube = (k, t) => { const paso = Math.min(5.999, k * 6), i = Math.floor(paso), f = paso - i, x = -30 + i * 12 + (f < .5 ? 0 : (f - .5) * 2 * 12) * (i < 5 ? 1 : 0), y = (i + 1) * 4 + (f > .5 && i < 5 ? Math.sin((f - .5) * 2 * Math.PI) * 3 + (f - .5) * 2 * 4 : 0);
+      B.ini(); persona(B, Math.min(x, 30), y, 0, P.green, { s: 1.6, pelo: P.dbrown }); B.fin(); M.ini(); for (let j = 0; j <= Math.min(5, i); j++) for (let m = 0; m < (j + 1) * 2; m++) monedaB(M, -26 + j * 12, (j + 1) * 4 + .5 + m * .6, -4, P.amber, .9); M.fin();
+      tot.m.visible = k > .97; tr.forEach((p2, j) => p2.m.visible = j <= i); };
+    const sobres = (t, k) => { S.ini(); for (let i = 0; i < 8 * k; i++) { const u = (t * .7 + i / 8) % 1; S.pon(62, 30 - u * 18, 22, 3, 2, .3, P.white); } S.fin(); };
+    return { s, c, upd(t) { sube(1, t); sobres(t, 0); tot.m.visible = false; cal.m.visible = true; mira(c, [0, 30, 110], [0, 16, 0], .1); },
+      acc: {
+        oferta(lt, dur, t) { sube(clamp(lt / (dur * .9), 0, 1), t); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-30, 10, q), lerp(22, 30, q), lerp(90, 104, q)], [lerp(-14, 6, q), 14, 0], .06); },
+        mesa(lt, dur, t) { sube(1, t); tot.m.visible = false; sobres(t, 1); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(60, 84, q), lerp(36, 30, q), lerp(100, 90, q)], [84, 14, 0], .1); },
+      } };
+  },
+  // —— Huelga 4: Vallecas; se estampan camisetas verdes, se tienden en la calle y la gente sale con ellas (2007) ——
+  vallecas_verde: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x3a78c8, 0x8ac4f0, 0xffe8c0]); s.fog = new THREE.Fog(0xf0e0c8, 170, 380);
+    luces(s, { cielo: 0xfff4e0, suelo: 0x6a5a50, amb: 1.25, sol: 0xffe8c8, int: 1.9, dir: [-70, 70, 60], sombra: 120 });
+    const v = new Vox(); v.box(-170, -2, -120, 170, 0, 220, (x, y, z) => (z > -22 && z < 40) ? P.slate : P.silver);
+    pisos(v, -90, -60, 40, 40, P.brown); pisos(v, -46, -60, 36, 48, P.dbrown); pisos(v, 12, -60, 40, 44, P.brown); pisos(v, 58, -60, 36, 36, P.dbrown);
+    for (const x of [-34, 34]) v.box(x, 0, -14, x + 1, 24, -13, P.steel); v.box(-34, 23, -14, 35, 24, -13, P.ink);
+    v.box(-56, 0, 4, -40, 8, 14, P.brown); s.add(v.build({ jit: .05 }));
+    const cam6 = [0, 1, 2, 3, 4, 5].map(i => { const m = actor('camiseta_verde', .9); s.add(m); return m; });
+    const B = new Bloques(260), L = new Bloques(120, true); s.add(B.im, L.im); const c = cam(46);
+    const tender = (n, t) => cam6.forEach((m, i) => { const on = i < n, p = clamp(n - i, 0, 1); m.visible = on; m.position.set(-27 + i * 11, 17.5 + Math.sin(t * 2 + i) * .3, -13); m.rotation.set(0, Math.sin(t * 1.5 + i) * .25, Math.sin(t * 2 + i) * .06); m.scale.setScalar(.9 * ss(p)); });
+    const mural = () => { L.ini(); cifraB(L, '2007', -24, 31, -51, 1.4, P.green); };
+    const prensa = (t, k) => { B.ini(); const y = 9 + Math.max(0, Math.sin(t * 5)) * 4; B.pon(-48, y, 9, 12, 1, 8, P.dslate); B.pon(-48, 8.2, 9, 9, .4, 6, k > .5 ? P.green : P.white); };
+    const marcha = (k, t, n = 40) => { for (let i = 0; i < n; i++) { const x = -40 + (i % 8) * 10 + (i / 8 | 0) % 2 * 4, z = 30 - k * 40 + (i / 8 | 0) * 6; persona(B, x, Math.abs(Math.sin(t * 5 + i)) * .4, z, i % 9 === 4 ? P.lime : P.green, { s: 1.6, pelo: PELO[i % 5] }); } };
+    return { s, c, upd(t) { tender(6, t); mural(); L.fin(); prensa(t, 1); B.fin(); mira(c, [0, 26, 110], [0, 20, -10], .1); },
+      acc: {
+        camiseta(lt, dur, t) { const n = clamp(lt / (dur * .75), 0, 1) * 6; tender(n, t); mural(); L.fin(); prensa(t, (n % 1)); B.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-30, 0, q), lerp(22, 26, q), lerp(80, 104, q)], [lerp(-30, 0, q), lerp(14, 20, q), -10], .1); },
+        final(lt, dur, t) { tender(6, t); mural(); L.fin(); prensa(t, 1); marcha(clamp(lt / (dur + 1), 0, 1), t); B.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [0, lerp(26, 34, q), lerp(110, 130, q)], [0, 18, -4], .1); },
+      } };
+  },
+});
+
+// —— Doomsday: proyector con dos rollos, rollo de película y butaca de cine (genéricos, sin marcas ni personajes) ——
+function rolloVox(v, cx, cy, z0, r, col) { for (let x = -r; x <= r; x++) for (let y = -r; y <= r; y++) { const d = Math.hypot(x, y); if (d > r + .3) continue; let hueco = false;
+  for (let k = 0; k < 5; k++) { const a = k / 5 * 6.283; if (Math.hypot(x - Math.cos(a) * r * .55, y - Math.sin(a) * r * .55) < r * .2) hueco = true; } if (!hueco) v.box(cx + x, cy + y, z0, cx + x + 1, cy + y + 1, z0 + 1, d < r * .18 ? P.ink : col); } }
+Object.assign(FAB, {
+  proyector: () => { const w = new THREE.Group(), v = new Vox(); v.box(-8, 0, -4, 8, 10, 4, P.dslate); v.box(-7, 10, -1, 7, 12, 1, P.slate); v.cyl(0, 0, 0, 1, 1, P.ink);
+    for (let x = 8; x < 13; x++) for (let y = 2; y < 8; y++) for (let z = -3; z < 3; z++) if ((y - 4.5) ** 2 + (z + .5) ** 2 < 7.5) v.set(x, y, z, x === 12 ? 0xfff6c0 : P.ink);
+    v.box(-6, 12, 0, -5, 16, 1, P.steel); v.box(5, 12, 0, 6, 16, 1, P.steel); v.luz(0xfff6c0); w.add(v.build({ jit: .04 }));
+    for (const [n, x] of [['rollo1', -5.5], ['rollo2', 5.5]]) { const r = new Vox(); rolloVox(r, 0, 0, 0, 6, P.silver); r.box(-4, -4, 1, 4, 4, 2, P.dbrown); const g = r.build({ jit: .03 }); g.position.set(-.5, -.5, -.5); const h = new THREE.Group(); h.add(g); h.position.set(x, 21, 1.5); h.name = n; w.add(h); }
+    return centra(w); },
+  rollo_pelicula: () => { const v = new Vox(); rolloVox(v, 0, 0, 0, 9, P.silver); rolloVox(v, 0, 0, 3, 9, P.silver); for (let x = -7; x <= 7; x++) for (let y = -7; y <= 7; y++) { const d = Math.hypot(x, y); if (d < 7 && d > 2) v.box(x, y, 1, x + 1, y + 1, 3, P.umber); }
+    const g = v.build({ jit: .04, centrar: true }); g.rotation.set(.2, -.4, 0); const w = new THREE.Group(); w.add(g); return w; },
+  butaca: () => { const v = new Vox(); v.box(-3, 3, -3, 3, 5, 3, P.crimson); v.box(-3, 5, 2, 3, 13, 4, P.red); v.box(-4, 0, -3, -3, 8, 4, P.umber); v.box(3, 0, -3, 4, 8, 4, P.umber); v.box(-3, 0, 0, 3, 3, 1, P.ink);
+    const g = v.build({ jit: .04, centrar: true }); const w = new THREE.Group(); w.add(g); return w; },
+});
+// pantalla de cine: cielo abstracto que cambia (sin personajes) o una interrogación
+function cineP(P2, t, modo) { const { g, cv, tex } = P2, W2 = cv.width, H2 = cv.height; const gr = g.createLinearGradient(0, 0, W2, H2);
+  gr.addColorStop(0, `hsl(${(260 + Math.sin(t * .7) * 30) | 0},60%,${25 + Math.sin(t) * 6 | 0}%)`); gr.addColorStop(1, `hsl(${(170 + Math.cos(t * .5) * 30) | 0},60%,35%)`); g.fillStyle = gr; g.fillRect(0, 0, W2, H2);
+  g.fillStyle = '#ffffff'; for (let i = 0; i < 40; i++) { const x = (hsh(i, 1, 9) * W2 + t * 12 * (1 + hsh(i, 2, 9))) % W2, y = hsh(i, 3, 9) * H2; g.fillRect(x | 0, y | 0, 2, 2); }
+  g.fillStyle = '#feae34'; g.beginPath(); g.arc(W2 * .7 + Math.sin(t * .4) * 20, H2 * .55, H2 * .22, 0, 7); g.fill();
+  if (modo === '?') { g.fillStyle = 'rgba(24,20,37,.55)'; g.fillRect(0, 0, W2, H2); g.font = `bold ${H2 * .8 | 0}px monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fee761'; g.fillText('?', W2 / 2, H2 / 2); }
+  tex.needsUpdate = true; }
+Object.assign(FABE, {
+  // —— Doomsday 1: sala de cine a oscuras; el proyector gira sus rollos y el reloj de la pared corre hasta las 2:30 ——
+  cabina_proyeccion: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x120e1c); s.fog = new THREE.Fog(0x120e1c, 160, 300);
+    luces(s, { cielo: 0x8a80c0, suelo: 0x262b44, amb: .9, sol: 0xc8c0ff, int: .8, dir: [20, 80, 60], sombra: 110 });
+    const v = new Vox(); for (let r = 0; r < 8; r++) v.box(-50, -2, -70 + r * 12, 50, r * 2, -58 + r * 12, P.umber); v.box(-50, -2, 26, 50, 18, 120, P.ink);
+    v.box(-52, 0, -104, 52, 64, -102, P.night); v.box(-54, 0, -104, -50, 64, 120, P.night); v.box(50, 0, -104, 54, 64, 120, P.night);
+    s.add(v.build({ jit: .04 }));
+    const scr = pantalla(50, 24, 304, 146); scr.m.position.set(4, 33, -101); s.add(scr.m);
+    for (let r = 0; r < 7; r++) for (let k = 0; k < 8; k++) { const m = actor('butaca', .95); m.position.set(-35 + k * 10, r * 2 + 4, -64 + r * 12); s.add(m); }
+    const pro = actor('proyector', .8); pro.position.set(-11, 31, 40); pro.rotation.y = Math.PI * .32; s.add(pro); const r1 = pro.getObjectByName('rollo1'), r2 = pro.getObjectByName('rollo2');
+    const haz = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 30, 134, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff1c0, transparent: true, opacity: .1, depthWrite: false, side: THREE.DoubleSide }));
+    haz.rotation.x = Math.PI / 2; haz.position.set(-3, 30, -30); s.add(haz);
+    const rel = pantalla(13, 13, 160, 160); rel.m.position.set(-34, 36, -101); s.add(rel.m);
+    const dig = pantalla(14, 4, 200, 60); dig.m.position.set(-34, 26.5, -101); s.add(dig.m);
+    const B = new Bloques(200); s.add(B.im); const c = cam(46);
+    const publico = () => { B.ini(); for (let i = 0; i < 36; i++) { const r = i % 6, k = (i * 7) % 8; persona(B, -35 + k * 10, r * 2 + 2, -64 + r * 12 + 1, ROPA[i % ROPA.length], { s: 1.1, ag: .5, pelo: PELO[i % 5] }); } B.fin(); };
+    const corre = (h, t) => { relojP(rel, h); const hh = Math.floor(h), mm = Math.floor((h - hh) * 60); rotular(dig, [`${hh}:${String(mm).padStart(2, '0')} H`], '#feae34', '#181425', 40); r1.rotation.z = -t * 3; r2.rotation.z = -t * 3; };
+    return { s, c, upd(t) { publico(); cineP(scr, t, ''); corre(2.5, t); mira(c, [-12, 52, 112], [-10, 30, -60], 0); },
+      acc: {
+        proyecta(lt, dur, t) { cineP(scr, t, ''); corre(2.5 * ss(clamp((lt + .5) / (dur * .9), 0, 1)), t * 4); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-16, -10, q), 52, lerp(118, 110, q)], [lerp(-12, -8, q), 30, -60], 0); },
+        pregunta(lt, dur, t) { cineP(scr, t, '?'); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-10, 2, q), lerp(52, 40, q), lerp(110, 30, q)], [lerp(-8, 3, q), lerp(30, 33, q), -100], 0); },
+      } };
+  },
+  // —— Doomsday 2: la carrera de duración; cinco torres de rollos (1 cm = 1 minuto por encima de 120) ——
+  carrera_rollos: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x0a0814, 0x1a1430, 0x3a2a5a]); s.fog = new THREE.Fog(0x1a1430, 200, 380);
+    luces(s, { cielo: 0xc8c0ff, suelo: 0x262b44, amb: 1.1, sol: 0xfff0d8, int: 1.8, dir: [-40, 90, 80], sombra: 110 });
+    const v = new Vox(); v.box(-140, -2, -120, 140, 0, 200, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.night : P.dslate); v.box(-40, 0, -8, 40, 1, 10, P.slate); s.add(v.build({ jit: .04 }));
+    const PEL = [['ENDGAME', 181], ['WAKANDA F.', 161], ['ETERNALS', 156], ['DOOMSDAY', 150], ['INFINITY W.', 149]];
+    const pl = PEL.map(([n, m], i) => { const p2 = pantalla(11, 4.4, 220, 88); p2.m.position.set(-26 + i * 13, 3.4, 7.2); rotular(p2, [n, `${m} MIN`], i === 3 ? '#181425' : '#ffffff', i === 3 ? '#feae34' : '#3a4466', 26); s.add(p2.m); return p2; });
+    const vol = [0, 1, 2].map(i => { const m = actor('rollo_pelicula', .5); s.add(m); return m; });
+    const B = new Bloques(1400), L = new Bloques(120, true); s.add(B.im, L.im); const c = cam(46);
+    const torres = (k, t, brilla) => { B.ini(); PEL.forEach(([n, m], i) => { const h = (m - 120) * ss(clamp(k * 1.3 - i * .08, 0, 1)), x = -26 + i * 13, col = i === 3 ? P.amber : P.silver;
+        for (let y = 0; y < h; y += 2) { const top = y + 2 >= h, c2 = (y / 2) % 2 ? P.umber : col, cc = (brilla && i === 3 && top) ? (Math.sin(t * 12) > 0 ? P.red : P.yellow) : c2, w = (y / 2) % 2 ? 7 : 8.6;
+          for (const ry of [0, Math.PI / 4, Math.PI / 2, -Math.PI / 4]) B.pon(x, 1 + y + .9, 0, w, 1.8, w * .42, cc, ry); } }); B.fin();
+      vol.forEach((m, j) => { const a = t * .5 + j * 2.1; m.position.set(Math.cos(a) * 60, 40 + j * 10 + Math.sin(t + j) * 2, -30 + Math.sin(a) * 20); m.rotation.y = t * .8 + j; }); };
+    return { s, c, upd(t) { torres(1, t, false); L.ini(); L.fin(); mira(c, [0, 40, 140], [0, 30, 0], .08); },
+      acc: {
+        endgame(lt, dur, t) { torres(clamp(lt / (dur * .7), 0, 1), t, false); L.ini(); L.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(10, -10, q), lerp(14, 50, q), lerp(110, 120, q)], [lerp(-6, -22, q), lerp(16, 46, q), 0], .08); },
+        infinity(lt, dur, t) { torres(1, t, lt > .6); L.ini(); L.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(30, 22, q), lerp(42, 38, q), lerp(80, 62, q)], [19.5, 26, 0], .1); },
+        cuarta(lt, dur, t) { torres(1, t, false); L.ini(); if (lt > .5) cifraB(L, '4', 13, 42 + Math.sin(t * 3) * .6, 0, 2.2, P.yellow); L.fin(); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(22, 4, q), lerp(38, 44, q), lerp(70, 148, q)], [lerp(16, 0, q), 30, 0], .08); },
+      } };
+  },
+  // —— Doomsday 3: la fachada del cine de noche; el 17 de diciembre, cola para entrar; y un 2027 sin estrenos de Marvel hasta diciembre ——
+  cartelera_vacia: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x0a0814, 0x1a1a3a, 0x3a2a5a]); s.fog = new THREE.Fog(0x1a1a3a, 200, 380);
+    luces(s, { cielo: 0xa8a0e0, suelo: 0x262b44, amb: 1.05, sol: 0xffd8a0, int: 1.4, dir: [40, 80, 90], sombra: 120 });
+    const v = new Vox(); v.box(-160, -2, -120, 160, 0, 200, (x, y, z) => z > 20 ? P.slate : (((x >> 2) + (z >> 2)) & 1 ? P.steel : P.silver));
+    v.box(-50, 0, -40, 50, 46, -26, P.plum); v.box(-52, 26, -26, 52, 36, -18, P.ink); v.box(-12, 0, -26, 12, 16, -25, P.ink); v.box(-10, 1, -25, 10, 15, -24, 0xfff1c0);
+    v.box(54, 0, -40, 140, 40, -28, P.dslate); v.luz(0xfff1c0); s.add(v.build({ jit: .04 }));
+    const mq = pantalla(96, 8, 960, 80); mq.m.position.set(0, 31, -17.9); s.add(mq.m); rotular(mq, ['ESTRENO · 17 DIC'], '#fee761', '#181425', 56);
+    const cal = pantalla(18, 18, 252, 252); cal.m.position.set(-34, 13, -10); s.add(cal.m); mesCal(cal, 2026, 11, { 17: '#f77622' }, { titulo: 'DICIEMBRE 2026' });
+    const pos = pantalla(80, 30, 960, 360); pos.m.position.set(97, 20, -27.8); s.add(pos.m);
+    const MES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+    const carteles = (k, t) => { const n = Math.floor(k * 13); const key = 'c' + n + (n >= 12 ? (Math.sin(t * 6) > 0 ? 'a' : 'b') : ''); if (pos._k === key) return; pos._k = key; const { g, cv, tex } = pos;
+      g.fillStyle = '#181425'; g.fillRect(0, 0, 960, 360); g.font = 'bold 24px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      MES.forEach((m, i) => { const x = 14 + (i % 6) * 156, y = 14 + (i / 6 | 0) * 172, ult = i === 11, on = i < n; g.fillStyle = !on ? '#262b44' : ult ? (key.endsWith('a') ? '#feae34' : '#f77622') : '#3a4466'; g.fillRect(x, y, 144, 160);
+        g.fillStyle = ult && on ? '#181425' : '#8b9bb4'; g.fillText(m + ' 2027', x + 72, y + 22); if (on && !ult) { g.strokeStyle = '#5a6988'; g.lineWidth = 4; g.beginPath(); g.moveTo(x + 30, y + 50); g.lineTo(x + 114, y + 140); g.moveTo(x + 114, y + 50); g.lineTo(x + 30, y + 140); g.stroke(); }
+        if (on && ult) { g.font = 'bold 26px monospace'; g.fillText('SECRET', x + 72, y + 80); g.fillText('WARS', x + 72, y + 112); g.font = 'bold 24px monospace'; } }); tex.needsUpdate = true; };
+    const B = new Bloques(260), L = new Bloques(120, true); s.add(B.im, L.im); const c = cam(46);
+    const bombillas = (t) => { L.ini(); for (let i = 0; i < 52; i++) { const x = -50 + i * 2; L.pon(x, 36.6, -17.6, .9, .9, .9, (i + Math.floor(t * 8)) % 3 ? P.yellow : P.orange); L.pon(x, 25.4, -17.6, .9, .9, .9, (i + Math.floor(t * 8)) % 3 ? P.orange : P.yellow); } L.fin(); };
+    const cola = (k, t) => { B.ini(); for (let i = 0; i < 22; i++) { const u = clamp(k * 1.4 - i * .03, 0, 1), d = 60 - i * 4.4 - u * 60; if (d < -6) continue; const x = d > 0 ? d : 0, z = d > 0 ? 6 : 6 + d * 4;
+        persona(B, x + (i % 2) * 1.5, Math.abs(Math.sin(t * 5 + i)) * .3, z, ROPA[i % ROPA.length], { s: 1.6, pelo: PELO[i % 5] }); } B.fin(); };
+    return { s, c, upd(t) { bombillas(t); cola(.2, t); carteles(1, t); mira(c, [0, 26, 110], [0, 20, -20], .1); },
+      acc: {
+        estreno(lt, dur, t) { bombillas(t); cola(clamp(lt / (dur * 2), 0, 1), t); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(-30, -10, q), lerp(22, 26, q), lerp(70, 100, q)], [lerp(-30, -12, q), 16, -20], .1); },
+        vacio(lt, dur, t) { bombillas(t); cola(.5, t); carteles(clamp(lt / (dur * .85), 0, 1), t); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(66, 112, q), 22, lerp(86, 104, q)], [lerp(80, 124, q), 20, -28], .05); },
+        final(lt, dur, t) { bombillas(t); cola(lerp(.5, 1, clamp(lt / dur, 0, 1)), t); carteles(1, t); const q = ss(clamp(lt / dur, 0, 1)); mira(c, [lerp(40, 10, q), lerp(26, 34, q), lerp(110, 140, q)], [lerp(40, 20, q), 22, -20], .1); },
+      } };
+  },
+});

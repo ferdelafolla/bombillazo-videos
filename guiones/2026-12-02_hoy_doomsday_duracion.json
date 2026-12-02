@@ -1,0 +1,134 @@
+{
+ "id": "2026-12-02_hoy_doomsday_duracion",
+ "titulo": "¿Cuánto dura Vengadores: Doomsday? 🎬",
+ "serie": "HOY",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs no disponible: el conector necesita reconectarse)",
+ "tendencia": "Google Trends España «hermanos russo» (100+), 01-02/12/2026: «'Vengadores: Doomsday' confirma su duración» y «Los hermanos Russo explican por qué no habrá películas de Marvel entre Doomsday y Secret Wars»",
+ "fuentes": [
+  "SensaCine (28/11/2026), Qué! (28/11/2026), MovieWeb (22/11/2026) y ComingSoon (23/11/2026): Joe Russo dijo en los Doha Industry Days (22/11) que la película dura «dos horas y media»; estreno en España el 17 de diciembre",
+  "SensaCine y Qué! (28/11/2026), MovieWeb (22/11/2026): Endgame 181 min, Wakanda Forever 161, Eternals 156, Infinity War 149: Doomsday sería la segunda más larga de los Vengadores y la cuarta del UCM",
+  "GamesRadar, CBR, JoBlo (30/11/2026), SensaCine y VidaExtra (01/12/2026): Joe Russo (SFX) explica que no habrá otras películas de Marvel entre Doomsday y Secret Wars (17/12/2027)"
+ ],
+ "remate": "¿LA VERÁS?",
+ "rpg": {
+  "gancho_lugar": "cabina_proyeccion",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "cabina_proyeccion",
+    "era": "snes",
+    "nombre": "LA CABINA",
+    "nota": "2 H 30"
+   },
+   {
+    "lugar": "carrera_rollos",
+    "era": "snes",
+    "nombre": "LA CARRERA",
+    "nota": "CUARTA"
+   },
+   {
+    "lugar": "cartelera_vacia",
+    "era": "snes",
+    "nombre": "EL AÑO",
+    "nota": "DIC 2027"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "cabina_proyeccion",
+   "escenas": [
+    {
+     "texto": "Vengadores: Doomsday durará unas dos horas y media.",
+     "tipo": "titulo",
+     "destacar": [
+      "media."
+     ],
+     "accion": "proyecta",
+     "texto_grande": "¿DOS HORAS Y MEDIA?",
+     "voz": "Vengadores: Dúmsdei durará unas dos horas y media."
+    },
+    {
+     "texto": "¿Es la película más larga de Marvel?",
+     "tipo": "icono",
+     "destacar": [
+      "Marvel?"
+     ],
+     "accion": "pregunta",
+     "voz": "¿Es la película más larga de Márvel?"
+    }
+   ]
+  },
+  {
+   "id": "carrera",
+   "lugar": "carrera_rollos",
+   "escenas": [
+    {
+     "texto": "No: Endgame dura tres horas y un minuto.",
+     "tipo": "icono",
+     "destacar": [
+      "tres"
+     ],
+     "accion": "endgame",
+     "rotulo": "ENDGAME: 181 MIN",
+     "voz": "No: Éndgueim dura tres horas y un minuto."
+    },
+    {
+     "texto": "Pero será la segunda más larga de los Vengadores, un minuto más que Infinity War.",
+     "tipo": "icono",
+     "destacar": [
+      "minuto"
+     ],
+     "accion": "infinity",
+     "rotulo": "150 > 149",
+     "voz": "Pero será la segunda más larga de los Vengadores, un minuto más que Infiniti Guor."
+    },
+    {
+     "texto": "Y en todo Marvel quedaría cuarta, tras Wakanda Forever y Eternals.",
+     "tipo": "icono",
+     "destacar": [
+      "cuarta,"
+     ],
+     "accion": "cuarta",
+     "voz": "Y en todo Márvel quedaría cuarta, tras Wakanda Forever y Eternals."
+    }
+   ]
+  },
+  {
+   "id": "curiosidad",
+   "lugar": "cartelera_vacia",
+   "escenas": [
+    {
+     "texto": "Se estrena en España el diecisiete de diciembre.",
+     "tipo": "icono",
+     "destacar": [
+      "diecisiete"
+     ],
+     "accion": "estreno"
+    },
+    {
+     "texto": "Curiosidad: después, no habrá otra película de Marvel hasta Secret Wars, en diciembre de dos mil veintisiete.",
+     "tipo": "icono",
+     "destacar": [
+      "veintisiete."
+     ],
+     "accion": "vacio",
+     "voz": "Curiosidad: después, no habrá otra película de Márvel hasta Sícret Guors, en diciembre de dos mil veintisiete."
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "id": "2026-12-02_curiosidades_granizo_verano",
+ "titulo": "¿Cómo puede caer hielo en pleno verano? 🧊",
+ "serie": "CURIOSIDADES",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs no disponible: el conector necesita reconectarse)",
+ "tendencia": "Google Trends Argentina «el tiempo» (2000+), 01-02/12/2026: «Videos: así se hizo sentir el granizo en Mendoza» y alerta naranja del SMN por tormentas el martes 1 de diciembre",
+ "fuentes": [
+  "Los Andes (01/12/2026) y Diario Uno (01/12/2026): granizo el martes 1/12 en Maipú, Godoy Cruz, Luján, Lavalle y, con más fuerza, Santa Rosa (Mendoza); ADN País y MinutoYA (01/12): alerta naranja del SMN por tormentas con granizo",
+  "OMM, Atlas Internacional de Nubes: la cima del cumulonimbo supera a menudo los 10 km; RMetS (guía del granizo): la cima debe estar por debajo de −20 °C; AEMET blog (29/08/2018) y NSSL: agua sobreenfriada hasta −40 °C",
+  "NSSL (Severe Weather 101, Hail): cuanto más fuerte la corriente ascendente, mayor la piedra; crece en capas claras y opacas al atravesar zonas de distinta temperatura y agua; Met Office (25/06/2026): el calor del suelo vuelve inestable la atmósfera",
+  "617 News (27/11/2026), Mediamendoza (29/11/2026) y El Monterizo (30/11/2026): campaña de lucha antigranizo 2026-2027 en San Rafael y General Alvear con tres aviones; MDZ: las bengalas liberan yoduro de plata en las nubes"
+ ],
+ "remate": "¿LO SABÍAS?",
+ "rpg": {
+  "gancho_lugar": "vinedo_granizo",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "vinedo_granizo",
+    "era": "snes",
+    "nombre": "MENDOZA",
+    "nota": "1 DIC"
+   },
+   {
+    "lugar": "torre_tormenta",
+    "era": "snes",
+    "nombre": "LA NUBE",
+    "nota": "-20 GRADOS"
+   },
+   {
+    "lugar": "pista_antigranizo",
+    "era": "snes",
+    "nombre": "LOS AVIONES",
+    "nota": "YODURO"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "vinedo_granizo",
+   "escenas": [
+    {
+     "texto": "En Mendoza ha caído hielo en pleno verano.",
+     "tipo": "titulo",
+     "destacar": [
+      "hielo"
+     ],
+     "accion": "granizada",
+     "texto_grande": "¿HIELO EN VERANO?"
+    },
+    {
+     "texto": "¿Cómo puede granizar con tanto calor?",
+     "tipo": "icono",
+     "destacar": [
+      "calor?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "nube",
+   "lugar": "torre_tormenta",
+   "escenas": [
+    {
+     "texto": "El suelo caliente lanza el aire hacia arriba, muy deprisa.",
+     "tipo": "icono",
+     "destacar": [
+      "arriba,"
+     ],
+     "accion": "sube_aire"
+    },
+    {
+     "texto": "Y a diez kilómetros de altura hace más de veinte grados bajo cero.",
+     "tipo": "icono",
+     "destacar": [
+      "veinte"
+     ],
+     "accion": "frio_arriba",
+     "rotulo": "-20 GRADOS"
+    },
+    {
+     "texto": "Pero la corriente es tan fuerte que no deja caer las gotas heladas.",
+     "tipo": "icono",
+     "destacar": [
+      "fuerte"
+     ],
+     "accion": "sostiene"
+    },
+    {
+     "texto": "Así, la piedra da vueltas por la nube y crece en capas, como una cebolla.",
+     "tipo": "icono",
+     "destacar": [
+      "capas,"
+     ],
+     "accion": "capas"
+    },
+    {
+     "texto": "Cuando el viento ya no puede sostenerla, cae.",
+     "tipo": "icono",
+     "destacar": [
+      "cae."
+     ],
+     "accion": "cae"
+    }
+   ]
+  },
+  {
+   "id": "curiosidad",
+   "lugar": "pista_antigranizo",
+   "escenas": [
+    {
+     "texto": "Curiosidad: en el sur de Mendoza, unos aviones siembran las tormentas con yoduro de plata.",
+     "tipo": "icono",
+     "destacar": [
+      "yoduro"
+     ],
+     "accion": "siembra"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

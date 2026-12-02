@@ -1,0 +1,148 @@
+{
+ "id": "2026-12-02_aldia_huelga_profesores",
+ "titulo": "¿Qué piden los profesores de Madrid en huelga? 📚",
+ "serie": "AL DÍA",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs no disponible: el conector necesita reconectarse)",
+ "tendencia": "Google Trends España «huelga» (1000+), 01-02/12/2026: «Los profesores de Madrid en huelga tiñen Vallecas de verde» y la octava semana de huelga indefinida en la enseñanza pública madrileña",
+ "fuentes": [
+  "Demócrata (15/10/2026) y Alcalá Hoy (15/10/2026): huelga indefinida desde el 14 de octubre en la enseñanza pública no universitaria, convocada por CCOO, UGT, STEM, CGT, CNT, Solidaridad Obrera y plataformas; laSexta y LoQueSomos (01-02/12): octava semana",
+  "Alcalá Hoy (15/10/2026) y Donporque (23/10/2026): piden 17 horas lectivas en Secundaria y FP y 22 en Infantil y Primaria, ratios de 15 en Primaria y 20 en Secundaria y 600 € más al mes; El Diario de Madrid (15/10) confirma los 600 €",
+  "El Español, Infobae (25/11/2026) y El Diario de la Educación (27/11/2026): la Comunidad ofrece una carrera profesional de hasta 400 € al mes en 6 tramos de 6 años desde 2027",
+  "Público y Europa Press/Última Hora (01/12/2026): la Consejería pide tratar las reivindicaciones en la Mesa Sectorial tras las elecciones sindicales del 3 de diciembre",
+  "eldiario.es (24/10/2013) y El Diario de la Educación (26/07/2021): la camiseta verde nació en la Plataforma de Vallecas por la Escuela Pública y se estrenó en 2007"
+ ],
+ "remate": "¿QUÉ OPINAS?",
+ "rpg": {
+  "gancho_lugar": "patio_huelga",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "patio_huelga",
+    "era": "snes",
+    "nombre": "LA HUELGA",
+    "nota": "8 SEMANAS"
+   },
+   {
+    "lugar": "aula_horas",
+    "era": "snes",
+    "nombre": "LO QUE PIDEN",
+    "nota": "17 / 22 H"
+   },
+   {
+    "lugar": "consejeria",
+    "era": "snes",
+    "nombre": "LA OFERTA",
+    "nota": "HASTA 400 €"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "patio_huelga",
+   "escenas": [
+    {
+     "texto": "Los profesores de Madrid llevan ocho semanas de huelga.",
+     "tipo": "titulo",
+     "destacar": [
+      "ocho"
+     ],
+     "accion": "huelga",
+     "texto_grande": "¿8 SEMANAS DE HUELGA?"
+    },
+    {
+     "texto": "¿Qué piden exactamente?",
+     "tipo": "icono",
+     "destacar": [
+      "exactamente?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "piden",
+   "lugar": "aula_horas",
+   "escenas": [
+    {
+     "texto": "Primero, menos horas de clase: diecisiete a la semana en secundaria y veintidós en primaria.",
+     "tipo": "icono",
+     "destacar": [
+      "diecisiete"
+     ],
+     "accion": "horas",
+     "rotulo": [
+      "SECUNDARIA: 17 H",
+      "PRIMARIA: 22 H"
+     ]
+    },
+    {
+     "texto": "Segundo, menos alumnos por aula: quince en primaria y veinte en secundaria.",
+     "tipo": "icono",
+     "destacar": [
+      "quince"
+     ],
+     "accion": "ratios"
+    },
+    {
+     "texto": "Y seiscientos euros más al mes.",
+     "tipo": "icono",
+     "destacar": [
+      "seiscientos"
+     ],
+     "accion": "sueldo",
+     "rotulo": "+600 €"
+    }
+   ]
+  },
+  {
+   "id": "oferta",
+   "lugar": "consejeria",
+   "escenas": [
+    {
+     "texto": "Pero la Comunidad ofrece otra cosa: hasta cuatrocientos euros más, por tramos de seis años.",
+     "tipo": "icono",
+     "destacar": [
+      "cuatrocientos"
+     ],
+     "accion": "oferta",
+     "rotulo": "HASTA 400 €"
+    },
+    {
+     "texto": "Y pide negociarlo en la Mesa Sectorial, tras las elecciones sindicales del tres de diciembre.",
+     "tipo": "icono",
+     "destacar": [
+      "tres"
+     ],
+     "accion": "mesa"
+    }
+   ]
+  },
+  {
+   "id": "curiosidad",
+   "lugar": "vallecas_verde",
+   "escenas": [
+    {
+     "texto": "Curiosidad: la camiseta verde de las protestas nació en Vallecas, en dos mil siete.",
+     "tipo": "icono",
+     "destacar": [
+      "Vallecas,"
+     ],
+     "accion": "camiseta"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}
