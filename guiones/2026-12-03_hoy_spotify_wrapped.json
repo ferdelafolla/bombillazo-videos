@@ -1,0 +1,139 @@
+{
+ "id": "2026-12-03_hoy_spotify_wrapped",
+ "titulo": "Bad Bunny, número 1 por quinta vez: ¿y en España? 🎧",
+ "serie": "HOY",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs sin créditos hasta el 12/12)",
+ "tendencia": "Google Trends España «quevedo» (500+), 03/12/2026: «Spotify Wrapped 2026: Bad Bunny vuelve a coronarse como el artista más escuchado en España y en el mundo»",
+ "fuentes": [
+  "Spotify Newsroom (02/12/2026) y Music Business Worldwide (02/12/2026): Bad Bunny, artista más escuchado del mundo en 2026 con más de 19.500 millones de reproducciones; quinta vez (2020, 2021, 2022, 2025 y 2026)",
+  "DOD Magazine (02/12/2026), El Constitucional (02/12/2026) y Hoy Aragón (03/12/2026): en España, 1 Bad Bunny y 2 Quevedo; canción más escuchada, «LA GRACIOSA», de Quevedo y Elvis Crespo",
+  "Spotify Newsroom (04/12/2024) y Wikipedia: el resumen anual nació en 2015 como «Year in Music» y en 2016 pasó a llamarse Wrapped"
+ ],
+ "remate": "¿LA ESCUCHAS?",
+ "rpg": {
+  "gancho_lugar": "escenario_global",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "escenario_global",
+    "era": "snes",
+    "nombre": "EL MUNDO",
+    "nota": "5 VECES"
+   },
+   {
+    "lugar": "isla_canaria",
+    "era": "snes",
+    "nombre": "CANARIAS",
+    "nota": "LA GRACIOSA"
+   },
+   {
+    "lugar": "sala_regalo",
+    "era": "snes",
+    "nombre": "WRAPPED",
+    "nota": "2016"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "escenario_global",
+   "escenas": [
+    {
+     "texto": "Bad Bunny vuelve a ser el artista más escuchado del mundo.",
+     "tipo": "titulo",
+     "destacar": [
+      "mundo."
+     ],
+     "accion": "escenario",
+     "texto_grande": "¿5 VECES NÚMERO 1?",
+     "voz": "Bad Bani vuelve a ser el artista más escuchado del mundo."
+    },
+    {
+     "texto": "¿Y quién manda en España?",
+     "tipo": "icono",
+     "destacar": [
+      "España?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "espana",
+   "lugar": "isla_canaria",
+   "escenas": [
+    {
+     "texto": "En España también gana él, pero el segundo es canario: Quevedo.",
+     "tipo": "icono",
+     "destacar": [
+      "Quevedo."
+     ],
+     "accion": "podio"
+    },
+    {
+     "texto": "Y su canción La graciosa, con Elvis Crespo, es la más escuchada del año.",
+     "tipo": "icono",
+     "destacar": [
+      "graciosa,"
+     ],
+     "accion": "cancion"
+    }
+   ]
+  },
+  {
+   "id": "mundo",
+   "lugar": "torre_reproducciones",
+   "escenas": [
+    {
+     "texto": "En todo el mundo, Bad Bunny suma más de diecinueve mil quinientos millones de reproducciones.",
+     "tipo": "icono",
+     "destacar": [
+      "millones"
+     ],
+     "accion": "contador",
+     "rotulo": [
+      "19.500",
+      "MILLONES"
+     ],
+     "voz": "En todo el mundo, Bad Bani suma más de diecinueve mil quinientos millones de reproducciones."
+    },
+    {
+     "texto": "Es su quinta vez como número uno mundial.",
+     "tipo": "icono",
+     "destacar": [
+      "quinta"
+     ],
+     "accion": "cinco"
+    }
+   ]
+  },
+  {
+   "id": "curiosidad",
+   "lugar": "sala_regalo",
+   "escenas": [
+    {
+     "texto": "Curiosidad: el resumen anual de Spotify empezó en dos mil quince, y un año después pasó a llamarse Wrapped.",
+     "tipo": "icono",
+     "destacar": [
+      "Wrapped."
+     ],
+     "accion": "regalo",
+     "voz": "Curiosidad: el resumen anual de Spótifai empezó en dos mil quince, y un año después pasó a llamarse Rapt."
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "id": "2026-12-03_curiosidades_gigante_atacama",
+ "titulo": "¿Cómo sobrevive siglos un dibujo en la tierra? 🏜️",
+ "serie": "CURIOSIDADES",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs sin créditos hasta el 12/12)",
+ "tendencia": "Google Trends Argentina «cerro unita» (100+), 03/12/2026: «Multan y ordenan la salida inmediata de los 14 atletas franceses que dañaron un sitio arqueológico en Chile»",
+ "fuentes": [
+  "Reuters vía TimesLIVE (02/12/2026), AFP vía Malay Mail (03/12/2026) y ABC News Australia (03/12/2026): 14 corredores franceses subieron sin permiso al cerro Unita (Gigante de Tarapacá) para grabar un vídeo; multa conjunta de 50 millones de pesos y salida de Chile",
+  "Live Science y History.com (27/03/2026): Atacama, el desierto no polar más seco; en su núcleo, menos de 1 mm de lluvia al año en algunas estaciones (0,5 mm/año entre 1964 y 2001)",
+  "ABC News Australia (03/12/2026), Reuters (02/12/2026), IFLScience y My Modern Met: el Gigante mide entre 86 y 119 m según la fuente y se hizo entre los años 1000 y 1400"
+ ],
+ "remate": "¿LO SABÍAS?",
+ "rpg": {
+  "gancho_lugar": "cerro_unita",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "cerro_unita",
+    "era": "snes",
+    "nombre": "CERRO UNITA",
+    "nota": "CHILE"
+   },
+   {
+    "lugar": "desierto_seco",
+    "era": "snes",
+    "nombre": "ATACAMA",
+    "nota": "1 MM"
+   },
+   {
+    "lugar": "cerro_huellas",
+    "era": "snes",
+    "nombre": "LAS HUELLAS",
+    "nota": "14 CORREDORES"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "cerro_unita",
+   "escenas": [
+    {
+     "texto": "En Chile hay un gigante dibujado en el suelo desde hace siglos.",
+     "tipo": "titulo",
+     "destacar": [
+      "gigante"
+     ],
+     "accion": "gigante",
+     "texto_grande": "¿UN GIGANTE EN EL SUELO?"
+    },
+    {
+     "texto": "¿Cómo puede durar tanto un dibujo hecho de tierra?",
+     "tipo": "icono",
+     "destacar": [
+      "durar"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "seco",
+   "lugar": "desierto_seco",
+   "escenas": [
+    {
+     "texto": "Está en Atacama, el desierto más seco fuera de los polos.",
+     "tipo": "icono",
+     "destacar": [
+      "seco"
+     ],
+     "accion": "sin_lluvia"
+    },
+    {
+     "texto": "En algunos puntos cae menos de un milímetro de lluvia al año.",
+     "tipo": "icono",
+     "destacar": [
+      "milímetro"
+     ],
+     "accion": "pluviometro",
+     "rotulo": [
+      "MENOS DE 1 MM",
+      "AL AÑO"
+     ]
+    },
+    {
+     "texto": "Y sin lluvia, nada arrastra la tierra ni la tapa.",
+     "tipo": "icono",
+     "destacar": [
+      "arrastra"
+     ],
+     "accion": "nada_borra"
+    },
+    {
+     "texto": "Así, una marca en ese suelo puede durar siglos.",
+     "tipo": "icono",
+     "destacar": [
+      "siglos."
+     ],
+     "accion": "siglos"
+    }
+   ]
+  },
+  {
+   "id": "huellas",
+   "lugar": "cerro_huellas",
+   "escenas": [
+    {
+     "texto": "Por eso preocupan las huellas de catorce corredores franceses en su cerro.",
+     "tipo": "icono",
+     "destacar": [
+      "huellas"
+     ],
+     "accion": "huellas"
+    },
+    {
+     "texto": "Curiosidad: el Gigante de Tarapacá mide casi cien metros y se hizo hace más de seiscientos años.",
+     "tipo": "icono",
+     "destacar": [
+      "cien"
+     ],
+     "accion": "mide",
+     "rotulo": "CASI 100 METROS"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

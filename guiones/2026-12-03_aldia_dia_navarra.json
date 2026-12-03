@@ -1,0 +1,145 @@
+{
+ "id": "2026-12-03_aldia_dia_navarra",
+ "titulo": "¿Por qué hoy es fiesta en Navarra? 🏰",
+ "serie": "AL DÍA",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs sin créditos hasta el 12/12)",
+ "tendencia": "Google Trends España «santoral hoy» (500+), 03/12/2026: «¿Qué santo se celebra hoy? Consulta el santoral del jueves 3 de diciembre»",
+ "fuentes": [
+  "Calendario laboral de Navarra 2026 (Resolución 390/2025, BON 02/07/2025) y calendario 2026 del Ayuntamiento de Pamplona: el 3 de diciembre de 2026 es festivo en toda Navarra",
+  "Britannica y Biografías y Vidas: Francisco Javier nació el 7/4/1506 en el castillo de Javier, llegó a Kagoshima (Japón) el 15/8/1549 y murió el 3/12/1552 en la isla de Sancián, frente a China",
+  "Ley Foral 18/1985, de 27 de septiembre (BOE 01/02/1986): «Se declara Día de Navarra la fecha del 3 de diciembre»",
+  "InfoVaticana (07/02/2026) y Festivales de España: las Javieradas, peregrinación a pie al castillo de Javier en marzo (en 2026, el 8 y el 14 de marzo)"
+ ],
+ "remate": "¿LO SABÍAS?",
+ "rpg": {
+  "gancho_lugar": "plaza_navarra",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "plaza_navarra",
+    "era": "snes",
+    "nombre": "NAVARRA",
+    "nota": "3 DIC"
+   },
+   {
+    "lugar": "castillo_javier",
+    "era": "snes",
+    "nombre": "JAVIER",
+    "nota": "1506"
+   },
+   {
+    "lugar": "travesia",
+    "era": "snes",
+    "nombre": "JAPÓN",
+    "nota": "1549"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "plaza_navarra",
+   "escenas": [
+    {
+     "texto": "Hoy, jueves, es festivo en toda Navarra.",
+     "tipo": "titulo",
+     "destacar": [
+      "festivo"
+     ],
+     "accion": "festivo",
+     "texto_grande": "¿FIESTA EN JUEVES?"
+    },
+    {
+     "texto": "¿Por qué justo el tres de diciembre?",
+     "tipo": "icono",
+     "destacar": [
+      "tres"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "castillo",
+   "lugar": "castillo_javier",
+   "escenas": [
+    {
+     "texto": "Es el día de San Francisco Javier, que nació en este castillo en mil quinientos seis.",
+     "tipo": "icono",
+     "destacar": [
+      "castillo"
+     ],
+     "accion": "castillo"
+    },
+    {
+     "texto": "Pero no se quedó en casa.",
+     "tipo": "icono",
+     "destacar": [
+      "casa."
+     ],
+     "accion": "sale"
+    }
+   ]
+  },
+  {
+   "id": "viaje",
+   "lugar": "travesia",
+   "escenas": [
+    {
+     "texto": "Navegó hasta la India y llegó a Japón en mil quinientos cuarenta y nueve.",
+     "tipo": "icono",
+     "destacar": [
+      "Japón"
+     ],
+     "accion": "navega"
+    },
+    {
+     "texto": "La Iglesia lo recuerda el tres de diciembre, día de su muerte en mil quinientos cincuenta y dos.",
+     "tipo": "icono",
+     "destacar": [
+      "recuerda"
+     ],
+     "accion": "isla"
+    }
+   ]
+  },
+  {
+   "id": "ley",
+   "lugar": "camino_javier",
+   "escenas": [
+    {
+     "texto": "En mil novecientos ochenta y cinco, una ley foral la hizo Día de Navarra.",
+     "tipo": "icono",
+     "destacar": [
+      "ley"
+     ],
+     "accion": "ley",
+     "rotulo": [
+      "DÍA DE",
+      "NAVARRA"
+     ]
+    },
+    {
+     "texto": "Curiosidad: cada marzo, muchos navarros caminan hasta su castillo en la Javierada.",
+     "tipo": "icono",
+     "destacar": [
+      "Javierada."
+     ],
+     "accion": "javierada"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}
