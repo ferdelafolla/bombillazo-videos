@@ -1,0 +1,138 @@
+{
+ "id": "2026-12-04_curiosidades_muros_gruesos",
+ "titulo": "El edificio de Lyon sin calefacción: el truco de los muros 🧱",
+ "serie": "CURIOSIDADES",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs sin créditos hasta el 12/12)",
+ "tendencia": "Google Trends España «edificio» (200+), 04/12/2026: «Este edificio francés no necesita calefacción ni aire acondicionado: su secreto está en unas paredes de 61 centímetros»",
+ "fuentes": [
+  "Euronews (18/11/2026 y 20/11/2026, ES/EN/FR): edificio «Essentiel» de Nexity y Baumschlager Eberle en la Confluence de Lyon, concepto 22-26, 7 plantas y 23 viviendas, muros de ~61 cm (el doble de la media francesa, ~30 cm), lamas que se abren solas con sensores y ventilación nocturna; calor interno de personas y aparatos",
+  "Baunetzwissen (edificio 2226 de Lustenau, 2013): muros de 76 cm de ladrillo, calor de los ocupantes y ventilación nocturna con lamas automáticas",
+  "GreenSpec y YourHome (Gobierno de Australia): la masa térmica retrasa el paso del calor; desfase óptimo de 8-12 h",
+  "Informes de la Construcción (CSIC), 74(566), 2022: casas tradicionales de muros de granito de ~70 cm del Valle del Jerte se mantienen cerca de 24 °C en julio con 12-35 °C fuera (simulación)"
+ ],
+ "remate": "¿VIVES EN UNA?",
+ "rpg": {
+  "gancho_lugar": "lyon_confluence",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "lyon_confluence",
+    "era": "snes",
+    "nombre": "LYON",
+    "nota": "61 CM"
+   },
+   {
+    "lugar": "muro_corte",
+    "era": "snes",
+    "nombre": "EL MURO",
+    "nota": "HORAS"
+   },
+   {
+    "lugar": "casa_pueblo",
+    "era": "snes",
+    "nombre": "EL PUEBLO",
+    "nota": "FRESCA"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "lyon_confluence",
+   "escenas": [
+    {
+     "texto": "En Lyon hay pisos casi sin calefacción ni aire acondicionado.",
+     "tipo": "titulo",
+     "destacar": [
+      "calefacción"
+     ],
+     "accion": "edificio",
+     "texto_grande": "¿SIN CALEFACCIÓN?"
+    },
+    {
+     "texto": "¿Cómo se mantienen templados?",
+     "tipo": "icono",
+     "destacar": [
+      "templados?"
+     ],
+     "accion": "pregunta"
+    },
+    {
+     "texto": "El truco son sus muros: de unos sesenta y un centímetros, el doble de lo normal.",
+     "tipo": "icono",
+     "destacar": [
+      "centímetros,"
+     ],
+     "accion": "muro",
+     "rotulo": [
+      "61 CM"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "muro",
+   "lugar": "muro_corte",
+   "escenas": [
+    {
+     "texto": "Pero un muro tan grueso no solo aísla: guarda el calor.",
+     "tipo": "icono",
+     "destacar": [
+      "guarda"
+     ],
+     "accion": "guarda"
+    },
+    {
+     "texto": "El calor del sol tarda horas en cruzarlo, y cuando llega dentro, ya es de noche.",
+     "tipo": "icono",
+     "destacar": [
+      "noche."
+     ],
+     "accion": "desfase"
+    },
+    {
+     "texto": "En invierno, el calor de la gente y de los aparatos templa los pisos.",
+     "tipo": "icono",
+     "destacar": [
+      "aparatos"
+     ],
+     "accion": "invierno"
+    },
+    {
+     "texto": "Y unas lamas se abren solas por la noche para refrescar.",
+     "tipo": "icono",
+     "destacar": [
+      "refrescar."
+     ],
+     "accion": "lamas"
+    }
+   ]
+  },
+  {
+   "id": "curiosidad",
+   "lugar": "casa_pueblo",
+   "escenas": [
+    {
+     "texto": "Curiosidad: es el truco de las casas de piedra de los pueblos, frescas en pleno verano.",
+     "tipo": "icono",
+     "destacar": [
+      "verano."
+     ],
+     "accion": "pueblo"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

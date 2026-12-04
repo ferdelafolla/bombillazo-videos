@@ -1,0 +1,143 @@
+{
+ "id": "2026-12-04_aldia_palacio_capricho",
+ "titulo": "El Palacio del Capricho abre por primera vez: ¿por qué tardó tanto? 🏛️",
+ "serie": "AL DÍA",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs sin créditos hasta el 12/12)",
+ "tendencia": "Google Trends España «palacio del capricho» (200+), 04/12/2026: «El Palacio del Capricho vuelve a la vida y por primera vez en su historia puede ser visitado»",
+ "fuentes": [
+  "Ayuntamiento de Madrid, diario.madrid.es (03/12/2026): apertura el 4/12/2026, gratis, más de 300 piezas, rehabilitación de más de 6 M€ y museografía de más de 3 M€, compra municipal de la finca en 1974; dos Goya encargados por la duquesa para el Gabinete de Países; suelo del comedor que reproduce el mosaico de la batalla de Issos de Pompeya",
+  "El Debate (03/12/2026), Madridiario (03/12/2026), El Diario de Madrid (03/12/2026), Madrid24horas (03/12/2026) y Libertad Digital (04/12/2026): primera apertura de su historia, más de 300 piezas, «La caída» y «El columpio» de Goya cedidos, más de 9 M€ de inversión total",
+  "diario.madrid.es (03/06/2020): palacio terminado en 1798, subastado en 1882 por deudas, compra municipal en 1974, jardín reabierto en 2000"
+ ],
+ "remate": "¿LO VISITARÁS?",
+ "rpg": {
+  "gancho_lugar": "alameda_osuna",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "alameda_osuna",
+    "era": "snes",
+    "nombre": "EL CAPRICHO",
+    "nota": "1798"
+   },
+   {
+    "lugar": "capricho_siglos",
+    "era": "snes",
+    "nombre": "LOS SIGLOS",
+    "nota": "1974"
+   },
+   {
+    "lugar": "salon_duquesa",
+    "era": "snes",
+    "nombre": "EL SALÓN",
+    "nota": "GOYA"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "alameda_osuna",
+   "escenas": [
+    {
+     "texto": "El Palacio del Capricho abre hoy por primera vez.",
+     "tipo": "titulo",
+     "destacar": [
+      "vez."
+     ],
+     "accion": "puertas",
+     "texto_grande": "¿POR PRIMERA VEZ?"
+    },
+    {
+     "texto": "¿Por qué nunca se había podido visitar?",
+     "tipo": "icono",
+     "destacar": [
+      "visitar?"
+     ],
+     "accion": "pregunta"
+    },
+    {
+     "texto": "Lo hizo la duquesa de Osuna, mecenas de Goya, y se terminó en mil setecientos noventa y ocho.",
+     "tipo": "icono",
+     "destacar": [
+      "ocho."
+     ],
+     "accion": "obra",
+     "rotulo": [
+      "1798"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "siglos",
+   "lugar": "capricho_siglos",
+   "escenas": [
+    {
+     "texto": "Pero acabó subastado por deudas y pasó por varios dueños.",
+     "tipo": "icono",
+     "destacar": [
+      "deudas,"
+     ],
+     "accion": "subasta"
+    },
+    {
+     "texto": "Madrid compró la finca en mil novecientos setenta y cuatro, pero el palacio siguió cerrado.",
+     "tipo": "icono",
+     "destacar": [
+      "cerrado."
+     ],
+     "accion": "compra",
+     "rotulo": [
+      "1974"
+     ]
+    },
+    {
+     "texto": "Tras más de nueve millones de euros de obras, abre gratis y con más de trescientas piezas.",
+     "tipo": "icono",
+     "destacar": [
+      "gratis"
+     ],
+     "accion": "obras",
+     "rotulo": [
+      "GRATIS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "salon",
+   "lugar": "salon_duquesa",
+   "escenas": [
+    {
+     "texto": "Entre ellas, dos cuadros de Goya que encargó la propia duquesa.",
+     "tipo": "icono",
+     "destacar": [
+      "Goya"
+     ],
+     "accion": "goya"
+    },
+    {
+     "texto": "Curiosidad: el suelo del comedor copia un mosaico romano hallado en Pompeya.",
+     "tipo": "icono",
+     "destacar": [
+      "Pompeya."
+     ],
+     "accion": "mosaico"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

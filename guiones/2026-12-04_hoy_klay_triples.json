@@ -1,0 +1,138 @@
+{
+ "id": "2026-12-04_hoy_klay_triples",
+ "titulo": "Klay Thompson ya es el 3.º triplista de la historia de la NBA 🏀",
+ "serie": "HOY",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs sin créditos hasta el 12/12)",
+ "tendencia": "Google Trends España «klay thompson» (100+), 04/12/2026: «Klay Thompson passes Ray Allen for No. 3 on all-time 3-pointers made list»",
+ "fuentes": [
+  "NBA.com (04/12/2026) y ESPN (03/12/2026): Klay Thompson (Miami Heat) supera los 2.973 triples de Ray Allen y queda tercero, tras Stephen Curry (4.291) y James Harden (3.442)",
+  "AP vía Yahoo Sports (03-04/12/2026): Heat 125, Wizards 121, remontada de 16 puntos; Thompson falló sus primeros 7 tiros",
+  "NBA.com (23/01/2018): 37 puntos en un cuarto ante los Kings el 23/01/2015, récord de la NBA",
+  "Wikipedia «Three-point field goal» y Jr. NBA: la línea de tres llega a la NBA en la temporada 1979-80"
+ ],
+ "remate": "¿QUIÉN ES TU TIRADOR?",
+ "rpg": {
+  "gancho_lugar": "pabellon_noche",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "pabellon_noche",
+    "era": "snes",
+    "nombre": "MIAMI",
+    "nota": "2.973"
+   },
+   {
+    "lugar": "columnas_triples",
+    "era": "snes",
+    "nombre": "EL RANKING",
+    "nota": "TERCERO"
+   },
+   {
+    "lugar": "cancha_1979",
+    "era": "snes",
+    "nombre": "1979",
+    "nota": "TRIPLE"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "pabellon_noche",
+   "escenas": [
+    {
+     "texto": "Klay Thompson ya es el tercero con más triples de la NBA.",
+     "tipo": "titulo",
+     "destacar": [
+      "NBA."
+     ],
+     "accion": "triple",
+     "texto_grande": "¡TERCERO DE LA HISTORIA!",
+     "voz": "Klay Tómpson ya es el tercero con más triples de la ene be a."
+    },
+    {
+     "texto": "¿A quién acaba de adelantar?",
+     "tipo": "icono",
+     "destacar": [
+      "adelantar?"
+     ],
+     "accion": "pregunta"
+    },
+    {
+     "texto": "Falló sus siete primeros tiros, pero en la segunda parte llegó el triple que le ponía por delante.",
+     "tipo": "icono",
+     "destacar": [
+      "triple"
+     ],
+     "accion": "remonta"
+    }
+   ]
+  },
+  {
+   "id": "ranking",
+   "lugar": "columnas_triples",
+   "escenas": [
+    {
+     "texto": "Así superó a Ray Allen y sus dos mil novecientos setenta y tres triples.",
+     "tipo": "icono",
+     "destacar": [
+      "Allen"
+     ],
+     "accion": "adelanta",
+     "rotulo": [
+      "2.973"
+     ],
+     "voz": "Así superó a Rei Álen y sus dos mil novecientos setenta y tres triples."
+    },
+    {
+     "texto": "Y su equipo, Miami, remontó dieciséis puntos y ganó a Washington.",
+     "tipo": "icono",
+     "destacar": [
+      "ganó"
+     ],
+     "accion": "gana",
+     "rotulo": [
+      "125-121"
+     ],
+     "voz": "Y su equipo, Miami, remontó dieciséis puntos y ganó a Wóshington."
+    },
+    {
+     "texto": "Por delante solo quedan James Harden y Stephen Curry, su antiguo compañero.",
+     "tipo": "icono",
+     "destacar": [
+      "Curry,"
+     ],
+     "accion": "podio",
+     "voz": "Por delante solo quedan Yeims Járden y Estífen Curri, su antiguo compañero."
+    }
+   ]
+  },
+  {
+   "id": "curiosidad",
+   "lugar": "cancha_1979",
+   "escenas": [
+    {
+     "texto": "Curiosidad: la línea de tres llegó a la NBA en mil novecientos setenta y nueve; antes, ningún tiro valía tres.",
+     "tipo": "icono",
+     "destacar": [
+      "tres."
+     ],
+     "accion": "linea",
+     "voz": "Curiosidad: la línea de tres llegó a la ene be a en mil novecientos setenta y nueve; antes, ningún tiro valía tres."
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}
