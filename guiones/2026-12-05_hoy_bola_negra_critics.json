@@ -1,0 +1,137 @@
+{
+ "id": "2026-12-05_hoy_bola_negra_critics",
+ "titulo": "«La bola negra» bate un récord en los Critics Choice: 11 nominaciones 🎬",
+ "serie": "HOY",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs sin créditos hasta el 12/12)",
+ "tendencia": "Google Trends España «2027» (500+), 05/12/2026: nominaciones de los 32.º Critics Choice Awards",
+ "fuentes": [
+  "Awards Radar (04/12/2026), El Diario NY (04/12/2026) y NZCity (05/12/2026): «The Odyssey» 19 nominaciones (récord, supera las 18 de «Barbie»); «La bola negra» y «Dune: Part Three», 11; Penélope Cruz nominada a actriz de reparto por «The Invite»",
+  "El Diario NY y vibrasencorte.es (04/12/2026): las 11 de «La bola negra», récord para una película de habla no inglesa (antes, 10 de «Emilia Pérez»)",
+  "Awards Radar, Boston Globe y Forbes (03-04/12/2026): gala el 3 de enero de 2027 en el Barker Hangar de Santa Mónica, presentada por Janelle James"
+ ],
+ "remate": "¿LA HAS VISTO?",
+ "rpg": {
+  "gancho_lugar": "alfombra_focos",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "alfombra_focos",
+    "era": "snes",
+    "nombre": "LOS FOCOS",
+    "nota": "RÉCORD"
+   },
+   {
+    "lugar": "sala_votos",
+    "era": "snes",
+    "nombre": "EL RÉCORD",
+    "nota": "11"
+   },
+   {
+    "lugar": "hangar_gala",
+    "era": "snes",
+    "nombre": "LA GALA",
+    "nota": "3 ENE"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "alfombra_focos",
+   "escenas": [
+    {
+     "texto": "Una película española acaba de batir un récord en Hollywood.",
+     "tipo": "titulo",
+     "destacar": [
+      "récord"
+     ],
+     "accion": "focos",
+     "texto_grande": "¡11 NOMINACIONES!"
+    },
+    {
+     "texto": "¿Qué récord ha batido «La bola negra», de Los Javis?",
+     "tipo": "icono",
+     "destacar": [
+      "negra»,"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "record",
+   "lugar": "sala_votos",
+   "escenas": [
+    {
+     "texto": "Suma once nominaciones a los Critics Choice.",
+     "tipo": "icono",
+     "destacar": [
+      "once"
+     ],
+     "accion": "once"
+    },
+    {
+     "texto": "Ninguna película de habla no inglesa había tenido tantas: el tope eran diez.",
+     "tipo": "icono",
+     "destacar": [
+      "diez."
+     ],
+     "accion": "columnas"
+    },
+    {
+     "texto": "Pero no es la más nominada: «La Odisea», de Nolan, suma diecinueve, récord absoluto.",
+     "tipo": "icono",
+     "destacar": [
+      "diecinueve,"
+     ],
+     "accion": "odisea",
+     "rotulo": [
+      "19"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gala",
+   "lugar": "hangar_gala",
+   "escenas": [
+    {
+     "texto": "Y Penélope Cruz también compite, como actriz de reparto.",
+     "tipo": "icono",
+     "destacar": [
+      "Cruz"
+     ],
+     "accion": "sobre"
+    },
+    {
+     "texto": "Los premios se entregan el tres de enero.",
+     "tipo": "icono",
+     "destacar": [
+      "enero."
+     ],
+     "accion": "calendario"
+    },
+    {
+     "texto": "Curiosidad: la gala se celebra en un hangar de aviones, en Santa Mónica.",
+     "tipo": "icono",
+     "destacar": [
+      "hangar"
+     ],
+     "accion": "hangar"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}
