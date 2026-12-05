@@ -1,0 +1,142 @@
+{
+ "id": "2026-12-05_curiosidades_niebla_puente",
+ "titulo": "La niebla del puente: ¿por qué llega de noche y se va a mediodía? 🌫️",
+ "serie": "CURIOSIDADES",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs sin créditos hasta el 12/12)",
+ "tendencia": "Google Trends España «el tiempo en valencia» (500+), 05/12/2026: «El puente de diciembre arranca con nieblas matinales y una dana se acerca a la costa mediterránea»",
+ "fuentes": [
+  "AEMET vía Infobae (02/12/2026), Qué! (04/12/2026) y El Independiente (04/12/2026): nieblas densas y persistentes en ambas mesetas, el Ebro, Galicia y valles del interior durante el puente; aviso amarillo AEMET por nieblas en la Meseta cacereña el 05/12/2026 (visibilidad 200 m)",
+  "Maldita Ciencia (AEMET/OMM) y Meteored: niebla de irradiación en noches despejadas y sin viento; visibilidad < 1 km",
+  "Aemetblog (31/01/2020): inversión térmica como tapa; en Lleida el invierno 2016-2017 pasó más de un mes sin ver el sol",
+  "eltiempo.es y Meteored (07/11/2025): gotitas de 10-20 micras"
+ ],
+ "remate": "¿TE HA TOCADO NIEBLA?",
+ "rpg": {
+  "gancho_lugar": "meseta_niebla",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "meseta_niebla",
+    "era": "snes",
+    "nombre": "LA MESETA",
+    "nota": "PUENTE"
+   },
+   {
+    "lugar": "campo_helado",
+    "era": "snes",
+    "nombre": "LA NOCHE",
+    "nota": "0,01 MM"
+   },
+   {
+    "lugar": "valle_tapa",
+    "era": "snes",
+    "nombre": "EL VALLE",
+    "nota": "LLEIDA"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "meseta_niebla",
+   "escenas": [
+    {
+     "texto": "Este puente, media España amanece dentro de una nube.",
+     "tipo": "titulo",
+     "destacar": [
+      "nube."
+     ],
+     "accion": "amanecer",
+     "texto_grande": "¿UNA NUBE EN EL SUELO?"
+    },
+    {
+     "texto": "¿Por qué llega de noche y se va a mediodía?",
+     "tipo": "icono",
+     "destacar": [
+      "mediodía?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "noche",
+   "lugar": "campo_helado",
+   "escenas": [
+    {
+     "texto": "En las noches largas y despejadas, el suelo pierde calor hacia el cielo.",
+     "tipo": "icono",
+     "destacar": [
+      "cielo."
+     ],
+     "accion": "irradia"
+    },
+    {
+     "texto": "El aire pegado a él se enfría y su vapor se vuelve gotitas.",
+     "tipo": "icono",
+     "destacar": [
+      "gotitas."
+     ],
+     "accion": "condensa"
+    },
+    {
+     "texto": "Miden una centésima de milímetro: por eso flotan.",
+     "tipo": "icono",
+     "destacar": [
+      "milímetro:"
+     ],
+     "accion": "flotan",
+     "rotulo": [
+      "0,01 MM"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "valle",
+   "lugar": "valle_tapa",
+   "escenas": [
+    {
+     "texto": "Pero sin viento, ese aire frío queda atrapado en el valle, como bajo una tapa.",
+     "tipo": "icono",
+     "destacar": [
+      "tapa."
+     ],
+     "accion": "tapa"
+    },
+    {
+     "texto": "Al salir el sol, calienta el suelo y la niebla se evapora.",
+     "tipo": "icono",
+     "destacar": [
+      "evapora."
+     ],
+     "accion": "sol"
+    },
+    {
+     "texto": "Curiosidad: un invierno, Lleida pasó más de un mes sin ver el sol.",
+     "tipo": "icono",
+     "destacar": [
+      "mes"
+     ],
+     "accion": "lleida",
+     "rotulo": [
+      "+1 MES",
+      "SIN SOL"
+     ]
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}
