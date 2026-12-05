@@ -1,0 +1,145 @@
+{
+ "id": "2026-12-05_aldia_parcela_mestalla",
+ "titulo": "Dos ofertas por el suelo de Mestalla: ¿por qué vender un estadio de 1923? 🏟️",
+ "serie": "AL DÍA",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs sin créditos hasta el 12/12)",
+ "tendencia": "Google Trends España «las provincias» (100+), 05/12/2026: «El Valencia C.F. recibe ofertas de Pryconsa-Atitlan y Acciona por la parcela de Mestalla»",
+ "fuentes": [
+  "elDiario.es (02/12/2026): ofertas vinculantes de Acciona (~150 M€ y el derribo) y Pryconsa-Atitlan (~170 M€, sin derribo); unas 500 viviendas en torres de hasta 29 plantas, jardín central, colegio y centro de salud; decisión prevista antes de que acabe 2026",
+  "Valencia Capital (25/11/2026): Atitlan-Pryconsa hasta 170 M€ frente a Acciona 150 M€ más el derribo; el dinero, para pagar buena parte de lo que falta del Nou Mestalla",
+  "El Desmarque (30/11/2026) y El Español (30/09/2026): Nou Mestalla de 70.044 asientos, obras paradas en 2009 y reanudadas en enero de 2025, estreno previsto en 2027",
+  "elDiario.es (17/05/2026) y Wikipedia: Mestalla inaugurado el 20/05/1923; el nombre viene de la acequia de Mestalla"
+ ],
+ "remate": "¿QUÉ HARÍAS CON EL SOLAR?",
+ "rpg": {
+  "gancho_lugar": "mestalla_viejo",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "mestalla_viejo",
+    "era": "snes",
+    "nombre": "MESTALLA",
+    "nota": "1923"
+   },
+   {
+    "lugar": "nou_mestalla",
+    "era": "snes",
+    "nombre": "EL NUEVO",
+    "nota": "70.000"
+   },
+   {
+    "lugar": "solar_mestalla",
+    "era": "snes",
+    "nombre": "EL SOLAR",
+    "nota": "500 PISOS"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "mestalla_viejo",
+   "escenas": [
+    {
+     "texto": "El Valencia ya tiene dos ofertas por el suelo de Mestalla.",
+     "tipo": "titulo",
+     "destacar": [
+      "ofertas"
+     ],
+     "accion": "ofertas",
+     "texto_grande": "¿ADIÓS A MESTALLA?"
+    },
+    {
+     "texto": "¿Por qué vender un estadio con ciento tres años?",
+     "tipo": "icono",
+     "destacar": [
+      "años?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "nuevo",
+   "lugar": "nou_mestalla",
+   "escenas": [
+    {
+     "texto": "El club se muda al Nuevo Mestalla, de setenta mil asientos.",
+     "tipo": "icono",
+     "destacar": [
+      "setenta"
+     ],
+     "accion": "mudanza",
+     "rotulo": [
+      "70.000"
+     ]
+    },
+    {
+     "texto": "Sus obras estuvieron paradas casi dieciséis años, hasta dos mil veinticinco.",
+     "tipo": "icono",
+     "destacar": [
+      "dieciséis"
+     ],
+     "accion": "obras",
+     "rotulo": [
+      "16 AÑOS"
+     ]
+    },
+    {
+     "texto": "Y vender el viejo campo ayudaría a pagarlo.",
+     "tipo": "icono",
+     "destacar": [
+      "pagarlo."
+     ],
+     "accion": "monedas"
+    }
+   ]
+  },
+  {
+   "id": "solar",
+   "lugar": "solar_mestalla",
+   "escenas": [
+    {
+     "texto": "Según la prensa, una ofrece unos ciento cincuenta millones y el derribo; la otra, unos ciento setenta.",
+     "tipo": "icono",
+     "destacar": [
+      "setenta."
+     ],
+     "accion": "dos_ofertas",
+     "rotulo": [
+      "150 M€",
+      "170 M€"
+     ]
+    },
+    {
+     "texto": "En el solar se prevén unas quinientas viviendas en torres, un jardín y un colegio.",
+     "tipo": "icono",
+     "destacar": [
+      "quinientas"
+     ],
+     "accion": "torres"
+    },
+    {
+     "texto": "Curiosidad: se llama Mestalla por una acequia que pasaba junto al estadio.",
+     "tipo": "icono",
+     "destacar": [
+      "acequia"
+     ],
+     "accion": "acequia"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}
