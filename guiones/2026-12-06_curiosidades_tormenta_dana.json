@@ -1,0 +1,137 @@
+{
+ "id": "2026-12-06_curiosidades_tormenta_dana",
+ "titulo": "¿Por qué hay tormentas fuertes en diciembre en la costa? ⛈️",
+ "serie": "CURIOSIDADES",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs sin créditos hasta el 12/12)",
+ "tendencia": "Google Trends España «tiempo» (200.000+), 06/12/2026: «¿A qué hora empezarán las lluvias y probables tormentas el domingo en la provincia de Málaga?»",
+ "fuentes": [
+  "El Español Málaga (05/12/2026) y Moncloa.com (06/12/2026): aviso amarillo de AEMET por una DANA en Málaga y Cádiz, hasta 15 l/m² en 1 h desde las 20:00 del domingo 6",
+  "AEMET (blog 03/06/2023 y estudio de F. Martín León): DANA = Depresión Aislada en Niveles Altos, aire frío en altura a partir de ~5.500 m (500 hPa); Meteovigo",
+  "seatemperature.net (06/12/2026) y temperaturadomar.pt: mar en Málaga a ~16 °C en diciembre",
+  "AEMET (resumen de octubre de 2024) y MITECO: Turís, 29/10/2024, 185 l/m² en 1 hora, récord de España"
+ ],
+ "remate": "¿LLUEVE DONDE VIVES?",
+ "rpg": {
+  "gancho_lugar": "costa_tormenta",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "costa_tormenta",
+    "era": "snes",
+    "nombre": "LA COSTA",
+    "nota": "DICIEMBRE"
+   },
+   {
+    "lugar": "corte_dana",
+    "era": "snes",
+    "nombre": "EL CIELO",
+    "nota": "5.500 M"
+   },
+   {
+    "lugar": "huerta_turis",
+    "era": "snes",
+    "nombre": "TURÍS",
+    "nota": "185 L"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "costa_tormenta",
+   "escenas": [
+    {
+     "texto": "Esta noche, Málaga espera tormentas en pleno diciembre.",
+     "tipo": "titulo",
+     "destacar": [
+      "diciembre."
+     ],
+     "accion": "llega",
+     "texto_grande": "¿TORMENTAS EN DICIEMBRE?"
+    },
+    {
+     "texto": "¿De dónde sacan tanta fuerza?",
+     "tipo": "icono",
+     "destacar": [
+      "fuerza?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "cielo",
+   "lugar": "corte_dana",
+   "escenas": [
+    {
+     "texto": "Arriba llega una dana: una bolsa de aire helado a cinco kilómetros y medio.",
+     "tipo": "icono",
+     "destacar": [
+      "helado"
+     ],
+     "accion": "bolsa",
+     "rotulo": [
+      "5.500 M"
+     ]
+    },
+    {
+     "texto": "Pero abajo, el mar sigue templado, a unos dieciséis grados.",
+     "tipo": "icono",
+     "destacar": [
+      "dieciséis"
+     ],
+     "accion": "mar",
+     "rotulo": [
+      "MAR A 16 GRADOS"
+     ]
+    },
+    {
+     "texto": "El aire húmedo sube como un globo, se enfría y forma nubes gigantes.",
+     "tipo": "icono",
+     "destacar": [
+      "gigantes."
+     ],
+     "accion": "sube"
+    },
+    {
+     "texto": "Cuanto más frío arriba y más templado abajo, más rápido sube y más descarga.",
+     "tipo": "icono",
+     "destacar": [
+      "descarga."
+     ],
+     "accion": "descarga"
+    }
+   ]
+  },
+  {
+   "id": "turis",
+   "lugar": "huerta_turis",
+   "escenas": [
+    {
+     "texto": "Curiosidad: en Turís, Valencia, cayeron ciento ochenta y cinco litros en una hora.",
+     "tipo": "icono",
+     "destacar": [
+      "hora."
+     ],
+     "accion": "turis",
+     "rotulo": [
+      "185 LITROS",
+      "EN 1 HORA"
+     ]
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

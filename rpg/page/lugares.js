@@ -440,3 +440,5 @@ Object.assign(NOMBRE, { lyon_confluence: 'LYON', muro_corte: 'EL MURO', casa_pue
 // 05/12/2026: la niebla del puente, el suelo de Mestalla y «La bola negra» en los Critics Choice
 Object.assign(BASE, { meseta_niebla: hoy, campo_helado: hoy, valle_tapa: hoy, mestalla_viejo: hoy, nou_mestalla: hoy, solar_mestalla: hoy, alfombra_focos: hoy, sala_votos: hoy, hangar_gala: hoy });
 Object.assign(NOMBRE, { meseta_niebla: 'LA MESETA', campo_helado: 'LA NOCHE', valle_tapa: 'EL VALLE', mestalla_viejo: 'MESTALLA', nou_mestalla: 'EL NUEVO', solar_mestalla: 'EL SOLAR', alfombra_focos: 'LOS FOCOS', sala_votos: 'EL RÉCORD', hangar_gala: 'LA GALA' });
+Object.assign(BASE, { costa_tormenta: hoy, corte_dana: hoy, huerta_turis: hoy, escalera_67: hoy, ventanilla_cotiza: hoy, retiro_1919: hoy, teatro_premios: hoy, sala_jurado: hoy, carrera_indie: hoy });
+Object.assign(NOMBRE, { costa_tormenta: 'LA COSTA', corte_dana: 'EL CIELO', huerta_turis: 'TURÍS', escalera_67: 'LA ESCALERA', ventanilla_cotiza: 'LA CARTILLA', retiro_1919: '1919', teatro_premios: 'LA GALA', sala_jurado: 'EL JURADO', carrera_indie: 'LOS INDIES' });

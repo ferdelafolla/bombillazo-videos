@@ -1,0 +1,129 @@
+{
+ "id": "2026-12-06_aldia_jubilacion_67",
+ "titulo": "¿A qué edad te jubilas en 2027? 👴",
+ "serie": "AL DÍA",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs sin créditos hasta el 12/12)",
+ "tendencia": "Google Trends España «pensión» (5.000+), 06/12/2026: «Tabla con los recortes en 2027 de la jubilación anticipada…» (NoticiasTrabajo, 04/12/2026)",
+ "fuentes": [
+  "Seguridad Social (seg-social.es, requisitos de la jubilación ordinaria): 66 años y 10 meses en 2026; 67 años (o 65 con 38 años y 6 meses cotizados) desde 2027; calendario desde 2013 (65 años y 1 mes)",
+  "El Cronista España (25/11/2026), Qué! (16/11 y 26/11/2026), Okdiario (02/12/2026) y BBVA Mi Jubilación (03/11/2026): 37 años cotizados para el 100 % desde 2027",
+  "Revista de Historia Industrial n.º 32 (2006) y Ministerio de Inclusión: Retiro Obrero de 1919, 365 pesetas al año («la peseta diaria») desde los 65"
+ ],
+ "remate": "¿CUÁNDO TE TOCA?",
+ "rpg": {
+  "gancho_lugar": "escalera_67",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "escalera_67",
+    "era": "snes",
+    "nombre": "LA ESCALERA",
+    "nota": "2013-2027"
+   },
+   {
+    "lugar": "ventanilla_cotiza",
+    "era": "snes",
+    "nombre": "LA CARTILLA",
+    "nota": "38,5 AÑOS"
+   },
+   {
+    "lugar": "retiro_1919",
+    "era": "snes",
+    "nombre": "1919",
+    "nota": "1 PESETA"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "escalera_67",
+   "escenas": [
+    {
+     "texto": "En enero, la edad de jubilación llega a sesenta y siete años.",
+     "tipo": "titulo",
+     "destacar": [
+      "siete"
+     ],
+     "accion": "llega",
+     "texto_grande": "¿JUBILARSE A LOS 67?"
+    },
+    {
+     "texto": "¿Por qué ahora, y quién puede irse antes?",
+     "tipo": "icono",
+     "destacar": [
+      "antes?"
+     ],
+     "accion": "pregunta"
+    },
+    {
+     "texto": "Es el último peldaño de una subida, mes a mes, que empezó en dos mil trece.",
+     "tipo": "icono",
+     "destacar": [
+      "trece."
+     ],
+     "accion": "peldanos"
+    }
+   ]
+  },
+  {
+   "id": "cartilla",
+   "lugar": "ventanilla_cotiza",
+   "escenas": [
+    {
+     "texto": "Pero con treinta y ocho años y medio cotizados, podrás jubilarte a los sesenta y cinco.",
+     "tipo": "icono",
+     "destacar": [
+      "cinco."
+     ],
+     "accion": "atajo",
+     "rotulo": [
+      "38,5 AÑOS",
+      "COTIZADOS"
+     ]
+    },
+    {
+     "texto": "Y para cobrar la pensión entera harán falta treinta y siete años.",
+     "tipo": "icono",
+     "destacar": [
+      "siete"
+     ],
+     "accion": "entera",
+     "rotulo": [
+      "37 AÑOS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "retiro",
+   "lugar": "retiro_1919",
+   "escenas": [
+    {
+     "texto": "Curiosidad: en mil novecientos diecinueve, el primer retiro obrero daba una peseta al día.",
+     "tipo": "icono",
+     "destacar": [
+      "día."
+     ],
+     "accion": "peseta",
+     "rotulo": [
+      "1 PESETA",
+      "AL DÍA"
+     ]
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

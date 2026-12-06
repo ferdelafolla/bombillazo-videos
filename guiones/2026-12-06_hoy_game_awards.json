@@ -1,0 +1,141 @@
+{
+ "id": "2026-12-06_hoy_game_awards",
+ "titulo": "Un juego de Barcelona en los Game Awards: ¿quién decide? 🎮",
+ "serie": "HOY",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (ElevenLabs sin créditos hasta el 12/12)",
+ "tendencia": "Google Trends EE. UU. «game awards 2026» (200+), 06/12/2026: «Watch The Game Awards 2026 Live On Disney+»",
+ "fuentes": [
+  "Nintenduo (18/11/2026) y cdjuegos (02/12/2026): «Denshattack!» de Undercoders (Barcelona), único juego español nominado, a Mejor Juego Independiente con Big Walk, Cairn, Mewgenics y Mina the Hollower",
+  "VidaExtra (17/11/2026), Streams Charts (30/11/2026) y SuperGeek (25/11/2026): el jurado de más de 100 medios pesa el 90 % y el voto del público el 10 %",
+  "Streams Charts (30/11/2026) y cdjuegos (02/12/2026): gala el jueves 10/12 a las 16:30 de Los Ángeles, 1:30 del viernes 11 en España",
+  "PC Gamer, VGC y Guinness World Records (12/2025): récord de 9 premios para «Clair Obscur: Expedition 33» en 2025"
+ ],
+ "remate": "¿QUIÉN GANARÁ?",
+ "rpg": {
+  "gancho_lugar": "teatro_premios",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "teatro_premios",
+    "era": "snes",
+    "nombre": "LA GALA",
+    "nota": "JUEVES"
+   },
+   {
+    "lugar": "sala_jurado",
+    "era": "snes",
+    "nombre": "EL JURADO",
+    "nota": "90 + 10"
+   },
+   {
+    "lugar": "carrera_indie",
+    "era": "snes",
+    "nombre": "LOS INDIES",
+    "nota": "BARCELONA"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "teatro_premios",
+   "escenas": [
+    {
+     "texto": "Un juego hecho en Barcelona opta a un Game Award.",
+     "tipo": "titulo",
+     "destacar": [
+      "Barcelona"
+     ],
+     "accion": "llega",
+     "texto_grande": "HECHO EN BARCELONA",
+     "voz": "Un juego hecho en Barcelona opta a un Geim Award."
+    },
+    {
+     "texto": "¿Y quién decide si gana?",
+     "tipo": "icono",
+     "destacar": [
+      "gana?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "jurado",
+   "lugar": "sala_jurado",
+   "escenas": [
+    {
+     "texto": "Un jurado de más de cien medios pone el noventa por ciento del voto.",
+     "tipo": "icono",
+     "destacar": [
+      "noventa"
+     ],
+     "accion": "jurado",
+     "rotulo": [
+      "JURADO 90 %"
+     ]
+    },
+    {
+     "texto": "Pero el público también cuenta: vota por internet y suma el diez.",
+     "tipo": "icono",
+     "destacar": [
+      "diez."
+     ],
+     "accion": "publico",
+     "rotulo": [
+      "PÚBLICO 10 %"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "indies",
+   "lugar": "carrera_indie",
+   "escenas": [
+    {
+     "texto": "Denshattack compite contra otros cuatro como mejor juego independiente.",
+     "tipo": "icono",
+     "destacar": [
+      "cuatro"
+     ],
+     "accion": "cinco",
+     "voz": "Denshatak compite contra otros cuatro como mejor juego independiente."
+    },
+    {
+     "texto": "Se sabrá en la madrugada del viernes, a la una y media.",
+     "tipo": "icono",
+     "destacar": [
+      "media."
+     ],
+     "accion": "madrugada",
+     "rotulo": [
+      "VIERNES 1:30"
+     ]
+    },
+    {
+     "texto": "Curiosidad: el récord de la gala son nueve premios para un mismo juego.",
+     "tipo": "icono",
+     "destacar": [
+      "nueve"
+     ],
+     "accion": "record",
+     "rotulo": [
+      "RÉCORD: 9"
+     ]
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}
