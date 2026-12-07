@@ -1,0 +1,127 @@
+{
+ "id": "2026-12-07_curiosidades_movil_frio",
+ "titulo": "¿Por qué el móvil se descarga con frío? 🥶",
+ "serie": "CURIOSIDADES",
+ "lang": "es",
+ "voz": "vidIQ · ElevenLabs Carolina (UOIqAnmS11Reiei1Ytkc)",
+ "tendencia": "Google Trends EE. UU. «ion» (1.000+), 07/12/2026: estudio de Nature Nanotechnology sobre electrolitos para baterías a baja temperatura; en España, heladas en el interior esta semana (AEMET)",
+ "fuentes": [
+  "Apple (support.apple.com/118431, 14/05/2026): iPhone entre 0 y 35 °C; con frío la batería se agota antes y se recupera al volver a temperatura normal",
+  "LG Energy Solution (07/08/2026): con frío el electrolito se vuelve más viscoso, los iones de litio se mueven más despacio, sube la resistencia interna y la batería se recupera al calentarse",
+  "Nature Nanotechnology, DOI 10.1038/s41565-026-02339-2 (27/11/2026) y bioengineer.org (06/12/2026): electrolito que permite baterías de litio funcionando hasta −50 °C",
+  "AEMET (blog, 04/12/2026) y tarifaluzhora.es (03/12/2026): heladas en el interior del 7 al 13 de diciembre; Soria −2 °C el lunes 7"
+ ],
+ "remate": "¿TU MÓVIL SE APAGA CON FRÍO?",
+ "rpg": {
+  "gancho_lugar": "calle_helada",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "calle_helada",
+    "era": "snes",
+    "nombre": "LA CALLE",
+    "nota": "-2 °C"
+   },
+   {
+    "lugar": "pila_corte",
+    "era": "snes",
+    "nombre": "LA BATERÍA",
+    "nota": "IONES"
+   },
+   {
+    "lugar": "polo_baterias",
+    "era": "snes",
+    "nombre": "EL HIELO",
+    "nota": "-50 °C"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "calle_helada",
+   "escenas": [
+    {
+     "texto": "Con heladas, tu móvil lo nota.",
+     "tipo": "titulo",
+     "destacar": [
+      "nota."
+     ],
+     "accion": "helada",
+     "texto_grande": "¿MÓVIL SIN BATERÍA CON FRÍO?"
+    },
+    {
+     "texto": "¿Por qué se descarga antes con frío?",
+     "tipo": "icono",
+     "destacar": [
+      "frío?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "bateria",
+   "lugar": "pila_corte",
+   "escenas": [
+    {
+     "texto": "En la batería, iones de litio viajan de lado a lado.",
+     "tipo": "icono",
+     "destacar": [
+      "iones"
+     ],
+     "accion": "iones"
+    },
+    {
+     "texto": "Pero con frío, el líquido por donde nadan se espesa.",
+     "tipo": "icono",
+     "destacar": [
+      "espesa."
+     ],
+     "accion": "espeso"
+    },
+    {
+     "texto": "Van más lentos, la batería da menos fuerza y marca menos.",
+     "tipo": "icono",
+     "destacar": [
+      "menos."
+     ],
+     "accion": "lentos"
+    },
+    {
+     "texto": "Pero la carga no se pierde: al calentarse, vuelve.",
+     "tipo": "icono",
+     "destacar": [
+      "vuelve."
+     ],
+     "accion": "vuelve"
+    }
+   ]
+  },
+  {
+   "id": "hielo",
+   "lugar": "polo_baterias",
+   "escenas": [
+    {
+     "texto": "Curiosidad: ya hay baterías de prueba que funcionan a cincuenta grados bajo cero.",
+     "tipo": "icono",
+     "destacar": [
+      "cincuenta"
+     ],
+     "accion": "polar"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

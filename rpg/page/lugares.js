@@ -442,3 +442,6 @@ Object.assign(BASE, { meseta_niebla: hoy, campo_helado: hoy, valle_tapa: hoy, me
 Object.assign(NOMBRE, { meseta_niebla: 'LA MESETA', campo_helado: 'LA NOCHE', valle_tapa: 'EL VALLE', mestalla_viejo: 'MESTALLA', nou_mestalla: 'EL NUEVO', solar_mestalla: 'EL SOLAR', alfombra_focos: 'LOS FOCOS', sala_votos: 'EL RÉCORD', hangar_gala: 'LA GALA' });
 Object.assign(BASE, { costa_tormenta: hoy, corte_dana: hoy, huerta_turis: hoy, escalera_67: hoy, ventanilla_cotiza: hoy, retiro_1919: hoy, teatro_premios: hoy, sala_jurado: hoy, carrera_indie: hoy });
 Object.assign(NOMBRE, { costa_tormenta: 'LA COSTA', corte_dana: 'EL CIELO', huerta_turis: 'TURÍS', escalera_67: 'LA ESCALERA', ventanilla_cotiza: 'LA CARTILLA', retiro_1919: '1919', teatro_premios: 'LA GALA', sala_jurado: 'EL JURADO', carrera_indie: 'LOS INDIES' });
+// 07/12/2026: el móvil con frío, los 80 litros por metro cuadrado y el campeón de 20 años
+Object.assign(BASE, { calle_helada: hoy, pila_corte: hoy, polo_baterias: hoy, costa_valencia: hoy, metro_lluvia: hoy, columna_oliva: hoy, curva_mexico: hoy, edades_f1: hoy, abudabi_ascari: hoy });
+Object.assign(NOMBRE, { calle_helada: 'LA CALLE', pila_corte: 'LA BATERÍA', polo_baterias: 'EL HIELO', costa_valencia: 'LA COSTA', metro_lluvia: 'EL METRO', columna_oliva: 'OLIVA', curva_mexico: 'LA META', edades_f1: 'LAS EDADES', abudabi_ascari: 'EL CIERRE' });

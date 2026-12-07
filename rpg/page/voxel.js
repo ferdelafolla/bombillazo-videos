@@ -6492,3 +6492,263 @@ Object.assign(FABE, {
       } };
   },
 });
+
+// ═══════════ 07/12/2026: el móvil con frío, los 80 litros por metro cuadrado y el campeón de 20 años ═══════════
+// casco genérico (sin diseños reales): c1 carcasa, c2 franja
+function cascoV(c1, c2) { const v = new Vox(); v.ball(0, 0, 0, 7, (x, y, z) => (y > -1 && y < 2) ? c2 : c1, 1.05);
+  for (let x = -8; x <= 8; x++) for (let y = -8; y <= 8; y++) for (let z = -8; z <= 8; z++) if (y < -4 && z > -2) v.del(x, y, z);
+  v.box(-5, -2, 4, 6, 1, 8, (x, y) => y === 0 ? P.ink : P.night); v.box(-6, -5, -6, 7, -4, 4, c1);
+  const w = new THREE.Group(); w.add(v.build({ jit: .03, centrar: true })); return w; }
+// columna de cubos apilados (n cubos, el último parcial)
+function pilaB(B, x, y, z, n, s, cols) { for (let i = 0; i < Math.floor(n); i++) B.pon(x, y + s / 2 + i * s, z, s * .92, s * .92, s * .92, cols[i % cols.length]); const r = n - Math.floor(n); if (r > .03) B.pon(x, y + Math.floor(n) * s + r * s / 2, z, s * .92, s * r, s * .92, cols[0]); }
+
+Object.assign(FAB, {
+  // —— móvil con frío: móvil escarchado, módulo de baterías y patinete eléctrico genérico ——
+  movil_helado: () => { const v = new Vox(); v.box(-6, 0, -1, 7, 26, 2, (x, y) => (x === -6 || x === 6 || y === 0 || y === 25) ? P.dslate : P.ink);
+    v.box(-1, 23, 2, 2, 24, 3, P.slate); for (let x = -6; x < 7; x++) if (hsh(x, 3, 1) > .3) v.set(x, 26, hsh(x, 1, 2) > .5 ? 0 : 1, P.white);
+    for (let y = 2; y < 24; y++) if (hsh(y, 5, 2) > .55) v.set(-7, y, 0, P.silver); for (let y = 4; y < 22; y++) if (hsh(y, 6, 3) > .6) v.set(7, y, 0, P.white);
+    const w = new THREE.Group(); w.add(v.build({ jit: .03, centrar: true })); return w; },
+  modulo_bateria: () => { const v = new Vox(); v.box(-14, 0, -8, 14, 10, 8, (x, y, z) => y === 9 ? P.slate : (z === 7 && y > 1 && y < 8 && (x + 14) % 4 < 3 ? P.navy : P.dslate));
+    for (let x = -12; x < 13; x += 4) for (let z = -6; z < 7; z += 4) v.box(x, 10, z, x + 2, 11, z + 2, (x + z) % 8 === 0 ? P.red : P.steel);
+    v.box(10, 2, 8, 13, 5, 9, P.lime); v.luz(P.lime); const w = new THREE.Group(); w.add(v.build({ jit: .03, centrar: true })); return w; },
+  patinete: () => { const v = new Vox(); v.box(-9, 2, -2, 9, 3, 2, P.ink); v.box(-9, 3, -2, 9, 4, 2, P.slate); v.cyl(-9, 0, -1, 1, 3, P.ink); v.cyl(9, 0, -1, 1, 3, P.ink);
+    for (let y = 3; y < 22; y++) v.box(8 + Math.round((y - 3) * .12), y, -1, 9 + Math.round((y - 3) * .12), y + 1, 1, P.silver); v.box(9, 22, -6, 12, 23, 6, P.ink); v.box(10, 20, -1, 12, 22, 1, P.cyan); v.luz(P.cyan);
+    const w = new THREE.Group(); const g = v.build({ jit: .03 }); g.rotation.x = Math.PI / 2; const h = new THREE.Group(); h.add(g); w.add(h); return centra(w); },
+  // —— 80 litros: paraguas, señal de aviso amarillo y cubeta de un metro cuadrado ——
+  paraguas: () => { const v = new Vox(); for (let r = 0; r <= 8; r++) for (let a = 0; a < 48; a++) { const x = Math.round(Math.cos(a / 48 * 6.283) * r), z = Math.round(Math.sin(a / 48 * 6.283) * r); v.set(x, 10 - Math.round(r * r / 16), z, (Math.floor(a / 6) % 2) ? P.red : P.navy); }
+    v.box(0, -4, 0, 1, 10, 1, P.ink); v.box(-1, -5, 0, 1, -4, 1, P.ink); const w = new THREE.Group(); w.add(v.build({ jit: .03, centrar: true })); return w; },
+  senal_aviso: () => { const v = new Vox(); v.box(0, 0, 0, 1, 18, 1, P.steel);
+    for (let y = 0; y < 13; y++) { const hw = Math.round((12 - y) * .62); for (let x = -hw; x <= hw; x++) v.set(x, 17 + y, 1, (Math.abs(x) >= hw - 1 || y < 1) ? P.red : P.yellow); }
+    for (let y = 21; y < 26; y++) v.set(0, y, 2, P.ink); v.set(0, 19, 2, P.ink); const w = new THREE.Group(); w.add(v.build({ jit: .03, centrar: true })); return w; },
+  cubeta_metro: () => { const v = new Vox(), L = 20; v.box(-L - 1, -1, -L - 1, L + 1, 0, L + 1, P.white);
+    for (const s of [-1, 1]) { v.box(s * (L + 1) - (s > 0 ? 1 : 0), 0, -L - 1, s * (L + 1) + (s > 0 ? 0 : 1), 6, L + 1, P.silver); }
+    v.box(-L - 1, 0, -L - 1, L + 1, 6, -L, P.silver); v.box(-L - 1, 0, L, L + 1, 1, L + 1, P.silver);
+    for (let x = -L; x < L; x += 2) v.set(x, 6, -L - 1, P.yellow); const w = new THREE.Group(); w.add(v.build({ jit: .02 })); return w; },
+  // —— campeón de 20 años: cascos genéricos y un monoplaza rojo de 1953 genérico ——
+  casco_plata: () => cascoV(P.silver, P.cyan),
+  casco_azul: () => cascoV(P.navy, P.white),
+  casco_oro: () => cascoV(P.amber, P.blue),
+  coche_1953: () => { const v = new Vox(); for (let x = -14; x <= 14; x++) { const r = x > 8 ? Math.max(2, 5 - (x - 8) * .5) : (x < -10 ? 3 : 4); for (let y = -r; y <= r; y++) for (let z = -r; z <= r; z++) if (y * y + z * z <= r * r + 1) v.set(x, y + 5, z, P.red); }
+    v.box(15, 3, -2, 16, 7, 2, P.ink); v.box(-4, 9, -2, 2, 10, 2, P.ink); v.box(-5, 9, -3, -4, 12, 3, P.silver); v.box(2, 9, -2, 3, 11, 2, 0xb8e8f8);
+    for (const [x, z] of [[10, -6], [10, 6], [-10, -6], [-10, 6]]) { for (let y = -4; y <= 4; y++) for (let k = -4; k <= 4; k++) if (y * y + k * k <= 17) v.set(x + k, 5 + y, z, y * y + k * k < 4 ? P.silver : P.ink); }
+    const w = new THREE.Group(); w.add(v.build({ jit: .03, centrar: true })); return w; },
+});
+
+Object.assign(FABE, {
+  // —— Móvil 1: una calle con escarcha al amanecer; el móvil, en un banco, pierde batería ——
+  calle_helada: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x2a3a6a, 0x8aa8d8, 0xf4c8a0]); s.fog = new THREE.Fog(0xc8d4ec, 160, 380);
+    luces(s, { cielo: 0xd0e0ff, suelo: 0x8090b0, amb: 1.35, sol: 0xffd8b0, int: 1.3, dir: [-60, 50, 80], sombra: 110 });
+    const v = new Vox(); v.box(-110, -2, -80, 110, 0, 200, (x, y, z) => z > 10 && z < 30 ? (hsh(x, 1, z) > .85 ? P.silver : P.steel) : (hsh(x >> 1, 2, z >> 1) > .3 ? P.white : P.silver));
+    for (let i = 0; i < 5; i++) { const x0 = -90 + i * 38, h = 26 + (i % 3) * 8, col = [P.tan, P.sand, P.brown, P.sand, P.tan][i];
+      v.box(x0, 0, -70, x0 + 34, h, -50, (x, y, z) => (z === -51 && y > 6 && y % 9 > 2 && y % 9 < 7 && (x - x0) % 8 > 2 && (x - x0) % 8 < 6) ? (hsh(x, y, 1) > .6 ? P.yellow : P.dslate) : col);
+      v.box(x0 - 1, h, -71, x0 + 35, h + 2, -49, P.white); }
+    v.box(-12, 0, -4, 12, 5, 4, P.dbrown); v.box(-12, 5, -4, 12, 6, 4, (x, y, z) => hsh(x, y, z) > .4 ? P.white : P.brown); v.box(-12, 6, -5, 12, 14, -4, P.dbrown); v.box(-12, 14, -5, 12, 15, -3, P.white);
+    for (const x of [-40, 40]) { v.box(x, 0, -12, x + 1, 34, -11, P.ink); v.box(x - 2, 34, -14, x + 3, 36, -9, P.dslate); v.box(x - 1, 33, -13, x + 2, 34, -10, P.amber); }
+    for (let x = -100; x < 100; x += 6) if (hsh(x, 9, 9) > .4) v.box(x, 0, -40 + (x % 5), x + 2, 2 + (hsh(x, 3, 3) * 3 | 0), -38, P.dgreen);
+    v.luz(P.amber); s.add(v.build({ jit: .05 }));
+    const mov = actor('movil_helado', 1); mov.position.set(0, 19, 0); mov.rotation.x = -.12; s.add(mov);
+    const pan = pantalla(11, 21, 110, 210); pan.m.position.set(.5, 19.2, 1.9); pan.m.rotation.x = -.12; s.add(pan.m);
+    const ter = pantalla(14, 6, 168, 72); ter.m.position.set(-18, 34, -11); s.add(ter.m);
+    const W = new Bloques(40), N = new Bloques(260, true), K = new Bloques(160, true), c = cam(46); s.add(W.im, N.im, K.im);
+    const bat = (p, t) => { const g = pan.g, cv = pan.cv, k = Math.round(p); const key = k + (p < 20 && (t * 2 | 0) % 2 ? 'x' : ''); if (pan._k === key) return; pan._k = key;
+      g.fillStyle = '#0b1020'; g.fillRect(0, 0, 110, 210); g.fillStyle = '#c0cbdc'; g.fillRect(30, 40, 50, 110); g.fillRect(45, 30, 20, 12); g.fillStyle = '#0b1020'; g.fillRect(36, 46, 38, 98);
+      const h = 98 * k / 100; g.fillStyle = k > 50 ? '#63c74d' : k > 20 ? '#feae34' : '#e43b44'; if (!(p < 20 && (t * 2 | 0) % 2)) g.fillRect(36, 46 + 98 - h, 38, h);
+      g.font = 'bold 30px monospace'; g.textAlign = 'center'; g.fillStyle = '#ffffff'; g.fillText(k + '%', 55, 185); pan.tex.needsUpdate = true; };
+    const vecino = (t, x) => { W.ini(); persona(W, x, 0, 18, P.crimson, { s: 1.5, pelo: P.ink }); W.ini; W.fin(); K.ini(); for (let i = 0; i < 5; i++) { const u = (t * .8 + i / 5) % 1; K.pon(x + 1 + u * 3, 9.5 + u * 2, 19 + u, .6 + u, .6 + u, .6 + u, P.white); } K.fin(); };
+    const nieve = (t) => { N.ini(); llueve(N, -60, 60, -50, 40, 0, 70, t, 240, P.white, 6, { copo: true }); N.fin(); };
+    rotular(ter, ['-2 °C'], '#ffffff', '#124e89', 44);
+    return { s, c, upd(t) { bat(80, t); vecino(t, -20); nieve(t); mira(c, [0, 30, 96], [0, 22, 0], .1); },
+      acc: {
+        helada(lt, dur, t) { bat(lerp(80, 35, qd(lt, dur * .9)), t); vecino(t, lerp(-30, -18, qd(lt, dur))); nieve(t); const q = qd(lt, dur); mira(c, [lerp(-14, 0, q), lerp(30, 26, q), lerp(110, 80, q)], [0, 22, 0], .1); },
+        pregunta(lt, dur, t) { bat(lerp(35, 15, qd(lt, dur * .8)), t); vecino(t, -18); nieve(t); K.ini(); if (lt > dur * .15) interrB(K, 10, 27, 2, .7, P.yellow); K.fin(); const q = qd(lt, dur); mira(c, [lerp(0, 10, q), lerp(26, 24, q), lerp(80, 66, q)], [3, 24, 0], .1); },
+      } };
+  },
+  // —— Móvil 2: la batería abierta; los iones de litio van del ánodo al cátodo, se frenan con el frío y vuelven a correr al calentarse ——
+  pila_corte: () => {
+    const s = new THREE.Scene(); const fondo = new THREE.Color(0x10182c); s.background = fondo; s.fog = new THREE.Fog(0x10182c, 200, 420);
+    luces(s, { cielo: 0xc0d0ff, suelo: 0x303850, amb: 1.4, sol: 0xffffff, int: 1.3, dir: [-30, 90, 100], sombra: 120 });
+    const v = new Vox(); v.box(-46, -4, -14, 46, 0, 14, P.dslate); v.box(-46, 0, -14, 46, 34, -12, P.slate); v.box(-46, 34, -14, 46, 36, 6, P.steel);
+    v.box(-46, 0, -12, -44, 34, 6, P.steel); v.box(44, 0, -12, 46, 34, 6, P.steel); v.box(46, 12, -6, 50, 22, 0, P.silver);
+    for (let x = -42; x < -16; x++) if ((x & 3) < 3) v.box(x, 1, -11, x + 1, 33, -7, (x & 3) === 2 ? P.ink : P.dslate);
+    for (let x = 17; x < 43; x++) if ((x & 3) < 3) v.box(x, 1, -11, x + 1, 33, -7, (x & 3) === 2 ? P.dbrown : P.brown);
+    v.box(0, 1, -11, 1, 33, 4, P.white); s.add(v.build({ jit: .03 }));
+    const L1 = pantalla(16, 4, 220, 56), L2 = pantalla(16, 4, 220, 56); L1.m.position.set(-29, 39, -10); L2.m.position.set(30, 39, -10); rotular(L1, ['GRAFITO'], '#ffffff', '#3a4466', 34); rotular(L2, ['ÓXIDO'], '#ffffff', '#733e39', 34); s.add(L1.m, L2.m);
+    const pct = pantalla(14, 6, 168, 72); pct.m.position.set(0, 26, 6); s.add(pct.m);
+    const E = new Bloques(40, true), I = new Bloques(120, true), F = new Bloques(200), T = new Bloques(10), c = cam(46); s.add(E.im, I.im, F.im, T.im);
+    let fase = 0; const iones = (t, vel, frio) => { I.ini(); for (let i = 0; i < 70; i++) { fase = 0; const u = ((t * vel * (.7 + hsh(i, 1, 2) * .6) + hsh(i, 3, 4)) % 1); const x = lerp(-15, 15, u) + (vel < .08 ? 0 : 0), y = 3 + hsh(i, 5, 6) * 28 + Math.sin(t * 2 + i) * (vel > .1 ? .8 : .15), z = -9 + hsh(i, 7, 8) * 12;
+      I.pon(x, y, z, 1.8, 1.8, 1.8, frio > .5 ? P.white : P.cyan); } I.fin(); };
+    const liquido = (k) => { E.ini(); const col = colLerp(0x2060c0, 0x6a7aa8, k); E.pon(0, 17, -10.5, 30, 32, 1, col); E.pon(0, 1.2, -3.5, 30, .4, 15, col); E.fin(); fondo.copy(colLerp(0x10182c, 0x1a3a6a, k)); s.fog.color.copy(fondo); };
+    const escarcha = (k, t) => { F.ini(); const n = 160 * k | 0; for (let i = 0; i < n; i++) { const a = hsh(i, 2, 9); if (a < .5) F.pon(-46 + hsh(i, 4, 1) * 92, 36.4 + hsh(i, 5, 1) * 1.2, -14 + hsh(i, 6, 1) * 20, 1.4, 1, 1.4, P.white); else F.pon(a < .75 ? -46.6 : 46.6, hsh(i, 7, 1) * 34, -12 + hsh(i, 8, 1) * 18, .8, 1.4, 1.4, P.white); } F.fin(); };
+    const termo = (k) => { T.ini(); termoB(T, 56, 6, 4, 26, k, k < .35 ? P.blue : P.red); T.fin(); };
+    const pc = (p) => rotular(pct, [Math.round(p) + '%'], '#ffffff', p > 50 ? '#3e8948' : p > 20 ? '#be8a14' : '#a22633', 48);
+    const cielo2 = (k) => { fondo.copy(colLerp(0x10182c, 0x2a1a10, k)); s.fog.color.copy(fondo); };
+    const VE = (x, y, d) => mira(c, [x, y, d], [x * .6, 20, 0], .04);
+    return { s, c, upd(t) { iones(t, .6, 0); liquido(0); escarcha(0, t); termo(.6); pc(35); cielo2(0); VE(0, 26, 170); },
+      acc: {
+        iones(lt, dur, t) { iones(t, .6, 0); liquido(0); escarcha(0, t); termo(.6); pc(35); const q = qd(lt, dur); mira(c, [lerp(-30, 0, q), lerp(22, 26, q), lerp(150, 200, q)], [lerp(-14, 0, q), 20, 0], .04); },
+        espeso(lt, dur, t) { const k = qd(lt, dur * .8); iones(t, lerp(.6, .06, k), k); liquido(k); escarcha(k, t); termo(lerp(.6, .08, k)); pc(35); const q = qd(lt, dur); mira(c, [lerp(0, 12, q), lerp(26, 30, q), lerp(200, 170, q)], [lerp(0, 6, q), 20, 0], .04); },
+        lentos(lt, dur, t) { iones(t, .05, 1); liquido(1); escarcha(1, t); termo(.08); pc(lerp(35, 12, qd(lt, dur * .85))); const q = qd(lt, dur); mira(c, [lerp(12, -6, q), lerp(30, 34, q), lerp(170, 180, q)], [0, 22, 0], .04); },
+        vuelve(lt, dur, t) { const k = qd(lt, dur * .8); iones(t, lerp(.05, .6, k), 1 - k); liquido(1 - k); escarcha(1 - k, t); termo(lerp(.08, .6, k)); pc(lerp(12, 35, k)); cielo2(k * .6); const q = qd(lt, dur); mira(c, [lerp(-6, 0, q), lerp(34, 26, q), lerp(180, 200, q)], [0, 20, 0], .04); },
+      } };
+  },
+  // —— Móvil 3: una base en la nieve; un módulo de baterías nuevo mueve un patinete a −50 °C ——
+  polo_baterias: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x0a1030, 0x24406a, 0x6a8ab8]); s.fog = new THREE.Fog(0x8aa0c8, 180, 420);
+    luces(s, { cielo: 0xc8d8ff, suelo: 0x6070a0, amb: 1.5, sol: 0xe0e8ff, int: 1.2, dir: [40, 80, 90], sombra: 120 }); estrellas(s, 160, 300, 40);
+    const v = new Vox(); v.box(-140, -2, -100, 140, 0, 200, (x, y, z) => hsh(x >> 2, 3, z >> 2) > .5 ? P.white : P.silver);
+    for (let i = 0; i < 7; i++) { const cx = -120 + i * 40, h = 20 + hsh(i, 1, 1) * 30; for (let y = 0; y < h; y++) { const r = (1 - y / h) * 22; v.box(Math.round(cx - r), y, -95, Math.round(cx + r), y + 1, -85, y > h * .6 ? P.white : P.steel); } }
+    v.box(-50, 0, -40, -14, 16, -20, P.red); v.box(-52, 16, -42, -12, 18, -18, P.white); v.box(-38, 0, -20, -30, 10, -19, P.dbrown); v.box(-24, 7, -20, -18, 12, -19, P.yellow); v.luz(P.yellow);
+    v.box(15, 0, -36, 16, 30, -35, P.steel); s.add(v.build({ jit: .04 }));
+    const ter = pantalla(22, 9, 264, 108); ter.m.position.set(16, 34, -34); s.add(ter.m);
+    const mod = actor('modulo_bateria', .9); mod.position.set(12, 5, -16); s.add(mod); const pat = actor('patinete', 1.3); s.add(pat);
+    const N = new Bloques(260, true), A = new Bloques(120, true), W = new Bloques(20), c = cam(46); s.add(N.im, A.im, W.im);
+    const aurora = (t) => { A.ini(); for (let i = 0; i < 110; i++) { const x = -150 + i * 2.8, y = 95 + Math.sin(i * .15 + t * .6) * 10; A.pon(x, y, -150, 2.8, 18 + Math.sin(i * .3 + t) * 6, 1, i % 3 ? 0x4ad8a0 : 0x8af0c0); } A.fin(); };
+    const ruta = (u) => [-6 + Math.cos(u) * 16, Math.sin(u) * 9 + 4];
+    const patin = (u, t) => { const [x, z] = ruta(u), [x2, z2] = ruta(u + .05); pat.position.set(x, 4.5, z); pat.rotation.set(0, -Math.atan2(z2 - z, x2 - x), 0); W.ini(); persona(W, x, 4, z, P.orange, { s: 1.4, pelo: P.ink }); W.fin(); };
+    const temp = (k) => rotular(ter, [Math.round(k) + ' °C'], '#ffffff', k < -30 ? '#124e89' : '#3a4466', 60);
+    return { s, c, upd(t) { N.ini(); llueve(N, -80, 80, -60, 60, 0, 80, t, 240, P.white, 5, { copo: true }); N.fin(); aurora(t); patin(t * .6, t); temp(-50); mira(c, [0, 34, 130], [0, 14, -6], .16); },
+      acc: {
+        polar(lt, dur, t) { temp(lerp(-10, -50, qd(lt, dur * .6))); patin(lt * .9, t); mod.rotation.y = Math.sin(t) * .2; const q = qd(lt, dur); mira(c, [lerp(-20, 0, q), lerp(28, 34, q), lerp(110, 130, q)], [0, 14, -6], .16); },
+        final(lt, dur, t) { patin(t * .6, t); const q = qd(lt, dur); mira(c, [0, lerp(34, 50, q), lerp(130, 170, q)], [0, lerp(16, 26, q), 0], .1); },
+      } };
+  },
+  // —— 80 litros 1: el paseo de una ciudad de la costa con lluvia fuerte y aviso amarillo ——
+  costa_valencia: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x3a4458, 0x6a7488, 0x8a94a8]); s.fog = new THREE.Fog(0x7a8498, 140, 360);
+    luces(s, { cielo: 0xb0b8c8, suelo: 0x505868, amb: 1.4, sol: 0xe0e4f0, int: .9, dir: [30, 90, 70], sombra: 120 });
+    const v = new Vox(); v.box(-130, -2, -40, 130, 0, 200, (x, y, z) => z < 30 ? (((x >> 2) + (z >> 2)) & 1 ? P.sand : P.tan) : (hsh(x, 1, z) > .9 ? P.slate : P.steel));
+    for (let i = 0; i < 5; i++) { const cx = -140 + i * 70, h = 14 + (i % 2) * 10; for (let y = 0; y < h; y++) { const r = (1 - y / h) * 30; v.box(Math.round(cx - r), y - 1, -330, Math.round(cx + r), y, -310, P.slate); } }
+    for (const x of [-60, -20, 20, 60]) { v.box(x, 0, 24, x + 1, 22, 25, P.brown); for (let a = 0; a < 6; a++) { const dx = Math.round(Math.cos(a) * 6), dz = Math.round(Math.sin(a) * 6); v.box(x + Math.min(0, dx), 21, 24 + Math.min(0, dz), x + Math.max(1, dx), 22, 25 + Math.max(0, dz), P.dgreen); } }
+    s.add(v.build({ jit: .04 }));
+    const mar = new THREE.Mesh(new THREE.PlaneGeometry(600, 300), new THREE.MeshLambertMaterial({ color: 0x3a6a88 })); mar.rotation.x = -Math.PI / 2; mar.position.set(0, -.6, -190); s.add(mar);
+    const sen = actor('senal_aviso', 1.2); s.add(sen); const pan = pantalla(14, 5, 200, 72); s.add(pan.m); rotular(pan, ['80 L/M²'], '#181425', '#fee761', 44);
+    const pars = [0, 1, 2].map(() => { const m = actor('paraguas', 1); s.add(m); return m; });
+    const R = new Bloques(900, true), Ch = new Bloques(60, true), W = new Bloques(20), Nb = new Bloques(200), c = cam(46); s.add(R.im, Ch.im, W.im, Nb.im);
+    const nubes = (t) => { Nb.ini(); for (let k = 0; k < 4; k++) nubarron(Nb, -90 + k * 60 + Math.sin(t * .2 + k) * 4, 82, -70, 20, P.slate, k); Nb.fin(); };
+    const gente = (t, k) => { W.ini(); pars.forEach((m, i) => { const x = -16 + i * 13 + Math.sin(t * .5 + i * 2) * 4, z = 24 + i * 5; persona(W, x, Math.abs(Math.sin(t * 8 + i)) * .3, z, [P.navy, P.crimson, P.dgreen][i], { s: 1.2 }); m.scale.setScalar(.75); m.position.set(x, 10.5, z); m.rotation.set(Math.sin(t * 3 + i) * .1, 0, .15); }); W.fin(); };
+    const charcos = (k, t) => { Ch.ini(); for (let i = 0; i < 40; i++) { const r = (t * 1.5 + hsh(i, 1, 1)) % 1; Ch.pon(-70 + hsh(i, 2, 2) * 140, .15, 34 + hsh(i, 3, 3) * 50, 1 + r * 3 * k, .1, 1 + r * 3 * k, 0xb0c8e0); } Ch.fin(); };
+    const lluvia = (t, k) => { R.ini(); llueve(R, -80, 80, -40, 90, 0, 80, t, 880 * k | 0, 0xb8d0f0, 70); R.fin(); };
+    const senal = (k) => { sen.visible = pan.m.visible = k > 0; sen.position.set(14, lerp(-14, 13, ss(k)), 12); pan.m.position.set(14, lerp(-6, 34, ss(k)), 13.5); };
+    return { s, c, upd(t) { nubes(t); gente(t, 1); charcos(1, t); lluvia(t, 1); senal(1); mira(c, [0, 26, 140], [2, 14, 18], .1); },
+      acc: {
+        aviso(lt, dur, t) { lluvia(t, lerp(.4, 1, qd(lt, dur))); senal(qd(lt - .3, .8)); const q = qd(lt, dur); mira(c, [lerp(-16, 4, q), lerp(28, 24, q), lerp(160, 135, q)], [4, 14, 18], .1); },
+        pregunta(lt, dur, t) { senal(1); Ch.ini(); for (let i = 0; i < 40; i++) { const r = (t * 1.5 + hsh(i, 1, 1)) % 1; Ch.pon(-70 + hsh(i, 2, 2) * 140, .15, 34 + hsh(i, 3, 3) * 50, 2 + r * 4, .1, 2 + r * 4, 0xb0c8e0); } Ch.fin(); const q = qd(lt, dur); mira(c, [lerp(4, -6, q), lerp(24, 40, q), lerp(135, 125, q)], [0, 10, 26], .1); },
+      } };
+  },
+  // —— 80 litros 2: un metro cuadrado de suelo; un litro lo cubre con un milímetro y ochenta litros, con ocho centímetros ——
+  metro_lluvia: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x5a6478, 0x8a94a8, 0xb0b8c8]); s.fog = new THREE.Fog(0xa0a8b8, 160, 360);
+    luces(s, { cielo: 0xd0d8e8, suelo: 0x606878, amb: 1.5, sol: 0xffffff, int: 1.1, dir: [-40, 90, 80], sombra: 80 });
+    const v = new Vox(); v.box(-90, -2, -90, 90, 0, 140, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.slate : P.steel); s.add(v.build({ jit: .03 }));
+    const cub = actor('cubeta_metro', 1); s.add(cub);
+    const lado1 = pantalla(10, 4, 140, 56), lado2 = pantalla(10, 4, 140, 56); lado1.m.position.set(0, 1.2, 25); lado1.m.rotation.x = -.9; lado2.m.position.set(-27, 1.2, 0); lado2.m.rotation.set(-Math.PI / 2, 0, Math.PI / 2); s.add(lado1.m, lado2.m);
+    rotular(lado1, ['1 M'], '#181425', '#fee761', 40); rotular(lado2, ['1 M'], '#181425', '#fee761', 40);
+    const reg = pantalla(5, 24, 60, 288); reg.m.position.set(23.5, 12, 18); s.add(reg.m);
+    { const g = reg.g; g.fillStyle = '#fee761'; g.fillRect(0, 0, 60, 288); g.fillStyle = '#181425'; g.font = 'bold 18px monospace'; for (let i = 0; i <= 10; i++) { const y = 288 - i * 26 - 10; g.fillRect(0, y, i % 5 ? 18 : 32, 3); if (i % 2 === 0) g.fillText(i + '', 36, y + 6); } reg.tex.needsUpdate = true; }
+    const lab = pantalla(18, 6, 260, 84); s.add(lab.m);
+    const Bo = new Bloques(80), A = new Bloques(20, true), R = new Bloques(500, true), Ma = new Bloques(40), Bd = new Bloques(80, true), c = cam(46); s.add(Bo.im, A.im, R.im, Ma.im, Bd.im);
+    const CM = 2.4;   // unidades por centímetro (1 m = 40 unidades)
+    const agua = (cm) => { A.ini(); if (cm > .02) { const h = cm * CM * .1 * 10 / 10; A.pon(0, h / 2 + .02, 0, 40, Math.max(.12, h), 40, 0x3a90e0); A.pon(0, h + .05, 0, 40, .1, 40, 0x8ad0ff); } A.fin(); };
+    const borde = (k) => { Bd.ini(); const n = Math.floor(160 * k); for (let i = 0; i < n; i++) { const lado = i / 40 | 0, u = (i % 40) - 20 + .5; const [x, z] = [[u, 21.5], [21.5, -u], [-u, -21.5], [-21.5, u]][lado]; Bd.pon(x, 6.6, z, 1.1, .5, 1.1, P.yellow); } Bd.fin(); };
+    const botella = (k, t) => { Bo.ini(); if (k > 0) { const x = -4, y = lerp(40, 22, ss(clamp(k * 2, 0, 1))), inc = clamp(k * 3 - .5, 0, 1); for (let j = 0; j < 12; j++) Bo.pon(x + j * inc * .6, y + j * (1 - inc * .5), 0, 4, 1, 4, j > 9 ? P.white : 0x9ad0f0);
+        if (inc > .5) for (let i = 0; i < 20; i++) { const u = (t * 2 + i / 20) % 1; Bo.pon(x + 7 + Math.sin(i) * .4, lerp(y + 6, 1, u), 0, .6, .8, .6, 0x8ad0ff); } } Bo.fin(); };
+    const lluvia = (t, k) => { R.ini(); if (k > 0) llueve(R, -20, 20, -20, 20, 0, 70, t, 480 * k | 0, 0xb8d8ff, 60); R.fin(); };
+    const mano = (k) => { Ma.ini(); if (k > 0) { const x = 24, y = 1, z = 26; for (let f = 0; f < 4; f++) Ma.pon(x + 2.2, y + 1.8 + f * 4.6, z + lerp(10, 0, ss(k)), 6, 4.2, 3, P.skin); Ma.pon(x - 2.4, y + 10, z + lerp(10, 0, ss(k)), 5, 18, 3.2, P.skin); } Ma.fin(); };
+    const rot = (l, col, x, y, z) => { lab.m.visible = !!l; if (l) { rotular(lab, [l], '#181425', col, 46); lab.m.position.set(x, y, z); } };
+    return { s, c, upd(t) { agua(0); borde(1); botella(0, t); lluvia(t, 0); mano(0); rot(null); mira(c, [-40, 70, 110], [0, 8, 0], .1); },
+      acc: {
+        cuadrado(lt, dur, t) { borde(qd(lt, dur * .8)); lado1.m.visible = lado2.m.visible = lt > dur * .5; const q = qd(lt, dur); mira(c, [lerp(-10, -40, q), lerp(130, 70, q), lerp(60, 110, q)], [0, 6, 0], .1); },
+        milimetro(lt, dur, t) { borde(1); botella(clamp(lt / (dur * .8), 0, 1), t); agua(lerp(0, .1, qd(lt - dur * .4, dur * .5))); rot('1 L = 1 MM', '#fee761', 0, 30, -8); const q = qd(lt, dur); mira(c, [lerp(-40, -26, q), lerp(70, 50, q), lerp(110, 100, q)], [0, 12, 0], .1); },
+        palmo(lt, dur, t) { borde(1); lluvia(t, 1); const k = qd(lt, dur * .75); agua(8 * k); mano(qd(lt - dur * .5, dur * .4)); rot(null); const q = qd(lt, dur); mira(c, [lerp(-26, 4, q), lerp(50, 30, q), lerp(100, 96, q)], [lerp(0, 14, q), 8, 10], .1); },
+      } };
+  },
+  // —— 80 litros 3: el mapa de la costa con el aviso amarillo; en Oliva, la columna del récord (817 l/m²) junto a la de 80 ——
+  columna_oliva: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x4a78b8, 0x8ab8e0, 0xd0e4f0]); s.fog = new THREE.Fog(0xb0c8e0, 220, 460);
+    luces(s, { cielo: 0xffffff, suelo: 0x607080, amb: 1.4, sol: 0xfff4e0, int: 1.3, dir: [-40, 100, 80], sombra: 140 });
+    const costa = (z) => 8 + Math.sin(z * .05) * 6 + (z > 24 && z < 44 ? 14 * Math.sin((z - 24) / 20 * Math.PI) : 0);   // z hacia el sur; la Nao sale al mar
+    const v = new Vox(); for (let x = -170; x < 110; x += 2) for (let z = -110; z < 130; z += 2) { const tierra = x < costa(z); if (x < -90 && tierra) { v.box(x, -2, z, x + 2, 1, z + 2, P.tan); continue; } v.box(x, -2, z, x + 2, tierra ? 1 + (x < -30 ? Math.round(hsh(x >> 3, 1, z >> 3) * 3) : 0) : 0, z + 2, tierra ? (x < -30 ? P.tan : P.sand) : P.blue); }
+    s.add(v.build({ jit: .04 }));
+    const Z = new Bloques(400, true), C = new Bloques(260), W = new Bloques(20), Rr = new Bloques(400, true), c = cam(46); s.add(Z.im, C.im, W.im, Rr.im);
+    const tVal = pantalla(26, 6, 320, 74), tAli = pantalla(26, 6, 320, 74), tOli = pantalla(16, 5, 200, 64), tRec = pantalla(18, 6, 240, 76);
+    tVal.m.position.set(-18, 8, -30); tAli.m.position.set(-18, 8, 58); [tVal, tAli].forEach(p => { p.m.rotation.x = -.8; s.add(p.m); }); s.add(tOli.m, tRec.m);
+    rotular(tVal, ['VALENCIA'], '#ffffff', '#124e89', 50); rotular(tAli, ['ALICANTE'], '#ffffff', '#124e89', 50); rotular(tOli, ['OLIVA'], '#181425', '#ffffff', 44);
+    const zonas = (k, t) => { Z.ini(); for (let z = -20; z < 50; z += 2) { const x1 = costa(z); for (let x = x1 - 16; x < x1; x += 2) { const p = (t * 2 + z * .05) % 1; Z.pon(x + 1, 2.4, z + 1, 2, .4, 2, (p < .5 || k < 1) ? P.yellow : P.amber); } } Z.fin(); Z.im.visible = k > 0; };
+    const OX = -2, OZ = 14;
+    const cols = (k1, k2) => { C.ini(); const s1 = 1.4; const h1 = 1.3 * k1, h2 = 13.3 * k2; if (h1 > .05) C.pon(OX - 4, 1 + h1 / 2, OZ + 10, 5, h1, 5, 0x3a90e0); if (h2 > .05) { C.pon(OX + 4, 1 + h2 / 2, OZ + 10, 5, h2, 5, 0x3a90e0); C.pon(OX + 4, 1 + h2, OZ + 10, 5.2, .3, 5.2, 0x8ad0ff); } C.fin(); tVal.m.visible = tAli.m.visible = k2 <= 0;
+      W.ini(); if (k2 > 0) persona(W, OX - 13, 1, OZ + 10, P.crimson, { s: 2.5, pelo: P.ink }); W.fin(); };
+    const rec = (txt, x, y, z) => { tRec.m.visible = !!txt; if (txt) { rotular(tRec, [txt], '#ffffff', '#124e89', 48); tRec.m.position.set(x, y, z); } };
+    const lluvia = (t, k) => { Rr.ini(); if (k > 0) llueve(Rr, -40, 30, -20, 50, 2, 60, t, 380 * k | 0, 0xd0e4ff, 60); Rr.fin(); };
+    return { s, c, upd(t) { zonas(1, t); cols(0, 0); rec(null); tOli.m.position.set(OX - 4, 30, OZ + 2); lluvia(t, 0); mira(c, [-20, 150, 120], [-10, 0, 14], .1); },
+      acc: {
+        mapa(lt, dur, t) { zonas(qd(lt, .6) > .99 ? 1 : 0, t); lluvia(t, 1); tOli.m.visible = false; const q = qd(lt, dur); mira(c, [lerp(-30, -20, q), lerp(200, 180, q), lerp(170, 140, q)], [-6, 0, 14], .1); },
+        oliva(lt, dur, t) { zonas(0, t); tOli.m.visible = true; const k = qd(lt - .4, dur * .7); cols(1, k); rec(null); const q = qd(lt, dur * .7); mira(c, [lerp(-20, OX - 16, q), lerp(150, 24, q), lerp(120, OZ + 90, q)], [OX - 4, lerp(0, 12, q), OZ + 10], .1); },
+        final(lt, dur, t) { zonas(0, t); cols(1, 1); rec('817 L', OX + 4, 19, OZ + 11); const q = qd(lt, dur); mira(c, [lerp(OX - 16, OX - 30, q), lerp(24, 50, q), lerp(OZ + 90, OZ + 130, q)], [OX - 4, 12, OZ + 10], .1); },
+      } };
+  },
+  // —— F1 1: una recta con grada en estadio; el monoplaza plateado cruza la meta y llega el título ——
+  curva_mexico: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x2a78d0, 0x70b0e8, 0xf0e0c0]); s.fog = new THREE.Fog(0xc0d8f0, 220, 460);
+    luces(s, { cielo: 0xffffff, suelo: 0x506040, amb: 1.3, sol: 0xfff0d0, int: 1.6, dir: [-50, 110, 70], sombra: 150 });
+    const v = new Vox(); v.box(-160, -2, -120, 160, 0, 200, (x, y, z) => z > -14 && z < 14 ? (z === -13 || z === 13 ? ((x >> 2) & 1 ? P.red : P.white) : P.dslate) : (hsh(x >> 2, 4, z >> 2) > .5 ? P.green : P.lime));
+    for (let z = -12; z < 12; z++) v.set(40, 0, z, ((z >> 1) & 1) ? P.ink : P.white), v.set(41, 0, z, ((z >> 1) & 1) ? P.white : P.ink);
+    for (let r = 0; r < 14; r++) v.box(-150, r * 3, -44 - r * 4, 150, r * 3 + 3, -40 - r * 4, (x, y, z) => hsh(x, y, z) > .5 ? [P.red, P.white, P.green, P.navy, P.amber][(x * 7 + r) % 5 & 7 % 5] : P.slate);
+    v.box(36, 0, -20, 38, 26, -18, P.steel); v.box(36, 0, 18, 38, 26, 20, P.steel); v.box(36, 26, -20, 38, 30, 20, P.ink); s.add(v.build({ jit: .04 }));
+    const cartel = pantalla(30, 4, 360, 48); cartel.m.position.set(37, 28, 21); cartel.m.rotation.y = Math.PI / 2; rotular(cartel, ['META'], '#ffffff', '#181425', 36); s.add(cartel.m);
+    const autos = [[P.navy, P.red], [P.orange, P.ink], [P.silver, P.cyan]].map(([a, b]) => { const w = mono26(a, b); s.add(w); return w; });
+    const F = new Bloques(300, true), K = new Bloques(120, true), c = cam(46); s.add(F.im, K.im);
+    const correr = (x0, t) => autos.forEach((a, i) => { a.position.set(x0 - i * 22, 1, [-5, 5, 0][i]); a.rotation.set(0, 0, 0); a.scale.setScalar(1.15); });
+    const fiesta = (t, k) => { F.ini(); if (k > 0) { fuegos(F, t, -60, 60, 50, 80, -60, [P.yellow, P.cyan, P.white, P.red], 6); for (let i = 0; i < 160 * k; i++) { const u = (t * .35 + hsh(i, 1, 1)) % 1; F.pon(-50 + hsh(i, 2, 2) * 100, 60 - u * 60, -20 + hsh(i, 3, 3) * 40, 1, 1, .3, [P.yellow, P.cyan, P.white, P.red][i % 4]); } } F.fin(); };
+    return { s, c, upd(t) { correr(-20, t); fiesta(t, 0); K.ini(); K.fin(); mira(c, [-30, 30, 110], [10, 10, 0], .1); },
+      acc: {
+        campeon(lt, dur, t) { const x = lerp(-10, 90, lt / dur); correr(x, t); fiesta(t, lt > dur * .55 ? 1 : 0); mira(c, [x - 30, 22, 80], [x - 14, 6, 0], .1); },
+        pregunta(lt, dur, t) { correr(200, t); fiesta(t, 1); K.ini(); interrB(K, 40, 34, 0, 1.1, P.yellow); K.fin(); const q = qd(lt, dur); mira(c, [lerp(20, 30, q), lerp(30, 36, q), lerp(120, 110, q)], [40, 26, 0], .1); },
+        titulo(lt, dur, t) { const x = lerp(-20, 120, clamp(lt / (dur * .8), 0, 1)); correr(x, t); const k = x - 44 > 36 ? 1 : 0; fiesta(t, k); const cx = Math.min(x - 44, 40); mira(c, [cx - 20, 22, 84], [cx, 8, 0], .1); },
+      } };
+  },
+  // —— F1 2: la sala de récords; tres columnas de años con un casco encima: 20 (2026), 23 (2010) y 24 (2005) ——
+  edades_f1: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x14121e); s.fog = new THREE.Fog(0x14121e, 200, 420);
+    luces(s, { cielo: 0xa0a0d0, suelo: 0x302840, amb: 1.2, sol: 0xfff0e0, int: 1.5, dir: [20, 110, 90], sombra: 120 });
+    const v = new Vox(); v.box(-90, -2, -60, 90, 0, 120, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.ink : P.night); v.box(-90, 0, -62, 90, 80, -60, (x, y) => y % 12 === 0 ? P.dslate : P.night);
+    for (let x = -80; x < 90; x += 20) v.box(x, 0, -60, x + 2, 80, -58, P.dslate); s.add(v.build({ jit: .03 }));
+    const XS = [-17, 0, 17], ED = [20, 23, 24], AN = ['2026', '2010', '2005'], CH = ['casco_plata', 'casco_azul', 'casco_oro'];
+    const cascos = CH.map(n => { const m = actor(n, 1.1); s.add(m); return m; });
+    const labs = XS.map((x, i) => { const p = pantalla(14, 5, 170, 60); p.m.position.set(x, 3, 9); s.add(p.m); rotular(p, [AN[i]], '#ffffff', i ? '#3a4466' : '#a22633', 44); return p; });
+    const nums = XS.map(() => { const p = pantalla(10, 5, 120, 60); s.add(p.m); return p; });
+    const C = new Bloques(120), Cn = new Bloques(6, true), c = cam(46); s.add(C.im, Cn.im);
+    const cols = (ks, t) => { C.ini(); ks.forEach((k, i) => { const n = ED[i] * k; for (let j = 1; j <= Math.floor(n); j++) C.pon(XS[i], j * 1.4, 0, 6.5, .3, 6.5, i === 0 ? P.cyan : P.steel); C.pon(XS[i], n * .7, 0, 6, n * 1.4, 6, i === 0 ? P.navy : P.dslate); const y = n * 1.4 + 6; cascos[i].visible = k > .02; cascos[i].position.set(XS[i], y + (i === 0 ? Math.abs(Math.sin(t * 3)) * .8 : 0), 0); cascos[i].rotation.y = .5 + Math.sin(t + i) * .3;
+      nums[i].m.visible = k > .02; nums[i].m.position.set(XS[i], y + 10, 2); rotular(nums[i], [Math.round(ED[i] * k) + ''], '#181425', i === 0 ? '#fee761' : '#c0cbdc', 46); }); C.fin(); };
+    const foco = (i) => { Cn.ini(); if (i >= 0) Cn.pon(XS[i], .1, 0, 12, .2, 12, P.yellow); Cn.fin(); };
+    return { s, c, upd(t) { cols([1, 1, 1], t); foco(-1); mira(c, [0, 34, 160], [0, 22, 0], .06); },
+      acc: {
+        vettel(lt, dur, t) { cols([1, qd(lt, dur * .7), 0], t); foco(1); const q = qd(lt, dur); mira(c, [lerp(-14, 4, q), lerp(30, 34, q), lerp(150, 160, q)], [lerp(-6, 0, q), 22, 0], .06); },
+        alonso(lt, dur, t) { cols([1, 1, qd(lt, dur * .7)], t); foco(2); const q = qd(lt, dur); mira(c, [lerp(4, 10, q), lerp(34, 36, q), lerp(160, 170, q)], [lerp(0, 6, q), 22, 0], .06); },
+      } };
+  },
+  // —— F1 3: el circuito al atardecer junto al puerto; dos barras de puntos (+101) y, en sepia, un monoplaza rojo de 1953 ——
+  abudabi_ascari: () => {
+    const s = new THREE.Scene(); const fondo = new THREE.Color(0x40285a); s.background = fondo; s.fog = new THREE.Fog(0x40285a, 200, 440);
+    const dl = luces(s, { cielo: 0xffc0a0, suelo: 0x403050, amb: 1.3, sol: 0xffb080, int: 1.4, dir: [60, 60, 80], sombra: 140 });
+    const v = new Vox(); v.box(-160, -2, -140, 160, 0, 200, (x, y, z) => z > -12 && z < 12 ? (z === -11 || z === 11 ? ((x >> 2) & 1 ? P.red : P.white) : P.dslate) : (z < -40 ? 0x2a4a78 : P.sand));
+    v.box(-40, 0, -34, 40, 6, -26, P.white); for (let x = -40; x < 40; x += 2) { const h = 26 + Math.round(Math.sin((x + 40) / 80 * Math.PI) * 12); v.box(x, 6, -34, x + 2, h, -26, (xx, y) => y % 4 === 0 ? 0x8ad0ff : P.white); }
+    for (let i = 0; i < 6; i++) v.box(-100 + i * 36, 0, -60, -96 + i * 36, 4, -48, P.white), v.box(-99 + i * 36, 4, -55, -98 + i * 36, 24, -54, P.silver);
+    s.add(v.build({ jit: .04 }));
+    const viejo = actor('coche_1953', .9); s.add(viejo); const nuevo = mono26(P.silver, P.cyan); nuevo.scale.setScalar(1.2); s.add(nuevo);
+    const pA = pantalla(14, 5, 170, 60), pB = pantalla(14, 5, 170, 60), pD = pantalla(18, 6, 220, 72), pY = pantalla(20, 7, 240, 84); [pA, pB, pD, pY].forEach(p => s.add(p.m));
+    const B = new Bloques(200), c = cam(46); s.add(B.im);
+    const sepia = (k) => { fondo.copy(colLerp(0x40285a, 0x8a6a40, k)); s.fog.color.copy(fondo); dl.color.copy(colLerp(0xffb080, 0xffe0b0, k)); };
+    const barras = (k, t) => { B.ini(); const ka = clamp(k * 1.3, 0, 1), kb = clamp(k * 1.3, 0, 1) * 341 / 442; B.pon(-12, 44.2 * .8 * ka / 2, 30, 10, Math.max(.1, 44.2 * .8 * ka), 6, P.cyan); B.pon(12, 44.2 * .8 * kb / 2, 30, 10, Math.max(.1, 44.2 * .8 * kb), 6, P.navy);
+      const show = k > .02; pA.m.visible = pB.m.visible = show; pA.m.position.set(-12, 44.2 * .8 * ka + 4, 33.5); pB.m.position.set(12, 44.2 * .8 * kb + 4, 33.5); rotular(pA, [Math.round(442 * ka) + ''], '#181425', '#fee761', 44); rotular(pB, [Math.round(442 * kb) + ''], '#ffffff', '#3a4466', 44);
+      pD.m.visible = k > .85; if (pD.m.visible) { pD.m.position.set(12, 44.2 * .8 + 6, 33.5); rotular(pD, ['+101'], '#181425', '#63c74d', 56); B.pon(12, (341 / 442 * 44.2 * .8 + 44.2 * .8) / 2, 30, 10.2, 44.2 * .8 * 101 / 442, 6.2, P.lime); pB.m.position.y = 341 / 442 * 44.2 * .8 + 4; } B.fin(); };
+    return { s, c, upd(t) { sepia(0); barras(1, t); viejo.visible = false; pY.m.visible = false; nuevo.position.set(-200, 1, 0); mira(c, [0, 30, 150], [0, 20, 20], .08); },
+      acc: {
+        ventaja(lt, dur, t) { barras(qd(lt, dur * .8), t); nuevo.position.set(lerp(-90, 90, lt / dur), 1, 0); const q = qd(lt, dur); mira(c, [lerp(-20, 0, q), lerp(28, 30, q), lerp(140, 150, q)], [0, 20, 20], .08); },
+        ascari(lt, dur, t) { const k = qd(lt, .8); sepia(k); barras(0, t); B.ini(); B.fin(); pA.m.visible = pB.m.visible = pD.m.visible = false; viejo.visible = true; viejo.position.set(lerp(-50, 50, lt / dur), 5, 0); viejo.rotation.y = 0;
+          pY.m.visible = lt > dur * .4; pY.m.position.set(0, 26, -20); rotular(pY, ['1953'], '#3e2731', '#ead4aa', 64); const q = qd(lt, dur); mira(c, [lerp(-20, 20, q), lerp(20, 24, q), lerp(110, 116, q)], [lerp(-14, 14, q), 12, 0], .1); },
+        final(lt, dur, t) { sepia(1 - qd(lt, dur * .6)); viejo.visible = true; viejo.position.set(16, 5, 4); nuevo.position.set(-14, 1, -4); pY.m.visible = false; barras(0, t); B.ini(); B.fin(); pA.m.visible = pB.m.visible = pD.m.visible = false;
+          const q = qd(lt, dur); mira(c, [0, lerp(24, 40, q), lerp(110, 140, q)], [2, 10, 0], .1); },
+      } };
+  },
+});

@@ -22,6 +22,11 @@ json.dump({'id': gid, 'capitulos': [{'id': 'todo', 'escenas': todas}]}, open(f'{
 shutil.copy(voz, f'{tmp}/{gid}_todo.mp3')
 run('python3', f'{R}/remotion/scripts/tiempos.py', f'{tmp}/g.json', tmp, f'{tmp}/t.json')
 cortes = json.load(open(f'{tmp}/t.json'))['todo']['cortes']; D = dur(voz)
+# 07/12/2026: si la voz trae los tiempos de cada línea (vidIQ, voces/<id>.tiempos.json), se cortan ahí
+_tj = f"{R}/voces/{gid}.tiempos.json"
+if os.path.exists(_tj):
+    _st = json.load(open(_tj))['startSeconds']
+    if len(_st) == len(todas): cortes = [round(max(0, x - .04), 3) for x in _st[1:]]; print('cortes de vidIQ', cortes)
 
 # 2) trocear por capítulos
 for f in os.listdir(VD):

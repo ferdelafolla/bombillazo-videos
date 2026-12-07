@@ -1,0 +1,137 @@
+{
+ "id": "2026-12-07_aldia_litros_metro",
+ "titulo": "¿Cuánta agua son 80 litros por metro cuadrado? 🌧️",
+ "serie": "AL DÍA",
+ "lang": "es",
+ "voz": "vidIQ · ElevenLabs Carolina (UOIqAnmS11Reiei1Ytkc)",
+ "tendencia": "Google Trends España «el tiempo en valencia» (200+), 07/12/2026: «Aviso amarillo por lluvias de 80 l/m2 mañana en los litorales de Valencia y Alicante»",
+ "fuentes": [
+  "AEMET, aviso CAP del 05/12/2026: amarillo por lluvia en el litoral sur de Valencia, 7/12 de 00:00 a 11:59, 80 mm en 12 h",
+  "elperiodic.com (06/12/2026) y El Periódico de Aquí (06/12/2026): avisos amarillos el lunes 7 en el litoral sur de Valencia y norte de Alicante (80 l/m² en 12 h)",
+  "AEMET (material divulgativo y glosario de vigilancia del clima): 1 l/m² = 1 mm",
+  "AEMET (blog, 03/11/2023, y noticia del 16/10/2007): récord de España, 817 l/m² en Oliva el 3/11/1987 en un día pluviométrico"
+ ],
+ "remate": "¿CUÁNTO LLOVIÓ EN TU CALLE?",
+ "rpg": {
+  "gancho_lugar": "costa_valencia",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "costa_valencia",
+    "era": "snes",
+    "nombre": "LA COSTA",
+    "nota": "AVISO"
+   },
+   {
+    "lugar": "metro_lluvia",
+    "era": "snes",
+    "nombre": "EL METRO",
+    "nota": "8 CM"
+   },
+   {
+    "lugar": "columna_oliva",
+    "era": "snes",
+    "nombre": "OLIVA",
+    "nota": "817 L"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "costa_valencia",
+   "escenas": [
+    {
+     "texto": "Aviso: ochenta litros por metro cuadrado.",
+     "tipo": "titulo",
+     "destacar": [
+      "cuadrado."
+     ],
+     "accion": "aviso",
+     "texto_grande": "¿80 LITROS POR METRO?"
+    },
+    {
+     "texto": "¿Cuánta agua es eso, en tu calle?",
+     "tipo": "icono",
+     "destacar": [
+      "calle?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "metro",
+   "lugar": "metro_lluvia",
+   "escenas": [
+    {
+     "texto": "Imagina un metro cuadrado de suelo.",
+     "tipo": "icono",
+     "destacar": [
+      "suelo."
+     ],
+     "accion": "cuadrado"
+    },
+    {
+     "texto": "Cada litro lo cubre con un milímetro de agua.",
+     "tipo": "icono",
+     "destacar": [
+      "milímetro"
+     ],
+     "accion": "milimetro"
+    },
+    {
+     "texto": "Ochenta litros son ocho centímetros: casi un palmo.",
+     "tipo": "icono",
+     "destacar": [
+      "centímetros:"
+     ],
+     "accion": "palmo",
+     "rotulo": [
+      "8 CM DE AGUA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oliva",
+   "lugar": "columna_oliva",
+   "escenas": [
+    {
+     "texto": "Por eso esta mañana hubo aviso amarillo en la costa de Valencia y Alicante.",
+     "tipo": "icono",
+     "destacar": [
+      "amarillo"
+     ],
+     "accion": "mapa",
+     "rotulo": [
+      "AVISO AMARILLO"
+     ]
+    },
+    {
+     "texto": "Curiosidad: el récord de España, en Oliva, son ochocientos diecisiete litros en un día.",
+     "tipo": "icono",
+     "destacar": [
+      "diecisiete"
+     ],
+     "accion": "oliva",
+     "rotulo": [
+      "817 LITROS",
+      "EN UN DÍA (1987)"
+     ]
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

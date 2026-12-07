@@ -1,0 +1,131 @@
+{
+ "id": "2026-12-07_hoy_antonelli_joven",
+ "titulo": "¿Cuántos años tiene el campeón de F1 2026? 🏆",
+ "serie": "HOY",
+ "lang": "es",
+ "voz": "vidIQ · ElevenLabs Carolina (UOIqAnmS11Reiei1Ytkc)",
+ "tendencia": "Google Trends Países Bajos/EE. UU. (F1, fin de temporada) y cierre del Mundial de F1 en Abu Dabi el 06/12/2026",
+ "fuentes": [
+  "Al Jazeera/Reuters (02/11/2026) y Formula1.com (02/11/2026): Kimi Antonelli (Mercedes) campeón en México el 1/11/2026 con 20 años y 68 días, el más joven de la historia (récord anterior: Vettel, 23 años, 2010)",
+  "Formula1.com y Sky Sports (06/12/2026): Verstappen gana en Abu Dabi; crash.net y RacingNews365 (06/12/2026): clasificación final Antonelli 442, Verstappen 341 (+101)",
+  "Formula1.com (lista de campeones más jóvenes): Alonso, 24 años en 2005, entonces el más joven",
+  "Al Jazeera/Reuters y GPblog (02/11/2026): primer italiano campeón desde Alberto Ascari (1953)"
+ ],
+ "remate": "¿QUIÉN SERÁ EL PRÓXIMO?",
+ "rpg": {
+  "gancho_lugar": "curva_mexico",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "curva_mexico",
+    "era": "snes",
+    "nombre": "LA META",
+    "nota": "20 AÑOS"
+   },
+   {
+    "lugar": "edades_f1",
+    "era": "snes",
+    "nombre": "LAS EDADES",
+    "nota": "20-23-24"
+   },
+   {
+    "lugar": "abudabi_ascari",
+    "era": "snes",
+    "nombre": "EL CIERRE",
+    "nota": "+101"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "curva_mexico",
+   "escenas": [
+    {
+     "texto": "Campeón de Fórmula Uno con veinte años.",
+     "tipo": "titulo",
+     "destacar": [
+      "veinte"
+     ],
+     "accion": "campeon",
+     "texto_grande": "¿CAMPEÓN DE F1 CON 20 AÑOS?"
+    },
+    {
+     "texto": "¿Es el más joven de la historia?",
+     "tipo": "icono",
+     "destacar": [
+      "historia?"
+     ],
+     "accion": "pregunta"
+    },
+    {
+     "texto": "Sí: Kimi Antonelli lo logró con veinte años y dos meses.",
+     "tipo": "icono",
+     "destacar": [
+      "meses."
+     ],
+     "accion": "titulo",
+     "rotulo": [
+      "20 AÑOS",
+      "Y 2 MESES"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "edades",
+   "lugar": "edades_f1",
+   "escenas": [
+    {
+     "texto": "El récord era de Vettel: veintitrés años, en dos mil diez.",
+     "tipo": "icono",
+     "destacar": [
+      "veintitrés"
+     ],
+     "accion": "vettel"
+    },
+    {
+     "texto": "Y Alonso fue el más joven en dos mil cinco, con veinticuatro.",
+     "tipo": "icono",
+     "destacar": [
+      "veinticuatro."
+     ],
+     "accion": "alonso"
+    }
+   ]
+  },
+  {
+   "id": "cierre",
+   "lugar": "abudabi_ascari",
+   "escenas": [
+    {
+     "texto": "Ayer cerró el año con ciento un puntos de ventaja.",
+     "tipo": "icono",
+     "destacar": [
+      "ventaja."
+     ],
+     "accion": "ventaja"
+    },
+    {
+     "texto": "Curiosidad: es el primer italiano campeón desde Ascari, en mil novecientos cincuenta y tres.",
+     "tipo": "icono",
+     "destacar": [
+      "Ascari,"
+     ],
+     "accion": "ascari"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}
