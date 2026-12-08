@@ -52,7 +52,8 @@
       "Navidad."
      ],
      "accion": "llega",
-     "texto_grande": "¿A QUÉ HORA SALE HARRY POTTER?"
+     "texto_grande": "¿A QUÉ HORA SALE HARRY POTTER?",
+     "voz": "La serie de Jari Póter llega en Navidad."
     },
     {
      "texto": "¿A qué hora podrás verla en España?",
@@ -71,7 +72,8 @@
      "accion": "nueve",
      "rotulo": [
       "25 DIC · 9:00"
-     ]
+     ],
+     "voz": "El veinticinco de diciembre, a las nueve de la mañana, en hache be o max."
     },
     {
      "texto": "Y no uno: salen los dos primeros capítulos a la vez.",
@@ -118,7 +120,8 @@
      "accion": "cola",
      "rotulo": [
       "32.000 NIÑOS"
-     ]
+     ],
+     "voz": "Curiosidad: unos treinta y dos mil niños se presentaron para ser Jari, Ron y Hermione."
     },
     {
      "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",

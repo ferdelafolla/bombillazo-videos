@@ -6752,3 +6752,321 @@ Object.assign(FABE, {
       } };
   },
 });
+
+// ======== 08/12/2026: el festivo del 8 de diciembre, los aviones desviados por la tormenta y la hora de estreno de una serie ========
+// celdas del mapa de España por comunidades (gx, gz: lon/lat → mundo); devuelve [x, z, región, borde]
+function celdasCCAA(gx, gz) { const CEL = [], reg = {};
+  for (let x = -22; x <= 22; x++) for (let z = -13; z <= 16; z++) { const lon = x / 3 - 3, lat = 40.2 - z / 3; if (enPol(lon, lat, ESP) && !enPol(lon, lat, POR)) reg[`${x},${z}`] = ccaaDe(lon, lat); }
+  for (const k in reg) { const [x, z] = k.split(',').map(Number), r = reg[k]; const borde = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => reg[`${x + a},${z + b}`] && reg[`${x + a},${z + b}`] !== r); CEL.push([x, z, r, borde]); }
+  ISLAS.forEach(([lo, la, rr], i) => { const can = i < 7, cx = can ? (lo + 18.3) * 3 - 21 : gx(lo), cz = can ? (29.4 - la) * 3 + 14 : gz(la), r = Math.max(1, rr * .75);
+    for (let x = Math.floor(cx - r); x <= cx + r; x++) for (let z = Math.floor(cz - r); z <= cz + r; z++) if (Math.hypot(x - cx, z - cz) <= r) CEL.push([x, z, can ? 'cnr' : 'bal', false]); });
+  for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) CEL.push([Math.round(gx(-2.94)) + a, Math.round(gz(35.29)) + b, 'mel', false]);
+  CEL.push([Math.round(gx(-5.32)), Math.round(gz(35.89)), 'ceu', false]); return CEL; }
+// candado de bloques (cuerpo + asa) en un plano vertical
+function candadoB(B, x, y, z, s, col, abre = 0) { B.pon(x, y, z, 8 * s, 7 * s, 3 * s, col); B.pon(x, y + .5 * s, z + 1.6 * s, 1.4 * s, 2.4 * s, .3 * s, P.ink);
+  const ay = y + 3.5 * s + abre * 3 * s; B.pon(x - 2.8 * s, ay + 2.2 * s, z, 1.3 * s, 4.4 * s, 1.3 * s, P.silver); B.pon(x + 2.8 * s, ay + 2.2 * s - abre * 2 * s, z, 1.3 * s, 4.4 * s, 1.3 * s, P.silver); B.pon(x, ay + 4.4 * s, z, 6.9 * s, 1.3 * s, 1.3 * s, P.silver); }
+// hoja de taco: mes arriba, número grande, línea abajo
+function hojaTaco(P2, mes, num, pie, colNum = '#a22633') { const k = mes + num + pie + colNum; if (P2._k === k) return; P2._k = k; const { g, cv, tex } = P2, W2 = cv.width, H2 = cv.height;
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, W2, H2); g.fillStyle = '#a22633'; g.fillRect(0, 0, W2, H2 * .22); g.fillStyle = '#ffffff'; g.font = `bold ${Math.round(H2 * .14)}px monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(mes, W2 / 2, H2 * .11);
+  g.fillStyle = colNum; g.font = `bold ${Math.round(H2 * .5)}px monospace`; g.fillText(num, W2 / 2, H2 * .54); g.fillStyle = '#181425'; g.font = `bold ${Math.round(H2 * .12)}px monospace`; g.fillText(pie, W2 / 2, H2 * .88); tex.needsUpdate = true; }
+
+Object.assign(FAB, {
+  // —— festivo: tienda con persiana (la persiana la baja la escena) y una bula enrollada con sello de cera ——
+  persiana_tienda: () => { const v = new Vox(); v.box(-7, 0, -3, 7, 19, 0, (x, y) => y >= 16 ? P.white : (x === -7 || x === 6 ? P.tan : P.sand));
+    v.box(-5, 0, 0, 5, 11, 1, (x, y) => y < 1 ? P.slate : (hsh(x, y, 4) > .7 ? P.yellow : P.dslate)); v.box(-6, 11, 0, 6, 12, 2, P.steel);
+    for (let x = -7; x < 7; x++) for (let k = 0; k < 3; k++) v.set(x, 14 - k, 1 + k, ((x + 7) >> 1) & 1 ? P.red : P.white);
+    v.box(-7, 19, -3, 7, 20, 1, P.white); v.box(-4, 0, 1, -2, 1, 2, P.dgreen); v.box(2, 0, 1, 4, 1, 2, P.dgreen);
+    const w = new THREE.Group(); w.add(v.build({ jit: .03 })); return w; },
+  bula_sello: () => { const v = new Vox(); v.box(-9, -12, 0, 10, 12, 1, (x, y) => (y % 3 === 0 && y < 10 && y > -7 && x > -7 && x < 8 && hsh(x, y, 1) > .25) ? P.umber : (hsh(x, y, 2) > .85 ? P.tan : P.sand));
+    for (const y0 of [12, -13]) for (let x = -10; x < 11; x++) for (let a = 0; a < 10; a++) v.set(x, y0 + Math.round(Math.sin(a / 10 * 6.283) * 1.6), Math.round(Math.cos(a / 10 * 6.283) * 1.6), x === -10 || x === 10 ? P.brown : P.tan);
+    v.box(0, -19, 1, 1, -12, 2, P.crimson); v.box(-2, -20, 1, 0, -14, 2, P.crimson);
+    for (let x = -4; x <= 4; x++) for (let y = -4; y <= 4; y++) if (x * x + y * y <= 17) { v.set(x, -19 + y, 2, P.red); if (x * x + y * y <= 6) v.set(x, -19 + y, 3, P.crimson); }
+    const w = new THREE.Group(); w.add(v.build({ jit: .03, centrar: true })); return w; },
+});
+
+Object.assign(FABE, {
+  // —— Festivo 1: una plaza el martes 8 por la mañana; las tiendas bajan la persiana y en la fachada, la hoja del 8 en rojo ——
+  plaza_festivo: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x3a78c8, 0x8ab8e8, 0xf0e0c8]); s.fog = new THREE.Fog(0xc8d8ec, 200, 420);
+    luces(s, { cielo: 0xffffff, suelo: 0x706050, amb: 1.35, sol: 0xfff0d8, int: 1.4, dir: [-50, 90, 80], sombra: 120 });
+    const v = new Vox(); v.box(-110, -2, -70, 110, 0, 200, (x, y, z) => ((x >> 2) + (z >> 2)) & 1 ? P.tan : P.sand);
+    v.box(-44, 0, -46, 44, 62, -34, (x, y, z) => (z === -35 && y > 22 && y % 9 > 2 && y % 9 < 7 && ((x + 44) % 9) > 2 && ((x + 44) % 9) < 7) ? (hsh(x, y, 3) > .5 ? P.navy : P.dslate) : (y > 60 ? P.white : P.brown));
+    for (let y = 30; y < 60; y += 9) v.box(-44, y - 1, -34, 44, y, -32, P.white);
+    for (const x0 of [-110, 50]) v.box(x0, 0, -60, x0 + 60, 50, -40, (x, y) => y % 8 < 2 ? P.white : P.sand);
+    s.add(v.build({ jit: .04 }));
+    const XS = [-15, 0, 15]; XS.forEach(x => { const m = actor('persiana_tienda', 1); m.position.set(x, 0, -31); s.add(m); });
+    const cal = pantalla(14, 15, 168, 180); cal.m.position.set(0, 47, -31.5); s.add(cal.m); hojaTaco(cal, 'DICIEMBRE', '8', 'MARTES');
+    const S = new Bloques(60), W = new Bloques(40), L = new Bloques(80, true), K = new Bloques(40, true), Fe = new Bloques(4), c = cam(46); s.add(S.im, W.im, L.im, K.im, Fe.im);
+    const fes = XS.map(() => { const p = pantalla(8, 2.4, 160, 48); s.add(p.m); rotular(p, ['FESTIVO'], '#ffffff', '#a22633', 32); return p; });
+    const cierra = (k) => { S.ini(); XS.forEach((x, i) => { const kk = clamp(k * 1.5 - i * .25, 0, 1), h = 11 * kk; for (let y = 0; y < h; y++) S.pon(x, 11 - y - .45, 1.6, 10.4, .85, .5, y % 2 ? P.silver : P.steel); fes[i].m.visible = kk > .97; fes[i].m.position.set(x, 6, 2); }); S.fin(); };
+    const luz = (t) => { L.ini(); for (let i = 0; i < 44; i++) { const x = -42 + i * 2, y = 26 - Math.sin(i / 43 * Math.PI) * 4; const on = ((i + Math.floor(t * 3)) % 3) === 0; L.pon(x, y, -22, .9, .9, .9, on ? P.yellow : [P.red, P.lime, P.cyan][i % 3]); } L.fin(); };
+    const gente = (t, k) => { W.ini(); for (let i = 0; i < 5; i++) { const x = ((i * 23 + t * (2 + i % 2) * (i % 2 ? 1 : -1)) % 80 + 80) % 80 - 40, z = -8 + i * 5; persona(W, x, 0, z, [P.navy, P.crimson, P.dgreen, P.plum, P.orange][i], { s: 1.3, pelo: [P.ink, P.dbrown, P.brown][i % 3] }); } W.fin(); };
+    return { s, c, upd(t) { cierra(1); luz(t); gente(t); K.ini(); K.fin(); mira(c, [0, 22, 120], [0, 24, -31], .12); },
+      acc: {
+        cerrado(lt, dur, t) { cal.m.visible = false; cierra(qd(lt - .2, dur * .8)); luz(t); gente(t); K.ini(); K.fin(); const q = qd(lt, dur); mira(c, [lerp(-12, 0, q), lerp(20, 22, q), lerp(135, 120, q)], [0, 24, -31], .12); },
+        pregunta(lt, dur, t) { cal.m.visible = true; cierra(1); luz(t); gente(t); K.ini(); if (lt > dur * .2) interrB(K, 13, 44, -30, 1.4, P.yellow); K.fin(); const q = qd(lt, dur); mira(c, [lerp(0, 4, q), lerp(22, 40, q), lerp(120, 70, q)], [lerp(0, 4, q), lerp(24, 44, q), -31], lerp(.12, .06, q)); },
+      } };
+  },
+  // —— Festivo 2: la rueda de los doce meses; una luz sale del 8 de diciembre y cuenta nueve meses hasta el 8 de septiembre ——
+  rueda_meses: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x0b1028, 0x1a2a58, 0x3a4a88]); s.fog = new THREE.Fog(0x1a2a58, 200, 420);
+    luces(s, { cielo: 0xd0d8ff, suelo: 0x303050, amb: 1.4, sol: 0xfff0e0, int: 1.2, dir: [-20, 80, 100], sombra: 100 }); estrellas(s, 140, 260, 30);
+    const v = new Vox(); v.box(-80, -2, -60, 80, 0, 160, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.night : P.dslate); v.box(-2, 0, -3, 2, 14, 1, P.steel); s.add(v.build({ jit: .03 }));
+    const MES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'], R = 13, CY = 28;
+    const pos = (m) => { const a = (m + 1) / 12 * 6.2832; return [Math.sin(a) * R, CY + Math.cos(a) * R]; };
+    const labs = MES.map((n, m) => { const p = pantalla(5.4, 2.6, 96, 46); const [x, y] = pos(m); p.m.position.set(x, y, 1.8); s.add(p.m); return p; });
+    const cen = pantalla(8, 8, 128, 128); cen.m.position.set(0, CY, .6); s.add(cen.m);
+    const B = new Bloques(40), G = new Bloques(30, true), c = cam(46); s.add(B.im, G.im);
+    const pinta = (p, t) => { B.ini(); MES.forEach((n, m) => { const [x, y] = pos(m); const paso = ((m - 11) + 12) % 12; const pasado = paso > 0 && paso <= p + .001, fin = m === 8 && p >= 8.99, ini = m === 11;
+        const col = fin ? (Math.sin(t * 8) > 0 ? P.lime : P.yellow) : ini ? P.red : pasado ? P.amber : P.slate; B.pon(x, y, 0, 5.6, 5.6, 3, col);
+        rotular(labs[m], [n], fin || ini ? '#ffffff' : '#181425', fin ? '#3e8948' : ini ? '#a22633' : pasado ? '#feae34' : '#c0cbdc', 30); }); B.fin();
+      G.ini(); const pp = Math.min(p, 9), m0 = 11 + pp, a = (m0 + 1) / 12 * 6.2832; const gx2 = Math.sin(a) * R, gy = CY + Math.cos(a) * R; G.pon(gx2, gy, 3, 2.4, 2.4, 2.4, P.yellow);
+      for (let i = 1; i < 8; i++) { const a2 = (m0 + 1 - i * .06) / 12 * 6.2832; if (pp - i * .06 > 0) G.pon(Math.sin(a2) * R, CY + Math.cos(a2) * R, 3, 1.6 - i * .15, 1.6 - i * .15, 1.6 - i * .15, P.yellow); } G.fin();
+      const n = Math.floor(Math.min(p, 9) + .001); rotular(cen, n > 0 ? [String(n), n === 1 ? 'MES' : 'MESES'] : ['8', 'DIC'], '#ffffff', n === 9 ? '#3e8948' : '#262b44', 40); };
+    return { s, c, upd(t) { pinta(9, t); mira(c, [0, CY, 100], [0, CY, 0], .085); },
+      acc: {
+        nueve_meses(lt, dur, t) { pinta(9 * clamp((lt - .3) / (dur * .78), 0, 1), t); const q = qd(lt, dur); mira(c, [lerp(-14, 6, q), lerp(CY + 6, CY, q), lerp(92, 100, q)], [0, CY, 0], .085); },
+      } };
+  },
+  // —— Festivo 3: maqueta de España por comunidades; las del lunes 7 suben en amarillo; el 6 cae en domingo y pasa al lunes; el 8, todo en rojo con candado ——
+  mapa_lunes: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x1a1030, 0x3a2050, 0x6a3a60]); s.fog = new THREE.Fog(0x3a2050, 220, 440);
+    luces(s, { cielo: 0xffe8d0, suelo: 0x402840, amb: 1.4, sol: 0xfff0d6, int: 1.6, dir: [-40, 100, 60], sombra: 70 });
+    const gx = lon => (lon + 3) * 3, gz = lat => (40.2 - lat) * 3;
+    const v = new Vox(); v.box(-34, -6, -22, 34, -1, 28, (x, y, z) => y === -2 ? (hsh(x >> 1, 0, z >> 1) > .8 ? P.blue : P.navy) : P.dbrown);
+    for (const [x, z] of [[-32, -20], [31, -20], [-32, 26], [31, 26]]) v.box(x, -30, z, x + 2, -6, z + 2, P.umber); s.add(v.build({ jit: .04 }));
+    const suelo = new Vox(); suelo.box(-120, -32, -80, 120, -30, 180, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.umber : P.dbrown); s.add(suelo.build({ jit: .03 }));
+    const CEL = celdasCCAA(gx, gz), F7 = ['and', 'ara', 'ast', 'can', 'cyl', 'ext', 'mad', 'mur', 'rio', 'mel'];
+    const marco = new Vox(); for (let x = -23; x <= -2; x++) for (let z = 11; z <= 21; z++) if (x === -23 || x === -2 || z === 11 || z === 21) marco.set(x, -1, z, P.white); s.add(marco.build({ jit: 0 }));
+    const B = new Bloques(900), K = new Bloques(40), c = cam(46); s.add(B.im, K.im);
+    const cal = pantalla(26, 22, 364, 308); cal.m.position.set(0, 20, -26); s.add(cal.m);
+    const ord = {}; F7.forEach((r, i) => ord[r] = i);
+    const pinta = (k7, k8, t) => { B.ini(); CEL.forEach(([x, z, r, borde]) => { const i = ord[r], a = i === undefined ? 0 : clamp(k7 * 11 - i, 0, 1), w = clamp(k8 * 1.6 - (x + 25) / 50 * .6, 0, 1);
+        const h = 1.4 + ss(a) * 3 + w * 2.2; let col = hsh(x >> 1, 3, z >> 1) > .5 ? P.lime : P.green; if (a > .5) col = P.yellow; if (w > .5) col = P.red; if (borde) col = w > .5 ? P.crimson : a > .5 ? P.amber : P.dgreen;
+        B.pon(x + .5, h / 2 - 1, z + .5, 1, h, 1, col); }); B.fin(); };
+    const vista = (q, alto) => mira(c, [lerp(1, 3, q), lerp(96, 90, q) + alto, lerp(70, 64, q)], [2, alto * .6, 2], .1);
+    return { s, c, upd(t) { pinta(1, 0, t); cal.m.visible = false; K.ini(); K.fin(); vista(0, 0); },
+      acc: {
+        lunes(lt, dur, t) { pinta(qd(lt, dur * .85), 0, t); cal.m.visible = false; K.ini(); K.fin(); vista(qd(lt, dur), 0); },
+        domingo(lt, dur, t) { pinta(1, 0, t); const k = qd(lt, .7); cal.m.visible = true; cal.m.position.set(0, lerp(-10, 16, k), -18); cal.m.rotation.x = -.35;
+          mesCal(cal, 2026, 11, lt > dur * .45 ? { 6: '#e43b44', 7: '#feae34' } : { 6: '#e43b44' }, { flecha: lt > dur * .45 ? [6, 7] : null }); K.ini(); K.fin();
+          const q = qd(lt, dur); mira(c, [lerp(3, 0, q), lerp(90, 52, q), lerp(64, 78, q)], [0, lerp(0, 12, q), -10], .06); },
+        fijo(lt, dur, t) { cal.m.visible = false; pinta(1, qd(lt, dur * .6), t); K.ini(); const k = qd(lt - dur * .4, dur * .4); if (k > 0) candadoB(K, 2, lerp(36, 10, ss(k)), 4, 1.6, P.amber, 0); K.fin();
+          const q = qd(lt, dur); mira(c, [lerp(0, 2, q), lerp(80, 84, q), lerp(80, 78, q)], [2, 2, 2], .1); },
+      } };
+  },
+  // —— Festivo 4: un salón con cortinas rojas; la bula de 1760 se desenrolla sobre la mesa a la luz de las velas ——
+  sala_bula: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x1a1018); s.fog = new THREE.Fog(0x1a1018, 160, 380);
+    luces(s, { cielo: 0xffd8a8, suelo: 0x402020, amb: 1.25, sol: 0xffd8a0, int: 1.5, dir: [30, 80, 90], sombra: 90 });
+    const v = new Vox(); v.box(-90, -2, -50, 90, 0, 150, (x, y, z) => ((x >> 2) + (z >> 2)) & 1 ? P.dbrown : P.brown);
+    v.box(-90, 0, -52, 90, 70, -50, (x, y) => y % 14 < 1 ? P.amber : P.crimson);
+    for (let x = -60; x < 60; x += 20) v.box(x, 0, -50, x + 10, 66, -48, (xx, y) => (xx & 1) ? P.red : P.crimson);
+    v.box(-22, 0, -10, 22, 12, 6, (x, y) => y > 10 ? P.dbrown : P.umber); v.box(-24, 12, -12, 24, 13, 8, P.brown);
+    for (const x of [-18, 18]) { v.box(x - 1, 13, -6, x + 2, 15, -3, P.amber); v.box(x, 15, -5, x + 1, 21, -4, P.white); }
+    s.add(v.build({ jit: .04 }));
+    const bula = actor('bula_sello', 1.2); s.add(bula); const Fl = new Bloques(8, true), Sp = new Bloques(60, true), c = cam(46); s.add(Fl.im, Sp.im);
+    const llamas = (t) => { Fl.ini(); for (const x of [-18, 18]) { const f = 1 + Math.sin(t * 13 + x) * .15; Fl.pon(x + .5, 22.3, -4.5, 1 * f, 2 * f, 1 * f, P.amber); Fl.pon(x + .5, 22.6, -4.5, .5, 1, .5, P.yellow); } Fl.fin(); };
+    const abre = (k, t) => { bula.position.set(0, 13 + 20 * 1.2 * .5 * lerp(.15, 1, k) + 4, -2); bula.scale.set(1.2, 1.2 * lerp(.12, 1, ss(k)), 1.2); bula.rotation.x = -.12;
+      Sp.ini(); if (k > .9) for (let i = 0; i < 40; i++) { const u = (t * .5 + hsh(i, 1, 1)) % 1; Sp.pon(-16 + hsh(i, 2, 2) * 32, 20 + u * 30, 2, .5, .5, .5, P.yellow); } Sp.fin(); };
+    return { s, c, upd(t) { llamas(t); abre(1, t); mira(c, [0, 30, 92], [0, 26, 0], .02); },
+      acc: {
+        bula(lt, dur, t) { llamas(t); abre(qd(lt - .3, dur * .6), t); const q = qd(lt, dur); mira(c, [lerp(-10, 0, q), lerp(34, 30, q), lerp(80, 92, q)], [0, 26, 0], .02); },
+        final(lt, dur, t) { llamas(t); abre(1, t); const q = qd(lt, dur); mira(c, [0, lerp(30, 44, q), lerp(92, 130, q)], [0, lerp(26, 30, q), 0], .06); },
+      } };
+  },
+});
+
+Object.assign(FAB, {
+  // —— aviones y tormenta: avión de pasillo único genérico (morro hacia +x, compatible con pose) y manga de viento con 'tela' ——
+  jet_medio: () => { const v = new Vox();
+    for (let x = -22; x <= 22; x++) { const r = x > 15 ? Math.max(.8, 3 - (x - 15) * .32) : x < -14 ? Math.max(1.2, 3 - (-14 - x) * .22) : 3, yc = x < -14 ? (-14 - x) * .18 : 0;
+      for (let y = -3; y <= 3; y++) for (let z = -3; z <= 3; z++) if (y * y + z * z <= r * r + .6) { const win = Math.abs(z) >= 2 && y === 1 && x > -12 && x < 13 && (x & 1); const cab = x > 15 && x < 19 && y === 1; v.set(x, Math.round(y + yc), z, cab || win ? P.ink : (y < -1 ? P.navy : P.white)); } }
+    for (let z = -20; z <= 20; z++) { const az = Math.abs(z), x0 = -2 - Math.round(az * .35), L = Math.max(3, 8 - Math.round(az * .22)); for (let x = x0; x < x0 + L; x++) v.set(x, -1, z, az > 18 ? P.yellow : P.silver); }
+    for (const z of [-8, 8]) for (let x = -1; x <= 5; x++) for (let y = -1; y <= 1; y++) for (let k = -1; k <= 1; k++) if (y * y + k * k <= 2) v.set(x, -3 + y, z + k, x === 5 && !y && !k ? P.ink : P.steel);
+    for (let y = 2; y <= 11; y++) { const x0 = -22 + Math.round((y - 2) * .3), x1 = -15 - Math.round((y - 2) * .25); for (let x = x0; x <= x1; x++) v.set(x, y, 0, y > 6 && y < 9 ? P.yellow : P.navy); }
+    for (let z = -8; z <= 8; z++) for (let x = -22; x <= -18 - Math.round(Math.abs(z) * .2); x++) v.set(x, 3, z, P.silver);
+    v.set(4, -1, -20, P.red); v.set(4, -1, 20, P.lime); v.luz(P.red, P.lime);
+    const g = v.build({ jit: .03, centrar: true }); const w = new THREE.Group(); w.add(g); return w; },
+  manga_viento: () => { const v = new Vox(); v.box(0, 0, 0, 1, 22, 1, P.silver); v.box(-1, 22, -1, 2, 23, 2, P.steel);
+    const g = new THREE.Group(); g.add(v.build({ jit: .02 }));
+    const t = new Vox(); for (let x = 0; x < 12; x++) { const r = 2.2 - x * .12; for (let y = -3; y <= 3; y++) for (let z = -3; z <= 3; z++) { const d = y * y + z * z; if (d <= r * r + .5 && d >= (r - 1) * (r - 1)) t.set(x, y, z, (x >> 2) & 1 ? P.white : P.orange); } }
+    const tela = t.build({ jit: .02 }); tela.name = 'tela'; tela.position.set(1, 21, .5); g.add(tela); return g; },
+  // —— serie en Navidad: tele plana, árbol de Navidad y sofá ——
+  tele_plana: () => { const v = new Vox(); v.box(-17, 0, -1, 17, 20, 1, (x, y) => (x === -17 || x === 16 || y === 0 || y === 19) ? P.ink : P.night); v.box(-2, -4, -1, 2, 0, 0, P.ink); v.box(-7, -5, -3, 7, -4, 2, P.ink); v.set(15, 1, 1, P.red); v.luz(P.red);
+    const w = new THREE.Group(); w.add(v.build({ jit: .02 })); return w; },
+  arbol_navidad: () => { const v = new Vox(); v.box(-1, 0, -1, 2, 4, 2, P.dbrown);
+    for (let y = 4; y < 30; y++) { const r = (30 - y) * .42 * (1 - ((y - 4) % 7) * .06); for (let x = -12; x <= 12; x++) for (let z = -12; z <= 12; z++) if (x * x + z * z <= r * r) { const b = hsh(x, y, z); v.set(x, y, z, x * x + z * z > (r - 1.4) * (r - 1.4) && b > .9 ? [P.red, P.amber, P.cyan, P.white][(b * 400 | 0) % 4] : (b > .5 ? P.green : P.dgreen)); } }
+    v.box(-1, 30, 0, 2, 31, 1, P.yellow); v.box(0, 29, 0, 1, 33, 1, P.yellow); v.luz(P.yellow, P.amber, P.cyan, P.white);
+    const w = new THREE.Group(); w.add(v.build({ jit: .04 })); return w; },
+  sofa: () => { const v = new Vox(); v.box(-14, 0, -5, 14, 5, 5, P.plum); v.box(-14, 5, -6, 14, 13, -3, P.plum); v.box(-16, 0, -6, -14, 9, 5, P.rose); v.box(14, 0, -6, 16, 9, 5, P.rose);
+    for (const x of [-7, 7]) v.box(x - 6, 5, -3, x + 6, 7, 5, P.rose); v.box(-14, -1, -6, 16, 0, 5, P.umber);
+    const w = new THREE.Group(); w.add(v.build({ jit: .03 })); return w; },
+});
+
+// pantalla de la tele del salón (sin personajes): apagada, estreno, hora o dos capítulos
+function teleEstreno(P2, modo, t) { const k = modo + (modo === 'estreno' ? (t * 6 | 0) : ''); if (P2._k === k) return; P2._k = k; const { g, cv, tex } = P2, W2 = cv.width, H2 = cv.height;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (modo === 'off') { g.fillStyle = '#0b0b14'; g.fillRect(0, 0, W2, H2); g.fillStyle = '#262b44'; g.fillRect(W2 * .1, H2 * .1, W2 * .25, 4); tex.needsUpdate = true; return; }
+  const gr = g.createLinearGradient(0, 0, 0, H2); gr.addColorStop(0, '#124e89'); gr.addColorStop(1, '#262b44'); g.fillStyle = gr; g.fillRect(0, 0, W2, H2);
+  for (let i = 0; i < 40; i++) { const x = hsh(i, 1, 7) * W2, y = hsh(i, 2, 7) * H2; g.fillStyle = (i + (t * 6 | 0)) % 5 ? '#c0cbdc' : '#fee761'; g.fillRect(x, y, 3, 3); }
+  g.fillStyle = '#ffffff';
+  if (modo === 'estreno') { g.font = `bold ${H2 * .16 | 0}px monospace`; g.fillText('NUEVA SERIE', W2 / 2, H2 * .38); g.fillStyle = '#fee761'; g.font = `bold ${H2 * .2 | 0}px monospace`; g.fillText('25 DIC', W2 / 2, H2 * .66); }
+  if (modo === 'hora') { g.fillStyle = '#fee761'; g.font = `bold ${H2 * .34 | 0}px monospace`; g.fillText('9:00', W2 / 2, H2 * .45); g.fillStyle = '#ffffff'; g.font = `bold ${H2 * .14 | 0}px monospace`; g.fillText('25 DIC', W2 / 2, H2 * .78); }
+  if (modo === 'dos') { [0, 1].forEach(i => { const x0 = W2 * (.07 + i * .48), w = W2 * .38; g.fillStyle = '#181425'; g.fillRect(x0, H2 * .14, w, H2 * .72); g.fillStyle = '#fee761'; g.beginPath(); g.moveTo(x0 + w * .36, H2 * .3); g.lineTo(x0 + w * .36, H2 * .56); g.lineTo(x0 + w * .62, H2 * .43); g.fill();
+    g.fillStyle = '#ffffff'; g.font = `bold ${H2 * .13 | 0}px monospace`; g.fillText('CAP. ' + (i + 1), x0 + w / 2, H2 * .74); }); }
+  tex.needsUpdate = true; }
+
+Object.assign(FABE, {
+  // —— Aviones 1: Málaga de noche con tormenta; un avión intenta aterrizar, aborta y sube; el panel marca el desvío ——
+  pista_malaga: () => {
+    const s = new THREE.Scene(); const fondo = new THREE.Color(0x10142a); s.background = fondo; s.fog = new THREE.Fog(0x10142a, 150, 400);
+    luces(s, { cielo: 0x8090c0, suelo: 0x202030, amb: 1.2, sol: 0xc0c8ff, int: .9, dir: [-30, 90, 80], sombra: 120 });
+    const v = new Vox(); v.box(-200, -2, -90, 200, 0, 200, (x, y, z) => z > -8 && z < 8 ? (z === 0 && (x & 7) < 4 ? P.white : P.ink) : (hsh(x >> 2, 1, z >> 2) > .5 ? P.teal : P.dgreen));
+    v.box(-70, 0, -70, 30, 16, -52, (x, y, z) => z === -53 && y > 3 && y < 13 && (x & 3) < 3 ? 0x2a4a68 : P.silver); v.box(-72, 16, -72, 32, 18, -50, P.white);
+    v.box(50, 0, -50, 56, 40, -44, P.silver); v.box(46, 40, -54, 60, 47, -40, 0x2a4a68); v.box(45, 47, -55, 61, 49, -39, P.white);
+    for (let i = 0; i < 6; i++) v.box(-180 + i * 70, 0, -150, -130 + i * 70, 20 + (i % 3) * 8, -140, P.night);
+    s.add(v.build({ jit: .04 }));
+    const avion = actor('jet_medio', .9); s.add(avion); const a2 = actor('jet_medio', .6); s.add(a2);
+    const manga = actor('manga_viento', 1); manga.position.set(-70, 0, 14); s.add(manga); const tela = manga.getObjectByName('tela');
+    const panel = pantalla(30, 13, 330, 143); panel.m.position.set(-20, 10, -51.2); s.add(panel.m);
+    const L = new Bloques(160, true), R = new Bloques(700, true), Nb = new Bloques(220), Ry = new Bloques(80, true), c = cam(46); s.add(L.im, R.im, Nb.im, Ry.im);
+    const balizas = (t) => { L.ini(); for (let x = -150; x <= 150; x += 10) for (const z of [-8.5, 8.5]) L.pon(x, .5, z, .9, .9, .9, (x + 150) % 40 ? P.white : P.yellow); for (let x = -200; x < -150; x += 6) L.pon(x, .6, 0, 1.2, 1.2, 1.2, ((x / 6 | 0) + (t * 8 | 0)) % 8 ? P.white : P.yellow); L.fin(); };
+    const tormenta = (t, k) => { Nb.ini(); for (let i = 0; i < 6; i++) nubarron(Nb, -120 + i * 50 + Math.sin(t * .3 + i) * 5, 92, -40 + (i % 2) * 20, 26, P.dslate, i + 3); Nb.fin();
+      R.ini(); llueve(R, -110, 110, -60, 70, 0, 85, t, 680 * k | 0, 0x9ab0e0, 70); R.fin();
+      const f = destello(t, 1.9, 2); Ry.ini(); if (f) rayo(Ry, -30 + hsh(Math.floor(t / 1.9), 2, 3) * 80, 80, 0, -30, Math.floor(t / 1.9)); Ry.fin(); fondo.setHex(f ? 0x5a6aa8 : 0x10142a); s.fog.color.copy(fondo); };
+    const viento = (t) => { tela.rotation.y = Math.sin(t * 3) * .5; tela.rotation.z = Math.sin(t * 7) * .12; };
+    const tablero = (k) => rotular(panel, k > 0 ? ['MÁLAGA', '→ SEVILLA', '→ FARO'] : ['LLEGADAS', 'RETRASADO', 'RETRASADO'], ['#ffffff', '#fee761', '#fee761'][0], '#181425', 36);
+    const tray = (u) => { // u 0..1: aproximación, motor y frustrada
+      if (u < .55) { const k = u / .55; return [lerp(-150, -25, k), lerp(44, 9, k), 0, 0, -.06]; } const k = (u - .55) / .45; return [lerp(-25, 120, k), lerp(9, 70, ss(k)), 0, 0, lerp(-.06, .32, ss(Math.min(1, k * 2.5)))]; };
+    return { s, c, upd(t) { balizas(t); tormenta(t, 1); viento(t); tablero(1); pose(avion, -300, 40, 0, 0, 0, 0); pose(a2, -300, 40, 0, 0, 0, 0); mira(c, [-40, 30, 110], [-20, 12, -30], .06); },
+      acc: {
+        frustrada(lt, dur, t) { balizas(t); tormenta(t, 1); viento(t); tablero(0); const [x, y, z, , p] = tray(clamp((lt + .4) / (dur + .4), 0, 1)); pose(avion, x, y, z, 0, p, 0); pose(a2, -300, 40, 0, 0, 0, 0);
+          mira(c, [x - 40, y + 4, 95], [x + 6, y, 0], .02); },
+        desvio(lt, dur, t) { balizas(t); tormenta(t, 1); viento(t); tablero(lt > .3 ? 1 : 0); const k = lt / dur; pose(avion, lerp(40, 160, k), lerp(52, 74, k), lerp(0, -40, k), lerp(0, .5, k), .15, -.35); pose(a2, lerp(-90, 40, k), lerp(60, 70, k), lerp(-60, -90, k), .4, .1, -.3);
+          const q = qd(lt, dur); mira(c, [lerp(10, -20, q), lerp(34, 24, q), lerp(110, 80, q)], [-20, lerp(20, 12, q), -50], .04); },
+      } };
+  },
+  // —— Aviones 2: la nube de tormenta en corte con una regla de 0 a 12 km; crece por encima de los 10 km del avión; dentro, el aire sube a 160 km/h ——
+  torre_nube: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x1a3a78, 0x5a88c8, 0xb0c8e0]); s.fog = new THREE.Fog(0xa0b8d8, 260, 520);
+    luces(s, { cielo: 0xffffff, suelo: 0x506040, amb: 1.4, sol: 0xfff4e0, int: 1.3, dir: [-60, 120, 90], sombra: 160 });
+    const KM = 8, v = new Vox(); v.box(-160, -2, -100, 160, 0, 220, (x, y, z) => hsh(x >> 3, 1, z >> 3) > .5 ? P.green : P.dgreen);
+    v.box(-30, 0, 20, -28, 12 * KM + 1, 22, P.white); for (let k = 0; k <= 12; k++) v.box(-32, k * KM, 20, -27, k * KM + 1, 23, k % 2 ? P.silver : P.red); s.add(v.build({ jit: .03 }));
+    const etq = [2, 4, 6, 8, 10, 12].map(k => { const p = pantalla(9, 3.6, 120, 48); p.m.position.set(-37, k * KM, 22); s.add(p.m); rotular(p, [k + ' KM'], k === 10 ? '#181425' : '#ffffff', k === 10 ? '#fee761' : '#3a4466', 32); return p; });
+    const linea = new Bloques(40, true), N = new Bloques(1400), U = new Bloques(160, true), Ry = new Bloques(60, true), c = cam(46); s.add(linea.im, N.im, U.im, Ry.im);
+    const avion = actor('jet_medio', .55); s.add(avion);
+    const vel = pantalla(16, 6, 220, 82); s.add(vel.m);
+    const nube = (H, t) => { N.ini(); const base = 2 * KM; for (let y = base; y < H; y += 3) { const top = H - y, ancho = top < 10 ? 16 + (10 - top) * 3.4 : 15 + Math.sin(y * .2 + t * .5) * 2; for (let x = -ancho; x <= ancho; x += 3) for (let z = -9; z <= 9; z += 6) { const b = hsh(x | 0, y | 0, z); if (Math.abs(x) > ancho - 3 && b < .4) continue; N.pon(x, y, z, 3.4, 3.4, 6.4, y < base + 10 ? (b > .5 ? P.slate : P.dslate) : (b > .5 ? P.white : P.silver)); } } N.fin(); };
+    const sube = (t, k) => { U.ini(); if (k > 0) for (let i = 0; i < 70; i++) { const u = (t * 1.6 + hsh(i, 1, 1)) % 1, x = -8 + hsh(i, 2, 2) * 16; U.pon(x, 2 * KM + u * 8 * KM, 14, 1, 4 + 3 * k, 1, i % 3 ? P.cyan : P.white); } U.fin(); };
+    const raya = (on) => { linea.ini(); if (on) for (let x = -50; x <= 80; x += 4) linea.pon(x, 10 * KM, 0, 2, .5, .5, P.yellow); linea.fin(); };
+    const vuelo = (k) => { const x = lerp(110, 30, Math.min(k * 1.4, 1)), giro = clamp(k * 1.4 - 1, 0, 1); pose(avion, x + giro * 10, 10 * KM, giro * 30, Math.PI + giro * 1.2, 0, -giro * .5); };
+    return { s, c, upd(t) { nube(12 * KM, t); sube(t, 0); raya(true); vuelo(1); vel.m.visible = false; Ry.ini(); Ry.fin(); mira(c, [10, 50, 230], [10, 50, 0], .04); },
+      acc: {
+        altura(lt, dur, t) { const H = lerp(4 * KM, 12.5 * KM, qd(lt, dur * .7)); nube(H, t); sube(t, 0); raya(lt > dur * .3); vuelo(clamp((lt - .3) / dur, 0, 1)); vel.m.visible = false; Ry.ini(); Ry.fin();
+          const q = qd(lt, dur); mira(c, [lerp(0, 10, q), lerp(40, 50, q), lerp(200, 235, q)], [10, lerp(40, 52, q), 0], .02); },
+        corriente(lt, dur, t) { nube(12.5 * KM, t); sube(t, qd(lt, .8)); raya(false); pose(avion, -300, 0, 0, 0, 0, 0); vel.m.visible = lt > dur * .35; vel.m.position.set(14, 5 * KM, 16); rotular(vel, ['160 KM/H ↑'], '#181425', '#fee761', 40);
+          Ry.ini(); if (destello(t, 1.3, 5)) rayo(Ry, -4 + hsh(Math.floor(t / 1.3), 1, 1) * 8, 9 * KM, 3 * KM, 11, Math.floor(t / 1.3)); Ry.fin();
+          const q = qd(lt, dur); mira(c, [lerp(10, 16, q), lerp(50, 52, q), lerp(235, 150, q)], [lerp(10, 12, q), lerp(52, 54, q), 0], .02); },
+      } };
+  },
+  // —— Aviones 3: aproximación con tormenta encima; una ráfaga baja y empuja el avión; sube y se va a otro aeropuerto; un rayo le cae en crucero y sale por la cola ——
+  rafaga_pista: () => {
+    const s = new THREE.Scene(); const fondo = new THREE.Color(0x4a5470); s.background = fondo; s.fog = new THREE.Fog(0x4a5470, 180, 440);
+    luces(s, { cielo: 0xc0c8e0, suelo: 0x404838, amb: 1.35, sol: 0xe0e4f0, int: 1.1, dir: [-40, 100, 80], sombra: 140 });
+    const v = new Vox(); v.box(-220, -2, -100, 220, 0, 200, (x, y, z) => z > -8 && z < 8 ? (z === 0 && (x & 7) < 4 ? P.white : P.dslate) : (hsh(x >> 2, 2, z >> 2) > .5 ? P.lime : P.green)); s.add(v.build({ jit: .04 }));
+    const avion = actor('jet_medio', .9); s.add(avion);
+    const Nb = new Bloques(200), D = new Bloques(260, true), Fl = new Bloques(40, true), Ry = new Bloques(80, true), Cl = new Bloques(160), c = cam(46); s.add(Nb.im, D.im, Fl.im, Ry.im, Cl.im);
+    const RX = 10;   // dónde cae la ráfaga
+    const nubes = (t, k) => { Nb.ini(); if (k > 0) for (let i = 0; i < 5; i++) nubarron(Nb, RX - 70 + i * 34, 86, -20 + (i % 2) * 14, 24, P.dslate, i + 9); Nb.fin(); };
+    const rafaga = (t, k) => { D.ini(); if (k > 0) { for (let i = 0; i < 120; i++) { const u = (t * 1.4 + hsh(i, 1, 4)) % 1, x = RX - 14 + hsh(i, 2, 4) * 28, z = -14 + hsh(i, 3, 4) * 28; D.pon(x, lerp(78, 2, u), z, .7, 5, .7, 0xc0d8ff); }
+        for (let i = 0; i < 120; i++) { const u = (t * 1.2 + hsh(i, 4, 4)) % 1, a = hsh(i, 5, 4) * 6.283, r = 10 + u * 46 * k; D.pon(RX + Math.cos(a) * r, 1 + Math.sin(u * 3) * 2, Math.sin(a) * r, 3, .7, .7, 0xe0ecff, -a); } } D.fin(); };
+    const flechas = (on, x, y) => { Fl.ini(); if (on) for (let i = 0; i < 3; i++) { const yy = y + 14 - ((Date.now() * 0 + i * 4)); Fl.pon(x - 8 + i * 8, yy, 0, 1.6, 6, 1.6, P.red); Fl.pon(x - 8 + i * 8, yy - 3.6, 0, 3.6, 1.2, 1.6, P.red); Fl.pon(x - 8 + i * 8, yy - 4.6, 0, 1.6, 1.2, 1.6, P.red); } Fl.fin(); };
+    const cielo2 = (k) => { fondo.copy(colLerp(0x4a5470, 0x4a90d8, k)); s.fog.color.copy(fondo); };
+    const nubesCrucero = (t) => { Cl.ini(); for (let i = 0; i < 40; i++) { const x = ((hsh(i, 1, 2) * 300 - t * 60) % 300 + 300) % 300 - 150; Cl.pon(x, 120 + hsh(i, 2, 2) * 40 - 20, -30 - hsh(i, 3, 2) * 60, 14, 8, 10, i % 2 ? P.slate : P.steel); } Cl.fin(); };
+    return { s, c, upd(t) { nubes(t, 1); rafaga(t, 1); flechas(false); cielo2(0); Ry.ini(); Ry.fin(); Cl.ini(); Cl.fin(); pose(avion, -60, 20, 0, 0, -.06, 0); mira(c, [-40, 26, 110], [-10, 18, 0], .04); },
+      acc: {
+        rafaga(lt, dur, t) { nubes(t, 1); cielo2(0); Cl.ini(); Cl.fin(); Ry.ini(); Ry.fin(); const k = lt / dur; const kr = qd(lt - dur * .2, dur * .3); rafaga(t, kr);
+          const x = lerp(-90, 20, k), hund = ss(clamp((k - .35) / .4, 0, 1)) * 9, rec = ss(clamp((k - .8) / .2, 0, 1)); const y = lerp(30, 12, k) - hund + rec * 6; pose(avion, x, y, 0, 0, lerp(-.06, -.2, hund / 9) + rec * .35, Math.sin(t * 9) * .06 * kr);
+          flechas(k > .35 && k < .85, x, y); mira(c, [x - 30, y + 10, 100], [x + 4, y + 2, 0], .02); },
+        otro(lt, dur, t) { nubes(t, 1); rafaga(t, 1 - qd(lt, dur)); flechas(false); Ry.ini(); Ry.fin(); Cl.ini(); Cl.fin(); cielo2(qd(lt - dur * .4, dur * .6)); const k = lt / dur; const x = lerp(20, 120, k), y = lerp(18, 62, ss(k));
+          pose(avion, x, y, lerp(0, -40, k), lerp(0, .35, k), .3, -.25 * Math.sin(k * 3.14)); mira(c, [x - 40, y + 4, 100], [x + 6, y, -10], .02); },
+        rayo(lt, dur, t) { nubes(t, 0); rafaga(t, 0); flechas(false); cielo2(.2); nubesCrucero(t); const x = 0, y = 130; pose(avion, x, y, 0, 0, 0, Math.sin(t) * .04);
+          Ry.ini(); const k = (lt - dur * .25) / (dur * .5); if (k > 0 && k < .15) rayo(Ry, x + 19, y + 60, y + 2, 0, 7); if (k > 0 && k < 1) { const px = lerp(19, -19, k) * .9; for (let i = 0; i < 5; i++) Ry.pon(x + px + i * 1.4, y + 3.4, 0, 1.4, .9, 6.6, P.yellow); }
+          if (k > .9 && k < 1.1) rayo(Ry, x - 20, y - 2, y - 50, 0, 8); Ry.fin(); fondo.copy(colLerp(0x4a5470, 0xb0c0f0, k > 0 && k < .15 ? 1 : 0)); s.fog.color.copy(fondo);
+          const q = qd(lt, dur); mira(c, [lerp(-30, -20, q), y + 8, lerp(88, 80, q)], [0, y + 1, 0], .07); },
+        final(lt, dur, t) { nubes(t, 0); rafaga(t, 0); flechas(false); Ry.ini(); Ry.fin(); cielo2(1); nubesCrucero(t); pose(avion, lt * 6, 130, 0, 0, 0, 0); const q = qd(lt, dur); mira(c, [lt * 6 - 20, 138 + q * 10, lerp(62, 110, q)], [lt * 6, 130, 0], .04); },
+      } };
+  },
+  // —— Serie 1: un salón en Navidad; la tele se enciende con el estreno; el reloj marca las 9:00 del 25 y salen dos capítulos ——
+  salon_estreno: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x14101e); s.fog = new THREE.Fog(0x14101e, 170, 380);
+    const dl = luces(s, { cielo: 0xffe0c0, suelo: 0x403030, amb: 1.3, sol: 0xffe0c0, int: 1.2, dir: [40, 90, 90], sombra: 90 });
+    const v = new Vox(); v.box(-80, -2, -40, 80, 0, 140, (x, y, z) => (z & 3) === 0 ? P.dbrown : P.brown);
+    v.box(-80, 0, -42, 80, 64, -40, (x, y) => y < 2 ? P.white : ((x >> 2) & 1 ? P.sand : P.tan)); v.box(-12, 0, -40, 12, 8, -32, P.dbrown); v.box(-13, 8, -41, 13, 9, -31, P.umber);
+    v.box(-80, 0, -40, -78, 64, 140, P.tan); s.add(v.build({ jit: .03 }));
+    const tv = actor('tele_plana', 1); tv.position.set(0, 13, -36); s.add(tv); const scr = pantalla(32, 18, 320, 180); scr.m.position.set(0, 23, -34.8); s.add(scr.m);
+    const arbol = actor('arbol_navidad', 1); arbol.position.set(-30, 0, -26); s.add(arbol); const sofa = actor('sofa', 1); sofa.position.set(0, 1, 30); sofa.rotation.y = Math.PI; s.add(sofa);
+    const reloj = pantalla(10, 10, 120, 120); reloj.m.position.set(0, 50, -39.8); s.add(reloj.m);
+    const ven = pantalla(22, 20, 110, 100); ven.m.position.set(36, 34, -39.8); s.add(ven.m);
+    const W = new Bloques(20), K = new Bloques(40, true), Lz = new Bloques(40, true), c = cam(46); s.add(W.im, K.im, Lz.im);
+    const ventana = (k, t) => { const key = Math.round(k * 10) + '|' + (t * 4 | 0); if (ven._k === key) return; ven._k = key; const { g } = ven; const gr = g.createLinearGradient(0, 0, 0, 100);
+      gr.addColorStop(0, '#' + colLerp(0x0b1028, 0x4a90d8, k).getHexString()); gr.addColorStop(1, '#' + colLerp(0x262b44, 0xf0d8b0, k).getHexString()); g.fillStyle = gr; g.fillRect(0, 0, 110, 100);
+      g.fillStyle = '#ffffff'; for (let i = 0; i < 30; i++) g.fillRect(hsh(i, 1, 3) * 110, ((hsh(i, 2, 3) * 100 + t * 20 * (1 + hsh(i, 3, 3))) % 100), 3, 3); g.fillStyle = '#733e39'; g.fillRect(53, 0, 4, 100); g.fillRect(0, 48, 110, 4); g.lineWidth = 6; g.strokeStyle = '#733e39'; g.strokeRect(0, 0, 110, 100); ven.tex.needsUpdate = true; };
+    const familia = (t, salta) => { W.ini(); [[-8, P.navy], [0, P.crimson], [8, P.dgreen]].forEach(([x, col], i) => persona(W, x, 6 + (salta ? Math.abs(Math.sin(t * 7 + i)) * 2.5 : 0), 28, col, { s: 1.5, ag: salta ? 0 : .4, pelo: [P.ink, P.brown, P.dbrown][i] })); W.fin(); };
+    const lucecitas = (t) => { Lz.ini(); for (let i = 0; i < 30; i++) { const x = -78 + i * 5.3, on = (i + (t * 3 | 0)) % 3 === 0; Lz.pon(x, 60 - Math.sin(i * .9) * 1.5, -39, .9, .9, .9, on ? P.yellow : [P.red, P.lime, P.cyan][i % 3]); } Lz.fin(); };
+    const vista = (p, q, sb = .02) => mira(c, p, q, sb);
+    return { s, c, upd(t) { teleEstreno(scr, 'estreno', t); relojP(reloj, 9); ventana(1, t); familia(t, false); lucecitas(t); K.ini(); K.fin(); vista([10, 30, 100], [0, 22, -34]); },
+      acc: {
+        llega(lt, dur, t) { teleEstreno(scr, lt > .15 ? 'estreno' : 'off', t); relojP(reloj, 8.4); ventana(0, t); familia(t, false); lucecitas(t); K.ini(); K.fin(); const q = qd(lt, dur); vista([lerp(24, 10, q), lerp(30, 28, q), lerp(112, 98, q)], [0, 30, -34], .02); },
+        pregunta(lt, dur, t) { teleEstreno(scr, 'estreno', t); relojP(reloj, 8.4 + lt * 1.5); ventana(0, t); familia(t, false); lucecitas(t); K.ini(); if (lt > dur * .2) interrB(K, 14, 42, -38, 1.3, P.yellow); K.fin(); const q = qd(lt, dur); vista([lerp(10, 4, q), lerp(28, 34, q), lerp(98, 86, q)], [0, 30, -34], .02); },
+        nueve(lt, dur, t) { const k = qd(lt, dur * .6); teleEstreno(scr, lt > dur * .4 ? 'hora' : 'estreno', t); relojP(reloj, lerp(8.4, 9, k)); ventana(k, t); dl.color.copy(colLerp(0xffe0c0, 0xfff4e0, k)); familia(t, false); lucecitas(t); K.ini(); K.fin();
+          const q = qd(lt, dur); vista([lerp(4, 0, q), lerp(34, 34, q), lerp(86, 92, q)], [0, 28, -34], .02); },
+        dos(lt, dur, t) { teleEstreno(scr, 'dos', t); relojP(reloj, 9); ventana(1, t); familia(t, lt > dur * .3); lucecitas(t); K.ini(); K.fin(); const q = qd(lt, dur); vista([lerp(0, 12, q), lerp(30, 30, q), lerp(84, 110, q)], [0, 18, -30], .02); },
+      } };
+  },
+  // —— Serie 2: un muro de calendario con los seis lunes (del 4 de enero al 8 de febrero) que se encienden con su capítulo; una estantería con siete tomos ——
+  lunes_capitulos: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x1a1030, 0x2a2050, 0x4a3a70]); s.fog = new THREE.Fog(0x2a2050, 200, 420);
+    luces(s, { cielo: 0xe0d8ff, suelo: 0x302840, amb: 1.4, sol: 0xfff0e0, int: 1.3, dir: [-30, 90, 90], sombra: 110 });
+    const v = new Vox(); v.box(-120, -2, -40, 200, 0, 140, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.night : P.dslate); v.box(-40, 0, -32, 40, 66, -28, P.umber);
+    v.box(80, 0, -24, 126, 2, -12, P.brown); v.box(80, 24, -24, 126, 26, -12, P.brown); v.box(80, 0, -26, 126, 26, -24, P.dbrown); v.box(78, 0, -26, 80, 28, -12, P.dbrown); v.box(126, 0, -26, 128, 28, -12, P.dbrown); s.add(v.build({ jit: .03 }));
+    const DIAS = [['4', 'ENE'], ['11', 'ENE'], ['18', 'ENE'], ['25', 'ENE'], ['1', 'FEB'], ['8', 'FEB']];
+    const tiles = DIAS.map((d, i) => { const p = pantalla(20, 20, 160, 160); p.m.position.set(-28 + (i % 3) * 22, 54 - Math.floor(i / 3) * 24, -27.6); s.add(p.m); return p; });
+    const tile = (p, d, cap, on) => { const k = d.join() + cap + on; if (p._k === k) return; p._k = k; const { g, tex } = p; g.fillStyle = on ? '#fee761' : '#ffffff'; g.fillRect(0, 0, 160, 160); g.fillStyle = '#a22633'; g.fillRect(0, 0, 160, 34);
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.font = 'bold 24px monospace'; g.fillText('LUN · ' + d[1], 80, 18); g.fillStyle = '#181425'; g.font = 'bold 64px monospace'; g.fillText(d[0], 80, 80);
+      if (on) { g.fillStyle = '#124e89'; g.fillRect(14, 118, 132, 32); g.fillStyle = '#ffffff'; g.font = 'bold 22px monospace'; g.fillText('CAP. ' + cap, 80, 135); } tex.needsUpdate = true; };
+    const B = new Bloques(20), Cn = new Bloques(10, true), c = cam(46); s.add(B.im, Cn.im);
+    const COL = [P.red, P.amber, P.navy, P.green, P.plum, P.crimson, P.teal];
+    const tomos = (n) => { B.ini(); for (let i = 0; i < 7; i++) { const k = clamp(n - i, 0, 1); if (k <= 0) continue; const x = 85 + i * 5.6, h = 16 + (i % 3) * 2; B.pon(x, 2 + h / 2 + (1 - ss(k)) * 30, -18, 4.6, h, 9, COL[i]); B.pon(x, 2 + h * .75 + (1 - ss(k)) * 30, -13.4, 4.7, 1, .4, P.yellow); } B.fin(); };
+    const nums = [...Array(7)].map((_, i) => { const p = pantalla(4, 4, 48, 48); p.m.position.set(85 + i * 5.6, 8, -13.2); s.add(p.m); rotular(p, [String(i + 1)], '#181425', '#ffffff', 34); return p; });
+    const cuenta = pantalla(18, 7, 220, 84); cuenta.m.position.set(103, 31, -11); s.add(cuenta.m);
+    const lunes = (k) => DIAS.forEach((d, i) => tile(tiles[i], d, i + 3, k * 6 > i + .2));
+    return { s, c, upd(t) { lunes(1); tomos(7); nums.forEach(p => p.m.visible = true); rotular(cuenta, ['7 LIBROS'], '#181425', '#fee761', 40); mira(c, [0, 40, 140], [0, 40, -28], .04); },
+      acc: {
+        lunes(lt, dur, t) { lunes(qd(lt, dur * .9)); tomos(0); nums.forEach(p => p.m.visible = false); cuenta.m.visible = false; const q = qd(lt, dur); mira(c, [lerp(-16, -2, q), lerp(44, 40, q), lerp(120, 132, q)], [-6, 40, -28], .06); },
+        libros(lt, dur, t) { lunes(1); const n = 7.4 * clamp((lt - .5) / (dur * .7), 0, 1); tomos(n); nums.forEach((p, i) => p.m.visible = n > i + .9); cuenta.m.visible = n >= 7; rotular(cuenta, ['7 LIBROS'], '#181425', '#fee761', 40);
+          const q = qd(lt, .9); mira(c, [lerp(-2, 103, q), lerp(40, 28, q), lerp(132, 88, q)], [lerp(-6, 103, q), lerp(40, 12, q), -20], .04); },
+      } };
+  },
+  // —— Serie 3: la cola del casting; cientos de niños en zigzag hacia una puerta con foco; la cámara sube y la cola no se acaba ——
+  cola_casting: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x3a78c8, 0x8ab8e8, 0xf0e8d0]); s.fog = new THREE.Fog(0xc0d4ec, 120, 330);
+    luces(s, { cielo: 0xffffff, suelo: 0x607050, amb: 1.4, sol: 0xfff4e0, int: 1.3, dir: [-50, 100, 80], sombra: 160 });
+    const v = new Vox(); v.box(-160, -2, -80, 160, 0, 260, (x, y, z) => hsh(x >> 3, 4, z >> 3) > .5 ? P.sand : P.tan);
+    v.box(-40, 0, -70, 40, 34, -50, (x, y, z) => (z === -51 && y > 18 && y < 28 && (x & 7) < 5) ? 0x2a4a68 : P.slate); v.box(-8, 0, -51, 8, 16, -49, P.ink); v.box(-42, 34, -72, 42, 36, -48, P.white);
+    for (let i = 0; i < 40; i++) { const x = -150 + i * 7.6; v.box(x, 0, -6 + (i & 1), x + 1, 6, -5 + (i & 1), P.steel); } s.add(v.build({ jit: .04 }));
+    const cartel = pantalla(30, 7, 300, 70); cartel.m.position.set(0, 30, -48.8); s.add(cartel.m); rotular(cartel, ['CASTING'], '#181425', '#fee761', 52);
+    const W = new Bloques(1300), Fc = new Bloques(4, true), c = cam(46); s.add(W.im, Fc.im);
+    const RUTA = []; for (let r = 0; r < 16; r++) { const z = -40 + r * 9, d = r & 1 ? -1 : 1; for (let k = 0; k < 24; k++) RUTA.push([d > 0 ? -60 + k * 5 : 60 - k * 5, z]); }
+    const ROPA = [P.red, P.navy, P.lime, P.amber, P.plum, P.cyan, P.orange, P.green, P.pink];
+    const cola = (t) => { W.ini(); const avance = (t * .6) % 1; for (let i = 0; i < RUTA.length - 1; i++) { const [x0, z0] = RUTA[i], [x1, z1] = RUTA[i + 1]; const x = lerp(x0, x1, avance), z = lerp(z0, z1, avance);
+        persona(W, x, Math.abs(Math.sin(t * 6 + i)) * .3, z, ROPA[i % 9], { s: .75 + hsh(i, 1, 1) * .2, pelo: [P.ink, P.dbrown, P.brown, P.amber][i % 4] }); } W.fin(); };
+    const foco = (t) => { Fc.ini(); Fc.pon(0, .2, -44, 16, .2, 10, (t * 2 | 0) % 2 ? P.yellow : P.amber); Fc.fin(); };
+    return { s, c, upd(t) { cola(t); foco(t); mira(c, [0, 120, 160], [0, 0, 40], .08); },
+      acc: {
+        cola(lt, dur, t) { cola(t); foco(t); const q = qd(lt, dur); mira(c, [lerp(30, 0, q), lerp(20, 110, q), lerp(20, 150, q)], [lerp(0, 0, q), lerp(10, 0, q), lerp(-46, 30, q)], .08); },
+        final(lt, dur, t) { cola(t); foco(t); const q = qd(lt, dur); mira(c, [0, lerp(110, 150, q), lerp(150, 190, q)], [0, 0, lerp(30, 50, q)], .08); },
+      } };
+  },
+});

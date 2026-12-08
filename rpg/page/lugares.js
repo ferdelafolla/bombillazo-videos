@@ -445,3 +445,6 @@ Object.assign(NOMBRE, { costa_tormenta: 'LA COSTA', corte_dana: 'EL CIELO', huer
 // 07/12/2026: el móvil con frío, los 80 litros por metro cuadrado y el campeón de 20 años
 Object.assign(BASE, { calle_helada: hoy, pila_corte: hoy, polo_baterias: hoy, costa_valencia: hoy, metro_lluvia: hoy, columna_oliva: hoy, curva_mexico: hoy, edades_f1: hoy, abudabi_ascari: hoy });
 Object.assign(NOMBRE, { calle_helada: 'LA CALLE', pila_corte: 'LA BATERÍA', polo_baterias: 'EL HIELO', costa_valencia: 'LA COSTA', metro_lluvia: 'EL METRO', columna_oliva: 'OLIVA', curva_mexico: 'LA META', edades_f1: 'LAS EDADES', abudabi_ascari: 'EL CIERRE' });
+// 08/12/2026: el festivo del 8 de diciembre, los aviones desviados por la tormenta y la hora de estreno de la serie
+Object.assign(BASE, { plaza_festivo: hoy, rueda_meses: hoy, mapa_lunes: hoy, sala_bula: hoy, pista_malaga: hoy, torre_nube: hoy, rafaga_pista: hoy, salon_estreno: hoy, lunes_capitulos: hoy, cola_casting: hoy });
+Object.assign(NOMBRE, { plaza_festivo: 'LA PLAZA', rueda_meses: 'LOS MESES', mapa_lunes: 'EL MAPA', sala_bula: 'LA BULA', pista_malaga: 'MÁLAGA', torre_nube: 'LA NUBE', rafaga_pista: 'LA RÁFAGA', salon_estreno: 'EL SALÓN', lunes_capitulos: 'LOS LUNES', cola_casting: 'EL CASTING' });
