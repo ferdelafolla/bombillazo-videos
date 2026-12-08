@@ -1,0 +1,134 @@
+{
+ "id": "2026-12-08_hoy_serie_harry_potter",
+ "titulo": "¿A qué hora sale la serie de Harry Potter en España? ⚡",
+ "serie": "HOY",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium",
+ "tendencia": "Google Trends México «harry potter» (500+), 08/12/2026: el reparto adelanta la serie de HBO",
+ "fuentes": [
+  "Espinof (02/12/2026): estreno en HBO Max España el 25 de diciembre a las 9:00 con los episodios 1 y 2; luego uno cada lunes del 4 de enero al 8 de febrero",
+  "Crónica (01/12/2026): estreno doble de los dos primeros episodios el mismo día",
+  "Publimetro (04/12/2026): primera temporada de ocho episodios; Dominic McLaughlin, Arabella Stanton y Alastair Stout",
+  "Hello Rayo (07/05/2026) e Inside the Magic (06/12/2026): una temporada por cada uno de los siete libros",
+  "Variety (12/2024) y Hello Rayo (2026): unos 32.000 niños se presentaron al casting de los tres protagonistas"
+ ],
+ "remate": "¿LA VERÁS EN NAVIDAD?",
+ "rpg": {
+  "gancho_lugar": "salon_estreno",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "salon_estreno",
+    "era": "snes",
+    "nombre": "EL SALÓN",
+    "nota": "25 DIC"
+   },
+   {
+    "lugar": "lunes_capitulos",
+    "era": "snes",
+    "nombre": "LOS LUNES",
+    "nota": "8 CAP."
+   },
+   {
+    "lugar": "cola_casting",
+    "era": "snes",
+    "nombre": "EL CASTING",
+    "nota": "32.000"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "salon_estreno",
+   "escenas": [
+    {
+     "texto": "La serie de Harry Potter llega en Navidad.",
+     "tipo": "titulo",
+     "destacar": [
+      "Navidad."
+     ],
+     "accion": "llega",
+     "texto_grande": "¿A QUÉ HORA SALE HARRY POTTER?"
+    },
+    {
+     "texto": "¿A qué hora podrás verla en España?",
+     "tipo": "icono",
+     "destacar": [
+      "España?"
+     ],
+     "accion": "pregunta"
+    },
+    {
+     "texto": "El veinticinco de diciembre, a las nueve de la mañana, en HBO Max.",
+     "tipo": "icono",
+     "destacar": [
+      "nueve"
+     ],
+     "accion": "nueve",
+     "rotulo": [
+      "25 DIC · 9:00"
+     ]
+    },
+    {
+     "texto": "Y no uno: salen los dos primeros capítulos a la vez.",
+     "tipo": "icono",
+     "destacar": [
+      "dos"
+     ],
+     "accion": "dos"
+    }
+   ]
+  },
+  {
+   "id": "lunes",
+   "lugar": "lunes_capitulos",
+   "escenas": [
+    {
+     "texto": "Luego, uno cada lunes hasta febrero.",
+     "tipo": "icono",
+     "destacar": [
+      "lunes"
+     ],
+     "accion": "lunes"
+    },
+    {
+     "texto": "Habrá una temporada por cada libro: siete.",
+     "tipo": "icono",
+     "destacar": [
+      "siete."
+     ],
+     "accion": "libros"
+    }
+   ]
+  },
+  {
+   "id": "casting",
+   "lugar": "cola_casting",
+   "escenas": [
+    {
+     "texto": "Curiosidad: unos treinta y dos mil niños se presentaron para ser Harry, Ron y Hermione.",
+     "tipo": "icono",
+     "destacar": [
+      "mil"
+     ],
+     "accion": "cola",
+     "rotulo": [
+      "32.000 NIÑOS"
+     ]
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

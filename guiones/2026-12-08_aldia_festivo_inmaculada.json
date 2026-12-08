@@ -1,0 +1,141 @@
+{
+ "id": "2026-12-08_aldia_festivo_inmaculada",
+ "titulo": "¿Por qué hoy, 8 de diciembre, es festivo en toda España? 🗓️",
+ "serie": "AL DÍA",
+ "lang": "es",
+ "voz": "vidIQ · ElevenLabs Carolina (UOIqAnmS11Reiei1Ytkc)",
+ "tendencia": "Google Trends España «hoy es festivo en españa» (5.000+), 08/12/2026",
+ "fuentes": [
+  "BOE 24/11/2025 (BOE-A-2025-23702): 8 de diciembre de 2026, inhábil en todo el territorio nacional",
+  "The Local (03/12/2026) y Demócrata (14/11/2026): el lunes 7 es festivo en nueve comunidades (Andalucía, Aragón, Asturias, Cantabria, Castilla y León, Extremadura, Madrid, Murcia, La Rioja) y Melilla; el 8 es fiesta nacional no sustituible",
+  "Real Decreto 2001/1983, art. 45: las comunidades solo pueden sustituir las fiestas del apartado d (no el 8 de diciembre)",
+  "Vatican News: la fiesta cae nueve meses antes de la Natividad de María (8 de septiembre)",
+  "El Debate (08/12/2023) y AME: patrona de España desde 1760 (Carlos III, bula de Clemente XIII)"
+ ],
+ "remate": "¿HOY LIBRAS?",
+ "rpg": {
+  "gancho_lugar": "plaza_festivo",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "plaza_festivo",
+    "era": "snes",
+    "nombre": "LA PLAZA",
+    "nota": "MARTES 8"
+   },
+   {
+    "lugar": "rueda_meses",
+    "era": "snes",
+    "nombre": "LOS MESES",
+    "nota": "9 MESES"
+   },
+   {
+    "lugar": "mapa_lunes",
+    "era": "snes",
+    "nombre": "EL MAPA",
+    "nota": "LUNES 7"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "plaza_festivo",
+   "escenas": [
+    {
+     "texto": "Hoy es festivo en toda España.",
+     "tipo": "titulo",
+     "destacar": [
+      "España."
+     ],
+     "accion": "cerrado",
+     "texto_grande": "¿POR QUÉ HOY ES FESTIVO?"
+    },
+    {
+     "texto": "¿Por qué el ocho de diciembre?",
+     "tipo": "icono",
+     "destacar": [
+      "diciembre?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "meses",
+   "lugar": "rueda_meses",
+   "escenas": [
+    {
+     "texto": "Es la Inmaculada, nueve meses antes del nacimiento de María, el ocho de septiembre.",
+     "tipo": "icono",
+     "destacar": [
+      "nueve"
+     ],
+     "accion": "nueve_meses",
+     "rotulo": [
+      "8 DIC → 8 SEP"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lunes",
+   "lugar": "mapa_lunes",
+   "escenas": [
+    {
+     "texto": "Pero ayer solo libraban nueve comunidades y Melilla.",
+     "tipo": "icono",
+     "destacar": [
+      "nueve"
+     ],
+     "accion": "lunes"
+    },
+    {
+     "texto": "El seis cayó en domingo, y cada comunidad decide si pasa la fiesta al lunes.",
+     "tipo": "icono",
+     "destacar": [
+      "lunes."
+     ],
+     "accion": "domingo"
+    },
+    {
+     "texto": "El ocho, en cambio, ninguna lo puede cambiar.",
+     "tipo": "icono",
+     "destacar": [
+      "cambiar."
+     ],
+     "accion": "fijo"
+    }
+   ]
+  },
+  {
+   "id": "bula",
+   "lugar": "sala_bula",
+   "escenas": [
+    {
+     "texto": "Curiosidad: es patrona de España desde mil setecientos sesenta.",
+     "tipo": "icono",
+     "destacar": [
+      "sesenta."
+     ],
+     "accion": "bula",
+     "rotulo": [
+      "PATRONA",
+      "DESDE 1760"
+     ]
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "id": "2026-12-08_curiosidades_aviones_tormenta",
+ "titulo": "¿Por qué desvían los aviones por una tormenta? ✈️⛈️",
+ "serie": "CURIOSIDADES",
+ "lang": "es",
+ "voz": "vidIQ · ElevenLabs Carolina (UOIqAnmS11Reiei1Ytkc)",
+ "tendencia": "Google Trends España «dana málaga» (200+), 08/12/2026: el domingo 6 la tormenta impidió aterrizar en Málaga y desvió vuelos a Sevilla y Faro",
+ "fuentes": [
+  "101TV Málaga (06/12/2026): «La tormenta impide aterrizar en Málaga y desvía vuelos a Sevilla y Faro»",
+  "El Folio (07/12/2026) y Beloud (07/12/2026): vuelos desviados a Sevilla y Faro la noche del domingo; ~6.000 rayos; hasta 90 l/m² en Mijas",
+  "FAA AC 00-24C: tormentas con cimas de 35.000 pies (10,7 km) o más, extremadamente peligrosas; rodearlas al menos 20 millas",
+  "SKYbrary y FAA P-8740-40: la microrráfaga (downburst) puede superar la capacidad de subida del avión y empujarlo al suelo",
+  "Airbus Safety First: cada avión en servicio recibe al menos un rayo al año de media; NOAA/NWS: una o dos veces al año"
+ ],
+ "remate": "¿HAS VOLADO CON TORMENTA?",
+ "rpg": {
+  "gancho_lugar": "pista_malaga",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "pista_malaga",
+    "era": "snes",
+    "nombre": "MÁLAGA",
+    "nota": "DESVÍO"
+   },
+   {
+    "lugar": "torre_nube",
+    "era": "snes",
+    "nombre": "LA NUBE",
+    "nota": "10 KM"
+   },
+   {
+    "lugar": "rafaga_pista",
+    "era": "snes",
+    "nombre": "LA RÁFAGA",
+    "nota": "1 RAYO/AÑO"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "pista_malaga",
+   "escenas": [
+    {
+     "texto": "Domingo en Málaga: aviones sin poder aterrizar.",
+     "tipo": "titulo",
+     "destacar": [
+      "aterrizar."
+     ],
+     "accion": "frustrada",
+     "texto_grande": "¿POR QUÉ DESVÍAN LOS AVIONES?"
+    },
+    {
+     "texto": "Se fueron a Sevilla y Faro. ¿Por qué?",
+     "tipo": "icono",
+     "destacar": [
+      "Faro."
+     ],
+     "accion": "desvio"
+    }
+   ]
+  },
+  {
+   "id": "nube",
+   "lugar": "torre_nube",
+   "escenas": [
+    {
+     "texto": "Las nubes de tormenta pasan de diez kilómetros, donde vuelan los aviones.",
+     "tipo": "icono",
+     "destacar": [
+      "diez"
+     ],
+     "accion": "altura",
+     "rotulo": [
+      "+10 KM"
+     ]
+    },
+    {
+     "texto": "Dentro, el aire puede subir a ciento sesenta kilómetros por hora.",
+     "tipo": "icono",
+     "destacar": [
+      "sesenta"
+     ],
+     "accion": "corriente"
+    }
+   ]
+  },
+  {
+   "id": "rafaga",
+   "lugar": "rafaga_pista",
+   "escenas": [
+    {
+     "texto": "Pero al aterrizar, una ráfaga puede bajar y empujar el avión al suelo.",
+     "tipo": "icono",
+     "destacar": [
+      "suelo."
+     ],
+     "accion": "rafaga"
+    },
+    {
+     "texto": "Por eso, otro aeropuerto.",
+     "tipo": "icono",
+     "destacar": [
+      "aeropuerto."
+     ],
+     "accion": "otro"
+    },
+    {
+     "texto": "Curiosidad: cada avión recibe, de media, un rayo al año, y lo aguanta.",
+     "tipo": "icono",
+     "destacar": [
+      "rayo"
+     ],
+     "accion": "rayo",
+     "rotulo": [
+      "1 RAYO AL AÑO"
+     ]
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}
