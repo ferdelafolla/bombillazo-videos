@@ -448,3 +448,6 @@ Object.assign(NOMBRE, { calle_helada: 'LA CALLE', pila_corte: 'LA BATERÍA', pol
 // 08/12/2026: el festivo del 8 de diciembre, los aviones desviados por la tormenta y la hora de estreno de la serie
 Object.assign(BASE, { plaza_festivo: hoy, rueda_meses: hoy, mapa_lunes: hoy, sala_bula: hoy, pista_malaga: hoy, torre_nube: hoy, rafaga_pista: hoy, salon_estreno: hoy, lunes_capitulos: hoy, cola_casting: hoy });
 Object.assign(NOMBRE, { plaza_festivo: 'LA PLAZA', rueda_meses: 'LOS MESES', mapa_lunes: 'EL MAPA', sala_bula: 'LA BULA', pista_malaga: 'MÁLAGA', torre_nube: 'LA NUBE', rafaga_pista: 'LA RÁFAGA', salon_estreno: 'EL SALÓN', lunes_capitulos: 'LOS LUNES', cola_casting: 'EL CASTING' });
+// 09/12/2026: el telescopio Roman, las hipotecas fijas y Mariah Carey en la Super Bowl
+Object.assign(BASE, { cielo_mosaico: hoy, orbita_roman: hoy, recuadros_cielo: hoy, plaza_pixeles: hoy, escaparate_banco: hoy, escalera_euribor: hoy, dos_tuberias: hoy, estadio_himno: hoy, estadio_2002: hoy, tienda_villancico: hoy });
+Object.assign(NOMBRE, { cielo_mosaico: 'EL CIELO', orbita_roman: 'LA ÓRBITA', recuadros_cielo: 'EL CAMPO', plaza_pixeles: 'LOS PÍXELES', escaparate_banco: 'EL BANCO', escalera_euribor: 'EL EURÍBOR', dos_tuberias: 'EL ÍNDICE', estadio_himno: 'EL ESTADIO', estadio_2002: 'EL MARCADOR', tienda_villancico: 'LA TIENDA' });

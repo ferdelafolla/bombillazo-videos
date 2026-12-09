@@ -1,0 +1,133 @@
+{
+ "id": "2026-12-09_aldia_hipotecas_fijas",
+ "titulo": "¿Por qué hoy hay hipotecas fijas más baratas? 🏠",
+ "serie": "AL DÍA",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (vidIQ sin créditos: 24 < 28)",
+ "tendencia": "Google Trends España «hipoteca» (200+), 09/12/2026",
+ "fuentes": [
+  "El Español (08/12/2026): la banca apura las últimas semanas del año para cumplir objetivos y rebaja ofertas; seis entidades con fijas por debajo del 3 % nominal; el euríbor cerró noviembre en el 3,314 %; posible subida del BCE hasta el 2,75 % el 17 de diciembre",
+  "Rankia (03/11/2026): euríbor de octubre 3,239 % frente a 2,187 % en octubre de 2025; última sesión 3,304 %; depósito del BCE en el 2,50 %, reunión del 16-17 de diciembre con subida probable; las fijas se calculan con el IRS, no con el euríbor",
+  "Demócrata (08/12/2026): fijas desde el 2,80 % TIN (Openbank, 15 años, supuesto OCU)",
+  "HeadTopics/Expansión (12/2026): «La banca rebaja ofertas hipotecarias para cerrar el año ante posibles subidas de tipos»"
+ ],
+ "remate": "¿TE TOCA FIRMAR?",
+ "rpg": {
+  "gancho_lugar": "escaparate_banco",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "escaparate_banco",
+    "era": "snes",
+    "nombre": "EL BANCO",
+    "nota": "< 3 %"
+   },
+   {
+    "lugar": "escalera_euribor",
+    "era": "snes",
+    "nombre": "EL EURÍBOR",
+    "nota": "3,3 %"
+   },
+   {
+    "lugar": "dos_tuberias",
+    "era": "snes",
+    "nombre": "EL ÍNDICE",
+    "nota": "FIJAS"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "escaparate_banco",
+   "escenas": [
+    {
+     "texto": "Hipotecas fijas por debajo del tres por ciento.",
+     "tipo": "titulo",
+     "destacar": [
+      "tres"
+     ],
+     "accion": "carteles",
+     "texto_grande": "¿HIPOTECAS MÁS BARATAS?"
+    },
+    {
+     "texto": "¿Por qué, si el euríbor está subiendo?",
+     "tipo": "icono",
+     "destacar": [
+      "subiendo?"
+     ],
+     "accion": "pregunta"
+    },
+    {
+     "texto": "Los bancos quieren cerrar sus objetivos del año, y rebajan ofertas.",
+     "tipo": "icono",
+     "destacar": [
+      "objetivos"
+     ],
+     "accion": "rebajas"
+    }
+   ]
+  },
+  {
+   "id": "euribor",
+   "lugar": "escalera_euribor",
+   "escenas": [
+    {
+     "texto": "Pero el euríbor rondó en noviembre el tres coma tres por ciento.",
+     "tipo": "icono",
+     "destacar": [
+      "tres"
+     ],
+     "accion": "sube",
+     "rotulo": "3,3 %"
+    },
+    {
+     "texto": "Y el Banco Central Europeo podría subir los tipos el día diecisiete.",
+     "tipo": "icono",
+     "destacar": [
+      "diecisiete."
+     ],
+     "accion": "bce",
+     "rotulo": "17 DIC"
+    }
+   ]
+  },
+  {
+   "id": "indice",
+   "lugar": "dos_tuberias",
+   "escenas": [
+    {
+     "texto": "Las fijas no dependen del euríbor, sino de otro índice.",
+     "tipo": "icono",
+     "destacar": [
+      "índice."
+     ],
+     "accion": "indices"
+    },
+    {
+     "texto": "Curiosidad: en octubre del año pasado, el euríbor estaba en el dos coma dos.",
+     "tipo": "icono",
+     "destacar": [
+      "dos"
+     ],
+     "accion": "hace_un_ano",
+     "rotulo": [
+      "OCT 2025",
+      "2,2 %"
+     ]
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "id": "2026-12-09_curiosidades_telescopio_roman",
+ "titulo": "¿300 millones de estrellas en una sola foto? 🔭",
+ "serie": "CURIOSIDADES",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (vidIQ sin créditos: 24 < 28)",
+ "tendencia": "Google Trends México «nancy grace roman telescopio» (200+), 09/12/2026",
+ "fuentes": [
+  "Spaceflight Now (07/12/2026): primeras imágenes del 7 de diciembre; campo de visión «at least 100 times Hubble's»; espejo de 2,4 m; centro de la Vía Láctea con «more than 300 million stars»; mosaico de 10.000 millones de píxeles",
+  "Live Science (07/12/2026): campo «about 100 times larger»; 300 millones de estrellas; 10.000 millones de píxeles; «no screen on Earth capable of displaying them at full resolution»",
+  "Eureka, Daniel Marín (08/12/2026): publicadas el 7/12; espejo de 2,4 m como el Hubble; campo unas cien veces el del HST; lanzado el 30/08/2026",
+  "La República (08/12/2026): 300 millones de estrellas; más de 10.000 millones de píxeles"
+ ],
+ "remate": "¿LO HABÍAS VISTO?",
+ "rpg": {
+  "gancho_lugar": "cielo_mosaico",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "cielo_mosaico",
+    "era": "snes",
+    "nombre": "EL CIELO",
+    "nota": "300 M"
+   },
+   {
+    "lugar": "orbita_roman",
+    "era": "snes",
+    "nombre": "EL ROMAN",
+    "nota": "2,4 M"
+   },
+   {
+    "lugar": "recuadros_cielo",
+    "era": "snes",
+    "nombre": "EL CAMPO",
+    "nota": "×100"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "cielo_mosaico",
+   "escenas": [
+    {
+     "texto": "Una sola foto con trescientos millones de estrellas.",
+     "tipo": "titulo",
+     "destacar": [
+      "estrellas."
+     ],
+     "accion": "foto",
+     "texto_grande": "¿300 MILLONES DE ESTRELLAS?"
+    },
+    {
+     "texto": "¿Cómo cabe todo eso en una imagen?",
+     "tipo": "icono",
+     "destacar": [
+      "imagen?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "roman",
+   "lugar": "orbita_roman",
+   "escenas": [
+    {
+     "texto": "Es el telescopio Roman de la NASA, y acaba de estrenarse.",
+     "tipo": "icono",
+     "destacar": [
+      "Roman"
+     ],
+     "accion": "llega"
+    },
+    {
+     "texto": "Su espejo es igual de grande que el del Hubble.",
+     "tipo": "icono",
+     "destacar": [
+      "Hubble."
+     ],
+     "accion": "espejo",
+     "voz": "Su espejo es igual de grande que el del Jábel."
+    }
+   ]
+  },
+  {
+   "id": "campo",
+   "lugar": "recuadros_cielo",
+   "escenas": [
+    {
+     "texto": "Pero de un vistazo abarca unas cien veces más cielo.",
+     "tipo": "icono",
+     "destacar": [
+      "cien"
+     ],
+     "accion": "cien",
+     "rotulo": "×100"
+    },
+    {
+     "texto": "Así retrató, toma a toma, el centro de nuestra galaxia.",
+     "tipo": "icono",
+     "destacar": [
+      "galaxia."
+     ],
+     "accion": "mosaico"
+    }
+   ]
+  },
+  {
+   "id": "pixeles",
+   "lugar": "plaza_pixeles",
+   "escenas": [
+    {
+     "texto": "Curiosidad: esa foto tiene diez mil millones de píxeles, más que personas en la Tierra.",
+     "tipo": "icono",
+     "destacar": [
+      "píxeles,"
+     ],
+     "accion": "pixeles",
+     "rotulo": [
+      "10.000 MILLONES",
+      "DE PÍXELES"
+     ]
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

@@ -7070,3 +7070,258 @@ Object.assign(FABE, {
       } };
   },
 });
+
+// ======== 09/12/2026: el telescopio Roman, las hipotecas fijas y Mariah Carey en la Super Bowl ========
+// estrellas de un «centro galáctico» (posiciones fijas): [x, y, col, tam]; más densas en el centro
+function campoGal(n, w, h, sem = 1) { const out = []; for (let i = 0; i < n; i++) { const r = hsh(i, sem, 3), k = r < .6 ? .28 + hsh(i, sem, 4) * .25 : 1;
+    const x = (hsh(i, sem, 1) - .5) * w * k, y = (hsh(i, sem, 2) - .5) * h * k * (r < .6 ? .6 : 1), d = Math.hypot(x / w, y / h);
+    const col = d < .07 ? P.white : d < .16 ? (r > .3 ? P.yellow : P.amber) : (hsh(i, sem, 7) > .75 ? P.cyan : hsh(i, sem, 7) > .45 ? P.white : hsh(i, sem, 7) > .2 ? P.amber : P.orange);
+    out.push([x, y, col, .45 + hsh(i, sem, 6) * .8]); } return out; }
+// marco rectangular de barras (plano x-y)
+function marcoB(B, x, y, z, w, h, g, col) { B.pon(x, y + h / 2, z, w + g, g, g, col); B.pon(x, y - h / 2, z, w + g, g, g, col); B.pon(x - w / 2, y, z, g, h, g, col); B.pon(x + w / 2, y, z, g, h, g, col); }
+// disco (espejo) en el plano x-y
+function discoB(B, x, y, z, r, col, borde) { for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) { const d = Math.hypot(a, b); if (d <= r + .3) B.pon(x + a, y + b, z, 1, 1, .6, d > r - 1 ? borde : (hsh(a, b, 5) > .8 ? P.white : col)); } }
+// nota musical de bloques (corchea) en el plano x-y
+function corcheaB(B, x, y, z, s, col) { B.pon(x, y, z, 2 * s, 1.6 * s, s, col); B.pon(x + .8 * s, y + 2.6 * s, z, .5 * s, 4.4 * s, .5 * s, col); B.pon(x + 1.5 * s, y + 4.5 * s, z, 1.4 * s, .6 * s, .5 * s, col); }
+// flecha vertical de bloques (sube)
+function flechaB(B, x, y, z, h, s, col) { B.pon(x, y + h / 2, z, 2 * s, h, 2 * s, col); for (let i = 0; i < 4; i++) B.pon(x, y + h + i * s, z, (7 - i * 2) * s, s, 2 * s, col); }
+
+Object.assign(FAB, {
+  // —— telescopio de campo ancho: tubo blanco de pie, parasol de paneles solares curvo, módulo dorado y antena (genérico) ——
+  telescopio_roman: () => { const v = new Vox();
+    v.cyl(0, 0, 0, 28, 6, (x, y) => y % 7 === 0 ? P.steel : P.white); for (let x = -5; x <= 5; x++) for (let z = -5; z <= 5; z++) if (x * x + z * z <= 22) v.set(x, 27, z, P.ink);
+    v.box(-7, -8, -7, 8, 0, 8, (x, y, z) => (x + y + z) & 1 ? P.amber : P.orange);
+    for (let y = -8; y < 24; y++) for (let a = -7; a <= 7; a++) { const g = a / 7 * 1.2; v.set(Math.round(Math.sin(g) * 9.5), y, Math.round(Math.cos(g) * 9.5), (y % 4 === 0 || a % 3 === 0) ? P.silver : P.navy); }
+    v.box(-1, -12, -1, 2, -8, 2, P.steel); v.ball(0, -13, -6, 2, P.white);
+    const w = new THREE.Group(); w.add(v.build({ centrar: true, jit: .04 })); return w; },
+  // —— telescopio espacial clásico genérico: tubo plateado tumbado, popa gris, tapa abierta y dos alas de paneles ——
+  telescopio_clasico: () => { const v = new Vox();
+    for (let x = -16; x < 16; x++) for (let y = -6; y <= 6; y++) for (let z = -6; z <= 6; z++) { const r = y * y + z * z; if (r <= 38 && r >= 22) v.set(x, y, z, x % 6 === 0 ? P.steel : (x > 8 ? P.white : P.silver)); }
+    v.box(-21, -5, -5, -16, 6, 6, P.steel); v.box(16, 6, -6, 22, 7, 7, P.silver);
+    for (const s of [1, -1]) v.box(-8, -1, s > 0 ? 8 : -22, 4, 1, s > 0 ? 23 : -7, (x, y, z) => (z % 4 === 0 || x % 4 === 0) ? P.silver : P.navy);
+    v.box(-3, -1, -8, -1, 1, 8, P.steel);
+    const w = new THREE.Group(); w.add(v.build({ centrar: true, jit: .04 })); return w; },
+  // —— hipotecas: casita de tejado rojo y llave dorada grande ——
+  casita_hipoteca: () => { const v = new Vox(); v.box(-6, 0, -5, 7, 9, 6, (x, y, z) => (z === 5 && ((x === -3 || x === 4) && y > 3 && y < 7)) ? P.yellow : P.sand);
+    v.box(-1, 0, 6, 2, 6, 7, P.brown); for (let y = 0; y < 7; y++) v.box(-7 + y, 9 + y, -6, 8 - y, 10 + y, 7, P.red); v.box(3, 12, 0, 5, 17, 2, P.dbrown);
+    const w = new THREE.Group(); w.add(v.build({ centrar: true, jit: .04 })); return w; },
+  llave_grande: () => { const v = new Vox(); for (let x = -4; x <= 4; x++) for (let y = -4; y <= 4; y++) { const d = Math.hypot(x, y); if (d <= 4.4 && d >= 2.2) v.set(x, y, 0, P.amber); }
+    v.box(4, -1, 0, 18, 1, 1, P.amber); v.box(14, -4, 0, 16, -1, 1, P.amber); v.box(11, -3, 0, 13, -1, 1, P.amber);
+    const w = new THREE.Group(); w.add(v.build({ centrar: true, jit: .05 })); return w; },
+  // —— estadio: micrófono de pie, altavoz y balón ovalado ——
+  microfono_pie: () => { const v = new Vox(); v.cyl(0, 0, 0, 1, 3, P.ink); v.box(0, 1, 0, 1, 20, 1, P.silver); v.box(-1, 19, 0, 2, 20, 1, P.steel);
+    v.ball(.5, 23, .5, 1.6, (x, y) => (x + y) & 1 ? P.steel : P.silver); v.box(0, 20, 0, 1, 22, 1, P.ink);
+    const w = new THREE.Group(); w.add(v.build({ centrar: true, jit: .03 })); return w; },
+  bafle_escenario: () => { const v = new Vox(); v.box(-5, 0, -4, 5, 16, 4, P.ink); for (const [cy, r] of [[5, 3.6], [12.5, 2]]) for (let x = -4; x <= 4; x++) for (let y = -4; y <= 4; y++) { const d = Math.hypot(x, y); if (d <= r) v.set(x, cy + y, 4, d < r * .4 ? P.steel : d > r - 1 ? P.slate : P.dslate); }
+    const w = new THREE.Group(); w.add(v.build({ centrar: true, jit: .03 })); return w; },
+  balon_ovalado: () => { const v = new Vox(); for (let x = -6; x <= 6; x++) for (let y = -4; y <= 4; y++) for (let z = -4; z <= 4; z++) if ((x / 6.3) ** 2 + (y / 4) ** 2 + (z / 4) ** 2 <= 1) v.set(x, y, z, (Math.abs(x) === 5 && y > 0) ? P.white : P.dbrown);
+    for (let x = -2; x <= 2; x++) v.set(x, 4, 0, P.white); for (const x of [-2, -1, 0, 1, 2]) v.set(x, 4, 1, P.white);
+    const w = new THREE.Group(); w.add(v.build({ centrar: true, jit: .05 })); return w; },
+});
+
+Object.assign(FABE, {
+  // —— Roman 1: el espacio; una «foto» del centro de la galaxia se llena de estrellas dentro de un marco blanco ——
+  cielo_mosaico: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x05060c); estrellas(s, 220, 300, -150);
+    const ST = campoGal(2400, 66, 40, 3), B = new Bloques(2700, true), K = new Bloques(60, true), c = cam(46); s.add(B.im, K.im);
+    const foto = (k, t) => { B.ini(); const n = Math.floor(ST.length * k); for (let i = 0; i < n; i++) { const [x, y, col, sz] = ST[i]; const tw = 1 + Math.sin(t * 3 + i) * .12; B.pon(x, 32 + y, -2 + hsh(i, 9, 9) * 4, sz * tw, sz * tw, sz, col); }
+      marcoB(B, 0, 32, 0, 70, 44, 1.4, P.white); B.fin(); };
+    return { s, c, upd(t) { foto(1, t); K.ini(); K.fin(); mira(c, [0, 40, 175], [0, 40, 0], .02); },
+      acc: {
+        foto(lt, dur, t) { foto(clamp(.25 + lt / (dur * .7), 0, 1), t); K.ini(); K.fin(); const q = qd(lt, dur); mira(c, [lerp(6, 0, q), lerp(30, 38, q), lerp(150, 172, q)], [0, lerp(30, 38, q), 0], .02); },
+        pregunta(lt, dur, t) { foto(1, t); K.ini(); if (lt > dur * .15) interrB(K, 0, 60, 4, 2.2, P.yellow); K.fin(); const q = qd(lt, dur); mira(c, [0, lerp(38, 42, q), lerp(172, 180, q)], [0, lerp(38, 42, q), 0], .02); },
+      } };
+  },
+  // —— Roman 2: en órbita lejos de la Tierra; llega el telescopio y luego se compara su espejo con el de un telescopio clásico ——
+  orbita_roman: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x04050b); estrellas(s, 260, 320, -200);
+    luces(s, { cielo: 0xc8d0ff, suelo: 0x202040, amb: 1.1, sol: 0xfff4e0, int: 1.9, dir: [80, 60, 60], sombra: 80 });
+    const v = new Vox(); v.ball(0, 0, 0, 26, (x, y, z) => hsh(x >> 2, y >> 2, z >> 2) > .62 ? P.green : (hsh(x >> 1, y >> 1, z >> 1) > .9 ? P.white : P.blue)); const tierra = v.build({ jit: .05 }); tierra.position.set(-70, -50, -160); s.add(tierra);
+    const rom = actor('telescopio_roman', .75), cla = actor('telescopio_clasico', .55); s.add(rom, cla);
+    const B = new Bloques(500, true), c = cam(46); s.add(B.im);
+    const et = [0, 1].map(() => { const p = pantalla(13, 4, 156, 48); s.add(p.m); return p; }); rotular(et[0], ['2,4 M'], '#181425', '#fee761', 30); rotular(et[1], ['2,4 M'], '#181425', '#fee761', 30);
+    const coloca = (x, t, comp) => { const sc = lerp(.75, .5, comp); rom.scale.setScalar(sc); rom.position.set(x - 12, lerp(34, 54, comp) + Math.sin(t * .8) * .8, 0); rom.rotation.set(.25, t * .25, -.15); cla.visible = comp > 0; cla.position.set(lerp(80, 18, comp), 54, -4); cla.rotation.set(0, -.5 + Math.sin(t * .5) * .05, .1);
+      B.ini(); et.forEach(p => p.m.visible = false); if (comp > .6) { const k = clamp((comp - .6) / .4, 0, 1); discoB(B, -16, 32, 10, 6 * k, P.silver, P.steel); discoB(B, 16, 32, 10, 6 * k, P.silver, P.steel); B.pon(0, 32, 10, 18 * k, 1, 1, P.yellow);
+        if (k > .9) { et[0].m.visible = et[1].m.visible = true; et[0].m.position.set(-16, 22.5, 10); et[1].m.position.set(16, 22.5, 10); et.forEach(p => p.m.scale.setScalar(.8)); } } B.fin(); };
+    return { s, c, upd(t) { coloca(0, t, 0); mira(c, [0, 34, 160], [0, 34, 0], .02); },
+      acc: {
+        llega(lt, dur, t) { const k = qd(lt, dur * .85); coloca(lerp(70, 0, k), t, 0); mira(c, [lerp(30, 0, k), lerp(36, 34, k), lerp(140, 165, k)], [lerp(40, 0, k), 34, 0], .02); },
+        espejo(lt, dur, t) { const k = qd(lt, dur * .8); coloca(lerp(0, -6, k), t, k); mira(c, [0, lerp(34, 38, k), lerp(165, 150, k)], [0, lerp(34, 38, k), 0], .02); },
+      } };
+  },
+  // —— Roman 3: una pared de cielo; un recuadro pequeño (telescopio clásico) frente a uno cien veces mayor; luego el mosaico se completa ——
+  recuadros_cielo: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x04050b);
+    const ST = campoGal(3400, 130, 96, 5), B = new Bloques(3500, true), F = new Bloques(60, true), c = cam(46); s.add(B.im, F.im);
+    const et = pantalla(10, 3, 160, 48); s.add(et.m); rotular(et, ['CLÁSICO'], '#181425', '#2ce8f5', 26);
+    const ORD = []; [...Array(12).keys()].sort((a, b) => Math.hypot(a % 4 - 1.5, Math.floor(a / 4) - 1) - Math.hypot(b % 4 - 1.5, Math.floor(b / 4) - 1)).forEach((id, r) => ORD[id] = r);
+    const cielo2 = (mosaico, t) => { B.ini(); ST.forEach(([x, y, col, sz], i) => { let on = true; if (mosaico >= 0) { const tx = Math.floor((x + 65) / 32.5), ty = Math.floor((y + 48) / 32); on = ORD[ty * 4 + tx] < mosaico * 12; }
+        B.pon(x, 40 + y, 0, sz, sz, sz, on ? col : P.ink); }); B.fin(); };
+    const marcos = (kc, kr, mos) => { F.ini(); if (kc > 0) marcoB(F, 0, 40, 1, 4 * kc, 4 * kc, .3, P.cyan); if (kr > 0) { const w = 4 + 36 * kr; marcoB(F, 0, 40, 1.2, w, w, .4 + kr * .6, P.yellow); }
+      if (mos > 0) for (let i = 0; i < 12; i++) { if (ORD[i] >= Math.ceil(mos * 12)) continue; const tx = i % 4, ty = Math.floor(i / 4); marcoB(F, -65 + 16.25 + tx * 32.5, 40 - 48 + 16 + ty * 32, 1.2, 32.5, 32, .9, P.yellow); } F.fin(); };
+    return { s, c, upd(t) { cielo2(-1, t); marcos(1, 1, 0); et.m.visible = false; mira(c, [0, 40, 80], [0, 40, 0], .02); },
+      acc: {
+        cien(lt, dur, t) { cielo2(-1, t); const kr = qd(lt - dur * .3, dur * .55); marcos(1, kr, 0); et.m.visible = lt < dur * .35; et.m.position.set(0, 44, 1.5); et.m.scale.setScalar(.45);
+          const d = lerp(42, 115, qd(lt - dur * .2, dur * .65)); mira(c, [0, 40, d], [0, 40, 0], .02); },
+        mosaico(lt, dur, t) { const k = clamp(lt / (dur * .8), 0, 1); cielo2(k, t); marcos(0, 0, k); et.m.visible = false; const q = qd(lt, dur); mira(c, [0, 40, lerp(115, 290, q)], [0, 40, 0], .02); },
+      } };
+  },
+  // —— Roman 4: la plaza de los píxeles; una pantalla gigante de cubos se enciende más deprisa de lo que llega la gente ——
+  plaza_pixeles: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x0b1028, 0x1a2050, 0x3a3a78]); s.fog = new THREE.Fog(0x1a2050, 200, 420);
+    luces(s, { cielo: 0xd0d8ff, suelo: 0x303050, amb: 1.4, sol: 0xfff0e0, int: 1.2, dir: [-20, 80, 100], sombra: 100 }); estrellas(s, 120, 260, 60);
+    const v = new Vox(); v.box(-100, -2, -60, 100, 0, 160, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.dslate : P.slate); v.box(-38, 0, -44, 38, 66, -40, P.ink); s.add(v.build({ jit: .03 }));
+    const GW = 36, GH = 30, ST = campoGal(900, GW, GH, 7), img = new Map(); ST.forEach(([x, y, col]) => img.set(`${Math.round(x + GW / 2)},${Math.round(y + GH / 2)}`, col));
+    const B = new Bloques(GW * GH + 10, true), W = new Bloques(400), c = cam(46); s.add(B.im, W.im);
+    const ORDP = [...Array(GW * GH).keys()].sort((a2, b2) => hsh(a2, 3, 3) - hsh(b2, 3, 3));
+    const panel = (k, t) => { B.ini(); const n = Math.floor(GW * GH * k); for (let j = 0; j < n; j++) { const i = ORDP[j], gx = i % GW, gy = GH - 1 - Math.floor(i / GW); B.pon(-36 + gx * 2 + 1, 4 + gy * 2 + 1, -39.5, 1.85, 1.85, .6, img.get(`${gx},${gy}`) ?? (hsh(gx, gy, 2) > .93 ? P.dslate : P.night)); } B.fin(); };
+    const gente = (k, t) => { W.ini(); const n = Math.floor(60 * k); for (let i = 0; i < n; i++) { const x = -34 + hsh(i, 1, 1) * 68, z = -20 + hsh(i, 2, 2) * 40 + (1 - clamp(k * 2 - i / 60, 0, 1)) * 30; persona(W, x, 0, z, [P.navy, P.crimson, P.dgreen, P.plum, P.orange][i % 5], { s: 1.2, pelo: [P.ink, P.dbrown, P.brown][i % 3] }); } W.fin(); };
+    return { s, c, upd(t) { panel(1, t); gente(1, t); mira(c, [0, 36, 150], [0, 36, -20], .06); },
+      acc: {
+        pixeles(lt, dur, t) { const k = clamp(lt / (dur * .55), 0, 1); panel(k, t); gente(clamp(lt / dur, 0, 1) * .8, t); const q = qd(lt, dur); mira(c, [lerp(-20, 0, q), lerp(30, 36, q), lerp(140, 155, q)], [0, 36, -20], .06); },
+        final(lt, dur, t) { panel(1, t); gente(1, t); const q = qd(lt, dur); mira(c, [0, lerp(36, 50, q), lerp(155, 190, q)], [0, lerp(36, 38, q), -20], .06); },
+      } };
+  },
+
+  // —— Hipotecas 1: la fachada de un banco genérico; carteles de hipoteca fija que bajan, el euríbor que sube y la barra de objetivos del año ——
+  escaparate_banco: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x3a78c8, 0x8ab8e8, 0xf0e0c8]); s.fog = new THREE.Fog(0xc8d8ec, 200, 420);
+    luces(s, { cielo: 0xffffff, suelo: 0x706050, amb: 1.35, sol: 0xfff0d8, int: 1.4, dir: [-50, 90, 80], sombra: 120 });
+    const v = new Vox(); v.box(-110, -2, -70, 110, 0, 200, (x, y, z) => ((x >> 2) + (z >> 2)) & 1 ? P.silver : P.steel);
+    v.box(-46, 0, -46, 46, 64, -36, (x, y) => y > 56 ? P.white : (y % 6 === 0 ? P.silver : P.sand));
+    v.box(-38, 6, -36, 38, 40, -35, P.night); for (const x of [-40, -14, 12, 38]) v.box(x - 1, 0, -36, x + 2, 44, -33, P.white);
+    v.box(-6, 0, -36, 6, 20, -35, P.dbrown); s.add(v.build({ jit: .03 }));
+    const rot = pantalla(40, 7, 400, 70); rot.m.position.set(0, 50, -35.4); s.add(rot.m); rotular(rot, ['BANCO'], '#ffffff', '#124e89', 50);
+    const XS = [-27, 0, 27], car = XS.map(() => { const p = pantalla(20, 24, 200, 240); s.add(p.m); return p; });
+    const pinta = (p, tasa) => { const k = tasa.toFixed(2).replace('.', ','); if (p._k === k) return; p._k = k; const { g, cv, tex } = p; g.fillStyle = '#ffffff'; g.fillRect(0, 0, 200, 240); g.fillStyle = '#3e8948'; g.fillRect(0, 0, 200, 60);
+      g.fillStyle = '#ffffff'; g.font = 'bold 40px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('FIJA', 100, 32); g.fillStyle = '#181425'; g.font = 'bold 50px monospace'; g.fillText(k + '%', 100, 125);
+      g.fillStyle = '#5a6988'; g.font = 'bold 22px monospace'; g.fillText('HIPOTECA', 100, 195); tex.needsUpdate = true; };
+    const T0 = [2.95, 2.9, 2.85], T1 = [2.85, 2.8, 2.75];
+    const carteles = (k, kr) => XS.forEach((x, i) => { const ki = clamp(k * 1.6 - i * .3, 0, 1); car[i].m.position.set(x, lerp(48, 23, ss(ki)), -34); pinta(car[i], lerp(T0[i], T1[i], kr)); });
+    const eur = pantalla(22, 5, 220, 50); s.add(eur.m); rotular(eur, ['EURÍBOR'], '#ffffff', '#e43b44', 34);
+    const obj = pantalla(36, 5, 360, 50); s.add(obj.m); rotular(obj, ['OBJETIVO 2026'], '#181425', '#fee761', 34);
+    const K = new Bloques(160, true), H = new Bloques(60), c = cam(46); s.add(K.im, H.im); const casas = [0, 1, 2, 3, 4].map(() => { const m = actor('casita_hipoteca', .55); s.add(m); return m; });
+    const flecha = (k) => { eur.m.visible = k > 0; if (k > 0) { const h = 10 + 26 * k; flechaB(K, -30, 2, -12, h, 1.4, P.red); eur.m.position.set(-30, h + 12, -11); } };
+    const barra = (k, t) => { obj.m.visible = k >= 0; rot.m.visible = true; casas.forEach(m => m.visible = false); if (k < 0) return; rot.m.visible = false; obj.m.position.set(0, 55, -30); H.pon(0, 48, -30, 60, 6, 2, P.ink); H.pon(-29.5 + 29.5 * k, 48, -29, 59 * k, 5, 2, P.lime);
+      casas.forEach((m, i) => { const ki = clamp(k * 5 - i, 0, 1); if (ki <= 0) return; m.visible = true; m.position.set(-24 + i * 12, lerp(90, 56, ss(ki)), -28); m.rotation.y = .4; }); };
+    return { s, c, upd(t) { carteles(1, 1); K.ini(); K.fin(); H.ini(); barra(-1, t); H.fin(); flecha(0); mira(c, [0, 38, 150], [0, 38, -34], .02); },
+      acc: {
+        carteles(lt, dur, t) { carteles(qd(lt, dur * .8), 0); K.ini(); flecha(0); K.fin(); H.ini(); barra(-1, t); H.fin(); const q = qd(lt, dur); mira(c, [lerp(-14, 0, q), lerp(40, 38, q), lerp(170, 150, q)], [0, lerp(40, 38, q), -34], .02); },
+        pregunta(lt, dur, t) { carteles(1, 0); K.ini(); flecha(qd(lt, dur * .8)); if (lt > dur * .4) interrB(K, -12, 52, -10, 1.5, P.yellow); K.fin(); H.ini(); barra(-1, t); H.fin(); const q = qd(lt, dur); mira(c, [lerp(0, -12, q), lerp(38, 40, q), lerp(150, 140, q)], [lerp(0, -12, q), lerp(38, 40, q), -30], .02); },
+        rebajas(lt, dur, t) { const k = qd(lt, dur * .85); carteles(1, k); K.ini(); flecha(0); K.fin(); H.ini(); barra(k, t); H.fin(); const q = qd(lt, dur); mira(c, [0, 36, lerp(150, 140, q)], [0, 36, -30], .02); },
+      } };
+  },
+  // —— Hipotecas 2: una escalera de piedra que sube (el euríbor); una casita la escala y arriba espera el edificio del banco central con su palanca ——
+  escalera_euribor: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x1a2a58, 0x4a6aa8, 0xd8a878]); s.fog = new THREE.Fog(0x8090b0, 220, 440);
+    luces(s, { cielo: 0xffe8d0, suelo: 0x504040, amb: 1.35, sol: 0xffe0b8, int: 1.5, dir: [-60, 80, 70], sombra: 140 });
+    const v = new Vox(); v.box(-140, -2, -80, 140, 0, 200, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.dgreen : P.green);
+    const N = 12; for (let i = 0; i < N; i++) v.box(-60 + i * 10, 0, -12, -50 + i * 10, 4 + i * 4.5, 8, (x, y) => y % 4 === 0 ? P.steel : P.silver);
+    // banco central: columnas, frontón y anillo de estrellas
+    v.box(70, 0, -40, 130, 6, -10, P.silver); for (let x = 74; x < 128; x += 9) v.box(x, 6, -16, x + 3, 46, -13, P.white); v.box(68, 46, -42, 132, 52, -10, P.silver);
+    for (let i = 0; i < 9; i++) v.box(70 + i * 3.5, 52 + i * 2, -40, 130 - i * 3.5, 54 + i * 2, -12, P.white); v.box(70, 6, -40, 130, 46, -18, P.sand);
+    s.add(v.build({ jit: .03 }));
+    const ani = new Bloques(20, true), K = new Bloques(80), c = cam(46); s.add(ani.im, K.im); const casa = actor('casita_hipoteca', .9); s.add(casa);
+    const cal = pantalla(14, 12, 168, 144); s.add(cal.m);
+    const anillo = (t) => { ani.ini(); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283 + t * .2; ani.pon(100 + Math.cos(a) * 8, 30 + Math.sin(a) * 8, -12.5, 1.6, 1.6, .8, P.yellow); } ani.pon(100, 30, -13, 20, 20, .4, P.navy); ani.fin(); };
+    const sube = (k, t) => { const p = k * (N - 1), i = Math.floor(p), f = p - i, y0 = 4 + i * 4.5, y1 = 4 + Math.min(N - 1, i + 1) * 4.5; const hop = Math.sin(f * Math.PI) * 4;
+      casa.position.set(-55 + p * 10, lerp(y0, y1, ss(f)) + 7 + hop, -2); casa.rotation.y = .5; return casa.position; };
+    const palanca = (k) => { K.ini(); if (k > 0) flechaB(K, 76, 60, -8, 6 + 24 * k, 1.5, P.red); K.fin(); };
+    return { s, c, upd(t) { anillo(t); const p = sube(1, t); palanca(0); cal.m.visible = false; mira(c, [0, 50, 200], [0, 50, -4], .02); },
+      acc: {
+        sube(lt, dur, t) { anillo(t); const p = sube(qd(lt, dur * .9), t); palanca(0); cal.m.visible = false; mira(c, [p.x + 6, p.y + 2, 165], [p.x, p.y + 2, -4], .02); },
+        bce(lt, dur, t) { anillo(t); sube(1, t); palanca(qd(lt - dur * .25, dur * .5)); cal.m.visible = false;
+          const q = qd(lt, dur); mira(c, [lerp(40, 100, q), lerp(56, 54, q), lerp(170, 160, q)], [lerp(50, 100, q), lerp(52, 54, q), -10], .02); },
+      } };
+  },
+  // —— Hipotecas 3: dos tuberías con depósitos de cristal; la del euríbor llena la casa variable y la de otro índice, la casa fija ——
+  dos_tuberias: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x2a3a68, 0x5a7ab8, 0xe0c0a0]); s.fog = new THREE.Fog(0x8090b0, 220, 440);
+    luces(s, { cielo: 0xffffff, suelo: 0x605050, amb: 1.4, sol: 0xfff0d8, int: 1.4, dir: [-40, 90, 80], sombra: 120 });
+    const v = new Vox(); v.box(-120, -2, -80, 120, 0, 200, (x, y, z) => ((x >> 2) + (z >> 2)) & 1 ? P.tan : P.sand);
+    for (const x0 of [-36, 24]) { for (let y = 0; y < 44; y++) for (let a = 0; a < 24; a++) { const g = a / 24 * 6.283, xx = Math.round(x0 + 6 + Math.cos(g) * 6), zz = Math.round(-20 + Math.sin(g) * 6); if (Math.sin(g) < 0 || y < 2 || y > 41) v.set(xx, y, zz, y < 2 || y > 41 ? P.steel : P.silver); }
+      v.box(x0 + 5, 30, -14, x0 + 8, 33, 6, P.steel); v.box(x0 + 5, 8, 4, x0 + 8, 33, 7, P.steel); }
+    s.add(v.build({ jit: .03 }));
+    const casas = [-30, 30].map(x => { const m = actor('casita_hipoteca', 1.3); m.position.set(x, 9, 14); s.add(m); return m; });
+    const et = ['EURÍBOR', 'OTRO ÍNDICE', 'VARIABLE', 'FIJA'].map((n, i) => { const p = pantalla(i < 2 ? 22 : 16, 4.5, i < 2 ? 220 : 160, 45); s.add(p.m); rotular(p, [n], '#ffffff', ['#e43b44', '#124e89', '#e43b44', '#124e89'][i], 30); return p; });
+    et[0].m.position.set(-30, 48, -14); et[1].m.position.set(30, 48, -14); et[2].m.position.set(-30, 23, 22); et[3].m.position.set(30, 23, 22);
+    const L = new Bloques(200, true), G = new Bloques(40), c = cam(46); s.add(L.im, G.im);
+    const nivel = (kl, kr, t, flujo = true) => { L.ini(); [[-30, kl, P.red], [30, kr, P.blue]].forEach(([x, k, col], j) => { const h = 40 * k; L.pon(x, 2 + h / 2, -20, 10, h, 8, col); L.pon(x, 2 + h, -20, 10.2, .6, 8.2, P.white);
+      if (flujo) for (let i = 0; i < 6; i++) { const u = (t * .9 + i / 6) % 1; L.pon(x + 0, 31.5, lerp(-14, 5, u), 1.4, 1.4, 1.4, col); L.pon(x, lerp(31.5, 9, u), 5.5, 1.4, 1.4, 1.4, col); } }); L.fin(); };
+    const columnas = (k) => { G.ini(); if (k > 0) { [[-14, 2.2, P.amber], [14, 3.3, P.red]].forEach(([x, val, col], i) => { const h = val * 9 * clamp(k * 1.6 - i * .5, 0, 1); G.pon(x, h / 2, 40, 9, h, 9, col); G.pon(x, h + .4, 40, 9.6, .8, 9.6, P.white); }); } G.fin(); };
+    const cj = ['HACE UN AÑO', 'AHORA'].map(n => { const p = pantalla(18, 4, 180, 40); s.add(p.m); rotular(p, [n], '#181425', '#ffffff', 24); p.m.visible = false; return p; });
+    return { s, c, upd(t) { nivel(.85, .6, t); columnas(0); mira(c, [0, 30, 175], [0, 30, -6], .02); },
+      acc: {
+        indices(lt, dur, t) { et.forEach(p => p.m.visible = true); const k = qd(lt, dur * .8); nivel(lerp(.2, .85, k), lerp(.2, .55, k), t); columnas(0); cj.forEach(p => p.m.visible = false); const q = qd(lt, dur); mira(c, [lerp(-20, 0, q), lerp(34, 30, q), lerp(165, 178, q)], [0, 30, -6], .02); },
+        hace_un_ano(lt, dur, t) { nivel(.85, .55, t, false); const k = qd(lt - .2, dur * .7); columnas(k); cj[0].m.visible = cj[1].m.visible = k > .8; et.forEach(p => p.m.visible = false); cj[0].m.position.set(-14, 34, 45.5); cj[1].m.position.set(14, 34, 45.5);
+          const q = qd(lt, dur); mira(c, [0, lerp(30, 14, q), lerp(178, 140, q)], [0, lerp(30, 14, q), lerp(-6, 30, q)], .02); },
+        final(lt, dur, t) { nivel(.85, .55, t); columnas(1); cj.forEach(p => p.m.visible = true); et.forEach(p => p.m.visible = false); const q = qd(lt, dur); mira(c, [0, lerp(14, 34, q), lerp(140, 190, q)], [0, lerp(14, 30, q), lerp(30, 0, q)], .02); },
+      } };
+  },
+
+  // —— Mariah 1: estadio de noche; los focos barren el césped y se juntan sobre un micrófono de pie en el centro ——
+  estadio_himno: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x05060f, 0x0b1028, 0x1a2050]); s.fog = new THREE.Fog(0x0b1028, 220, 460); estrellas(s, 120, 300, 60);
+    luces(s, { cielo: 0xc0c8ff, suelo: 0x203020, amb: 1.2, sol: 0xfff0e0, int: 1.3, dir: [0, 120, 60], sombra: 120 });
+    const v = new Vox(); v.box(-80, -2, -120, 80, 0, 80, (x, y, z) => (Math.abs(z) % 20 === 0) ? P.white : (((z + 200) >> 3) & 1 ? P.green : P.lime));
+    for (let k = 0; k < 8; k++) { const y = k * 5, z0 = -128 - k * 6; v.box(-110, y, z0 - 6, 110, y + 5, z0, (x, yy, z) => hsh(x, yy, z) > .55 ? [P.red, P.navy, P.white, P.dslate][(x + z) & 3] : P.ink); }
+    for (const sx of [-1, 1]) for (let k = 0; k < 8; k++) { const y = k * 5, x0 = sx * (90 + k * 6); v.box(Math.min(x0, x0 + sx * 6), y, -130, Math.max(x0, x0 + sx * 6), y + 5, 80, (x, yy, z) => hsh(x, yy, z) > .55 ? [P.red, P.navy, P.white, P.dslate][(x + z) & 3] : P.ink); }
+    v.box(-14, 0, -14, 14, 3, 14, P.dslate); s.add(v.build({ jit: .04 }));
+    const mic = actor('microfono_pie', 1.5); mic.position.set(0, 3 + 17, 0); s.add(mic);
+    const L = new Bloques(400, true), K = new Bloques(60, true), c = cam(46); s.add(L.im, K.im);
+    const focos = (k, t) => { L.ini(); for (let i = 0; i < 6; i++) { const bx = -100 + i * 40, by = 70, bz = -150; const tx = lerp(Math.sin(t * .7 + i) * 60, 0, k), tz = lerp(Math.cos(t * .6 + i * 2) * 50 - 30, 0, k); for (let j = 0; j < 30; j++) { const u = j / 29; if (u > .93) continue; L.pon(lerp(bx, tx, u), lerp(by, 6, u), lerp(bz, tz, u), .6 + u * .7, .6 + u * .7, .6 + u * .7, P.yellow); } }
+      for (let a2 = 0; a2 < 18; a2++) { const g = a2 / 18 * 6.283; L.pon(Math.cos(g) * 9 * (1.4 - k * .4), 3.2, Math.sin(g) * 9 * (1.4 - k * .4), 1.6, .3, 1.6, k > .95 ? P.white : P.amber); }
+      for (let i = 0; i < 160; i++) if (Math.sin(t * 9 + i * 7.1) > .93) { const a = hsh(i, 2, 2); L.pon(lerp(-100, 100, a), 6 + hsh(i, 3, 3) * 30, -132 - hsh(i, 4, 4) * 40, 1, 1, 1, P.white); } L.fin(); };
+    return { s, c, upd(t) { focos(1, t); K.ini(); K.fin(); mira(c, [0, 30, 90], [0, 22, 0], .06); },
+      acc: {
+        vuelve(lt, dur, t) { const k = qd(lt, dur * .9); focos(k, t); K.ini(); K.fin(); mira(c, [lerp(30, 0, k), lerp(80, 30, k), lerp(170, 90, k)], [0, lerp(4, 22, k), 0], .06); },
+        pregunta(lt, dur, t) { focos(1, t); K.ini(); if (lt > dur * .2) interrB(K, 0, 42, 0, 1.4, P.yellow); K.fin(); const q = qd(lt, dur); mira(c, [0, lerp(30, 34, q), lerp(90, 96, q)], [0, lerp(22, 30, q), 0], .06); },
+      } };
+  },
+  // —— Mariah 2: un estadio cubierto en sepia (2002) con su marcador; los años corren hasta 2027, vuelve el color, el himno y el descanso con altavoces y fuegos ——
+  estadio_2002: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x1a1008, 0x3a2810, 0x6a4a20]); s.fog = new THREE.Fog(0x3a2810, 200, 440);
+    const hemi = luces(s, { cielo: 0xffd8a0, suelo: 0x403020, amb: 1.3, sol: 0xffe0b0, int: 1.4, dir: [20, 120, 80], sombra: 120 });
+    const v = new Vox(); v.box(-80, -2, -110, 80, 0, 80, (x, y, z) => (Math.abs(z) % 20 === 0) ? P.white : (((z + 200) >> 3) & 1 ? P.green : P.lime));
+    for (let k = 0; k < 7; k++) { const y = k * 5, z0 = -118 - k * 6; v.box(-110, y, z0 - 6, 110, y + 5, z0, (x, yy, z) => hsh(x, yy, z) > .6 ? P.tan : P.umber); }
+    for (let a = 0; a < 60; a++) for (let r = 0; r < 3; r++) { const g = a / 60 * Math.PI; v.box(Math.round(Math.cos(g) * 130) - 2, Math.round(Math.sin(g) * 70) + 40 + r, -160, Math.round(Math.cos(g) * 130) + 2, Math.round(Math.sin(g) * 70) + 42 + r, -150, P.silver); }
+    v.box(-30, 40, -146, 30, 70, -143, P.ink); s.add(v.build({ jit: .04 }));
+    const mar = pantalla(56, 26, 448, 208); mar.m.position.set(0, 55, -142.5); s.add(mar.m);
+    const marc = (txt, col) => rotular(mar, txt, col, '#181425', 54);
+    const mic = actor('microfono_pie', 1.5); mic.position.set(0, 17, 0); s.add(mic); const alt = [-24, 24].map(x => { const m = actor('bafle_escenario', 1.4); m.position.set(x, 11, -6); s.add(m); return m; });
+    const F = new Bloques(800, true), c = cam(46); s.add(F.im);
+    const tinte = (k) => { s.background = cielo(k < .5 ? [0x1a1008, 0x3a2810, 0x6a4a20] : [0x05060f, 0x0b1028, 0x1a2050]); s.fog.color.set(k < .5 ? 0x3a2810 : 0x0b1028); };
+    let sep = -1; const pon = (k) => { const ks = k < .5 ? 0 : 1; if (ks !== sep) { sep = ks; tinte(k); } };
+    return { s, c, upd(t) { pon(1); marc(['2027'], '#fee761'); alt.forEach(m => m.visible = false); F.ini(); F.fin(); mira(c, [0, 30, 110], [0, 30, -60], .1); },
+      acc: {
+        flashback(lt, dur, t) { const k = clamp((lt - dur * .25) / (dur * .6), 0, 1); const y = Math.round(2002 + 25 * ss(k)); pon(k > .98 ? 1 : 0); marc([String(y)], k > .98 ? '#fee761' : '#e4a672'); alt.forEach(m => m.visible = false); F.ini(); F.fin();
+          const q = qd(lt, dur); mira(c, [0, lerp(40, 36, q), lerp(130, 70, q)], [0, lerp(46, 52, q), -142], .06); },
+        anuncio(lt, dur, t) { pon(1); marc(['EL', 'HIMNO'], '#ffffff'); alt.forEach(m => m.visible = false); F.ini(); for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283 + t; F.pon(Math.cos(a) * 9, 1, Math.sin(a) * 9, 2, .4, 2, P.yellow); } F.fin();
+          const q = qd(lt, dur); mira(c, [lerp(30, 8, q), lerp(34, 32, q), lerp(110, 95, q)], [0, lerp(28, 30, q), -30], .04); },
+        descanso(lt, dur, t) { pon(1); marc(['DESCANSO'], '#2ce8f5'); alt.forEach(m => m.visible = true); F.ini(); fuegos(F, t, -40, 40, 44, 66, -70, [P.yellow, P.cyan, P.red, P.white], 6, 2.2); for (let i = 0; i < 4; i++) { const u = (t * 1.5 + i / 4) % 1; for (const x of [-24, 24]) corcheaB(F, x + (x > 0 ? 1 : -1) * u * 10, 22 + u * 18, -2, .9, P.cyan); } F.fin();
+          const q = qd(lt, dur); mira(c, [0, lerp(32, 36, q), lerp(110, 125, q)], [0, lerp(32, 36, q), -20], .04); },
+      } };
+  },
+  // —— Mariah 3: una tienda en diciembre; altavoces en el techo sueltan notas, árbol de Navidad, gente con bolsas y nueve balones que se encienden ——
+  tienda_villancico: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x2a1a28); s.fog = new THREE.Fog(0x2a1a28, 200, 400);
+    luces(s, { cielo: 0xfff0e0, suelo: 0x403040, amb: 1.45, sol: 0xfff0d8, int: 1.3, dir: [20, 100, 80], sombra: 110 });
+    const v = new Vox(); v.box(-90, -2, -60, 90, 0, 140, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.silver : P.white); v.box(-90, 0, -62, 90, 70, -60, (x, y) => y % 10 < 1 ? P.crimson : P.rose);
+    for (const x0 of [-70, 34]) for (let y = 4; y < 40; y += 12) { v.box(x0, y, -58, x0 + 36, y + 1, -48, P.brown); for (let x = x0 + 2; x < x0 + 34; x += 5) v.box(x, y + 1, -56, x + 3, y + 6, -52, [P.red, P.lime, P.cyan, P.amber, P.plum][(x + y) % 5]); }
+    abeto(v, 0, -44, 34); v.box(-90, 66, -60, 90, 68, 140, P.night); s.add(v.build({ jit: .04 }));
+    const alt = [-40, 40].map(x => { const m = actor('bafle_escenario', .9); m.position.set(x, 58, -30); m.rotation.x = .4; s.add(m); return m; });
+    const balones = Array.from({ length: 9 }, () => { const m = actor('balon_ovalado', .8); s.add(m); return m; }); const Pd = new Bloques(20, true); s.add(Pd.im);
+    const N = new Bloques(200, true), W = new Bloques(200), L = new Bloques(60, true), c = cam(46); s.add(N.im, W.im, L.im);
+    const notas = (k, t) => { N.ini(); if (k > 0) for (let i = 0; i < 14; i++) { const u = (t * .35 + i / 14) % 1, x0 = i % 2 ? 40 : -40; corcheaB(N, x0 + Math.sin(u * 6 + i) * 18 * u - (x0 > 0 ? 1 : -1) * u * 30, 54 - u * 40, -28 + u * 40, .9, [P.yellow, P.cyan, P.white, P.pink][i % 4]); } N.fin(); };
+    const gente = (t) => { W.ini(); for (let i = 0; i < 7; i++) { const x = ((i * 31 + t * (3 + i % 3) * (i % 2 ? 1 : -1)) % 120 + 120) % 120 - 60, z = -10 + i * 7; persona(W, x, 0, z, [P.navy, P.crimson, P.dgreen, P.plum, P.orange][i % 5], { s: 1.5, pelo: [P.ink, P.dbrown, P.brown][i % 3] }); W.pon(x + 1.8, 3.5, z, 1.6, 2.2, 1.2, [P.red, P.amber, P.lime][i % 3]); } W.fin(); };
+    const luces2 = (t) => { L.ini(); for (let i = 0; i < 30; i++) { const a = i * 1.1, h = i / 30 * 30; const on = ((i + Math.floor(t * 4)) % 3) === 0; L.pon(Math.cos(a) * (12 - h * .38), 3 + h, -44 + Math.sin(a) * (12 - h * .38), 1, 1, 1, on ? P.yellow : [P.red, P.cyan, P.white][i % 3]); } L.fin(); };
+    const fila = (k, t) => { Pd.ini(); balones.forEach((m, i) => { const ki = clamp(k * 9 - i, 0, 1); m.visible = k >= 0 && ki > 0; const x = -36 + i * 9; m.position.set(x, lerp(54, 27, ss(ki)), 16); m.rotation.set(0, ki > .99 ? t * 1.5 + i : 0, 0); m.scale.setScalar(ki > .99 && i === 8 ? .8 * (1 + Math.sin(t * 8) * .1) : .8);
+      if (k >= 0) Pd.pon(x, 11, 16, 4, 22, 4, ki > .99 ? (i === 8 ? P.yellow : P.amber) : P.slate); }); Pd.fin(); };
+    return { s, c, upd(t) { notas(1, t); gente(t); luces2(t); fila(-1, t); mira(c, [0, 30, 120], [0, 30, -30], .1); },
+      acc: {
+        suena(lt, dur, t) { notas(1, t); gente(t); luces2(t); fila(-1, t); const q = qd(lt, dur); mira(c, [lerp(-30, 0, q), lerp(26, 30, q), lerp(110, 125, q)], [0, lerp(26, 32, q), -30], .1); },
+        novena(lt, dur, t) { notas(1, t); gente(t); luces2(t); fila(clamp(lt / (dur * .75), 0, 1), t); const q = qd(lt, dur); mira(c, [0, lerp(32, 30, q), lerp(140, 150, q)], [0, lerp(32, 30, q), 0], .04); },
+        final(lt, dur, t) { notas(1, t); gente(t); luces2(t); fila(1, t); const q = qd(lt, dur); mira(c, [0, lerp(30, 44, q), lerp(150, 170, q)], [0, lerp(30, 34, q), lerp(0, -20, q)], .04); },
+      } };
+  },
+});

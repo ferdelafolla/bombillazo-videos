@@ -1,0 +1,133 @@
+{
+ "id": "2026-12-09_hoy_mariah_super_bowl",
+ "titulo": "¿Vuelve Mariah Carey a la Super Bowl 25 años después? 🎤",
+ "serie": "HOY",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (vidIQ sin créditos: 24 < 28)",
+ "tendencia": "Google Trends México «mariah carey» (200+), 09/12/2026",
+ "fuentes": [
+  "LAmag (08/12/2026): la NFL anunció el lunes que Mariah Carey cantará el himno en la Super Bowl LXI, el 14/02/2027 en el SoFi Stadium (Los Ángeles), 25 años después de su última actuación en una Super Bowl (2002); el descanso será de Jay-Z; novena Super Bowl en Los Ángeles",
+  "Hello!/Yahoo (08/12/2026): cantará el himno el 14 de febrero de 2027; ya cantó el himno en la Super Bowl XXXVI (2002, Nueva Orleans); Jay-Z encabeza el descanso; «All I Want for Christmas Is You» salió en 1994",
+  "Variety y Complex (07/12/2026): Mariah Carey cantará el himno de la Super Bowl LXI"
+ ],
+ "remate": "¿LA HAS OÍDO HOY?",
+ "rpg": {
+  "gancho_lugar": "estadio_himno",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "estadio_himno",
+    "era": "snes",
+    "nombre": "EL ESTADIO",
+    "nota": "EL HIMNO"
+   },
+   {
+    "lugar": "estadio_2002",
+    "era": "snes",
+    "nombre": "2002",
+    "nota": "25 AÑOS"
+   },
+   {
+    "lugar": "tienda_villancico",
+    "era": "snes",
+    "nombre": "LA TIENDA",
+    "nota": "1994"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "estadio_himno",
+   "escenas": [
+    {
+     "texto": "Mariah Carey vuelve a la Super Bowl.",
+     "tipo": "titulo",
+     "destacar": [
+      "Bowl."
+     ],
+     "accion": "vuelve",
+     "texto_grande": "¿25 AÑOS DESPUÉS?",
+     "voz": "Maraia Cari vuelve a la Súper Boul."
+    },
+    {
+     "texto": "¿Sabes cuándo cantó allí por última vez?",
+     "tipo": "icono",
+     "destacar": [
+      "vez?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "antes",
+   "lugar": "estadio_2002",
+   "escenas": [
+    {
+     "texto": "Fue en dos mil dos, y repetirá veinticinco años después.",
+     "tipo": "icono",
+     "destacar": [
+      "veinticinco"
+     ],
+     "accion": "flashback",
+     "rotulo": "2002 → 2027"
+    },
+    {
+     "texto": "La NFL lo anunció este lunes: cantará el himno el catorce de febrero.",
+     "tipo": "icono",
+     "destacar": [
+      "febrero."
+     ],
+     "accion": "anuncio",
+     "voz": "La ene efe ele lo anunció este lunes: cantará el himno el catorce de febrero.",
+     "rotulo": "14 FEB"
+    },
+    {
+     "texto": "Y el descanso será del rapero Jay-Z.",
+     "tipo": "icono",
+     "destacar": [
+      "Jay-Z."
+     ],
+     "accion": "descanso",
+     "voz": "Y el descanso será del rapero Yei Sí."
+    }
+   ]
+  },
+  {
+   "id": "tiendas",
+   "lugar": "tienda_villancico",
+   "escenas": [
+    {
+     "texto": "Mientras, su canción navideña de mil novecientos noventa y cuatro vuelve a sonar en las tiendas.",
+     "tipo": "icono",
+     "destacar": [
+      "tiendas."
+     ],
+     "accion": "suena"
+    },
+    {
+     "texto": "Curiosidad: será la novena Super Bowl que se juega en Los Ángeles.",
+     "tipo": "icono",
+     "destacar": [
+      "novena"
+     ],
+     "accion": "novena",
+     "voz": "Curiosidad: será la novena Súper Boul que se juega en Los Ángeles.",
+     "rotulo": "NOVENA EN L.A."
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}
