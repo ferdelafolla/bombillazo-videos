@@ -1,0 +1,141 @@
+{
+ "id": "2026-12-10_aldia_alerta_estafas",
+ "titulo": "¿Te avisa ya WhatsApp de las estafas? 📱",
+ "serie": "AL DÍA",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (vidIQ con 24 créditos < 28)",
+ "tendencia": "Google Trends España «estafa» (5.000+), 10/12/2026: WhatsApp estrena Scam Alert",
+ "fuentes": [
+  "Androidguias (10/12/2026): WhatsApp despliega la alerta de estafas; solo revisa mensajes de números que no están en la agenda; pausa el chat y avisa; muestra desde dónde escribe y grupos en común; no viene activada; Ajustes > Cuenta > Alerta de estafas; empieza en países de habla inglesa, España queda fuera por ahora, más idiomas en 2027; el análisis se hace en el móvil",
+  "Expansión (09/12/2026): disponible desde el 8 de diciembre para usuarios limitados de países de habla inglesa; desactivada por defecto; Configuración > Cuenta > Alerta de estafas; el contenido de los mensajes nunca sale del dispositivo; despliegue más amplio a partir de 2027",
+  "El Tiempo (09/12/2026): conversaciones de números no guardados; interrumpe temporalmente el chat y presenta una advertencia; opcional; análisis en el dispositivo; Colombia tendrá que esperar a 2027"
+ ],
+ "remate": "¿LA ACTIVARÁS?",
+ "rpg": {
+  "gancho_lugar": "movil_gigante",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "movil_gigante",
+    "era": "snes",
+    "nombre": "EL AVISO",
+    "nota": "ESTAFAS"
+   },
+   {
+    "lugar": "islas_idiomas",
+    "era": "snes",
+    "nombre": "LOS IDIOMAS",
+    "nota": "2027"
+   },
+   {
+    "lugar": "bandeja_chats",
+    "era": "snes",
+    "nombre": "EL INTERRUPTOR",
+    "nota": "APAGADA"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "movil_gigante",
+   "escenas": [
+    {
+     "texto": "WhatsApp estrena una alerta contra estafas.",
+     "tipo": "titulo",
+     "destacar": [
+      "estafas."
+     ],
+     "accion": "alerta",
+     "voz": "Guasap estrena una alerta contra estafas.",
+     "texto_grande": "¿TE AVISA YA WHATSAPP?"
+    },
+    {
+     "texto": "¿Te avisa ya a ti?",
+     "tipo": "icono",
+     "destacar": [
+      "ti?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "idiomas",
+   "lugar": "islas_idiomas",
+   "escenas": [
+    {
+     "texto": "Aún no: empieza en países de habla inglesa.",
+     "tipo": "icono",
+     "destacar": [
+      "inglesa."
+     ],
+     "accion": "llega_ingles"
+    },
+    {
+     "texto": "Y más idiomas llegarán en 2027.",
+     "tipo": "icono",
+     "destacar": [
+      "veintisiete."
+     ],
+     "accion": "espera_2027",
+     "voz": "Y más idiomas llegarán en dos mil veintisiete.",
+     "rotulo": "2027"
+    }
+   ]
+  },
+  {
+   "id": "como",
+   "lugar": "bandeja_chats",
+   "escenas": [
+    {
+     "texto": "Mira solo mensajes de números que no tienes guardados.",
+     "tipo": "icono",
+     "destacar": [
+      "guardados."
+     ],
+     "accion": "desconocidos"
+    },
+    {
+     "texto": "Si parece un timo, pausa el chat y te avisa.",
+     "tipo": "icono",
+     "destacar": [
+      "pausa"
+     ],
+     "accion": "pausa"
+    },
+    {
+     "texto": "Pero viene apagada: se enciende en Ajustes, Cuenta, Alerta de estafas.",
+     "tipo": "icono",
+     "destacar": [
+      "Ajustes,"
+     ],
+     "accion": "interruptor",
+     "rotulo": [
+      "AJUSTES / CUENTA",
+      "ALERTA DE ESTAFAS"
+     ]
+    },
+    {
+     "texto": "Curiosidad: lo analiza tu propio móvil, sin sacar de él los mensajes.",
+     "tipo": "icono",
+     "destacar": [
+      "móvil,"
+     ],
+     "accion": "candado"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

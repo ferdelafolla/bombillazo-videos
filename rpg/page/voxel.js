@@ -7325,3 +7325,304 @@ Object.assign(FABE, {
       } };
   },
 });
+
+// ———————————— 10/12/2026: el juego en la nube (GTA 6 sin consola), la alerta de estafas de WhatsApp y la remontada de la Sub-17 ————————————
+// pantalla de un juego de mundo abierto genérico: atardecer, carretera con palmeras y un coche rojo, minimapa (sin marcas)
+function juegoTV(P2, t, o = {}) { const { g, cv, tex } = P2, W2 = cv.width, H2 = cv.height, hz = H2 * .48;
+  const gr = g.createLinearGradient(0, 0, 0, hz); gr.addColorStop(0, '#68386c'); gr.addColorStop(.6, '#f6757a'); gr.addColorStop(1, '#feae34'); g.fillStyle = gr; g.fillRect(0, 0, W2, hz);
+  g.fillStyle = '#fee761'; g.beginPath(); g.arc(W2 * .7, hz - H2 * .06, H2 * .1, 0, 7); g.fill(); g.fillStyle = '#0099db'; g.fillRect(0, hz - H2 * .03, W2, H2 * .05);
+  g.fillStyle = '#3e2731'; g.fillRect(0, hz + H2 * .02, W2, H2); g.fillStyle = '#5a6988'; g.beginPath(); g.moveTo(W2 * .45, hz + H2 * .02); g.lineTo(W2 * .55, hz + H2 * .02); g.lineTo(W2, H2); g.lineTo(0, H2); g.fill();
+  g.fillStyle = '#ffffff'; for (let i = 0; i < 6; i++) { const u = ((i / 6 + t * .6) % 1), y = hz + H2 * .02 + u * u * (H2 * .5), w = 2 + u * W2 * .02, h = 2 + u * H2 * .06; g.fillRect(W2 / 2 - w / 2, y, w, h); }
+  for (let i = 0; i < 4; i++) { const u = ((i / 4 + t * .35) % 1), y = hz + u * u * (H2 * .5), sx = i % 2 ? 1 : -1, x = W2 / 2 + sx * (W2 * .08 + u * W2 * .5), h = 6 + u * H2 * .5; g.fillStyle = '#262b44'; g.fillRect(x - 1 - u * 2, y - h, 2 + u * 4, h);
+    g.fillStyle = '#265c42'; for (let k = -2; k <= 2; k++) g.fillRect(x + k * u * 8 - u * 6, y - h - u * 3 + Math.abs(k) * u * 3, u * 12, u * 4); }
+  const cx = W2 / 2 + Math.sin(t * 1.3) * W2 * .05, cy = H2 * .82; g.fillStyle = '#e43b44'; g.fillRect(cx - W2 * .07, cy - H2 * .07, W2 * .14, H2 * .09); g.fillStyle = '#a22633'; g.fillRect(cx - W2 * .05, cy - H2 * .12, W2 * .1, H2 * .06);
+  g.fillStyle = '#181425'; g.fillRect(cx - W2 * .07, cy + H2 * .015, W2 * .03, H2 * .03); g.fillRect(cx + W2 * .04, cy + H2 * .015, W2 * .03, H2 * .03);
+  if (o.hud !== false) { g.fillStyle = '#181425'; g.fillRect(W2 * .04, H2 * .66, W2 * .16, W2 * .16); g.fillStyle = '#3e8948'; g.fillRect(W2 * .05, H2 * .66 + W2 * .01, W2 * .14, W2 * .14); g.fillStyle = '#fee761'; g.fillRect(W2 * .11, H2 * .66 + W2 * .07, W2 * .02, W2 * .02); g.fillStyle = '#63c74d'; g.fillRect(W2 * .75, H2 * .06, W2 * .2, H2 * .03); }
+  tex.needsUpdate = true; }
+// burbuja de chat de bloques (con pico); pin de mapa
+function burbujaB(B, x, y, z, w, h, col, dch = true) { B.pon(x, y, z, w, h, 1.2, col); B.pon(x + (dch ? 1 : -1) * (w / 2 - 1), y - h / 2 - .6, z, 1.6, 1.2, 1.2, col); B.pon(x - w * .2, y + h * .12, z + .65, w * .5, .5, .2, P.slate); B.pon(x - w * .1, y - h * .15, z + .65, w * .65, .5, .2, P.slate); }
+function pinB(B, x, y, z, s, col) { B.pon(x, y + 3 * s, z, 3.4 * s, 3.4 * s, 1.6 * s, col); B.pon(x, y + 3 * s, z + .9 * s, 1.2 * s, 1.2 * s, .2 * s, P.white); B.pon(x, y + 1.1 * s, z, 1.6 * s, 1.4 * s, 1.2 * s, col); B.pon(x, y + .2 * s, z, .7 * s, .6 * s, .7 * s, col); }
+// futbolista Sub-17 genérico (rayas opcionales, sin escudos ni caras)
+function jugador17V(c1, c2, pan, med) { const g = new THREE.Group(), v = new Vox(), cam = (x) => (c2 && (x & 1)) ? c2 : c1;
+  v.box(-2, 7, -1, 2, 13, 1, (x) => cam(x)); v.box(-3, 9, -1, -2, 13, 1, c1); v.box(2, 9, -1, 3, 13, 1, c1); v.box(-3, 7, -1, -2, 9, 1, P.skin); v.box(2, 7, -1, 3, 9, 1, P.skin); v.box(-2, 6, -1, 2, 8, 1, pan);
+  v.box(-1, 13, -1, 1, 14, 1, P.skin); v.box(-2, 14, -2, 2, 17, 2, P.skin); v.box(-2, 17, -2, 2, 18, 2, P.ink); v.box(-2, 15, -2, 2, 17, -1, P.ink);
+  g.add(v.build({ jit: .03 }));
+  for (const sx of [-1, 1]) { const p = new Vox(); p.box(-1, -6, -1, 1, 0, 1, (x, y) => y < -5 ? P.ink : y < -2 ? med : P.skin); const h = new THREE.Group(); h.add(p.build({ jit: .03 })); h.position.set(sx, 6, 0); if (sx > 0) h.name = 'pierna'; g.add(h); }
+  return g; }
+Object.assign(FAB, {
+  // —— nube: mando inalámbrico genérico, armario de servidores con rejilla, router con antenas y caja de juego con etiqueta de precio ——
+  mando_nube: () => { const v = new Vox(); v.box(-6, -2, -2, 6, 2, 2, P.ink); v.box(-8, -5, -2, -3, 1, 2, P.ink); v.box(3, -5, -2, 8, 1, 2, P.ink);
+    v.box(-6, 0, 2, -4, 1, 3, P.slate); v.box(-5, -1, 2, -4, 2, 3, P.slate); v.set(4, 1, 2, P.lime); v.set(6, 0, 2, P.red); v.set(5, -1, 2, P.blue); v.set(5, 1, 2, P.yellow); v.box(-1, 0, 2, 1, 1, 3, P.white); v.luz(P.white);
+    const w = new THREE.Group(); w.add(v.build({ centrar: true, jit: .04 })); return w; },
+  rack_datos: () => { const v = new Vox(); v.box(-5, 0, -5, 5, 30, 5, P.night); v.box(-5, 30, -5, 5, 31, 5, P.steel);
+    for (let y = 2; y < 29; y += 3) { v.box(-4, y, 5, 4, y + 2, 6, P.dslate); for (let x = -3; x < 3; x += 2) v.set(x, y + 1, 6, P.ink); }
+    const w = new THREE.Group(); w.add(v.build({ jit: .03 })); return w; },
+  router_wifi: () => { const v = new Vox(); v.box(-6, 0, -3, 6, 2, 3, P.white); v.box(-6, 2, -3, 6, 3, 3, P.silver); for (const x of [-5, 4]) v.box(x, 3, -2, x + 1, 11, -1, P.ink);
+    for (let x = -3; x <= 3; x += 2) v.set(x, 1, 3, P.lime); v.luz(P.lime); const w = new THREE.Group(); w.add(v.build({ centrar: true, jit: .03 })); return w; },
+  caja_juego: () => { const v = new Vox(); v.box(-5, -7, -1, 5, 7, 1, (x, y, z) => z === 0 && y > -6 && y < 6 && x > -4 && x < 4 ? (y > 2 ? P.orange : y > -2 ? P.pink : P.plum) : P.blue);
+    v.box(-4, 5, 1, 4, 6, 2, P.white); v.box(3, -8, 1, 8, -4, 2, P.yellow); v.box(4, -7, 2, 7, -5, 3, P.ink);
+    const w = new THREE.Group(); w.add(v.build({ centrar: true, jit: .04 })); return w; },
+  // —— estafas: móvil gigante (pantalla aparte), escudo con exclamación, interruptor de pared con 'palanca' y barquito de reparto ——
+  movil_alerta: () => { const v = new Vox(); v.box(-11, 0, -2, 11, 44, 2, (x, y) => (y === 0 || y === 43 || Math.abs(x) === 11) ? P.slate : P.ink); v.box(-3, 41, 2, 3, 42, 3, P.dslate);
+    const w = new THREE.Group(); w.add(v.build({ jit: .03 })); return w; },
+  escudo_alerta: () => { const v = new Vox(); for (let y = -8; y <= 8; y++) { const r = y > 0 ? 7 : Math.max(0, 7 + y * .85); for (let x = -7; x <= 7; x++) if (Math.abs(x) <= r) v.box(x, y, -1, x + 1, y + 1, 1, Math.abs(x) >= r - 1 || y === 8 ? P.amber : P.red); }
+    v.box(-1, -1, 1, 1, 6, 2, P.white); v.box(-1, -4, 1, 1, -2, 2, P.white); v.luz(P.white);
+    const w = new THREE.Group(); w.add(v.build({ centrar: true, jit: .04 })); return w; },
+  interruptor: () => { const v = new Vox(); v.box(-7, -12, -1, 7, 12, 1, P.white); v.box(-4, -9, 1, 4, 9, 2, P.silver);
+    const g = new THREE.Group(); g.add(v.build({ jit: .03 })); const p = new Vox(); p.box(-2, 0, -1, 2, 9, 2, P.dslate); p.box(-2, 7, -1, 2, 9, 2, P.steel); const ph = new THREE.Group(); ph.add(p.build({ jit: .03 })); ph.position.set(0, 0, 2); ph.name = 'palanca'; g.add(ph); return g; },
+  barco_correo: () => { const v = new Vox(); for (let x = -12; x <= 12; x++) { const h = 4 - Math.floor(Math.abs(x) / 5); for (let z = -4; z <= 4; z++) if (Math.abs(z) <= 4 - Math.max(0, Math.abs(x) - 8)) v.box(x, 4 - h, z, x + 1, 5, z + 1, x > 8 ? P.white : P.navy); }
+    v.box(-6, 5, -3, 2, 11, 3, P.white); v.box(-5, 8, 3, 1, 10, 4, P.cyan); v.box(-4, 11, -1, -2, 15, 1, P.red); v.luz(P.cyan);
+    const w = new THREE.Group(); w.add(v.build({ centrar: true, jit: .04 })); return w; },
+  // —— Sub-17: rojo (España, genérico), rayas celestes (Argentina, genérico), portero y medalla de plata ——
+  jugador17_r: () => jugador17V(P.red, null, P.navy, P.navy), jugador17_c: () => jugador17V(P.white, 0x75c6ef, P.ink, P.white), portero17: () => jugador17V(P.yellow, null, P.ink, P.yellow),
+  medalla_plata: () => { const v = new Vox(); for (let x = -6; x <= 6; x++) for (let y = -6; y <= 6; y++) { const d = Math.hypot(x, y); if (d <= 6.3) v.box(x, y, -1, x + 1, y + 1, d < 4 ? 1 : 2, d > 5.2 ? P.steel : (hsh(x, y, 2) > .8 ? P.white : P.silver)); }
+    v.box(-4, 6, 0, -2, 18, 1, P.red); v.box(2, 6, 0, 4, 18, 1, P.red); v.box(-2, 6, 0, 2, 18, 1, P.yellow);
+    const w = new THREE.Group(); w.add(v.build({ centrar: true, jit: .04 })); return w; },
+});
+Object.assign(FABE, {
+  // —— Nube 1: salón de noche; la tele grande juega a un mundo abierto y el mueble de debajo está vacío (no hay consola) ——
+  salon_nube: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x1a1428); s.fog = new THREE.Fog(0x1a1428, 200, 420);
+    luces(s, { cielo: 0xd8c8ff, suelo: 0x403040, amb: 1.35, sol: 0xffe0c0, int: 1.1, dir: [40, 90, 90], sombra: 110 });
+    const v = new Vox(); v.box(-90, -2, -60, 90, 0, 200, (x, y, z) => (z >> 2) & 1 ? P.brown : P.tan);
+    v.box(-90, 0, -44, 90, 80, -40, (x, y) => (x % 16 === 0) ? P.plum : P.umber);
+    v.box(-34, 0, -40, 34, 12, -28, P.dbrown); v.box(-30, 2, -29, -4, 10, -28, P.ink); v.box(4, 2, -29, 30, 10, -28, P.ink);   // mueble con dos huecos vacíos
+    v.box(-28, 13, -40, 28, 44, -38, P.ink);   // marco de la tele
+    v.box(-30, 0, 40, 30, 7, 54, P.navy); v.box(-30, 7, 50, 30, 13, 54, P.navy); v.box(-32, 0, 40, -28, 12, 54, P.night); v.box(28, 0, 40, 32, 12, 54, P.night);
+    v.box(56, 0, -38, 60, 34, -34, P.dslate); v.box(52, 34, -40, 64, 40, -32, P.amber); v.luz(P.amber);
+    s.add(v.build({ jit: .03 }));
+    const tv = pantalla(54, 29, 216, 116); tv.m.position.set(0, 28.5, -37.8); s.add(tv.m);
+    const mando = actor('mando_nube', .55); s.add(mando);
+    const K = new Bloques(80, true), W = new Bloques(10), c = cam(46); s.add(K.im, W.im);
+    const gente = (t) => { W.ini(); persona(W, -6, 7, 44, P.crimson, { s: 1.9, pelo: P.ink }); persona(W, 10, 7, 44, P.dgreen, { s: 1.8, pelo: P.dbrown }); W.fin(); mando.position.set(-3, 14 + Math.sin(t * 6) * .25, 40); mando.rotation.set(-.6, Math.sin(t * 3) * .15, 0); };
+    const fantasma = (k, t) => { K.ini(); if (k > 0) { const on = Math.sin(t * 6) > -.3; for (const x0 of [-17, 17]) { for (let i = 0; i < 6; i++) { K.pon(x0 - 9 + i * 3.6, 9.6, -27.6, 2, .5, .4, on ? P.red : P.crimson); K.pon(x0 - 9 + i * 3.6, 2.4, -27.6, 2, .5, .4, on ? P.red : P.crimson); }
+        K.pon(x0 - 11, 6, -27.6, .5, 7, .4, P.red); K.pon(x0 + 11, 6, -27.6, .5, 7, .4, P.red); }
+      if (k > .3) interrB(K, 0, 13, -26, 1.1, P.yellow); } K.fin(); };
+    return { s, c, upd(t) { juegoTV(tv, t); gente(t); fantasma(0, t); mira(c, [0, 30, 125], [0, 34, -30], .06); },
+      acc: {
+        sin_consola(lt, dur, t) { juegoTV(tv, t); gente(t); fantasma(0, t); const q = qd(lt, dur); mira(c, [lerp(10, 0, q), lerp(28, 30, q), lerp(140, 120, q)], [0, lerp(36, 34, q), -30], .06); },
+        pregunta(lt, dur, t) { juegoTV(tv, t); gente(t); fantasma(qd(lt, dur * .5), t); const q = qd(lt, dur); mira(c, [0, lerp(30, 20, q), lerp(120, 45, q)], [0, lerp(34, 1, q), -30], .06); },
+      } };
+  },
+  // —— Nube 2: centro de datos; pasillo de armarios con luces; uno mueve el juego y manda fotogramas por un cable a una tele ——
+  centro_datos: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x0b0e1c); s.fog = new THREE.Fog(0x0b0e1c, 120, 330);
+    luces(s, { cielo: 0xa0c8ff, suelo: 0x202840, amb: 1.25, sol: 0xc8e0ff, int: 1.0, dir: [20, 100, 60], sombra: 140 });
+    const v = new Vox(); v.box(-70, -2, -240, 70, 0, 160, (x, y, z) => ((x >> 2) + (z >> 2)) & 1 ? P.dslate : P.slate);
+    for (let z = -220; z < 140; z += 12) { v.box(-70, 0, z, -64, 60, z + 1, P.night); v.box(64, 0, z, 70, 60, z + 1, P.night); }
+    v.box(-2, 58, -230, 2, 60, 140, P.amber);   // bandeja de cables por el techo
+    s.add(v.build({ jit: .03 }));
+    const RZ = []; for (let z = -200; z <= 100; z += 12) RZ.push(z);
+    const racks = []; for (const sx of [-1, 1]) for (const z of RZ) { const m = actor('rack_datos', 1); m.position.set(sx * 20, 0, z); m.rotation.y = sx > 0 ? -Math.PI / 2 : Math.PI / 2; s.add(m); racks.push(m); }
+    const yo = actor('rack_datos', 1.3); yo.position.set(0, 0, -150); s.add(yo);
+    const scr = pantalla(16, 9, 128, 72); scr.m.position.set(0, 46, -143); s.add(scr.m);
+    const tv = pantalla(26, 15, 160, 90); tv.m.position.set(-5, 24, 50); tv.m.rotation.y = .55; s.add(tv.m);
+    const L = new Bloques(900, true), c = cam(46); s.add(L.im);
+    const leds = (t, hot) => { L.ini(); let i = 0; for (const sx of [-1, 1]) for (const z of RZ) for (let y = 3; y < 29; y += 3) { i++; const on = hsh(i, Math.floor(t * 5 + i * .3), 1) > .5; L.pon(sx * 14.3, y + 1, z + (i % 3) * 2 - 2, .3, .6, .9, on ? (i % 7 === 0 ? P.amber : P.lime) : P.dgreen); }
+      for (let y = 4; y < 38; y += 4) L.pon(-3 + (y % 8) / 2, y, -143.2, 1, 1, .4, Math.sin(t * 10 + y) > 0 ? P.cyan : P.blue); };
+    const fotos = (k, t) => { if (k <= 0) return; const cols = [P.orange, P.pink, P.yellow, P.blue, P.plum]; for (let i = 0; i < 16; i++) { const u = (t * .7 + i / 16) % 1; if (u > k) continue; const z = lerp(-143, 48, u), y = lerp(41, 26, u * u), x = lerp(0, -5, u * u); L.pon(x, y, z, 4, 2.6, .5, cols[i % 5]); } };
+    return { s, c, upd(t) { juegoTV(scr, t, { hud: false }); juegoTV(tv, t); leds(t); fotos(1, t); L.fin(); mira(c, [0, 30, 120], [0, 30, -60], .04); },
+      acc: {
+        servidores(lt, dur, t) { juegoTV(scr, t, { hud: false }); tv.m.visible = false; leds(t); L.fin(); const q = qd(lt, dur); mira(c, [lerp(6, 0, q), lerp(26, 34, q), lerp(110, -60, q)], [0, lerp(26, 38, q), -150], .04); },
+        video(lt, dur, t) { juegoTV(scr, t, { hud: false }); tv.m.visible = true; if (lt > dur * .4) juegoTV(tv, t); else rotular(tv, [' '], '#181425', '#181425', 20); leds(t); fotos(clamp(lt / (dur * .45), 0, 1), t); L.fin();
+          const q = qd(lt, dur); mira(c, [lerp(10, 9, q), lerp(36, 32, q), lerp(120, 150, q)], [lerp(-1, -3, q), lerp(34, 28, q), lerp(-60, 0, q)], .04); },
+      } };
+  },
+  // —— Nube 3: de noche; el centro de datos al fondo y una casa delante, unidos por un cable en postes; los botones van, los fotogramas vuelven; el cable se ensancha ——
+  ruta_datos: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x0b1028, 0x1a2050, 0x3a3a78]); s.fog = new THREE.Fog(0x1a2050, 240, 480); estrellas(s, 140, 300, 50);
+    luces(s, { cielo: 0xc8d0ff, suelo: 0x203040, amb: 1.35, sol: 0xffe8d0, int: 1.2, dir: [-30, 90, 90], sombra: 160 });
+    const v = new Vox(); v.box(-160, -2, -260, 160, 0, 220, (x, y, z) => hsh(x >> 2, 0, z >> 2) > .5 ? P.dgreen : P.teal);
+    v.box(-26, 0, -210, 26, 30, -176, (x, y) => (y % 6 === 0) ? P.silver : P.steel); for (let x = -22; x < 22; x += 9) v.box(x, 30, -204, x + 6, 33, -196, P.dslate);
+    for (let x = -22; x < 22; x += 4) v.box(x, 6, -176, x + 2, 24, -175, P.cyan); v.luz(P.cyan);
+    v.box(-14, 0, -20, 14, 16, 4, P.sand); for (let y = 0; y < 9; y++) v.box(-16 + y, 16 + y, -22, 16 - y, 17 + y, 6, P.red); v.box(-10, 5, 4, -2, 12, 5, P.amber); v.box(3, 0, 4, 8, 10, 5, P.dbrown); v.luz(P.amber);
+    for (let z = -160; z < -20; z += 28) v.box(-1, 0, z, 1, 26, z + 2, P.dbrown);
+    s.add(v.build({ jit: .03 }));
+    const rou = actor('router_wifi', .8); rou.position.set(0, 27, -6); s.add(rou);
+    const caja = actor('caja_juego', .8); s.add(caja);
+    const L = new Bloques(600, true), c = cam(46); s.add(L.im);
+    const yC = (z) => 25 - Math.cos((z + 95) / 75 * 1.5) * 2.5;
+    const cable = (gros) => { const r = lerp(.6, 3.4, gros); for (let z = -176; z <= -20; z += 2) L.pon(0, yC(z), z, r, r, 2.1, gros > .05 ? 0x2a3a78 : P.ink); };
+    const viaje = (n, t, vel = .45, rad = 0) => { for (let i = 0; i < n; i++) { const u = (t * vel + i / n) % 1, ida = i % 2 === 0, z = ida ? lerp(-20, -176, u) : lerp(-176, -20, u), y = yC(z) + (ida ? 1 : -1) * (1.2 + rad);
+        L.pon(0, y, z, ida ? 2.4 : 3.6, ida ? 2.4 : 2.6, ida ? 2.4 : 1.4, ida ? P.cyan : P.yellow); } };
+    const cajas = (k, t) => { caja.visible = k > 0; if (k <= 0) return; caja.position.set(6, lerp(70, 26, ss(clamp(k * 1.6, 0, 1))), 18); caja.rotation.set(0, .5 + Math.sin(t) * .3, 0);
+      const kc = clamp((k - .45) / .4, 0, 1), cx = -18, cy = lerp(28, 20, ss(kc)), sc = Math.max(.01, 1 - kc); L.pon(cx, cy, 16, 16 * sc, 4 * sc, 10 * sc, P.ink); L.pon(cx, cy + 2.1 * sc, 16, 16 * sc, .4, 10 * sc, P.slate); L.pon(cx + 5 * sc, cy, 21.1 * sc, 2 * sc, .8 * sc, .4, P.lime);
+      if (k > .2 && sc > .05) for (let i = -5; i <= 5; i++) { L.pon(cx + i * 1.5 * sc, cy + i * 1.1 * sc, 22, 1.5 * sc, 1.5 * sc, 1, P.red); L.pon(cx + i * 1.5 * sc, cy - i * 1.1 * sc, 22, 1.5 * sc, 1.5 * sc, 1, P.red); } };
+    return { s, c, upd(t) { L.ini(); cable(0); viaje(6, t); L.fin(); cajas(0, t); mira(c, [-50, 70, 110], [0, 20, -90], .04); },
+      acc: {
+        ida_vuelta(lt, dur, t) { L.ini(); cable(0); viaje(4, t, .5); L.fin(); cajas(0, t); const q = qd(lt, dur); mira(c, [lerp(-30, -50, q), lerp(50, 70, q), lerp(80, 110, q)], [0, lerp(24, 20, q), lerp(-70, -90, q)], .04); },
+        megas(lt, dur, t) { const k = qd(lt, dur * .6); L.ini(); cable(k); viaje(Math.round(lerp(4, 20, k)), t, .5, k * 1.4); L.fin(); cajas(0, t); rou.rotation.y = Math.sin(t * 2) * .2; const q = qd(lt, dur); mira(c, [lerp(-50, -40, q), lerp(70, 60, q), lerp(110, 100, q)], [0, 22, -90], .04); },
+        compra(lt, dur, t) { L.ini(); cable(1); viaje(12, t, .5, 1.4); cajas(clamp(lt / (dur * .8), .01, 1), t); L.fin(); const q = qd(lt, dur); mira(c, [lerp(-40, 0, q), lerp(60, 40, q), lerp(100, 120, q)], [0, lerp(22, 24, q), lerp(-90, 0, q)], .04); },
+        final(lt, dur, t) { L.ini(); cable(1); viaje(14, t, .5, 1.4); L.fin(); cajas(0, t); const q = qd(lt, dur); mira(c, [lerp(0, -50, q), lerp(40, 75, q), lerp(120, 115, q)], [0, lerp(24, 18, q), lerp(0, -90, q)], .04); },
+      } };
+  },
+});
+// pantalla de chat genérica (sin logotipos): cabecera, burbujas y, si hace falta, el aviso rojo de posible estafa
+function chatP(P2, n, aviso, t) { const { g, cv, tex } = P2, W2 = cv.width, H2 = cv.height, k = `${n}|${aviso}|${aviso ? Math.floor(t * 4) % 2 : 0}`; if (P2._k === k) return; P2._k = k;
+  g.fillStyle = '#c8b898'; g.fillRect(0, 0, W2, H2); g.fillStyle = '#265c42'; g.fillRect(0, 0, W2, H2 * .1); g.fillStyle = '#c0cbdc'; g.beginPath(); g.arc(W2 * .14, H2 * .05, H2 * .03, 0, 7); g.fill();
+  g.fillStyle = '#ffffff'; g.font = `bold ${Math.round(H2 * .035)}px monospace`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('+?? ??? ???', W2 * .25, H2 * .05);
+  for (let i = 0; i < n; i++) { const y = H2 * (.15 + i * .13); g.fillStyle = '#ffffff'; g.fillRect(W2 * .06, y, W2 * .62, H2 * .09); g.fillStyle = '#8b9bb4'; g.fillRect(W2 * .1, y + H2 * .025, W2 * .5, H2 * .012); g.fillRect(W2 * .1, y + H2 * .05, W2 * .36, H2 * .012); }
+  if (aviso) { g.fillStyle = 'rgba(24,20,37,.55)'; g.fillRect(0, H2 * .1, W2, H2 * .9); const on = Math.floor(t * 4) % 2; g.fillStyle = on ? '#e43b44' : '#a22633'; g.fillRect(W2 * .06, H2 * .62, W2 * .88, H2 * .22);
+    g.fillStyle = '#ffffff'; g.font = `bold ${Math.round(H2 * .05)}px monospace`; g.textAlign = 'center'; g.fillText('¡CUIDADO!', W2 / 2, H2 * .69); g.font = `bold ${Math.round(H2 * .032)}px monospace`; g.fillText('POSIBLE ESTAFA', W2 / 2, H2 * .77); }
+  tex.needsUpdate = true; }
+Object.assign(FABE, {
+  // —— Estafas 1: plaza al anochecer; un móvil gigante recibe mensajes de un número desconocido; el último se vuelve rojo y salta el escudo ——
+  movil_gigante: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x1a2050, 0x5a4a88, 0xf0a070]); s.fog = new THREE.Fog(0x8a6a90, 200, 420);
+    luces(s, { cielo: 0xffe0d0, suelo: 0x504050, amb: 1.4, sol: 0xffd0a0, int: 1.3, dir: [-60, 70, 90], sombra: 120 });
+    const v = new Vox(); v.box(-120, -2, -120, 120, 0, 200, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.silver : P.steel); v.box(-16, 0, -26, 16, 4, -14, P.dslate);
+    for (const [x0, w, h] of [[-110, 30, 70], [-72, 24, 54], [50, 26, 62], [84, 30, 80]]) v.box(x0, 0, -110, x0 + w, h, -90, (x, y) => (y % 6 < 2 && x % 4 < 2) ? P.amber : P.night);
+    v.box(32, 0, -4, 48, 4, 10, P.dslate); s.add(v.build({ jit: .03 }));
+    const mov = actor('movil_alerta', .8); mov.position.set(0, 4, -20); s.add(mov);
+    const scr = pantalla(16.8, 32.8, 168, 328); scr.m.position.set(0, 4 + 22 * .8, -20 + 2.05 * .8 + .1); s.add(scr.m);
+    const esc = actor('escudo_alerta', .9); s.add(esc);
+    const mov2 = actor('movil_alerta', .4); mov2.position.set(40, 4, 4); mov2.rotation.y = -.3; s.add(mov2); const peq = pantalla(8.4, 16.4, 84, 164); peq.m.position.set(40 + .4, 4 + 22 * .4, 4 + 1); peq.m.rotation.y = -.3; s.add(peq.m);
+    const B = new Bloques(80, true), W = new Bloques(10), K = new Bloques(60, true), c = cam(46); s.add(B.im, W.im, K.im);
+    const burb = (n, t, rojo) => { B.ini(); for (let i = 0; i < n; i++) { const u = clamp(n - i - (t % 1), 0, 1), z = -16 + 10 * Math.min(1, (n - i) * .5); const y = 40 - i * 6.5; burbujaB(B, -9 - i * 1.5, y, z, 10, 4, (rojo && i === n - 1) ? P.red : P.white, false); } B.fin(); };
+    const gente = (t) => { W.ini(); W.fin(); };
+    return { s, c, upd(t) { chatP(scr, 3, true, t); burb(0, t); esc.visible = false; gente(t); chatP(peq, 1, false, 0); K.ini(); K.fin(); mira(c, [0, 30, 110], [0, 30, -20], .02); },
+      acc: {
+        alerta(lt, dur, t) { const n = Math.min(3, 1 + Math.floor(lt / (dur * .25))), av = lt > dur * .6; chatP(scr, n, av, t); burb(av ? 3 : n, t, av); esc.visible = av; if (av) { const k = clamp((lt - dur * .6) / .4, 0, 1); esc.position.set(lerp(0, 15, ss(k)), lerp(30, 36, ss(k)), -8); esc.rotation.y = Math.sin(t * 3) * .3; esc.scale.setScalar(.7 * (1 + Math.sin(t * 9) * .05)); }
+          gente(t); chatP(peq, 1, false, 0); K.ini(); K.fin(); const q = qd(lt, dur); mira(c, [lerp(-8, 0, q), lerp(28, 30, q), lerp(95, 85, q)], [0, lerp(34, 33, q), -20], .02); },
+        pregunta(lt, dur, t) { chatP(scr, 3, true, t); burb(3, t, true); esc.visible = true; esc.position.set(15, 36, -8); esc.scale.setScalar(.7); esc.rotation.y = Math.sin(t * 3) * .3; gente(t); chatP(peq, 1, false, 0);
+          K.ini(); if (lt > dur * .3) interrB(K, 40, 30, 6, .8, P.yellow); K.fin(); const q = qd(lt, dur); mira(c, [lerp(0, 34, q), lerp(30, 24, q), lerp(85, 75, q)], [lerp(0, 40, q), lerp(33, 7, q), lerp(-20, 4, q)], .02); },
+      } };
+  },
+  // —— Estafas 2: el mar con dos islas; un barquito lleva el escudo a la isla de habla inglesa; la del español espera ——
+  islas_idiomas: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x2a68b8, 0x7ab0e0, 0xe8f0f0]); s.fog = new THREE.Fog(0xb8d0e8, 220, 460);
+    luces(s, { cielo: 0xffffff, suelo: 0x406080, amb: 1.4, sol: 0xfff0d8, int: 1.4, dir: [-40, 90, 80], sombra: 140 });
+    const v = new Vox(); v.box(-200, -4, -200, 200, -2, 220, P.navy);
+    const isla = (cx, cz, r, casas) => { for (let x = -r; x <= r; x++) for (let z = -r; z <= r; z++) { const d = Math.hypot(x, z * 1.2) + hsh(x, 1, z) * 2; if (d < r) v.box(cx + x, -2, cz + z, cx + x + 1, d < r - 3 ? 3 : 1, cz + z + 1, d < r - 3 ? P.lime : P.sand); }
+      casas.forEach(([dx, dz, col], i) => { v.box(cx + dx - 3, 3, cz + dz - 3, cx + dx + 3, 9, cz + dz + 3, P.white); v.box(cx + dx - 4, 9, cz + dz - 4, cx + dx + 4, 11, cz + dz + 4, col); });
+      abeto(v, cx + r - 8, cz - 4, 12); };
+    isla(-50, -40, 24, [[-8, -6, P.red], [4, -10, P.navy], [-2, 6, P.orange]]); isla(50, -40, 24, [[-6, -8, P.red], [6, -4, P.amber], [0, 8, P.plum]]);
+    v.box(30, 0, -18, 34, 2, 6, P.brown); s.add(v.build({ jit: .03 }));
+    const barco = actor('barco_correo', 1.1), esc = actor('escudo_alerta', .6); s.add(barco, esc);
+    const mini = [0, 1, 2].map(() => { const m = actor('escudo_alerta', .3); s.add(m); return m; });
+    const et = ['INGLÉS', 'ESPAÑOL'].map((n, i) => { const p = pantalla(20, 5, 200, 50); s.add(p.m); rotular(p, [n], '#ffffff', i ? '#a22633' : '#124e89', 34); p.m.position.set(i ? 50 : -50, 17, -16); return p; });
+    for (const p of et) { const v2 = new Vox(); }
+    const O = new Bloques(400, true), W = new Bloques(20), c = cam(46); s.add(O.im, W.im);
+    const olas = (t) => { O.ini(); for (let i = 0; i < 160; i++) { const x = -150 + hsh(i, 1, 1) * 300, z = -150 + hsh(i, 2, 2) * 300, on = Math.sin(t * 2 + i) > .3; if (on) O.pon(x + Math.sin(t + i) * 2, -1.6, z, 4, .4, 1, P.blue); } };
+    const pos = (k) => { const p0 = [0, 60], p1 = [-38, -14]; return [lerp(p0[0], p1[0], k), lerp(p0[1], p1[1], k)]; };
+    const casasE = [[-8, -6], [4, -10], [-2, 6]];
+    const pon = (k, t, k2 = 0) => { const [x, z] = k2 > 0 ? [lerp(-38, 4, k2), lerp(-14, 20, k2)] : pos(ss(k)); barco.position.set(x, 3 + Math.sin(t * 2) * .4, z); barco.rotation.y = k2 > 0 ? -.7 : Math.atan2(-(pos(1)[1] - pos(0)[1]), pos(1)[0] - pos(0)[0]) ;
+      esc.visible = k < .98 || k2 > 0; esc.position.set(x, 18 + Math.sin(t * 3), z); esc.rotation.y = t;
+      mini.forEach((m, i) => { const ki = clamp((k - .9) * 10 - i * .4, 0, 1); m.visible = k2 === 0 && ki > 0; m.position.set(-50 + casasE[i][0], lerp(10, 16, ki) + Math.sin(t * 3 + i) * .4, -40 + casasE[i][1]); m.rotation.y = t + i; }); };
+    const gente = (t, k) => { W.ini(); for (let i = 0; i < 5; i++) persona(W, 32 + (i % 2) * 2, 2, -12 + i * 3.5, [P.navy, P.crimson, P.dgreen, P.plum, P.orange][i], { s: 1.3, pelo: [P.ink, P.dbrown][i % 2] }); W.fin(); };
+    const reloj = (k, t) => { if (k <= 0) return; const x = 50, y = 30, z = -30; for (let j = -3; j <= 3; j++) { const w = Math.abs(j) * 1.2 + .8; O.pon(x, y + j * 1.2, z, w, 1.2, 1, j > 0 ? (j * .25 < 1 - (t * .3 % 1) ? P.sand : P.white) : (-j * .25 < (t * .3 % 1) ? P.sand : P.white)); } O.pon(x, y + 4.6, z, 7, .8, 1.2, P.brown); O.pon(x, y - 4.6, z, 7, .8, 1.2, P.brown); };
+    return { s, c, upd(t) { O.ini(); olas(t); O.fin(); pon(1, t); gente(t); mira(c, [0, 50, 160], [0, 10, -30], .02); },
+      acc: {
+        llega_ingles(lt, dur, t) { const k = clamp(lt / (dur * .8), 0, 1); O.ini(); olas(t); O.fin(); pon(k, t); gente(t); const q = qd(lt, dur); mira(c, [lerp(-10, -40, q), lerp(46, 40, q), lerp(140, 110, q)], [lerp(-10, -45, q), 10, lerp(10, -30, q)], .02); },
+        espera_2027(lt, dur, t) { const k2 = qd(lt, dur * 1.6) * .6; O.ini(); olas(t); reloj(qd(lt - dur * .2, dur * .3), t); O.fin(); pon(1, t, Math.max(.001, k2)); gente(t); const q = qd(lt, dur); mira(c, [lerp(-40, 40, q), lerp(40, 36, q), lerp(110, 105, q)], [lerp(-45, 46, q), 12, -24], .02); },
+      } };
+  },
+  // —— Estafas 3: la cinta de los mensajes; los de contactos pasan directos y los de números desconocidos cruzan el arco que los revisa; el rojo para la cinta ——
+  bandeja_chats: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x1a1e30); s.fog = new THREE.Fog(0x1a1e30, 220, 420);
+    luces(s, { cielo: 0xd8e0ff, suelo: 0x303850, amb: 1.4, sol: 0xfff0e0, int: 1.2, dir: [-30, 100, 90], sombra: 120 });
+    const v = new Vox(); v.box(-110, -2, -80, 110, 0, 200, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.dslate : P.slate); v.box(-110, 0, -62, 110, 80, -58, P.night);
+    v.box(-60, 0, -8, 50, 8, 0, P.ink); v.box(-60, 0, 6, 50, 8, 14, P.ink); for (let x = -60; x < 50; x += 6) { v.box(x, 0, -6, x + 1, 7, -5, P.steel); v.box(x, 0, 8, x + 1, 7, 9, P.steel); }
+    v.box(-72, 0, -12, -60, 24, 18, P.navy); v.box(-71, 14, 18, -61, 18, 19, P.ink);
+    s.add(v.build({ jit: .03 }));
+    const mov = actor('movil_alerta', .45); mov.position.set(60, 0, 2); mov.rotation.y = -.5; s.add(mov);
+    const scr = pantalla(9.4, 18.4, 94, 184); scr.m.position.set(60 + .5, 0 + 22 * .45, 2 + 1.2); scr.m.rotation.y = -.5; s.add(scr.m);
+    const sw = actor('interruptor', 1.4); sw.position.set(-24, 40, -57); s.add(sw); const pal = sw.getObjectByName('palanca');
+    const esc = actor('escudo_alerta', .7); s.add(esc);
+    const lbl = pantalla(26, 5, 260, 50); lbl.m.position.set(14, 30, -57.5); s.add(lbl.m);
+    const B = new Bloques(260, true), A = new Bloques(120, true), c = cam(46); s.add(B.im, A.im);
+    const arco = (col, k) => { A.ini(); for (let y = 0; y < 22; y += 2) { A.pon(-6, y + 1, -4, 2, 2, 2, col); A.pon(6, y + 1, -4, 2, 2, 2, col); } for (let x = -6; x <= 6; x += 2) A.pon(x, 22, -4, 2, 2, 2, col);
+      if (k > 0) for (let y = 9; y < 21; y += 1.5) A.pon(0, y, -4, 10, .4, .4, Math.sin(y + k * 20) > 0 ? col : P.white); };
+    const cinta = (t, para, rojo, conMarco) => { B.ini(); const vel = para ? 0 : 9; for (let i = 0; i < 8; i++) { const ph = (i * 13.7 + (para ? 40 : t * vel)) % 110, x = -55 + ph, lane = i % 3 === 0;
+        const z = lane ? 10 : -4, col = (!lane && rojo && i === 4) ? P.red : P.white; burbujaB(B, x, 12, z, 7, 3.4, col); B.pon(x - 3.6, 14.3, z + .2, 1.6, 1.6, 1.6, lane ? P.lime : P.steel); }
+      if (conMarco) { for (let x = -70; x <= 70; x += 2.5) { B.pon(x, 0.6, 26, 2.5, 1.2, 1.2, P.silver); B.pon(x, 0.6, -24, 2.5, 1.2, 1.2, P.silver); } for (let z = -24; z <= 26; z += 2.5) { B.pon(-70, .6, z, 1.2, 1.2, 2.5, P.silver); B.pon(70, .6, z, 1.2, 1.2, 2.5, P.silver); }
+        candadoB(B, 0, 34, 0, 1.4, P.amber); }
+      B.fin(); };
+    let estado = '';
+    return { s, c, upd(t) { cinta(t, false, false, false); arco(P.lime, t); chatP(scr, 2, false, 0); esc.visible = false; pal.rotation.x = -.5; rotular(lbl, ['ALERTA DE ESTAFAS'], '#ffffff', '#3e8948', 26); mira(c, [0, 62, 130], [0, -2, 0], .02); },
+      acc: {
+        desconocidos(lt, dur, t) { cinta(t, false, false, false); arco(P.cyan, t); chatP(scr, 2, false, 0); esc.visible = false; pal.rotation.x = .5; rotular(lbl, ['ALERTA DE ESTAFAS'], '#ffffff', '#3e8948', 26); const q = qd(lt, dur); mira(c, [lerp(-36, -10, q), lerp(58, 62, q), lerp(120, 130, q)], [lerp(-18, 0, q), -2, 0], .02); },
+        pausa(lt, dur, t) { const p = lt > dur * .35; cinta(t, p, true, false); arco(p ? P.red : P.cyan, p ? 0 : t); chatP(scr, 2, p, t); esc.visible = p; if (p) { const k = clamp((lt - dur * .35) / .4, 0, 1); esc.position.set(0, lerp(16, 26, ss(k)), 2); esc.rotation.y = Math.sin(t * 3) * .3; }
+          pal.rotation.x = .5; rotular(lbl, ['ALERTA DE ESTAFAS'], '#ffffff', '#3e8948', 26); const q = qd(lt, dur); mira(c, [lerp(-10, 0, q), lerp(62, 44, q), lerp(130, 95, q)], [0, lerp(-2, 4, q), -4], .02); },
+        interruptor(lt, dur, t) { const k = qd(lt - dur * .3, dur * .3); cinta(t, false, false, false); arco(k > .5 ? P.lime : P.dslate, k > .5 ? t : 0); chatP(scr, 2, false, 0); esc.visible = false; pal.rotation.x = lerp(-.5, .5, k);
+          rotular(lbl, [k > .5 ? 'ENCENDIDA' : 'APAGADA'], '#ffffff', k > .5 ? '#3e8948' : '#5a6988', 30); const q = qd(lt, dur); mira(c, [lerp(0, -6, q), lerp(44, 40, q), lerp(95, 70, q)], [lerp(0, -6, q), lerp(4, 26, q), lerp(-4, -57, q)], .02); },
+        candado(lt, dur, t) { cinta(t, false, false, lt > dur * .25); arco(P.lime, t); chatP(scr, 2, false, 0); esc.visible = false; pal.rotation.x = .5; rotular(lbl, ['ENCENDIDA'], '#ffffff', '#3e8948', 30); const q = qd(lt, dur); mira(c, [lerp(-6, 0, q), lerp(40, 80, q), lerp(70, 150, q)], [lerp(-6, 0, q), lerp(26, 2, q), lerp(-57, 0, q)], .02); },
+        final(lt, dur, t) { cinta(t, false, false, true); arco(P.lime, t); chatP(scr, 2, false, 0); esc.visible = false; pal.rotation.x = .5; const q = qd(lt, dur); mira(c, [0, lerp(80, 70, q), lerp(150, 175, q)], [0, lerp(2, 4, q), 0], .02); },
+      } };
+  },
+});
+Object.assign(FABE, {
+  // —— Sub-17 1: estadio de noche en Doha (torres al fondo); marcador 0-2; los de rayas celestes celebran y los de rojo se llevan las manos a la cabeza ——
+  estadio_doha: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x05060f, 0x101838, 0x2a2a58]); s.fog = new THREE.Fog(0x101838, 260, 520); estrellas(s, 100, 320, 80);
+    luces(s, { cielo: 0xd0d8ff, suelo: 0x204020, amb: 1.35, sol: 0xfff8e8, int: 1.3, dir: [30, 120, 80], sombra: 120 });
+    const v = new Vox(); v.box(-90, -2, -120, 90, 0, 120, (x, y, z) => (z === 0 || Math.abs(x) === 80) ? P.white : (((z + 300) >> 3) & 1 ? P.green : 0x4a9a52));
+    for (let k = 0; k < 7; k++) { const y = k * 5, z0 = -128 - k * 6; v.box(-120, y, z0 - 6, 120, y + 5, z0, (x, yy, z) => hsh(x, yy, z) > .5 ? [P.red, P.white, P.yellow, 0x75c6ef][(x + z) & 3] : P.ink); }
+    for (const [x0, w, h] of [[-110, 14, 150], [-80, 12, 120], [-40, 18, 175], [10, 12, 130], [40, 16, 160], [80, 14, 135]]) v.box(x0, 30, -230, x0 + w, h, -215, (x, y) => (y % 8 < 3 && x % 4 < 2) ? P.amber : P.night);
+    v.box(-40, 0, -64, 40, 3, -60, P.white); s.add(v.build({ jit: .04 }));
+    const mar = pantalla(40, 18, 320, 144); mar.m.position.set(-22, 24, -62); mar.m.scale.setScalar(.75); s.add(mar.m);
+    const R = [0, 1, 2, 3].map(() => { const m = actor('jugador17_r', 1); s.add(m); return m; }), C = [0, 1, 2, 3].map(() => { const m = actor('jugador17_c', 1); s.add(m); return m; });
+    const K = new Bloques(80, true), F = new Bloques(200, true), c = cam(46); s.add(K.im, F.im);
+    const marc = (txt) => { const k = txt.join('|'); if (mar._k === k) return; mar._k = k; const { g, cv, tex } = mar; g.fillStyle = '#181425'; g.fillRect(0, 0, 320, 144); g.strokeStyle = '#feae34'; g.lineWidth = 6; g.strokeRect(3, 3, 314, 138);
+      g.font = 'bold 34px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#e43b44'; g.fillText('ESP', 70, 46); g.fillStyle = '#75c6ef'; g.fillText('ARG', 250, 46); g.fillStyle = '#fee761'; g.font = 'bold 56px monospace'; g.fillText(txt[0], 160, 48);
+      g.fillStyle = '#ffffff'; g.font = 'bold 32px monospace'; g.fillText(txt[1], 160, 112); tex.needsUpdate = true; };
+    const jugar = (t) => { R.forEach((m, i) => { m.position.set(-24 + i * 12, 0, -10 + (i % 2) * 8); m.rotation.y = .2; const a = m.children; a.forEach(o => o.rotation && 0); m.scale.y = 1 - Math.abs(Math.sin(t * 1.5 + i)) * .03; });
+      C.forEach((m, i) => { const j = Math.abs(Math.sin(t * 5 + i * 1.3)); m.position.set(-30 + i * 14, j * 4, -40 - (i % 2) * 6); m.rotation.y = Math.PI + Math.sin(t * 2 + i) * .4; }); };
+    const conf = (t) => { F.ini(); for (let i = 0; i < 40; i++) { const u = (t * .25 + hsh(i, 1, 1)) % 1; F.pon(-50 + hsh(i, 2, 2) * 100, 50 - u * 50, -60 + hsh(i, 3, 3) * 30, .9, .9, .3, [0x75c6ef, P.white][i % 2]); } F.fin(); };
+    return { s, c, upd(t) { marc(['0-2', "80'"]); jugar(t); conf(t); K.ini(); K.fin(); mira(c, [6, 28, 85], [-8, 14, -40], .02); },
+      acc: {
+        marcador(lt, dur, t) { marc(['0-2', "75'"]); jugar(t); conf(t); K.ini(); K.fin(); const q = qd(lt, dur); mira(c, [lerp(16, 6, q), lerp(30, 28, q), lerp(100, 85, q)], [lerp(-4, -8, q), lerp(16, 14, q), -40], .02); },
+        pregunta(lt, dur, t) { const m = Math.min(80, 75 + Math.floor(lt / dur * 6)); marc(['0-2', m + "'"]); jugar(t); conf(t); K.ini(); if (lt > dur * .25) interrB(K, 10, 36, -30, 1.3, P.yellow); K.fin(); const q = qd(lt, dur); mira(c, [lerp(6, 4, q), lerp(28, 30, q), lerp(85, 80, q)], [lerp(-8, 0, q), lerp(14, 18, q), -40], .02); },
+      } };
+  },
+  // —— Sub-17 2: el área; dos centros rematados de cabeza (1-2 y 2-2), la tanda de penaltis y la fiesta ——
+  area_doha: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x05060f, 0x101838, 0x2a2a58]); s.fog = new THREE.Fog(0x101838, 240, 500); estrellas(s, 100, 320, 80);
+    luces(s, { cielo: 0xd0d8ff, suelo: 0x204020, amb: 1.4, sol: 0xfff8e8, int: 1.3, dir: [-30, 120, 90], sombra: 120 });
+    const v = new Vox(); cesped(v, -90, 90, -60, 140, -40, { punto: true }); porteriaV(v, -40);
+    for (let k = 0; k < 7; k++) { const y = k * 5, z0 = -70 - k * 6; v.box(-120, y, z0 - 6, 120, y + 5, z0, (x, yy, z) => hsh(x, yy, z) > .5 ? [P.red, P.white, P.yellow, 0x75c6ef][(x + z) & 3] : P.ink); }
+    s.add(v.build({ jit: .04 }));
+    const mar = pantalla(30, 13, 300, 130); mar.m.position.set(-24, 36, -66); s.add(mar.m);
+    const marc = (a, b) => rotular(mar, [a, b], ['#fee761', '#ffffff'], '#181425', 44);
+    const rem = actor('jugador17_r', 1), def = actor('jugador17_c', 1), por = actor('portero17', 1), lan = actor('jugador17_r', 1), lanC = actor('jugador17_c', 1); s.add(rem, def, por, lan, lanC);
+    const eq = [0, 1, 2, 3, 4].map(() => { const m = actor('jugador17_r', 1); s.add(m); return m; });
+    const B = new Bloques(300, true), c = cam(46); s.add(B.im);
+    const centro = (u, t) => { const p0 = [44, 1, -38], p1 = [-2, 15, -20], p2 = [-1, 4, -41]; let p; if (u < .6) p = tiroP(p0, p1, 14, u / .6); else p = tiroP(p1, p2, 1, clamp((u - .6) / .3, 0, 1)); balonB(B, p[0], p[1], p[2], 1.4);
+      const salto = u > .45 && u < .75 ? Math.sin((u - .45) / .3 * Math.PI) * 8 : 0; rem.position.set(-2, salto, -18); rem.rotation.y = Math.PI; def.position.set(5, salto * .6, -22); def.rotation.y = 0; por.position.set(u > .7 ? lerp(0, 6, (u - .7) / .3) : 0, 0, -38); por.rotation.y = 0; };
+    const tanda = (lt, dur, t) => { const n = 7, per = dur / n, i = Math.min(n - 1, Math.floor(lt / per)), u = (lt - i * per) / per, esp = i % 2 === 0; const tir = esp ? lan : lanC; lan.visible = esp; lanC.visible = !esp;
+      tir.position.set(0, 0, lerp(-10, -16, clamp(u * 3, 0, 1))); tir.rotation.y = Math.PI; const dir = [1, -1, -1, 1, 1, -1, -1][i], para = [false, true, false, true, false, false, false][i];
+      const pb = u < .35 ? [0, 1, -22] : (para ? tiroP([0, 1, -22], [dir * 4, 4, -37], 1, clamp((u - .35) / .2, 0, 1)) : tiroP([0, 1, -22], [dir * 6, 3, -41], 1, clamp((u - .35) / .25, 0, 1))); balonB(B, pb[0], pb[1], pb[2], 1.4);
+      const kd = clamp((u - .35) / .2, 0, 1); por.position.set(dir * (para ? 4 : -3) * kd, kd * 2, -38); por.rotation.set(0, 0, -dir * kd * (para ? 1.2 : .8)); };
+    const fiesta = (t) => { eq.forEach((m, i) => { m.visible = true; const j = Math.abs(Math.sin(t * 5 + i)); m.position.set(-16 + i * 8, j * 5, -14 + (i % 2) * 6); m.rotation.y = Math.sin(t * 3 + i) * .6; });
+      for (let i = 0; i < 80; i++) { const u = (t * .3 + hsh(i, 1, 4)) % 1; B.pon(-40 + hsh(i, 2, 4) * 80, 50 - u * 50, -40 + hsh(i, 3, 4) * 40, .9, .9, .3, [P.red, P.yellow, P.white][i % 3]); } fuegos(B, t, -50, 50, 50, 70, -80, [P.red, P.yellow, P.white], 5, 2.2); };
+    const base = () => { eq.forEach(m => m.visible = false); lan.visible = lanC.visible = false; rem.visible = def.visible = true; por.rotation.set(0, 0, 0); };
+    return { s, c, upd(t) { base(); B.ini(); centro(.3, t); B.fin(); marc('2-2', "88'"); mira(c, [30, 40, 80], [0, 4, -30], .02); },
+      acc: {
+        cabezazos(lt, dur, t) { base(); const h = dur / 2, i = lt < h ? 0 : 1, u = clamp(((lt - i * h) / h) * 1.15, 0, 1); B.ini(); centro(u, t); B.fin(); marc(u > .9 ? (i ? '2-2' : '1-2') : (i ? '1-2' : '0-2'), i ? "88'" : "81'");
+          const q = qd(lt, dur); mira(c, [lerp(36, 28, q), lerp(40, 36, q), lerp(80, 72, q)], [lerp(4, 0, q), 4, -30], .02); },
+        empate(lt, dur, t) { base(); rem.position.set(-6, 0, -12); def.position.set(8, 0, -14); por.position.set(0, 0, -38); B.ini(); balonB(B, 0, 1, -22, 1.4); B.fin(); marc(lt < dur * .45 ? '2-2' : 'PENALTIS', lt < dur * .45 ? 'FINAL' : ' ');
+          const q = qd(lt, dur); mira(c, [lerp(28, 0, q), lerp(36, 30, q), lerp(72, 40, q)], [0, lerp(4, 2, q), lerp(-30, -38, q)], .02); },
+        paradas(lt, dur, t) { base(); rem.visible = def.visible = false; B.ini(); tanda(lt, dur, t); B.fin(); marc('PENALTIS', ' '); mira(c, [0, 30, 40], [0, 2, -38], .02); },
+        fiesta(lt, dur, t) { base(); rem.visible = def.visible = false; por.position.set(30, 0, -36); B.ini(); fiesta(t); B.fin(); marc('ESPAÑA', 'SEMIFINAL'); const q = qd(lt, dur); mira(c, [lerp(-24, 24, q), lerp(34, 38, q), lerp(80, 86, q)], [0, 4, -16], .02); },
+      } };
+  },
+  // —— Sub-17 3: sala de trofeos a oscuras; cuatro medallas de plata con sus años y un pedestal vacío para la copa ——
+  vitrina_platas: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x120e1c); s.fog = new THREE.Fog(0x120e1c, 200, 400);
+    luces(s, { cielo: 0xfff0e0, suelo: 0x302030, amb: 1.25, sol: 0xfff0d8, int: 1.3, dir: [0, 120, 80], sombra: 100 });
+    const v = new Vox(); v.box(-100, -2, -80, 100, 0, 160, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.umber : P.plum); v.box(-100, 0, -62, 100, 80, -58, (x, y) => y % 12 < 1 ? P.dbrown : P.crimson);
+    const XS = [-36, -12, 12, 36]; XS.forEach(x => v.box(x - 5, 0, -20, x + 5, 14, -10, P.silver)); v.box(-6, 0, -50, 6, 18, -40, P.amber); v.luz(P.amber);
+    s.add(v.build({ jit: .03 }));
+    const med = XS.map(() => { const m = actor('medalla_plata', .85); s.add(m); return m; });
+    const anos = ['1991', '2003', '2007', '2017'].map((y, i) => { const p = pantalla(9, 3.4, 90, 34); s.add(p.m); rotular(p, [y], '#181425', '#fee761', 26); p.m.position.set(XS[i], 8, -9.8); return p; });
+    const K = new Bloques(200, true), c = cam(46); s.add(K.im);
+    const pon = (k, t) => { med.forEach((m, i) => { const ki = clamp(k * 4 - i, 0, 1); m.visible = ki > 0; m.position.set(XS[i], lerp(50, 24, ss(ki)), -15); m.rotation.y = Math.sin(t + i) * .5; anos[i].m.visible = ki > .9; }); };
+    const hueco = (k, t) => { K.ini(); for (let i = 0; i < 6; i++) { const u = i / 6; K.pon(Math.sin(t + i) * 6 * (1 - u), 40 + i * 6, -45, 2 + u * 10, .6, 2 + u * 10, 0x2a2238); }
+      if (k > 0) { const on = Math.sin(t * 6) > 0; for (let y = 0; y < 10; y++) { const r = y < 4 ? 1.2 : 3 + (y - 4) * .6; K.pon(0, 19 + y * 1.2, -45, r * 2, 1.1, 1.2, on ? 0x5a4a20 : 0x3a3018); } interrB(K, 0, 38, -44, 1.3 * k, P.yellow); } K.fin(); };
+    return { s, c, upd(t) { pon(1, t); hueco(1, t); mira(c, [0, 34, 110], [0, 14, -30], .02); },
+      acc: {
+        platas(lt, dur, t) { pon(clamp(lt / (dur * .6), 0, 1), t); hueco(qd(lt - dur * .65, dur * .25), t); const q = qd(lt, dur); mira(c, [lerp(-20, 0, q), lerp(30, 34, q), lerp(120, 110, q)], [lerp(-10, 0, q), lerp(12, 15, q), -30], .02); },
+        final(lt, dur, t) { pon(1, t); hueco(1, t); const q = qd(lt, dur); mira(c, [0, lerp(34, 50, q), lerp(110, 140, q)], [0, lerp(15, 12, q), -30], .02); },
+      } };
+  },
+});

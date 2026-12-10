@@ -1,0 +1,128 @@
+{
+ "id": "2026-12-10_curiosidades_juego_nube",
+ "titulo": "¿Cómo se juega a GTA 6 sin consola? 🎮",
+ "serie": "CURIOSIDADES",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (vidIQ con 24 créditos < 28)",
+ "tendencia": "Google Trends España «xbox» (200+) y México «xbox» (2.000+), 10/12/2026: GTA 6 en teles Samsung sin consola",
+ "fuentes": [
+  "Windows Central (08/12/2026): «Starting today, you can play GTA VI on Samsung Smart TVs through XBOX Cloud Gaming»; el juego se compra igual",
+  "Business Standard (09/12/2026): el juego corre en servidores remotos de Microsoft, no en la tele; Samsung recomienda al menos 20 Mbps, cable o wifi de 5 GHz; teles Samsung de 2021 en adelante; hay que comprar el juego"
+ ],
+ "remate": "¿LO PROBARÍAS?",
+ "rpg": {
+  "gancho_lugar": "salon_nube",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "salon_nube",
+    "era": "snes",
+    "nombre": "EL SALÓN",
+    "nota": "SIN CONSOLA"
+   },
+   {
+    "lugar": "centro_datos",
+    "era": "snes",
+    "nombre": "LOS SERVIDORES",
+    "nota": "LA NUBE"
+   },
+   {
+    "lugar": "ruta_datos",
+    "era": "snes",
+    "nombre": "EL VIAJE",
+    "nota": "20 MEGAS"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "salon_nube",
+   "escenas": [
+    {
+     "texto": "Ya se juega a GTA 6 en la tele, sin consola.",
+     "tipo": "titulo",
+     "destacar": [
+      "consola."
+     ],
+     "accion": "sin_consola",
+     "voz": "Ya se juega a ge te a seis en la tele, sin consola.",
+     "texto_grande": "¿GTA 6 SIN CONSOLA?"
+    },
+    {
+     "texto": "¿Dónde está la consola?",
+     "tipo": "icono",
+     "destacar": [
+      "consola?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "nube",
+   "lugar": "centro_datos",
+   "escenas": [
+    {
+     "texto": "El juego corre en servidores de Microsoft, en un centro de datos.",
+     "tipo": "icono",
+     "destacar": [
+      "servidores"
+     ],
+     "accion": "servidores",
+     "voz": "El juego corre en servidores de Maicrosof, en un centro de datos."
+    },
+    {
+     "texto": "Y a tu tele solo le llega un vídeo, como una serie.",
+     "tipo": "icono",
+     "destacar": [
+      "vídeo,"
+     ],
+     "accion": "video"
+    }
+   ]
+  },
+  {
+   "id": "viaje",
+   "lugar": "ruta_datos",
+   "escenas": [
+    {
+     "texto": "Pero cada botón del mando viaja hasta allí y vuelve en milisegundos.",
+     "tipo": "icono",
+     "destacar": [
+      "milisegundos."
+     ],
+     "accion": "ida_vuelta"
+    },
+    {
+     "texto": "Por eso se recomiendan al menos veinte megas de internet.",
+     "tipo": "icono",
+     "destacar": [
+      "veinte"
+     ],
+     "accion": "megas",
+     "rotulo": "20 MEGAS"
+    },
+    {
+     "texto": "Curiosidad: el juego hay que comprarlo igual; lo que te ahorras es la consola.",
+     "tipo": "icono",
+     "destacar": [
+      "consola."
+     ],
+     "accion": "compra"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

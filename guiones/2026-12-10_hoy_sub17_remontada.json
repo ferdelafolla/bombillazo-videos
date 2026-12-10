@@ -1,0 +1,131 @@
+{
+ "id": "2026-12-10_hoy_sub17_remontada",
+ "titulo": "¿Cómo remontó España a Argentina en el Mundial Sub-17? ⚽",
+ "serie": "HOY",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (vidIQ con 24 créditos < 28)",
+ "tendencia": "Google Trends España «copa mundial de fútbol sub-17» (100+), 10/12/2026",
+ "fuentes": [
+  "Diario Versión Final (07/12/2026): Argentina se adelantó 0-2; Trujillano de cabeza en el minuto 81 y Zamorano de cabeza tras un córner en el último suspiro; España pasó en los penaltis",
+  "Zamin (07/12/2026): cuartos del 7 de diciembre en Doha; España-Argentina 2-2 (81' y 88'), España gana en los penaltis y se mide a Senegal",
+  "365Scores (12/2026): 2-2 y 4-3 en la tanda; España, subcampeona en 1991, 2003, 2007 y 2017, nunca ha ganado el Mundial Sub-17; semifinal el jueves 10, final el domingo 13",
+  "ESPN Deportes: «ESP 17 avanza 4-3 en tiros de penal»"
+ ],
+ "remate": "¿LO GANARÁ ESTA VEZ?",
+ "rpg": {
+  "gancho_lugar": "estadio_doha",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "estadio_doha",
+    "era": "snes",
+    "nombre": "EL 0-2",
+    "nota": "DOHA"
+   },
+   {
+    "lugar": "area_doha",
+    "era": "snes",
+    "nombre": "LA REMONTADA",
+    "nota": "4-3"
+   },
+   {
+    "lugar": "vitrina_platas",
+    "era": "snes",
+    "nombre": "LAS FINALES",
+    "nota": "4 PLATAS"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "estadio_doha",
+   "escenas": [
+    {
+     "texto": "España perdía 2-0 en el Mundial Sub-17.",
+     "tipo": "titulo",
+     "destacar": [
+      "Mundial"
+     ],
+     "accion": "marcador",
+     "voz": "España perdía dos a cero en el Mundial sub diecisiete.",
+     "texto_grande": "¿CÓMO REMONTÓ ESPAÑA?"
+    },
+    {
+     "texto": "¿Cómo acabó en semifinales?",
+     "tipo": "icono",
+     "destacar": [
+      "semifinales?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "remontada",
+   "lugar": "area_doha",
+   "escenas": [
+    {
+     "texto": "Con dos goles de cabeza en los últimos diez minutos.",
+     "tipo": "icono",
+     "destacar": [
+      "cabeza"
+     ],
+     "accion": "cabezazos"
+    },
+    {
+     "texto": "Pero el partido acabó en empate, y llegaron los penaltis.",
+     "tipo": "icono",
+     "destacar": [
+      "penaltis."
+     ],
+     "accion": "empate"
+    },
+    {
+     "texto": "En la tanda, España ganó 4-3.",
+     "tipo": "icono",
+     "destacar": [
+      "cuatro"
+     ],
+     "accion": "paradas",
+     "voz": "En la tanda, España ganó cuatro a tres.",
+     "rotulo": "4-3"
+    },
+    {
+     "texto": "Fue el 7 de diciembre, en Catar, y así se metió en semifinales.",
+     "tipo": "icono",
+     "destacar": [
+      "semifinales."
+     ],
+     "accion": "fiesta",
+     "voz": "Fue el siete de diciembre, en Catar, y así se metió en semifinales."
+    }
+   ]
+  },
+  {
+   "id": "finales",
+   "lugar": "vitrina_platas",
+   "escenas": [
+    {
+     "texto": "Curiosidad: España ha perdido cuatro finales de este Mundial, y nunca lo ha ganado.",
+     "tipo": "icono",
+     "destacar": [
+      "cuatro"
+     ],
+     "accion": "platas"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}
