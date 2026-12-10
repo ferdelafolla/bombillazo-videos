@@ -7560,7 +7560,7 @@ Object.assign(FABE, {
     for (let k = 0; k < 7; k++) { const y = k * 5, z0 = -128 - k * 6; v.box(-120, y, z0 - 6, 120, y + 5, z0, (x, yy, z) => hsh(x, yy, z) > .5 ? [P.red, P.white, P.yellow, 0x75c6ef][(x + z) & 3] : P.ink); }
     for (const [x0, w, h] of [[-110, 14, 150], [-80, 12, 120], [-40, 18, 175], [10, 12, 130], [40, 16, 160], [80, 14, 135]]) v.box(x0, 30, -230, x0 + w, h, -215, (x, y) => (y % 8 < 3 && x % 4 < 2) ? P.amber : P.night);
     v.box(-40, 0, -64, 40, 3, -60, P.white); s.add(v.build({ jit: .04 }));
-    const mar = pantalla(40, 18, 320, 144); mar.m.position.set(-22, 24, -62); mar.m.scale.setScalar(.75); s.add(mar.m);
+    const mar = pantalla(40, 18, 320, 144); mar.m.position.set(-22, 17, -62); mar.m.scale.setScalar(.75); s.add(mar.m);
     const R = [0, 1, 2, 3].map(() => { const m = actor('jugador17_r', 1); s.add(m); return m; }), C = [0, 1, 2, 3].map(() => { const m = actor('jugador17_c', 1); s.add(m); return m; });
     const K = new Bloques(80, true), F = new Bloques(200, true), c = cam(46); s.add(K.im, F.im);
     const marc = (txt) => { const k = txt.join('|'); if (mar._k === k) return; mar._k = k; const { g, cv, tex } = mar; g.fillStyle = '#181425'; g.fillRect(0, 0, 320, 144); g.strokeStyle = '#feae34'; g.lineWidth = 6; g.strokeRect(3, 3, 314, 138);
@@ -7582,7 +7582,7 @@ Object.assign(FABE, {
     const v = new Vox(); cesped(v, -90, 90, -60, 140, -40, { punto: true }); porteriaV(v, -40);
     for (let k = 0; k < 7; k++) { const y = k * 5, z0 = -70 - k * 6; v.box(-120, y, z0 - 6, 120, y + 5, z0, (x, yy, z) => hsh(x, yy, z) > .5 ? [P.red, P.white, P.yellow, 0x75c6ef][(x + z) & 3] : P.ink); }
     s.add(v.build({ jit: .04 }));
-    const mar = pantalla(30, 13, 300, 130); mar.m.position.set(-24, 36, -66); s.add(mar.m);
+    const mar = pantalla(30, 13, 300, 130); mar.m.position.set(-22, 15, -58); mar.m.scale.setScalar(.7); s.add(mar.m);
     const marc = (a, b) => rotular(mar, [a, b], ['#fee761', '#ffffff'], '#181425', 44);
     const rem = actor('jugador17_r', 1), def = actor('jugador17_c', 1), por = actor('portero17', 1), lan = actor('jugador17_r', 1), lanC = actor('jugador17_c', 1); s.add(rem, def, por, lan, lanC);
     const eq = [0, 1, 2, 3, 4].map(() => { const m = actor('jugador17_r', 1); s.add(m); return m; });
@@ -7590,7 +7590,7 @@ Object.assign(FABE, {
     const centro = (u, t) => { const p0 = [44, 1, -38], p1 = [-2, 15, -20], p2 = [-1, 4, -41]; let p; if (u < .6) p = tiroP(p0, p1, 14, u / .6); else p = tiroP(p1, p2, 1, clamp((u - .6) / .3, 0, 1)); balonB(B, p[0], p[1], p[2], 1.4);
       const salto = u > .45 && u < .75 ? Math.sin((u - .45) / .3 * Math.PI) * 8 : 0; rem.position.set(-2, salto, -18); rem.rotation.y = Math.PI; def.position.set(5, salto * .6, -22); def.rotation.y = 0; por.position.set(u > .7 ? lerp(0, 6, (u - .7) / .3) : 0, 0, -38); por.rotation.y = 0; };
     const tanda = (lt, dur, t) => { const n = 7, per = dur / n, i = Math.min(n - 1, Math.floor(lt / per)), u = (lt - i * per) / per, esp = i % 2 === 0; const tir = esp ? lan : lanC; lan.visible = esp; lanC.visible = !esp;
-      tir.position.set(0, 0, lerp(-10, -16, clamp(u * 3, 0, 1))); tir.rotation.y = Math.PI; const dir = [1, -1, -1, 1, 1, -1, -1][i], para = [false, true, false, true, false, false, false][i];
+      tir.position.set(lerp(-8, -3, clamp(u * 3, 0, 1)), 0, lerp(-14, -20, clamp(u * 3, 0, 1))); tir.rotation.y = Math.PI; const dir = [1, -1, -1, 1, 1, -1, -1][i], para = [false, true, false, true, false, false, false][i];
       const pb = u < .35 ? [0, 1, -22] : (para ? tiroP([0, 1, -22], [dir * 4, 4, -37], 1, clamp((u - .35) / .2, 0, 1)) : tiroP([0, 1, -22], [dir * 6, 3, -41], 1, clamp((u - .35) / .25, 0, 1))); balonB(B, pb[0], pb[1], pb[2], 1.4);
       const kd = clamp((u - .35) / .2, 0, 1); por.position.set(dir * (para ? 4 : -3) * kd, kd * 2, -38); por.rotation.set(0, 0, -dir * kd * (para ? 1.2 : .8)); };
     const fiesta = (t) => { eq.forEach((m, i) => { m.visible = true; const j = Math.abs(Math.sin(t * 5 + i)); m.position.set(-16 + i * 8, j * 5, -14 + (i % 2) * 6); m.rotation.y = Math.sin(t * 3 + i) * .6; });
@@ -7602,7 +7602,7 @@ Object.assign(FABE, {
           const q = qd(lt, dur); mira(c, [lerp(36, 28, q), lerp(40, 36, q), lerp(80, 72, q)], [lerp(4, 0, q), 4, -30], .02); },
         empate(lt, dur, t) { base(); rem.position.set(-6, 0, -12); def.position.set(8, 0, -14); por.position.set(0, 0, -38); B.ini(); balonB(B, 0, 1, -22, 1.4); B.fin(); marc(lt < dur * .45 ? '2-2' : 'PENALTIS', lt < dur * .45 ? 'FINAL' : ' ');
           const q = qd(lt, dur); mira(c, [lerp(28, 0, q), lerp(36, 30, q), lerp(72, 40, q)], [0, lerp(4, 2, q), lerp(-30, -38, q)], .02); },
-        paradas(lt, dur, t) { base(); rem.visible = def.visible = false; B.ini(); tanda(lt, dur, t); B.fin(); marc('PENALTIS', ' '); mira(c, [0, 30, 40], [0, 2, -38], .02); },
+        paradas(lt, dur, t) { base(); rem.visible = def.visible = false; B.ini(); tanda(lt, dur, t); B.fin(); marc('PENALTIS', ' '); mira(c, [12, 34, 40], [0, 2, -38], .02); },
         fiesta(lt, dur, t) { base(); rem.visible = def.visible = false; por.position.set(30, 0, -36); B.ini(); fiesta(t); B.fin(); marc('ESPAÑA', 'SEMIFINAL'); const q = qd(lt, dur); mira(c, [lerp(-24, 24, q), lerp(34, 38, q), lerp(80, 86, q)], [0, 4, -16], .02); },
       } };
   },
@@ -7621,7 +7621,7 @@ Object.assign(FABE, {
       if (k > 0) { const on = Math.sin(t * 6) > 0; for (let y = 0; y < 10; y++) { const r = y < 4 ? 1.2 : 3 + (y - 4) * .6; K.pon(0, 19 + y * 1.2, -45, r * 2, 1.1, 1.2, on ? 0x5a4a20 : 0x3a3018); } interrB(K, 0, 38, -44, 1.3 * k, P.yellow); } K.fin(); };
     return { s, c, upd(t) { pon(1, t); hueco(1, t); mira(c, [0, 34, 110], [0, 14, -30], .02); },
       acc: {
-        platas(lt, dur, t) { pon(clamp(lt / (dur * .6), 0, 1), t); hueco(qd(lt - dur * .65, dur * .25), t); const q = qd(lt, dur); mira(c, [lerp(-20, 0, q), lerp(30, 34, q), lerp(120, 110, q)], [lerp(-10, 0, q), lerp(12, 15, q), -30], .02); },
+        platas(lt, dur, t) { pon(clamp(lt / (dur * .4), 0, 1), t); hueco(qd(lt - dur * .65, dur * .25), t); const q = qd(lt, dur); mira(c, [lerp(-20, 0, q), lerp(30, 34, q), lerp(120, 110, q)], [lerp(-10, 0, q), lerp(12, 15, q), -30], .02); },
         final(lt, dur, t) { pon(1, t); hueco(1, t); const q = qd(lt, dur); mira(c, [0, lerp(34, 50, q), lerp(110, 140, q)], [0, lerp(15, 12, q), -30], .02); },
       } };
   },
