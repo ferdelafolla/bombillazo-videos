@@ -1,0 +1,129 @@
+{
+ "id": "2026-12-11_aldia_rescate_banca",
+ "titulo": "¿Qué pago hace hoy España a Europa? 💶",
+ "serie": "AL DÍA",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (vidIQ con 24 créditos < 28)",
+ "tendencia": "Google Trends España «rescate financiero» (500+), 11/12/2026: España hace el penúltimo pago del préstamo europeo de 2012 a la banca",
+ "fuentes": [
+  "elDiario.es (10-11/12/2026): este viernes se abonan unos 3.600 millones (casi 3.643); el préstamo alcanza unos 41.300 millones; quedaban 7.285 millones pendientes; solo quedará otro pago de la misma cuantía en diciembre de 2027; las misiones de vigilancia terminaron hace más de un año",
+  "Público y Forbes España (09/12/2025): en junio de 2012 la UE concedió 41.300 millones para recapitalizar el sistema financiero; el primer pago fue en junio de 2014; el último pago está previsto para 2027; al superar el 75 % terminan las visitas semestrales de los técnicos del MEDE y del BCE",
+  "Emprendimiento.com.es (12/2025): el Tesoro prevé amortizar 3.643 millones del rescate bancario en 2026"
+ ],
+ "remate": "¿LO SABÍAS?",
+ "rpg": {
+  "gancho_lugar": "camara_tesoro",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "camara_tesoro",
+    "era": "snes",
+    "nombre": "EL PAGO",
+    "nota": "HOY"
+   },
+   {
+    "lugar": "puente_2012",
+    "era": "snes",
+    "nombre": "EL PRÉSTAMO",
+    "nota": "2012"
+   },
+   {
+    "lugar": "calendario_plazos",
+    "era": "snes",
+    "nombre": "LOS PLAZOS",
+    "nota": "2027"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "camara_tesoro",
+   "escenas": [
+    {
+     "texto": "Hoy España paga tres mil seiscientos millones.",
+     "tipo": "titulo",
+     "destacar": [
+      "millones."
+     ],
+     "accion": "pago",
+     "texto_grande": "¿QUÉ PAGA HOY ESPAÑA?"
+    },
+    {
+     "texto": "¿A quién, y por qué?",
+     "tipo": "icono",
+     "destacar": [
+      "por qué?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "prestamo",
+   "lugar": "puente_2012",
+   "escenas": [
+    {
+     "texto": "Es el préstamo europeo de dos mil doce para salvar bancos.",
+     "tipo": "icono",
+     "destacar": [
+      "doce"
+     ],
+     "accion": "prestamo",
+     "rotulo": "2012"
+    },
+    {
+     "texto": "Fueron unos cuarenta y un mil millones.",
+     "tipo": "icono",
+     "destacar": [
+      "millones."
+     ],
+     "accion": "montana",
+     "rotulo": "41.300 M€"
+    }
+   ]
+  },
+  {
+   "id": "plazos",
+   "lugar": "calendario_plazos",
+   "escenas": [
+    {
+     "texto": "Pero no se devuelve de golpe: va a plazos, año a año.",
+     "tipo": "icono",
+     "destacar": [
+      "plazos,"
+     ],
+     "accion": "plazos"
+    },
+    {
+     "texto": "Después de hoy, solo queda un pago, en diciembre de dos mil veintisiete.",
+     "tipo": "icono",
+     "destacar": [
+      "veintisiete."
+     ],
+     "accion": "ultimo",
+     "rotulo": "DIC 2027"
+    },
+    {
+     "texto": "Curiosidad: ya no vienen los inspectores que revisaban las cuentas dos veces al año.",
+     "tipo": "icono",
+     "destacar": [
+      "inspectores"
+     ],
+     "accion": "inspectores"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

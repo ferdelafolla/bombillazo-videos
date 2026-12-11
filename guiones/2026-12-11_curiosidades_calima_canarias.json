@@ -1,0 +1,129 @@
+{
+ "id": "2026-12-11_curiosidades_calima_canarias",
+ "titulo": "¿Por qué hay calima hoy en Canarias? 🏜️",
+ "serie": "CURIOSIDADES",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (vidIQ con 24 créditos < 28)",
+ "tendencia": "Google Trends España «nieve» (500+), 11/12/2026: el tiempo del fin de semana (nieblas, calima y nieve en el norte); aviso amarillo por calima en toda Canarias",
+ "fuentes": [
+  "Diario de Avisos (10/12/2026): la AEMET amplía a toda Canarias los avisos amarillos por calima el viernes 11 de diciembre; viento de componente este; visibilidad de unos 3.000 metros; concentraciones más importantes a partir de los 300 o 400 metros de altitud; se prolonga el sábado 12",
+  "Canarias7 (11/12/2026): la calima se queda en Canarias; más significativa en altura, en medianías y cumbres; lluvia débil en las islas occidentales el sábado y el domingo",
+  "Infobae (10/12/2026): en Canarias occidentales persistirá la calima, por lo que las precipitaciones podrían estar acompañadas de barro",
+  "AEMET (conocimiento general): la calima de Canarias es polvo en suspensión del Sáhara arrastrado por vientos del este"
+ ],
+ "remate": "¿HAY CALIMA DONDE VIVES?",
+ "rpg": {
+  "gancho_lugar": "isla_calima",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "isla_calima",
+    "era": "snes",
+    "nombre": "EL AVISO",
+    "nota": "CALIMA"
+   },
+   {
+    "lugar": "viento_sahara",
+    "era": "snes",
+    "nombre": "EL VIENTO",
+    "nota": "DEL ESTE"
+   },
+   {
+    "lugar": "corte_calima",
+    "era": "snes",
+    "nombre": "LAS CUMBRES",
+    "nota": "300 M"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "isla_calima",
+   "escenas": [
+    {
+     "texto": "Toda Canarias, hoy en aviso por calima.",
+     "tipo": "titulo",
+     "destacar": [
+      "calima."
+     ],
+     "accion": "aviso",
+     "texto_grande": "¿POR QUÉ HAY CALIMA HOY?"
+    },
+    {
+     "texto": "¿De dónde sale tanto polvo?",
+     "tipo": "icono",
+     "destacar": [
+      "polvo?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "viento",
+   "lugar": "viento_sahara",
+   "escenas": [
+    {
+     "texto": "Del Sáhara: el viento del este lo levanta y lo lleva sobre el mar.",
+     "tipo": "icono",
+     "destacar": [
+      "este"
+     ],
+     "accion": "levanta"
+    },
+    {
+     "texto": "Pero ese polvo no viaja a ras de suelo.",
+     "tipo": "icono",
+     "destacar": [
+      "suelo."
+     ],
+     "accion": "pero"
+    }
+   ]
+  },
+  {
+   "id": "capas",
+   "lugar": "corte_calima",
+   "escenas": [
+    {
+     "texto": "Va más alto, desde unos trescientos metros, y tapa las cumbres.",
+     "tipo": "icono",
+     "destacar": [
+      "trescientos"
+     ],
+     "accion": "cumbres",
+     "rotulo": "300 M"
+    },
+    {
+     "texto": "Y la visibilidad baja a unos tres mil metros.",
+     "tipo": "icono",
+     "destacar": [
+      "tres"
+     ],
+     "accion": "visibilidad",
+     "rotulo": "3.000 M"
+    },
+    {
+     "texto": "Curiosidad: si llueve con calima, las gotas arrastran el polvo y cae barro.",
+     "tipo": "icono",
+     "destacar": [
+      "barro."
+     ],
+     "accion": "barro"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ]
+}

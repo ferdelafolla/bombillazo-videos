@@ -1,0 +1,127 @@
+{
+ "id": "2026-12-11_hoy_ruud_ferrer",
+ "titulo": "¿Por qué entrena Ruud en Manacor? 🎾",
+ "serie": "HOY",
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (vidIQ con 24 créditos < 28)",
+ "tendencia": "Google Trends España «rafa nadal academy» (100+), 11/12/2026: Casper Ruud empieza la pretemporada con David Ferrer y entrena con Nadal en Manacor",
+ "fuentes": [
+  "Infobae/EFE (09/12/2026): Casper Ruud, número 18 del ranking ATP, empieza su etapa con su nuevo entrenador David Ferrer en la Rafa Nadal Academy (Manacor)",
+  "TennisTemple (09/12/2026): tras oficializar su colaboración con David Ferrer, Ruud inicia la pretemporada en la Rafa Nadal Academy con Ferrer y Pedro Clar; Ferrer, ex número 3 y finalista de Roland Garros",
+  "Última Hora/EFE (10/12/2026): Nadal se entrenó el jueves con Ruud en una pista cubierta de su academia de Manacor, de cara a la exhibición del sábado por el décimo aniversario; cuatro años después de la final de Roland Garros",
+  "Puntodebreak (07/11/2026): David Ferrer entrenará a Casper Ruud en 2027",
+  "Resultados históricos: final de Roland Garros 2022, Nadal-Ruud 6-3, 6-3, 6-0; final de Roland Garros 2013, Nadal-Ferrer 6-3, 6-2, 6-3"
+ ],
+ "remate": "¿VOLVERÁ RUUD AL TOP 10?",
+ "rpg": {
+  "gancho_lugar": "pista_cubierta",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "pista_cubierta",
+    "era": "snes",
+    "nombre": "LA ACADEMIA",
+    "nota": "MANACOR"
+   },
+   {
+    "lugar": "final_tierra",
+    "era": "snes",
+    "nombre": "LA FINAL",
+    "nota": "2022"
+   },
+   {
+    "lugar": "final_tierra",
+    "era": "snes",
+    "nombre": "LA OTRA FINAL",
+    "nota": "2013"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "pista_cubierta",
+   "escenas": [
+    {
+     "texto": "Ruud, el número dieciocho, entrena en Manacor.",
+     "tipo": "titulo",
+     "destacar": [
+      "Manacor."
+     ],
+     "accion": "entrena",
+     "texto_grande": "¿RUUD EN MANACOR?",
+     "voz": "Rud, el número dieciocho, entrena en Manacor."
+    },
+    {
+     "texto": "¿Qué hace en la academia de Nadal?",
+     "tipo": "icono",
+     "destacar": [
+      "Nadal?"
+     ],
+     "accion": "pregunta"
+    },
+    {
+     "texto": "Su nuevo entrenador es David Ferrer.",
+     "tipo": "icono",
+     "destacar": [
+      "Ferrer."
+     ],
+     "accion": "ferrer"
+    },
+    {
+     "texto": "Y este jueves, Nadal ha peloteado con él.",
+     "tipo": "icono",
+     "destacar": [
+      "peloteado"
+     ],
+     "accion": "peloteo"
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "lugar": "final_tierra",
+   "escenas": [
+    {
+     "texto": "Pero no es la primera vez que se cruzan en una pista.",
+     "tipo": "icono",
+     "destacar": [
+      "cruzan"
+     ],
+     "accion": "pero"
+    },
+    {
+     "texto": "En la final de Roland Garros de dos mil veintidós, Nadal le ganó en tres sets.",
+     "tipo": "icono",
+     "destacar": [
+      "sets."
+     ],
+     "accion": "final_2022",
+     "rotulo": "6-3 6-3 6-0",
+     "voz": "En la final de Rolan Garrós de dos mil veintidós, Nadal le ganó en tres sets."
+    },
+    {
+     "texto": "Curiosidad: Ferrer también perdió una final de Roland Garros contra Nadal, en dos mil trece.",
+     "tipo": "icono",
+     "destacar": [
+      "trece."
+     ],
+     "accion": "ferrer2013",
+     "rotulo": "2013",
+     "voz": "Curiosidad: Ferrer también perdió una final de Rolan Garrós contra Nadal, en dos mil trece."
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final_cierre"
+    }
+   ]
+  }
+ ]
+}
