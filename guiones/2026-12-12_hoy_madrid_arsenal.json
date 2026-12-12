@@ -1,0 +1,129 @@
+{
+ "id": "2026-12-12_hoy_madrid_arsenal",
+ "titulo": "¿Seis goles en una parte? Arsenal 2-4 Real Madrid ⚽",
+ "serie": "HOY",
+ "tendencia": "Google Trends España «josé mourinho» (200+), 12/12/2026: «Los jugadores han hecho un partido extraordinario» (web oficial del Real Madrid, AS)",
+ "fuentes": [
+  "realmadrid.com (09/12/2026): crónica Arsenal 2-4 Real Madrid, J6 de la fase liga de la Champions; rueda de prensa de Mourinho («No es normal que se hagan seis goles en la primera mitad»)",
+  "Al Jazeera (09/12/2026): goles de Mbappé (2 y 19), Diomande (4), Ødegaard (13), Gyökeres (38) y Bellingham (45+); primera victoria de la historia del Real Madrid ante el Arsenal",
+  "The Analyst / Opta (12/2026): seis goles en la primera parte; en los cuatro duelos anteriores, tres victorias del Arsenal y un empate",
+  "Goal (12/2026): «¡No es normal!», Mourinho tras la exhibición en el Emirates"
+ ],
+ "remate": "¿LO VISTE?",
+ "rpg": {
+  "gancho_lugar": "estadio_londres",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "estadio_londres",
+    "era": "snes",
+    "nombre": "EL ESTADIO",
+    "nota": "6 GOLES"
+   },
+   {
+    "lugar": "area_emirates",
+    "era": "snes",
+    "nombre": "LOS GOLES",
+    "nota": "2 - 4"
+   },
+   {
+    "lugar": "sala_prensa",
+    "era": "snes",
+    "nombre": "LA RUEDA",
+    "nota": "1ª VEZ"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "estadio_londres",
+   "escenas": [
+    {
+     "texto": "Seis goles antes del descanso.",
+     "tipo": "titulo",
+     "destacar": [
+      "Seis"
+     ],
+     "accion": "seis",
+     "texto_grande": "¿6 GOLES EN UNA PARTE?"
+    },
+    {
+     "texto": "¿Qué pasó en el Arsenal-Real Madrid?",
+     "tipo": "icono",
+     "destacar": [
+      "pasó"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "goles",
+   "lugar": "area_emirates",
+   "escenas": [
+    {
+     "texto": "Mbappé marcó a los dos minutos, y Diomande a los cuatro.",
+     "tipo": "icono",
+     "destacar": [
+      "cuatro."
+     ],
+     "accion": "rapidos"
+    },
+    {
+     "texto": "Pero el Arsenal respondió dos veces.",
+     "tipo": "icono",
+     "destacar": [
+      "dos"
+     ],
+     "accion": "responde"
+    },
+    {
+     "texto": "Y Mbappé y Bellingham dejaron el dos a cuatro en la primera parte.",
+     "tipo": "icono",
+     "destacar": [
+      "cuatro"
+     ],
+     "accion": "dos_a_cuatro",
+     "rotulo": "2 - 4"
+    }
+   ]
+  },
+  {
+   "id": "rueda",
+   "lugar": "sala_prensa",
+   "escenas": [
+    {
+     "texto": "Mourinho lo resumió: «No es normal que se hagan seis goles en la primera mitad».",
+     "tipo": "icono",
+     "destacar": [
+      "normal"
+     ],
+     "accion": "no_es_normal",
+     "rotulo": "«NO ES NORMAL»"
+    },
+    {
+     "texto": "Curiosidad: era la primera vez en su historia que el Madrid le ganaba al Arsenal.",
+     "tipo": "icono",
+     "destacar": [
+      "primera"
+     ],
+     "accion": "primera_vez"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "vidIQ Carolina UOIqAnmS11Reiei1Ytkc (ElevenLabs a través de vidIQ)"
+}

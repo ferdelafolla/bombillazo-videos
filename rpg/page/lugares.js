@@ -456,3 +456,6 @@ Object.assign(NOMBRE, { salon_nube: 'EL SALÓN', centro_datos: 'LOS SERVIDORES',
 // 11/12/2026: la calima de Canarias, el rescate a la banca y Ruud con Ferrer en Manacor
 Object.assign(BASE, { isla_calima: hoy, viento_sahara: hoy, corte_calima: hoy, camara_tesoro: hoy, puente_2012: hoy, calendario_plazos: hoy, pista_cubierta: hoy, final_tierra: hoy });
 Object.assign(NOMBRE, { isla_calima: 'LA ISLA', viento_sahara: 'EL VIENTO', corte_calima: 'LAS CUMBRES', camara_tesoro: 'EL PAGO', puente_2012: 'EL PRÉSTAMO', calendario_plazos: 'LOS PLAZOS', pista_cubierta: 'LA ACADEMIA', final_tierra: 'LA FINAL' });
+// 12/12/2026: el grano de Cine de barrio, la pensión de 2027 y el Arsenal 2-4 Real Madrid
+Object.assign(BASE, { sala_barrio: hoy, emulsion: hoy, tira_fotogramas: hoy, oficina_jubilacion: hoy, muro_meses: hoy, dos_cuentas: hoy, estadio_londres: hoy, area_emirates: hoy, sala_prensa: hoy });
+Object.assign(NOMBRE, { sala_barrio: 'EL CINE', emulsion: 'LA PLATA', tira_fotogramas: 'LOS FOTOGRAMAS', oficina_jubilacion: 'LA OFICINA', muro_meses: 'LOS MESES', dos_cuentas: 'LAS CUENTAS', estadio_londres: 'EL ESTADIO', area_emirates: 'LOS GOLES', sala_prensa: 'LA RUEDA' });

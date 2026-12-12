@@ -46,7 +46,7 @@ export type Seg = {
 
 export type Formato = 'largo' | 'short';
 
-const PAD_CAP = 1.2; // respiro al final de cada capítulo
+const PAD_CAP = Number(process.env.PAD_CAP ?? 1.2); // respiro al final de cada capítulo (12/12/2026: PAD_CAP=0.5 en los Shorts para no pasar de 38 s)
 const PAD_INI = 0.6;
 
 export function construir(d: Datos, formato: Formato, short = 0): { segs: Seg[]; dur: number } {

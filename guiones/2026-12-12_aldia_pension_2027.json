@@ -1,0 +1,128 @@
+{
+ "id": "2026-12-12_aldia_pension_2027",
+ "titulo": "¿Te jubilas en 2027? Así cambia el cálculo de tu pensión 👵",
+ "serie": "AL DÍA",
+ "tendencia": "Google Trends España «edad de jubilación» (200+), 12/12/2026: la Seguridad Social permitirá descartar los cuatro peores meses de cotización en 2027 (El Periódico, Expansión)",
+ "fuentes": [
+  "El Español (07/12/2026): desde el 1 de enero de 2027 se podrán descartar los cuatro peores meses; sistema dual hasta 2040; de 2044 en adelante una sola fórmula",
+  "Hoy Aragón (09/12/2026): 304 mejores bases de los últimos 308 meses; la Seguridad Social aplica de oficio la más favorable; art. 209 LGSS y RDL 2/2023",
+  "Rankia (09/12/2026): fórmula clásica de los últimos 25 años (300 meses, ÷350) frente a la nueva (÷354,67); se descartan 2 meses más cada año hasta 24 en 2037"
+ ],
+ "remate": "¿TE JUBILAS EN 2027?",
+ "rpg": {
+  "gancho_lugar": "oficina_jubilacion",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "oficina_jubilacion",
+    "era": "snes",
+    "nombre": "LA OFICINA",
+    "nota": "2027"
+   },
+   {
+    "lugar": "muro_meses",
+    "era": "snes",
+    "nombre": "LOS MESES",
+    "nota": "308 - 4"
+   },
+   {
+    "lugar": "dos_cuentas",
+    "era": "snes",
+    "nombre": "LAS CUENTAS",
+    "nota": "LA MEJOR"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "oficina_jubilacion",
+   "escenas": [
+    {
+     "texto": "¿Te jubilas en dos mil veintisiete?",
+     "tipo": "titulo",
+     "destacar": [
+      "veintisiete?"
+     ],
+     "accion": "calendario",
+     "texto_grande": "¿TE JUBILAS EN 2027?"
+    },
+    {
+     "texto": "¿Qué meses contarán para tu pensión?",
+     "tipo": "icono",
+     "destacar": [
+      "meses"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "meses",
+   "lugar": "muro_meses",
+   "escenas": [
+    {
+     "texto": "Hasta ahora, los últimos veinticinco años cotizados.",
+     "tipo": "icono",
+     "destacar": [
+      "veinticinco"
+     ],
+     "accion": "veinticinco",
+     "rotulo": "25 AÑOS"
+    },
+    {
+     "texto": "Pero desde enero, otra opción: trescientos ocho meses, sin tus cuatro peores.",
+     "tipo": "icono",
+     "destacar": [
+      "cuatro"
+     ],
+     "accion": "cuatro_peores",
+     "rotulo": "308 MESES − 4"
+    },
+    {
+     "texto": "Así, una mala racha al final, como un paro, pesa menos.",
+     "tipo": "icono",
+     "destacar": [
+      "paro,"
+     ],
+     "accion": "racha"
+    }
+   ]
+  },
+  {
+   "id": "cuentas",
+   "lugar": "dos_cuentas",
+   "escenas": [
+    {
+     "texto": "Y es automático: la Seguridad Social hace las dos cuentas y te aplica la mejor.",
+     "tipo": "icono",
+     "destacar": [
+      "mejor."
+     ],
+     "accion": "automatico"
+    },
+    {
+     "texto": "Curiosidad: cada año se quitan dos meses más, hasta veinticuatro en dos mil treinta y siete.",
+     "tipo": "icono",
+     "destacar": [
+      "veinticuatro"
+     ],
+     "accion": "curiosidad"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "vidIQ Carolina UOIqAnmS11Reiei1Ytkc (ElevenLabs a través de vidIQ)"
+}

@@ -1,0 +1,129 @@
+{
+ "id": "2026-12-12_curiosidades_grano_cine",
+ "titulo": "¿Por qué tienen grano las pelis de Cine de barrio? 🎞️",
+ "serie": "CURIOSIDADES",
+ "tendencia": "Google Trends España «pepe rodríguez» (100+), 12/12/2026: presenta hoy sábado el renovado «Cine de barrio» en La 2 (El Confidencial, RTVE.es)",
+ "fuentes": [
+  "El Confidencial y RTVE.es (12/12/2026, en el RSS de Google Trends): Pepe Rodríguez presenta este sábado 12 de diciembre «Cine de barrio» en La 2",
+  "eldiario.es y lacritica.es (04/11/2026): el nuevo «Cine de barrio» va en La 2 los sábados a las 19:45 y sigue con cine español clásico",
+  "Wikipedia «Film grain» y Vitale (2010, con datos de Kodak): cristales de haluro de plata de 0,2-2 µm en gelatina; al revelar, los expuestos se vuelven plata metálica, que es el grano",
+  "RedShark News y Shutterangle: el grano es aleatorio y distinto en cada fotograma; Columbia Film Glossary: 24 fotogramas por segundo",
+  "Wikipedia «Film grain» y TV Technology (03/07/2025): la síntesis de grano de AV1 quita el grano antes de codificar y el dispositivo lo recrea; Netflix la usa"
+ ],
+ "remate": "¿VES CINE DE BARRIO?",
+ "rpg": {
+  "gancho_lugar": "sala_barrio",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "sala_barrio",
+    "era": "snes",
+    "nombre": "EL CINE",
+    "nota": "GRANO"
+   },
+   {
+    "lugar": "emulsion",
+    "era": "snes",
+    "nombre": "LA PLATA",
+    "nota": "CRISTALES"
+   },
+   {
+    "lugar": "tira_fotogramas",
+    "era": "snes",
+    "nombre": "LOS FOTOGRAMAS",
+    "nota": "24 / S"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "sala_barrio",
+   "escenas": [
+    {
+     "texto": "Las pelis de Cine de barrio tienen grano.",
+     "tipo": "titulo",
+     "destacar": [
+      "grano."
+     ],
+     "accion": "pelicula",
+     "texto_grande": "¿POR QUÉ TIENEN GRANO?"
+    },
+    {
+     "texto": "¿De dónde salen esos puntitos que bailan?",
+     "tipo": "icono",
+     "destacar": [
+      "puntitos"
+     ],
+     "accion": "puntitos"
+    }
+   ]
+  },
+  {
+   "id": "plata",
+   "lugar": "emulsion",
+   "escenas": [
+    {
+     "texto": "La película lleva millones de cristales de sal de plata, más finos que un pelo.",
+     "tipo": "icono",
+     "destacar": [
+      "plata,"
+     ],
+     "accion": "cristales"
+    },
+    {
+     "texto": "Al revelarla, cada cristal que recibió luz se vuelve un puntito oscuro.",
+     "tipo": "icono",
+     "destacar": [
+      "oscuro."
+     ],
+     "accion": "revelado"
+    }
+   ]
+  },
+  {
+   "id": "fotogramas",
+   "lugar": "tira_fotogramas",
+   "escenas": [
+    {
+     "texto": "Pero en cada fotograma, los cristales caen al azar.",
+     "tipo": "icono",
+     "destacar": [
+      "azar."
+     ],
+     "accion": "azar"
+    },
+    {
+     "texto": "Y como pasan veinticuatro por segundo, el grano parece bailar.",
+     "tipo": "icono",
+     "destacar": [
+      "veinticuatro"
+     ],
+     "accion": "veinticuatro",
+     "rotulo": "24 POR SEGUNDO"
+    },
+    {
+     "texto": "Curiosidad: hay plataformas que quitan el grano para enviar la peli, y tu tele lo vuelve a dibujar.",
+     "tipo": "icono",
+     "destacar": [
+      "dibujar."
+     ],
+     "accion": "curiosidad"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "vidIQ Carolina UOIqAnmS11Reiei1Ytkc (ElevenLabs a través de vidIQ)"
+}
