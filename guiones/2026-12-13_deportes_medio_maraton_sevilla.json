@@ -1,0 +1,120 @@
+{
+ "id": "2026-12-13_deportes_medio_maraton_sevilla",
+ "titulo": "¿Por qué hoy corren 22.000 personas en Sevilla? 🏃",
+ "serie": "DEPORTES",
+ "tendencia": "Google Trends España «media maraton sevilla 2026» (100+), 13/12/2026: 32.ª edición del Medio Maratón de Sevilla, hoy a las 9:00",
+ "fuentes": [
+  "Carreras de Montaña (11/12/2026): 32.ª edición el domingo 13 de diciembre a las 9:00, salida en la avenida de La Palmera y meta en la glorieta de Buenos Aires; 22.000 inscritos; cambio de fecha del 29 de noviembre al 13 de diciembre; récord femenino de la prueba 1h06:33 de Zeineba Yimer Worku",
+  "Finishers: se corre el 13/12/2026 y no el 29/11 por las elecciones generales; 22.000 inscritos; 21,0975 km",
+  "Marathon Handbook: «Spain's Snap Election Pushes the Seville Half-Marathon Back Two Weeks»",
+  "Ruta Running (25/01/2026): Zeineba Yimer gana con 1:06:33, récord de la prueba"
+ ],
+ "remate": "¿22.000 CORRIENDO HOY?",
+ "rpg": {
+  "gancho_lugar": "salida_palmera",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "salida_palmera",
+    "era": "snes",
+    "nombre": "LA SALIDA",
+    "nota": "9:00"
+   },
+   {
+    "lugar": "calendario_carrera",
+    "era": "snes",
+    "nombre": "LA FECHA",
+    "nota": "13 DIC"
+   },
+   {
+    "lugar": "meta_glorieta",
+    "era": "snes",
+    "nombre": "LA META",
+    "nota": "21,097"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "salida_palmera",
+   "escenas": [
+    {
+     "texto": "¿Por qué hoy corren veintidós mil en Sevilla?",
+     "tipo": "titulo",
+     "destacar": [
+      "Sevilla?"
+     ],
+     "accion": "salida",
+     "texto_grande": "¿22.000 CORRIENDO HOY?"
+    },
+    {
+     "texto": "¿Y por qué en pleno diciembre?",
+     "tipo": "icono",
+     "destacar": [
+      "diciembre?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "fecha",
+   "lugar": "calendario_carrera",
+   "escenas": [
+    {
+     "texto": "Es el Medio Maratón de Sevilla, con veintidós mil inscritos: récord.",
+     "tipo": "icono",
+     "destacar": [
+      "veintidós"
+     ],
+     "accion": "inscritos"
+    },
+    {
+     "texto": "Iba a ser el veintinueve de noviembre, pero ese día hubo elecciones, y se pasó a hoy.",
+     "tipo": "icono",
+     "destacar": [
+      "elecciones,"
+     ],
+     "accion": "cambio"
+    }
+   ]
+  },
+  {
+   "id": "meta",
+   "lugar": "meta_glorieta",
+   "escenas": [
+    {
+     "texto": "El récord femenino de la prueba es de enero: una hora, seis minutos y treinta y tres segundos.",
+     "tipo": "icono",
+     "destacar": [
+      "seis"
+     ],
+     "accion": "record",
+     "rotulo": "1:06:33"
+    },
+    {
+     "texto": "Curiosidad: mide veintiuno con cero noventa y siete kilómetros, justo la mitad de un maratón.",
+     "tipo": "icono",
+     "destacar": [
+      "mitad"
+     ],
+     "accion": "mitad"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "vidIQ Carolina UOIqAnmS11Reiei1Ytkc (ElevenLabs a través de vidIQ)"
+}

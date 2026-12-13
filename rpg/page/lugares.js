@@ -458,4 +458,10 @@ Object.assign(BASE, { isla_calima: hoy, viento_sahara: hoy, corte_calima: hoy, c
 Object.assign(NOMBRE, { isla_calima: 'LA ISLA', viento_sahara: 'EL VIENTO', corte_calima: 'LAS CUMBRES', camara_tesoro: 'EL PAGO', puente_2012: 'EL PRÉSTAMO', calendario_plazos: 'LOS PLAZOS', pista_cubierta: 'LA ACADEMIA', final_tierra: 'LA FINAL' });
 // 12/12/2026: el grano de Cine de barrio, la pensión de 2027 y el Arsenal 2-4 Real Madrid
 Object.assign(BASE, { sala_barrio: hoy, emulsion: hoy, tira_fotogramas: hoy, oficina_jubilacion: hoy, muro_meses: hoy, dos_cuentas: hoy, estadio_londres: hoy, area_emirates: hoy, sala_prensa: hoy });
+Object.assign(BASE, { campo_geminidas: hoy, orbita_faeton: hoy, cielo_corte: hoy });
+Object.assign(NOMBRE, { campo_geminidas: 'EL CAMPO', orbita_faeton: 'EL POLVO', cielo_corte: 'EL CIELO' });
+Object.assign(BASE, { concesionario: hoy, cadena_piezas: hoy, sala_ley: hoy });
+Object.assign(NOMBRE, { concesionario: 'EL CONCESIONARIO', cadena_piezas: 'LAS PIEZAS', sala_ley: 'LA LEY' });
+Object.assign(BASE, { salida_palmera: hoy, calendario_carrera: hoy, meta_glorieta: hoy });
+Object.assign(NOMBRE, { salida_palmera: 'LA SALIDA', calendario_carrera: 'LA FECHA', meta_glorieta: 'LA META' });
 Object.assign(NOMBRE, { sala_barrio: 'EL CINE', emulsion: 'LA PLATA', tira_fotogramas: 'LOS FOTOGRAMAS', oficina_jubilacion: 'LA OFICINA', muro_meses: 'LOS MESES', dos_cuentas: 'LAS CUENTAS', estadio_londres: 'EL ESTADIO', area_emirates: 'LOS GOLES', sala_prensa: 'LA RUEDA' });

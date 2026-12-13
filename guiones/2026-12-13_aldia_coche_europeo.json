@@ -1,0 +1,127 @@
+{
+ "id": "2026-12-13_aldia_coche_europeo",
+ "titulo": "¿Ayudas solo para coches hechos en Europa? Lo que pide el Parlamento 🚗",
+ "serie": "AL DÍA",
+ "tendencia": "Google Trends España «automóvil» (100+), 13/12/2026: la Eurocámara pacta las reglas «Made in Europe» para el coche (Demócrata, Merca2, Autonoción, Journal de l'Automobile)",
+ "fuentes": [
+  "Journal de l'Automobile (09-10/12/2026): acuerdo de PPE, S&D, Renew y Verdes del 8/12; 75 % de contenido local en coches electrificados, sin la batería, para compra pública y ayudas; el montaje y la I+D no compensan; cuentan la UE, la AELC (Noruega, Suiza, Islandia, Liechtenstein) y Reino Unido; fuera Marruecos, Turquía y Serbia; voto en comisión el 14/12; trílogos en el primer semestre de 2027",
+  "Autonoción (11/12/2026): 75 % sin contar la batería para optar a las ayudas públicas; la batería se excluye porque su coste distorsionaría el cálculo",
+  "Demócrata (09/12/2026) y Merca2 (11/12/2026): votación en comisión el lunes 14; texto final no antes del primer semestre de 2027"
+ ],
+ "remate": "¿AYUDAS SOLO A COCHES EUROPEOS?",
+ "rpg": {
+  "gancho_lugar": "concesionario",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "concesionario",
+    "era": "snes",
+    "nombre": "LA TIENDA",
+    "nota": "AYUDA"
+   },
+   {
+    "lugar": "cadena_piezas",
+    "era": "snes",
+    "nombre": "LAS PIEZAS",
+    "nota": "75 %"
+   },
+   {
+    "lugar": "sala_ley",
+    "era": "snes",
+    "nombre": "LA LEY",
+    "nota": "2027"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "concesionario",
+   "escenas": [
+    {
+     "texto": "¿Ayudas solo para coches hechos en Europa?",
+     "tipo": "titulo",
+     "destacar": [
+      "Europa?"
+     ],
+     "accion": "ayuda",
+     "texto_grande": "¿AYUDAS SOLO A COCHES EUROPEOS?"
+    },
+    {
+     "texto": "¿Qué tendrá que llevar tu coche eléctrico?",
+     "tipo": "icono",
+     "destacar": [
+      "eléctrico?"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "piezas",
+   "lugar": "cadena_piezas",
+   "escenas": [
+    {
+     "texto": "El Parlamento Europeo pide un setenta y cinco por ciento de piezas europeas.",
+     "tipo": "icono",
+     "destacar": [
+      "setenta"
+     ],
+     "accion": "setenta_cinco",
+     "rotulo": "75 % EUROPEO"
+    },
+    {
+     "texto": "Pero montarlo aquí no basta: cuentan las piezas.",
+     "tipo": "icono",
+     "destacar": [
+      "piezas."
+     ],
+     "accion": "montar"
+    },
+    {
+     "texto": "Valen la Unión Europea, Noruega, Suiza o Reino Unido; Marruecos y Turquía, no.",
+     "tipo": "icono",
+     "destacar": [
+      "Noruega,"
+     ],
+     "accion": "origen"
+    }
+   ]
+  },
+  {
+   "id": "ley",
+   "lugar": "sala_ley",
+   "escenas": [
+    {
+     "texto": "Se vota mañana en comisión, y la ley final no llegará antes de dos mil veintisiete.",
+     "tipo": "icono",
+     "destacar": [
+      "veintisiete."
+     ],
+     "accion": "votacion"
+    },
+    {
+     "texto": "Curiosidad: la batería no entra en la cuenta, porque es tan cara que lo taparía todo.",
+     "tipo": "icono",
+     "destacar": [
+      "batería"
+     ],
+     "accion": "bateria"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "vidIQ Carolina UOIqAnmS11Reiei1Ytkc (ElevenLabs a través de vidIQ)"
+}

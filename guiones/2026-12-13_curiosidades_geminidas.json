@@ -1,0 +1,120 @@
+{
+ "id": "2026-12-13_curiosidades_geminidas",
+ "titulo": "¿Por qué hoy caen estrellas fugaces? Las Gemínidas 🌠",
+ "serie": "CURIOSIDADES",
+ "tendencia": "Lo que se ve hoy en España: máximo de las Gemínidas la noche del 13 al 14/12/2026 (IGN, Star Walk, Demócrata). No estaba entre las 10 entradas del RSS de Google Trends ES del 13/12 (inmigración, impuesto, media maratón de Sevilla…)",
+ "fuentes": [
+  "IGN, Observatorio Astronómico Nacional (astronomia.ign.es, Gemínidas 2026): máximo el 14/12 hacia las 15:00, mejores noches 13-14 y 14-15; hasta 150 por hora; Luna al ~20 % que se pone pronto; asteroide 3200 Faetón (casi todas las lluvias vienen de cometas); 35 km/s; partículas de milímetros a centímetros; arden a unos 100 km",
+  "Star Walk (01/12/2026): ~150 por hora en el máximo, 35 km/s, restos de 3200 Faetón",
+  "Demócrata (10/12/2026) y Wwwhatsnew (05/12/2026), con datos del IGN"
+ ],
+ "remate": "¿ESTRELLAS FUGACES HOY?",
+ "rpg": {
+  "gancho_lugar": "campo_geminidas",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "campo_geminidas",
+    "era": "snes",
+    "nombre": "EL CAMPO",
+    "nota": "13 DIC"
+   },
+   {
+    "lugar": "orbita_faeton",
+    "era": "snes",
+    "nombre": "EL POLVO",
+    "nota": "FAETÓN"
+   },
+   {
+    "lugar": "cielo_corte",
+    "era": "snes",
+    "nombre": "EL CIELO",
+    "nota": "100 KM"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "campo_geminidas",
+   "escenas": [
+    {
+     "texto": "¿Por qué hoy caen estrellas fugaces?",
+     "tipo": "titulo",
+     "destacar": [
+      "fugaces?"
+     ],
+     "accion": "fugaces",
+     "texto_grande": "¿ESTRELLAS FUGACES HOY?"
+    },
+    {
+     "texto": "¿De dónde salen tantas en una sola noche?",
+     "tipo": "icono",
+     "destacar": [
+      "tantas"
+     ],
+     "accion": "pregunta"
+    }
+   ]
+  },
+  {
+   "id": "polvo",
+   "lugar": "orbita_faeton",
+   "escenas": [
+    {
+     "texto": "La Tierra está cruzando un río de polvo.",
+     "tipo": "icono",
+     "destacar": [
+      "polvo."
+     ],
+     "accion": "rio_polvo"
+    },
+    {
+     "texto": "Pero no lo dejó un cometa, como casi siempre: lo dejó el asteroide Faetón.",
+     "tipo": "icono",
+     "destacar": [
+      "Faetón."
+     ],
+     "accion": "faeton",
+     "rotulo": "ASTEROIDE FAETÓN"
+    }
+   ]
+  },
+  {
+   "id": "arde",
+   "lugar": "cielo_corte",
+   "escenas": [
+    {
+     "texto": "Cada grano entra a treinta y cinco kilómetros por segundo, y arde.",
+     "tipo": "icono",
+     "destacar": [
+      "treinta"
+     ],
+     "accion": "arde",
+     "rotulo": "35 KM/S"
+    },
+    {
+     "texto": "Curiosidad: esta noche la Luna se pone pronto, y con cielo oscuro pueden caer hasta ciento cincuenta por hora.",
+     "tipo": "icono",
+     "destacar": [
+      "ciento"
+     ],
+     "accion": "curiosidad"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "vidIQ Carolina UOIqAnmS11Reiei1Ytkc (ElevenLabs a través de vidIQ)"
+}
