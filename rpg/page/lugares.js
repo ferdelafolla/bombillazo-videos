@@ -465,3 +465,6 @@ Object.assign(NOMBRE, { concesionario: 'EL CONCESIONARIO', cadena_piezas: 'LAS P
 Object.assign(BASE, { salida_palmera: hoy, calendario_carrera: hoy, meta_glorieta: hoy });
 Object.assign(NOMBRE, { salida_palmera: 'LA SALIDA', calendario_carrera: 'LA FECHA', meta_glorieta: 'LA META' });
 Object.assign(NOMBRE, { sala_barrio: 'EL CINE', emulsion: 'LA PLATA', tira_fotogramas: 'LOS FOTOGRAMAS', oficina_jubilacion: 'LA OFICINA', muro_meses: 'LOS MESES', dos_cuentas: 'LAS CUENTAS', estadio_londres: 'EL ESTADIO', area_emirates: 'LOS GOLES', sala_prensa: 'LA RUEDA' });
+// 14/12/2026: ya anochece más tarde, la pensión con deudas prescritas y el Europeo de balonmano en cinco países
+Object.assign(BASE, { ocaso_madrid: hoy, arco_sol: hoy, orbita_elipse: hoy, ventanilla_pension: hoy, reloj_deuda: hoy, sala_tribunal: hoy, pista_antalya: hoy, mapa_estrecho: hoy, cinco_sedes: hoy });
+Object.assign(NOMBRE, { ocaso_madrid: 'LA CIUDAD', arco_sol: 'EL CIELO', orbita_elipse: 'LA ÓRBITA', ventanilla_pension: 'LA OFICINA', reloj_deuda: 'LA DEUDA', sala_tribunal: 'EL TRIBUNAL', pista_antalya: 'LA PISTA', mapa_estrecho: 'EL MAPA', cinco_sedes: 'LAS SEDES' });

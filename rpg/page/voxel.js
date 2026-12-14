@@ -8370,3 +8370,272 @@ Object.assign(FABE, {
       } };
   },
 });
+// ———————————————————— 14/12/2026: ya anochece más tarde, la pensión con deudas prescritas y el Europeo de balonmano en cinco países ————————————————————
+// arco del sol sobre un eje de horas: x = hora del reloj (8 h → -40, 18 h → +40); sale en hs y se pone en hp (horas decimales)
+const xHora = h => (h - 13) * 5.2;
+function arcoSol(B, hs, hp, alto, z, col, k = 1, s = 1.1) { const n = 46; for (let i = 0; i <= n * k; i++) { const u = i / n, x = lerp(xHora(hs), xHora(hp), u); B.pon(x, 2 + Math.sin(u * Math.PI) * alto, z, s, s, s, col); } }
+// jugadora de balonmano: cuerpo, cabeza, pelo recogido y brazo de lanzar (b 0..1 = brazo arriba)
+function jugadoraB(B, x, y, z, cam, pant, o = {}) { const s = o.s || 1, b = o.brazo || 0, sal = o.salto || 0; y += sal;
+  B.pon(x - .55 * s, y + 1.3 * s, z, .8 * s, 2.6 * s, .9 * s, P.skin); B.pon(x + .55 * s, y + 1.3 * s, z, .8 * s, 2.6 * s, .9 * s, P.skin); B.pon(x, y + 3.1 * s, z, 2 * s, 1.2 * s, 1.2 * s, pant);
+  B.pon(x, y + 4.9 * s, z, 2.1 * s, 2.6 * s, 1.3 * s, cam); B.pon(x, y + 6.9 * s, z, 1.6 * s, 1.6 * s, 1.5 * s, P.skin); B.pon(x, y + 7.75 * s, z - .2 * s, 1.7 * s, .5 * s, 1.6 * s, o.pelo ?? P.dbrown); B.pon(x, y + 7.2 * s, z - 1 * s, .8 * s, .9 * s, .6 * s, o.pelo ?? P.dbrown);
+  B.pon(x - 1.4 * s, y + 4.6 * s, z, .6 * s, 2.4 * s, .7 * s, cam); B.pon(x + 1.4 * s, y + lerp(4.6, 7.4, b) * s, z, .6 * s, 2.4 * s, .7 * s, cam); }
+Object.assign(FAB, {
+  // sol de atardecer: bola naranja con halo amarillo
+  sol_ocaso: () => { const v = new Vox(); v.ball(0, 0, 0, 7, (x, y, z) => (x * x + y * y + z * z) > 30 ? P.orange : P.amber); v.luz(P.orange, P.amber);
+    const w = new THREE.Group(); w.add(v.build({ jit: .03, centrar: true })); return w; },
+  // farola de calle; el farol (amarillo) brilla
+  farola_calle: () => { const v = new Vox(); v.box(-1, 0, -1, 2, 1, 2, P.ink); v.box(0, 1, 0, 1, 18, 1, P.dslate); v.box(0, 17, 0, 4, 18, 1, P.dslate); v.box(2, 14, -1, 5, 17, 2, P.yellow); v.box(2, 17, -1, 5, 18, 2, P.ink); v.luz(P.yellow);
+    const w = new THREE.Group(); w.add(v.build({ jit: .03 })); return w; },
+  // la Tierra con su eje inclinado (palo blanco que la atraviesa); el grupo interior se inclina 23°
+  tierra_eje: () => { const v = new Vox(); v.ball(0, 0, 0, 6, (x, y, z) => Math.abs(y) > 4.6 ? P.white : hsh(x >> 1, y >> 1, z >> 1) > .55 ? P.green : P.blue); for (let y = -10; y <= 10; y++) v.set(0, y, 0, y > 0 ? P.red : P.silver);
+    const w = new THREE.Group(), i = v.build({ jit: .04, centrar: true }); i.rotation.z = -.41; w.add(i); return w; },
+  // mazo de juez
+  mazo_juez: () => { const v = new Vox(); v.box(-5, 0, -2, 5, 4, 2, P.brown); v.box(-6, 0, -2, -5, 4, 2, P.amber); v.box(5, 0, -2, 6, 4, 2, P.amber); v.box(-1, 4, -1, 1, 16, 1, P.dbrown); v.box(-4, -2, -4, 4, -1, 4, P.dbrown);
+    const w = new THREE.Group(); w.add(v.build({ jit: .04, centrar: true })); return w; },
+  // reloj de arena (la arena va aparte, en Bloques)
+  reloj_arena: () => { const v = new Vox(); v.box(-8, 0, -8, 9, 2, 9, P.dbrown); v.box(-8, 30, -8, 9, 32, 9, P.dbrown); for (const [x, z] of [[-7, -7], [7, -7], [-7, 7], [7, 7]]) v.box(x, 2, z, x + 1, 30, z + 1, P.brown);
+    for (let y = 2; y < 30; y++) { const r = 1 + Math.abs(y - 16) * .42; for (let a = 0; a < 24; a++) { const th = a / 24 * Math.PI * 2; v.set(Math.cos(th) * r, y, Math.sin(th) * r, 0xbfe8f0); } }
+    const w = new THREE.Group(); w.add(v.build({ jit: .02 })); return w; },
+  // sello de goma con mango
+  sello_goma: () => { const v = new Vox(); v.box(-5, 0, -3, 6, 2, 4, P.red); v.box(-4, 2, -2, 5, 4, 3, P.dbrown); v.box(-1, 4, -1, 2, 10, 2, P.dbrown); v.ball(.5, 12, .5, 2.2, P.dbrown);
+    const w = new THREE.Group(); w.add(v.build({ jit: .04, centrar: true })); return w; },
+  // balón de balonmano (pequeño, gajos blancos y azules)
+  balon_bm: () => { const v = new Vox(); v.ball(0, 0, 0, 3.2, (x, y, z) => (Math.abs(x) < 1 || Math.abs(y) < 1) ? P.blue : P.white);
+    const w = new THREE.Group(); w.add(v.build({ jit: .03, centrar: true })); return w; },
+  // portería de balonmano (3 × 2 m, palos a franjas rojas y blancas, red gris)
+  porteria_bm: () => { const v = new Vox(), cf = (y, x) => Math.floor((y + x) / 3) % 2 ? P.red : P.white; v.box(-16, 0, 0, -15, 21, 1, (x, y) => cf(y, 0)); v.box(15, 0, 0, 16, 21, 1, (x, y) => cf(y, 0)); v.box(-16, 20, 0, 16, 21, 1, (x, y) => cf(0, x));
+    for (let x = -15; x < 15; x += 2) v.box(x, 0, -8, x + 1, 20, -7, P.silver); for (let y = 0; y < 20; y += 3) v.box(-15, y, -8, 15, y + 1, -7, P.silver);
+    const w = new THREE.Group(); w.add(v.build({ jit: .02 })); return w; },
+  // autobús del equipo (rojo, genérico, sin marcas), morro hacia +x
+  autobus_equipo: () => { const v = new Vox(); v.box(-14, 2, -5, 14, 13, 5, (x, y, z) => y > 7 && y < 11 && Math.abs(z) === 5 && (x & 3) ? 0x9ad8f0 : y === 5 ? P.yellow : P.red); v.box(13, 6, -4, 14, 12, 4, 0x9ad8f0);
+    for (const x of [-9, 9]) for (const z of [-5, 5]) v.box(x - 2, 0, z - (z > 0 ? 0 : 1), x + 2, 4, z + (z > 0 ? 1 : 0), P.ink);
+    const w = new THREE.Group(); w.add(v.build({ jit: .04, centrar: true })); return w; },
+});
+Object.assign(FABE, {
+  // —— Anochecer 1: Madrid al atardecer; el sol baja tras los edificios, se encienden ventanas y farolas; el reloj de la torre marca 17:48 día tras día ——
+  ocaso_madrid: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x2a2a6a, 0x6a4a8a, 0xe07a5a, 0xffb060]); s.fog = new THREE.Fog(0xc07a70, 200, 420);
+    luces(s, { cielo: 0xffc8a0, suelo: 0x403040, amb: 1.2, sol: 0xffa060, int: 1.1, dir: [0, 30, -120], sombra: 120 });
+    const v = new Vox(); v.box(-120, -2, -120, 120, 0, 80, P.dslate); v.box(-120, 0, 10, 120, 1, 26, P.slate);
+    const ed = []; for (let i = 0; i < 16; i++) { const x0 = -96 + i * 12, h = 22 + Math.round(hsh(i, 2, 7) * 30), z0 = -50 - Math.round(hsh(i, 3, 7) * 30); if (Math.abs(x0 + 5) < 8) continue; ed.push([x0, h, z0]);
+      v.box(x0, 0, z0, x0 + 10, h, z0 + 10, [P.tan, P.sand, P.brown, P.silver][i % 4]); v.box(x0, h, z0, x0 + 10, h + 1, z0 + 10, P.dbrown); }
+    v.box(-6, 0, -40, 6, 70, -30, P.sand); v.box(-7, 70, -41, 7, 72, -29, P.dbrown); for (let y = 72; y < 80; y++) v.box(-6 + (y - 72) * .7, y, -40 + (y - 72) * .7, 6 - (y - 72) * .7, y + 1, -30 - (y - 72) * .7, P.slate);
+    s.add(v.build({ jit: .03 })); sueloP(s, P.dslate);
+    const sol = actor('sol_ocaso', 1.6); s.add(sol);
+    const far = [-40, -14, 14, 40].map(x => { const f = actor('farola_calle', 1); f.position.set(x, 1, 18); s.add(f); return f; });
+    const reloj = pantalla(14, 9, 280, 180); reloj.m.position.set(0, 58, -29.4); s.add(reloj.m);
+    const W = new Bloques(400, true), L = new Bloques(40, true), I = new Bloques(60, true), c = cam(46); s.add(W.im, L.im, I.im);
+    const ventanas = (k) => { W.ini(); for (const [x0, h, z0] of ed) for (let y = 4; y < h - 2; y += 5) for (let x = 2; x < 10; x += 4) { const on = hsh(x0 + x, y, 3) < k; W.pon(x0 + x, y, z0 + 10.2, 1.6, 2, .3, on ? P.yellow : P.night); } W.fin(); };
+    const farolas = (k) => { L.ini(); far.forEach((f, i) => { if (k > .3 + i * .15) L.pon(f.position.x + 3.5, 12, 18.5, 6, .3, 6, 0xfff0a0); }); L.fin(); };
+    const hora = (dia, hh, col = '#fee761') => rotular(reloj, [hh, dia], [col, '#ffffff'], '#181425', 64);
+    const solEn = (k) => sol.position.set(26, lerp(78, 10, k), -160);
+    return { s, c, upd(t) { solEn(.8); ventanas(.6); farolas(1); hora('14 DIC', '17:48'); I.ini(); I.fin(); mira(c, [0, 36, 150], [0, 40, -40], .0); },
+      acc: {
+        ocaso(lt, dur, t) { const k = qd(lt, dur * 1.2); solEn(lerp(.2, .75, k)); ventanas(k * .7); farolas(k); hora('14 DIC', '17:48'); I.ini(); I.fin(); mira(c, [lerp(-6, 0, k), lerp(30, 36, k), lerp(170, 150, k)], [0, 42, -40], .0); },
+        reloj_ocaso(lt, dur, t) { const k = clamp(lt / (dur * .85), 0, 1), d = 3 + Math.floor(k * 12); solEn(.85); ventanas(.75); farolas(1);
+          if (d <= 14) hora(d + ' DIC', '17:48', '#ffffff'); else hora('21 DIC', '17:51');
+          I.ini(); if (d > 14) for (let i = 0; i < 4; i++) I.pon(10 + i * 1.6, 60 + i * 1.6, -28, 1.4, 1.4, 1, P.lime); I.fin(); const q = qd(lt, dur * .5); mira(c, [0, lerp(36, 52, q), lerp(150, 70, q)], [0, lerp(40, 56, q), -30], .0); },
+      } };
+  },
+  // —— Anochecer 2: el arco del sol sobre una regla de horas (8 h a 18 h): sale más tarde, se pone igual; el mediodía se corre a la derecha ——
+  arco_sol: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x1a2c5a, 0x3a6aa8, 0x8ab8e0, 0xd8e8f0]); s.fog = new THREE.Fog(0xa8c8e0, 220, 420);
+    luces(s, { cielo: 0xffffff, suelo: 0x506070, amb: 1.4, sol: 0xfff4e0, int: 1, dir: [-30, 100, 80], sombra: 80 });
+    const v = new Vox(); v.box(-60, -3, -30, 60, 0, 30, (x, y, z) => hsh(x >> 2, 1, z >> 2) > .5 ? P.green : P.dgreen); v.box(-44, 0, 6, 44, 1, 8, P.ink);
+    for (let h = 8; h <= 18; h++) v.box(xHora(h) - .5, 0, 4, xHora(h) + .5, h % 5 === 3 ? 4 : 2, 8, h === 13 ? P.yellow : P.silver); v.luz(P.yellow); s.add(v.build({ jit: .03 })); sueloP(s, P.dgreen, -3.05);
+    const et = [8, 13, 18].map(h => { const p = pantalla(10, 4, 160, 64); rotular(p, [h + ' H'], '#ffffff', '#181425', 40); p.m.position.set(xHora(h), -.5, 12); p.m.rotation.x = -.5; s.add(p.m); return p; });
+    const cal = pantalla(20, 12, 260, 140); cal.m.position.set(-11, 38, -10); s.add(cal.m); const rel = pantalla(20, 12, 260, 140); rel.m.position.set(11, 38, -10); s.add(rel.m);
+    const sol = actor('sol_ocaso', .55); s.add(sol);
+    const A = new Bloques(260, true), M = new Bloques(80, true), c = cam(46); s.add(A.im, M.im);
+    const solArco = (hs, hp, u, alto = 30) => sol.position.set(lerp(xHora(hs), xHora(hp), u), 2 + Math.sin(u * Math.PI) * alto, 0);
+    const marca = (h, col) => { M.pon(xHora(h), 3, 2, 1.6, 6, 1.6, col); };
+    const fecha = (d, a, b) => { rotular(cal, [d], '#a22633', '#ffffff', 56); rotular(rel, [a, b], ['#fee761', '#2ce8f5'], '#181425', 40); };
+    const base = () => { cal.m.visible = rel.m.visible = true; };
+    return { s, c, upd(t) { base(); A.ini(); arcoSol(A, 8.48, 17.8, 30, 0, P.amber); A.fin(); M.ini(); M.fin(); solArco(8.48, 17.8, .5); fecha('14 DIC', '8:29', '17:48'); mira(c, [0, 24, 125], [0, 12, 0], .0); },
+      acc: {
+        dia_corto(lt, dur, t) { base(); const k = clamp(lt / (dur * .8), 0, 1), hs = lerp(8.4, 8.57, k), hp = lerp(17.8, 17.85, k); A.ini(); arcoSol(A, 8.4, 17.8, 30, -2, P.dslate); arcoSol(A, hs, hp, lerp(30, 28.5, k), 0, P.amber); A.fin();
+          M.ini(); marca(hs, P.cyan); marca(hp, P.orange); M.fin(); solArco(hs, hp, .5 + .4 * Math.sin(t * .8)); fecha(k < .5 ? '7 DIC' : '21 DIC', k < .5 ? '8:24' : '8:34', k < .5 ? '17:48' : '17:51');
+          const q = qd(lt, dur); mira(c, [lerp(-6, 0, q), lerp(28, 24, q), lerp(135, 125, q)], [0, 12, 0], .0); },
+        amanecer_tarde(lt, dur, t) { base(); const k = clamp(lt / (dur * .85), 0, 1), hs = lerp(8.4, 8.57, k); A.ini(); arcoSol(A, 8.4, 17.8, 30, -2, P.dslate); arcoSol(A, hs, 17.8, 30, 0, P.amber); A.fin();
+          M.ini(); marca(hs, P.cyan); for (let i = 0; i < 4; i++) M.pon(xHora(hs) + 2 + i * 1.3, 8, 2, 1.2, 1.2, 1.2, P.cyan); M.fin(); solArco(hs, 17.8, lerp(0, .08, qd(lt, dur))); fecha('SALE', k < .5 ? '8:24' : '8:34', 'MÁS TARDE');
+          const q = qd(lt, dur); mira(c, [lerp(0, -8, q), lerp(24, 22, q), lerp(125, 105, q)], [lerp(0, -8, q), lerp(12, 12, q), 0], .0); },
+        mediodia(lt, dur, t) { base(); const k = clamp(lt / (dur * .85), 0, 1), hs = lerp(8.4, 8.62, k), hp = lerp(17.78, 17.9, k), hm = (hs + hp) / 2; A.ini(); arcoSol(A, 8.4, 17.78, 30, -2, P.dslate); arcoSol(A, hs, hp, 30, 0, P.amber);
+          for (let y = 0; y < 30; y += 2) A.pon(xHora(13.1), 2 + y, -1, .5, 1.2, .5, P.silver); A.fin(); M.ini(); M.pon(xHora(hm), 33, 0, 2.2, 2.2, 2.2, P.yellow); for (let y = 0; y < 30; y += 1.5) M.pon(xHora(hm), 2 + y, 1, .6, .8, .6, P.yellow); M.fin();
+          solArco(hs, hp, .5); fecha('MEDIODÍA', '13:09', '→ MÁS TARDE'); const q = qd(lt, dur); mira(c, [lerp(0, 3, q), lerp(24, 28, q), lerp(125, 110, q)], [lerp(0, 2, q), lerp(12, 14, q), 0], .0); },
+      } };
+  },
+  // —— Anochecer 3: la órbita (alargada a propósito) con la Tierra inclinada; corre más cerca del Sol, en enero ——
+  orbita_elipse: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x05060f); estrellas(s, 380, 320, -200);
+    s.add(new THREE.HemisphereLight(0x8090b8, 0x101020, .6)); const pl = new THREE.PointLight(0xfff1d6, 3.4, 0, 0); s.add(pl);
+    const sol = bola(0xfff1a0, 6); s.add(sol); const halo = bola(0xffb040, 9); halo.material.transparent = true; halo.material.opacity = .25; s.add(halo);
+    const a = 30, e = .55, b = a * Math.sqrt(1 - e * e), cx = a * e;   // el Sol en un foco; perihelio a la izquierda (x = -(a - cx))
+    const pos = th => [cx + a * Math.cos(th), b * Math.sin(th)];   // (x, y) en vertical
+    const tierra = actor('tierra_eje', 1); s.add(tierra);
+    const cal = pantalla(26, 11, 300, 128); cal.m.position.set(0, 16, 2); s.add(cal.m);
+    const O = new Bloques(160, true), T = new Bloques(60, true), c = cam(46); s.add(O.im, T.im);
+    // anomalía según Kepler: avanzar el tiempo medio y resolver E - e sin E = M
+    const thK = (M) => { let E = M; for (let i = 0; i < 6; i++) E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); return Math.atan2(Math.sqrt(1 - e * e) * Math.sin(E), Math.cos(E) - e) + Math.PI; };
+    const orbita = () => { O.ini(); for (let i = 0; i < 150; i++) { const p = pos(i / 150 * Math.PI * 2); O.pon(p[0], p[1], 0, .6, .6, .6, P.navy); } O.fin(); };
+    const ponT = (th, t, estela) => { const p = pos(th); tierra.position.set(p[0], p[1], 2); tierra.children[0].rotation.y = t * 1.5; T.ini(); if (estela) for (let j = 1; j < 14; j++) { const q = pos(th - j * estela); T.pon(q[0], q[1], 1, 1.4 - j * .08, 1.4 - j * .08, 1, j < 5 ? P.cyan : P.blue); } T.fin(); };
+    const meses = (m) => rotular(cal, [m], '#fee761', '#181425', 64);
+    return { s, c, upd(t) { orbita(); ponT(thK(t * .5), t, 0); cal.m.visible = false; mira(c, [0, 0, 150], [0, -14, 0], .0); },
+      acc: {
+        deprisa(lt, dur, t) { orbita(); const M = (lt / dur) * Math.PI * 2 * 1.05 + 2.2, th = thK(M), p = pos(th), r = Math.hypot(p[0], p[1]); ponT(th, t, .03 * (60 / r) ** 2 * .5); cal.m.visible = true; meses(r < 30 ? '¡RÁPIDO!' : 'DESPACIO');
+          const q = qd(lt, dur); mira(c, [0, 0, lerp(160, 145, q)], [0, -14, 0], .0); },
+        enero(lt, dur, t) { orbita(); const k = qd(lt, dur * .7), th = lerp(2.3, Math.PI, k); ponT(th, t, .05); cal.m.visible = true; { const pp = pos(th); cal.m.position.set(lerp(0, pp[0] + 12, qd(lt, dur)), lerp(16, pp[1] + 9, qd(lt, dur)), 4); } meses(k > .8 ? 'ENERO' : 'DICIEMBRE');
+          const p = pos(th), q = qd(lt, dur); mira(c, [lerp(0, p[0] * .5, q), lerp(0, p[1] * .4, q), lerp(150, 105, q)], [lerp(0, p[0] * .5, q), lerp(-14, p[1] - 10, q), 0], .0); },
+        final(lt, dur, t) { orbita(); ponT(thK(t * .5), t, .03); cal.m.visible = false; const q = qd(lt, dur); mira(c, [0, lerp(-10, 10, q), 160], [0, -14, 0], .0); },
+      } };
+  },
+  // —— Pensión 1: la ventanilla de pensiones; un autónomo con su carpeta; el sello DENEGADA; la fila de cuotas; los 30 días ——
+  ventanilla_pension: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0xd8dce4); s.fog = new THREE.Fog(0xd8dce4, 200, 400);
+    luces(s, { cielo: 0xffffff, suelo: 0x8890a0, amb: 1.5, sol: 0xfffaf0, int: 1.1, dir: [-30, 110, 90], sombra: 90 });
+    const v = new Vox(); v.box(-80, -2, -60, 80, 0, 100, (x, y, z) => ((x >> 3) + (z >> 3)) & 1 ? P.silver : P.white); v.box(-80, 0, -42, 80, 70, -40, 0xe4e0d4); v.box(-80, 0, -40, 80, 5, -39, P.slate);
+    v.box(-30, 0, -16, 30, 12, -8, P.navy); v.box(-31, 12, -17, 31, 13, -7, P.white); v.box(-30, 13, -16, -29, 30, -15, P.silver); v.box(29, 13, -16, 30, 30, -15, P.silver); v.box(-30, 30, -16, 30, 32, -15, P.silver);
+    v.box(-26, 13, -36, -10, 20, -30, P.brown); s.add(v.build({ jit: .02 })); sueloP(s, P.silver);
+    const cart = pantalla(40, 8, 400, 80); rotular(cart, ['PENSIONES'], '#ffffff', '#124e89', 52); cart.m.position.set(0, 38, -39.3); s.add(cart.m);
+    const doc = pantalla(14, 10, 200, 140); doc.m.rotation.x = -Math.PI / 2 + .35; doc.m.position.set(0, 13.4, -4); s.add(doc.m);
+    const cuotas = pantalla(56, 14, 560, 140); cuotas.m.position.set(0, 52, -39.3); s.add(cuotas.m);
+    const cal = pantalla(20, 16, 220, 176); cal.m.position.set(14, 24, -15); s.add(cal.m);
+    const sello = actor('sello_goma', .9); s.add(sello);
+    const Pp = new Bloques(30), I = new Bloques(60, true), c = cam(46); s.add(Pp.im, I.im);
+    const gente = () => { Pp.ini(); persona(Pp, -16, 0, 2, P.lime, { s: 2.6, pelo: P.silver }); persona(Pp, -14, 4, -24, P.white, { s: 2.2, pelo: P.ink }); Pp.pon(-14, 0, -24, 10, 4, 8, P.slate); Pp.fin(); };
+    const papel = (txt, col) => rotular(doc, ['SOLICITUD', 'JUBILACIÓN', txt], ['#181425', '#181425', col], '#ffffff', 30);
+    const fila = (n) => { const { g, cv, tex } = cuotas; if (cuotas._n === n) return; cuotas._n = n; g.fillStyle = '#181425'; g.fillRect(0, 0, cv.width, cv.height); g.font = 'bold 26px monospace'; g.textAlign = 'center'; g.fillStyle = '#ffffff'; g.fillText('CUOTAS', 280, 26);
+      for (let i = 0; i < 12; i++) { if (i >= n) continue; const rojo = i === 4 || i === 5 || i === 9; g.fillStyle = rojo ? '#e43b44' : '#63c74d'; g.fillRect(16 + i * 45, 50, 38, 76); g.fillStyle = '#181425'; g.fillText(rojo ? '✗' : '✓', 35 + i * 45, 98); } tex.needsUpdate = true; };
+    const base = () => { cal.m.visible = false; cuotas.m.visible = false; sello.position.set(0, 90, -4); };
+    return { s, c, upd(t) { base(); gente(); papel('', '#181425'); I.ini(); I.fin(); mira(c, [0, 44, 80], [0, 12, -6], .0); },
+      acc: {
+        denegada(lt, dur, t) { base(); gente(); const k = clamp(lt / (dur * .5), 0, 1), y = k < .7 ? lerp(40, 14.5, ss(k / .7)) : lerp(14.5, 90, ss((k - .7) / .3)); sello.position.set(0, y, -4); papel(k > .7 ? 'DENEGADA' : '', '#e43b44');
+          I.ini(); if (k > .7) for (let i = 0; i < 8; i++) { const a = i / 8 * 6.3, r = 6 + (lt * 9) % 4; I.pon(Math.cos(a) * r, 15, -4 + Math.sin(a) * r * .6, 1, 1, 1, P.red); } I.fin(); const q = qd(lt, dur); mira(c, [lerp(10, 0, q), lerp(44, 40, q), lerp(80, 66, q)], [0, 12, -6], .0); },
+        al_corriente(lt, dur, t) { base(); gente(); papel('DENEGADA', '#e43b44'); cuotas.m.visible = true; fila(Math.min(12, Math.floor(lt / (dur * .7) * 13))); I.ini(); I.fin(); const q = qd(lt, dur * .6); mira(c, [0, lerp(40, 48, q), lerp(66, 85, q)], [0, lerp(12, 40, q), -30], .0); },
+        treinta_dias(lt, dur, t) { base(); gente(); papel('DENEGADA', '#e43b44'); cal.m.visible = true; const n = Math.max(0, 30 - Math.floor(qd(lt, dur * .85) * 30)); rotular(cal, ['PLAZO', String(n), 'DÍAS'], ['#ffffff', n === 0 ? '#e43b44' : '#fee761', '#ffffff'], '#181425', 46);
+          I.ini(); I.fin(); const q = qd(lt, dur * .5); mira(c, [lerp(0, 6, q), lerp(48, 34, q), lerp(85, 75, q)], [lerp(0, 6, q), lerp(40, 18, q), -14], .0); },
+      } };
+  },
+  // —— Pensión 2: la deuda vieja junto a un reloj de arena; pasan cuatro años y se apaga; dos tribunales (Cataluña y Aragón) dan el visto bueno ——
+  reloj_deuda: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x3a4466, 0x5a6988, 0x8b9bb4, 0xc0cbdc]); s.fog = new THREE.Fog(0x8b9bb4, 220, 420);
+    luces(s, { cielo: 0xffffff, suelo: 0x506070, amb: 1.4, sol: 0xfff4e0, int: 1.1, dir: [-40, 100, 80], sombra: 100 });
+    const v = new Vox(); v.box(-90, -2, -60, 90, 0, 60, P.dslate);
+    for (const x0 of [28, 58]) { v.box(x0 - 11, 0, -30, x0 + 11, 2, -10, P.silver); for (let i = 0; i < 4; i++) v.box(x0 - 9 + i * 6, 2, -14, x0 - 7 + i * 6, 22, -12, P.white); v.box(x0 - 11, 22, -30, x0 + 11, 24, -10, P.silver); for (let y = 24; y < 30; y++) v.box(x0 - 11 + (y - 24) * 1.8, y, -30, x0 + 11 - (y - 24) * 1.8, y + 1, -10, P.silver); v.box(x0 - 9, 2, -28, x0 + 9, 22, -14, 0xe8e4d8); }
+    s.add(v.build({ jit: .03 })); sueloP(s, P.dslate);
+    const reloj = actor('reloj_arena', 1); reloj.position.set(-8, 0, -10); s.add(reloj);
+    const et = ['CATALUÑA', 'ARAGÓN'].map((n, i) => { const p = pantalla(22, 5, 300, 68); rotular(p, [n], '#181425', '#fee761', 40); p.m.position.set(28 + i * 30, 17, -9.5); s.add(p.m); return p; });
+    const ano = pantalla(22, 9, 260, 104); ano.m.position.set(-29, 34, -10); s.add(ano.m);
+    const mazos = [0, 1].map(i => { const m = actor('mazo_juez', .7); s.add(m); return m; });
+    const D = new Bloques(200), A = new Bloques(260, true), K = new Bloques(80, true), c = cam(46); s.add(D.im, A.im, K.im);
+    const deuda = (k, gris) => { D.ini(); for (let i = 0; i < 60; i++) { const x = -36 + (i % 5) * 3.6, z = -8 + Math.floor(i / 5) % 3 * 3, y = 1 + Math.floor(i / 15) * 3.4; if (hsh(i, 1, 1) < k * .9) continue; D.pon(x, y + k * hsh(i, 2, 1) * -2, z, 3.2, 3, 2.6, colLerp(P.red, P.slate, gris), (hsh(i, 3, 1) - .5) * .4); } D.fin(); };
+    const arena = (k) => { A.ini(); for (let y = 2; y < 30; y++) { const r = Math.max(0, 1 + Math.abs(y - 16) * .42 - 1.2), arriba = y > 16, lleno = arriba ? (y - 16) / 14 > k : (16 - y) / 14 < k * 1.05 + .02; if (!lleno || r < .3) continue; A.pon(-8 + .5, y + .5, -10 + .5, r * 1.8, 1, r * 1.8, P.sand); } if (k < 1) A.pon(-7.5, 9, -9.5, .5, 14, .5, P.sand); A.fin(); };
+    const base = () => { mazos.forEach((m, i) => m.position.set(28 + i * 30, 40, 0)); K.ini(); K.fin(); };
+    return { s, c, upd(t) { base(); deuda(0, 0); arena(0); rotular(ano, ['AÑO 0'], '#ffffff', '#181425', 50); mira(c, [-20, 30, 120], [-20, 20, -10], .0); },
+      acc: {
+        prescribe(lt, dur, t) { base(); const k = clamp(lt / (dur * .85), 0, 1); arena(k); deuda(k > .85 ? (k - .85) / .15 : 0, k); const n = Math.min(4, Math.floor(k * 4.2)); rotular(ano, [n >= 4 ? 'PRESCRITA' : 'AÑO ' + n], n >= 4 ? '#63c74d' : '#ffffff', '#181425', n >= 4 ? 36 : 50);
+          const q = qd(lt, dur); mira(c, [-20, lerp(28, 32, q), lerp(110, 95, q)], [-20, 14, -10], .0); },
+        tribunales(lt, dur, t) { deuda(1, 1); arena(1); rotular(ano, ['PRESCRITA'], '#63c74d', '#181425', 36); mazos.forEach((m, i) => { const ph = clamp((lt - dur * (.25 + i * .25)) / .5, 0, 1), y = ph < .5 ? lerp(40, 24.5, ph * 2) : lerp(24.5, 30, (ph - .5) * 2); m.position.set(28 + i * 30, ph > 0 ? y : 40, -2); m.rotation.z = ph > 0 && ph < .5 ? .4 : 0; });
+          K.ini(); for (let i = 0; i < 2; i++) if (lt > dur * (.38 + i * .25)) for (let j = 0; j < 5; j++) K.pon(28 + i * 30 - 3 + (j < 3 ? j : 5 - j) * 1.2 + (j > 2 ? 2 : 0), 45 + (j < 3 ? -j : j - 4) * 1.2, -8, 1.2, 1.2, 1, P.lime); K.fin();
+          const q = qd(lt, dur * .5); mira(c, [lerp(-20, 43, q), lerp(32, 34, q), lerp(95, 115, q)], [lerp(-20, 43, q), lerp(14, 22, q), -10], .0); },
+      } };
+  },
+  // —— Pensión 3: la sala del tribunal; la barra de años cotizados pierde el trozo sin pagar; Huesca: la deuda sube a 28.259 € y la pensión se concede ——
+  sala_tribunal: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x2a1e24); s.fog = new THREE.Fog(0x2a1e24, 200, 380);
+    luces(s, { cielo: 0xffe8c8, suelo: 0x403028, amb: 1.4, sol: 0xfff0d8, int: 1.1, dir: [-20, 110, 90], sombra: 100 });
+    const v = new Vox(); v.box(-80, -2, -60, 80, 0, 80, (x, y, z) => (z >> 2) & 1 ? P.brown : P.dbrown); v.box(-80, 0, -52, 80, 80, -50, 0x5a3a30); for (let x = -76; x < 80; x += 16) v.box(x, 0, -50, x + 2, 80, -48, P.dbrown);
+    v.box(-34, 0, -40, 34, 14, -28, P.dbrown); v.box(-36, 14, -42, 36, 16, -26, P.brown); v.box(-40, 0, -48, -36, 30, -44, P.dbrown); s.add(v.build({ jit: .03 })); sueloP(s, P.dbrown);
+    const mazo = actor('mazo_juez', .8); s.add(mazo);
+    const pan = pantalla(60, 26, 480, 208); pan.m.position.set(0, 46, -47.8); s.add(pan.m);
+    const Pp = new Bloques(20), Y = new Bloques(120), K = new Bloques(60, true), c = cam(46); s.add(Pp.im, Y.im, K.im);
+    const juez = () => { Pp.ini(); persona(Pp, 0, 4, -44, P.ink, { s: 2.8, pelo: P.silver }); Pp.pon(0, 2, -44, 10, 4, 6, P.dbrown); Pp.fin(); };
+    // barra de 41 años (cada cubo un año); los años sin pagar (5) se sueltan y caen
+    const barra = (k) => { Y.ini(); for (let i = 0; i < 41; i++) { const fuera = i >= 30 && i < 35, x = -24 + i * 1.2, f = fuera ? k : 0; Y.pon(x, 32 - f * 18 + Math.sin(i) * f * 2, 2 + f * 6, 1.1, 3, 3, fuera ? colLerp(P.lime, P.red, Math.min(1, k * 3)) : P.lime, f * (i - 32) * .3); } Y.fin(); };
+    const golpe = (lt, t0) => { const ph = clamp((lt - t0) / .5, 0, 1); mazo.position.set(16, ph > 0 && ph < .5 ? lerp(30, 18, ph * 2) : lerp(18, 26, Math.max(0, ph - .5) * 2), -34); mazo.rotation.z = ph > 0 && ph < .5 ? .5 : 0; };
+    return { s, c, upd(t) { juez(); barra(0); golpe(0, 9); rotular(pan, ['AÑOS COTIZADOS'], '#ffffff', '#181425', 40); K.ini(); K.fin(); mira(c, [0, 40, 110], [0, 30, -20], .0); },
+      acc: {
+        meses_fuera(lt, dur, t) { juez(); const k = clamp((lt - dur * .25) / (dur * .55), 0, 1); barra(ss(k)); golpe(lt, 99); rotular(pan, ['AÑOS COTIZADOS', k > .5 ? 'SIN CONTAR LOS IMPAGADOS' : ''], ['#ffffff', '#e43b44'], '#181425', 34); K.ini(); K.fin();
+          const q = qd(lt, dur); mira(c, [0, lerp(36, 32, q), lerp(100, 92, q)], [0, lerp(24, 20, q), -5], .0); },
+        huesca(lt, dur, t) { juez(); barra(1); const k = clamp(lt / (dur * .5), 0, 1); golpe(lt, dur * .6); const ok = lt > dur * .7;
+          rotular(pan, ['HUESCA', ok ? 'PENSIÓN ✓' : 'DEUDA PRESCRITA'], ['#fee761', ok ? '#63c74d' : '#c0cbdc'], '#181425', 44);
+          K.ini(); if (ok) for (let i = 0; i < 30; i++) { const a = hsh(i, 1, 6) * 6.3, r = ((lt * 14 + i * 3) % 40); K.pon(Math.cos(a) * r * .8, 46 + Math.sin(a) * r * .5, -40, 1.2, 1.2, 1, [P.yellow, P.lime, P.cyan][i % 3]); } K.fin();
+          const q = qd(lt, dur * .6); mira(c, [0, lerp(34, 44, q), lerp(92, 100, q)], [0, lerp(24, 34, q), -30], .0); },
+        final(lt, dur, t) { juez(); barra(1); golpe(lt, 99); rotular(pan, ['HUESCA', 'PENSIÓN ✓'], ['#fee761', '#63c74d'], '#181425', 44); K.ini(); K.fin(); const q = qd(lt, dur); mira(c, [lerp(0, -12, q), 40, lerp(110, 125, q)], [0, 30, -20], .0); },
+      } };
+  },
+  // —— Balonmano 1: pabellón; una jugadora de rojo salta y lanza; la portera se tira; gol ——
+  pista_antalya: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x1a1c2c); s.fog = new THREE.Fog(0x1a1c2c, 220, 420);
+    luces(s, { cielo: 0xffffff, suelo: 0x404858, amb: 1.6, sol: 0xfff8e8, int: 1.2, dir: [-10, 140, 60], sombra: 110 });
+    const v = new Vox(); v.box(-30, -2, -50, 30, 0, 50, P.blue); v.box(-60, -2, -70, 60, -1, 70, P.navy);
+    for (let x = -20; x < 20; x++) { v.set(x, 0, -40, P.white); v.set(x, 0, 0, P.white); } for (let z = -40; z <= 40; z++) { v.set(-20, 0, z, P.white); v.set(19, 0, z, P.white); }
+    for (let a = 0; a <= 60; a++) { const th = a / 60 * Math.PI; v.set(Math.round(Math.cos(th) * 13), 0, Math.round(-40 + Math.sin(th) * 12), P.white); v.set(Math.round(Math.cos(th) * 19), 0, Math.round(-40 + Math.sin(th) * 18), (a >> 1) & 1 ? P.white : P.blue); }
+    for (let r = 0; r < 8; r++) { v.box(-60 + r * 4, 0, -60, -56 + r * 4, 4 + r * 4, 60, P.dslate); v.box(56 - r * 4, 0, -60, 60 - r * 4, 4 + r * 4, 60, P.dslate); } v.box(-60, 0, -66, 60, 70, -62, P.night);
+    s.add(v.build({ jit: .03 })); sueloP(s, P.navy, -2.05);
+    const por = actor('porteria_bm', .6); por.position.set(0, 0, -40); s.add(por); const bal = actor('balon_bm', .45); s.add(bal);
+    const ban = pantalla(56, 10, 560, 100); ban.m.position.set(0, 30, -61.5); s.add(ban.m);
+    const G = new Bloques(900), J = new Bloques(160), c = cam(46); s.add(G.im, J.im);
+    const grada = (t) => { G.ini(); for (let i = 0; i < 420; i++) { const lado = i % 2 ? 1 : -1, r = (i >> 1) % 7, zz = -56 + ((i >> 1) / 7 | 0) * 3.8; const x = lado * (40 - r * 4 + 2) * -1 * -1, y = 6 + r * 4 + Math.max(0, Math.sin(t * 6 + i)) * .6; G.pon(lado < 0 ? -58 + r * 4 + 2 : 58 - r * 4 - 2, y, zz, 1.6, 2.4, 1.6, [P.red, P.white, P.yellow, P.blue, P.orange][i % 5]); } G.fin(); };
+    const jugada = (u) => { J.ini(); const z = lerp(-4, -24, Math.min(1, u * 1.3)), sal = u > .45 ? Math.sin(clamp((u - .45) / .4, 0, 1) * Math.PI) * 6 : 0, br = clamp((u - .4) / .3, 0, 1);
+      jugadoraB(J, 2, 0, z, P.red, P.crimson, { s: 1.6, salto: sal, brazo: br }); jugadoraB(J, -10, 0, -14 - u * 2, P.red, P.crimson, { s: 1.6 }); jugadoraB(J, 12, 0, -10 - u * 3, P.red, P.crimson, { s: 1.6, pelo: P.ink });
+      jugadoraB(J, -4, 0, -30, P.white, P.navy, { s: 1.6, brazo: br, pelo: P.amber }); jugadoraB(J, 6, 0, -30, P.white, P.navy, { s: 1.6, brazo: br * .5 }); jugadoraB(J, 14, 0, -28, P.white, P.navy, { s: 1.6 });
+      const tir = clamp((u - .72) / .18, 0, 1); jugadoraB(J, lerp(0, -5, tir), 0, -37, P.lime, P.ink, { s: 1.6, brazo: 1, salto: tir * 1.5 }); J.fin();
+      if (u < .72) bal.position.set(4.2, 12 + sal + br * 3, z); else bal.position.set(lerp(4.2, 7, tir), lerp(16 + sal, 6, tir), lerp(z, -44, tir)); bal.rotation.x = u * 20; };
+    return { s, c, upd(t) { grada(t); jugada(.2); rotular(ban, ['EUROPEO FEMENINO 2026'], '#fee761', '#a22633', 44); mira(c, [10, 40, 60], [0, 4, -30], .0); },
+      acc: {
+        lanzamiento(lt, dur, t) { grada(t); jugada(clamp(lt / (dur * .95), 0, 1)); rotular(ban, ['EUROPEO FEMENINO 2026'], '#fee761', '#a22633', 44); const q = qd(lt, dur); mira(c, [lerp(16, 8, q), lerp(38, 34, q), lerp(62, 50, q)], [0, lerp(2, 4, q), -32], .0); },
+        antalya(lt, dur, t) { grada(t); jugada((lt * .5) % 1); rotular(ban, ['ANTALYA', 'TURQUÍA'], ['#fee761', '#ffffff'], '#a22633', 40); const q = qd(lt, dur); mira(c, [lerp(8, 0, q), lerp(34, 80, q), lerp(50, 120, q)], [0, lerp(4, 10, q), lerp(-32, -30, q)], .0); },
+      } };
+  },
+});
+// mapa de vóxeles de Europa central, los Balcanes y Turquía: x = (lon - 25) × 2,2 ; z = -(lat - 45,5) × 2,8 (un cubo por celda)
+const bmX = lon => (lon - 25) * 2.2, bmZ = lat => -(lat - 45.5) * 2.8;
+function bmTierra(lon, lat) { if (lat < 36.2) return lon > 36 && lat > 34.5; if (lat > 55.2) return false; if (lat > 54.4 && lon > 10 && lon < 22) return false;
+  if ((((lon - 34.5) / 6.5) ** 2 + ((lat - 43.3) / 2.1) ** 2) < 1) return false; if ((((lon - 28) / 1.3) ** 2 + ((lat - 40.75) / .3) ** 2) < 1) return false; if (lon > 28.9 && lon < 29.25 && lat > 40.8 && lat < 41.3) return false;
+  if (lon > 26.1 && lon < 26.5 && lat > 39.9 && lat < 40.5) return false; if (lon > 23.6 && lon < 26.6 && lat < 40.6) return false; if (lon < 21 && lat < 40.2) return false; if (lon < 15.5 && lat < 41.5) return false; if (Math.abs((lat - 42.6) + (lon - 15.8) * .95) < 1.4 && lat > 40 && lat < 45.7) return false; return true; }
+const bmAsia = (lon, lat) => (lon > 26.1 && lat < 40.4) || (lon > 29.05 && lat < 42.2) || lon > 41;
+const BM_SEDES = { POLONIA: [14.2, 24, 49.1, 54.4], CHEQUIA: [12.2, 18.8, 48.6, 50.9], ESLOVAQUIA: [17, 22.5, 47.8, 49.5], RUMANÍA: [20.3, 29.6, 43.7, 48.2], TURQUÍA: [26, 44.8, 36, 42.1] };
+const BM_CIUD = { KATOWICE: [19, 50.26], BRNO: [16.6, 49.2], BRATISLAVA: [17.1, 48.15], ORADEA: [21.9, 47.05], CLUJ: [23.6, 46.77], ANTALYA: [30.7, 36.9] };
+function bmMapa(s) { const v = new Vox(), sed = {}; Object.keys(BM_SEDES).forEach(k => sed[k] = new Vox()); const dueño = (lon, lat) => Object.keys(BM_SEDES).find(k => { const [a, b, c2, d] = BM_SEDES[k]; return lon >= a && lon <= b && lat >= c2 && lat <= d; });
+  for (let x = -44; x <= 44; x++) for (let z = -30; z <= 32; z++) { const lon = 25 + x / 2.2, lat = 45.5 - z / 2.8; if (!bmTierra(lon, lat)) { v.set(x, -1, z, hsh(x, z, 2) > .85 ? P.blue : P.navy); continue; }
+    const as = bmAsia(lon, lat), d = dueño(lon, lat); v.set(x, 0, z, as ? (hsh(x, z, 1) > .6 ? P.sand : P.tan) : (hsh(x, z, 1) > .6 ? P.lime : P.green)); if (d) sed[d].set(x, 0, z, d === 'TURQUÍA' && !as ? P.lime : P.amber); }
+  s.add(v.build({ jit: .04 })); const mallas = {}; for (const k in sed) { mallas[k] = sed[k].build({ jit: .03 }); mallas[k].visible = false; s.add(mallas[k]); } return mallas; }
+Object.assign(FABE, {
+  // —— Balonmano 2: el mapa; el estrecho del Bósforo separa Europa de Asia; Antalya cae en Anatolia; se levantan los cinco anfitriones ——
+  mapa_estrecho: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x0b1028, 0x1e3a78, 0x4a7ab8, 0x8ab8e0]); luces(s, { cielo: 0xffffff, suelo: 0x304060, amb: 1.5, sol: 0xfff4e0, int: 1.1, dir: [-30, 120, 60], sombra: 90 });
+    const mallas = bmMapa(s); sueloP(s, P.navy, -1.1);
+    const et = {}; [['EUROPA', 21, 47.5, '#63c74d'], ['ASIA', 34, 38.6, '#e4a672']].forEach(([n, lo, la, col]) => { const p = pantalla(20, 5, 240, 60); rotular(p, [n], col, '#181425', 44); p.m.position.set(bmX(lo), 8, bmZ(la)); p.m.rotation.x = -.6; s.add(p.m); et[n] = p; });
+    const cnt = pantalla(30, 9, 300, 90); cnt.m.position.set(-14, 16, -26); cnt.m.rotation.x = -.5; s.add(cnt.m);
+    const K = new Bloques(160, true), c = cam(46); s.add(K.im);
+    const pin = (lon, lat, y, col) => { const x = bmX(lon), z = bmZ(lat); for (let i = 0; i < 5; i++) K.pon(x, y + i * 1.1, z, .5, 1.1, .5, P.white); K.pon(x, y + 6.5, z, 2.4, 2.4, 2.4, col); };
+    const sube = (k, n) => Object.keys(mallas).forEach((key, i) => { const f = clamp(k * 5.5 - i, 0, 1); mallas[key].visible = f > 0 && i < n; mallas[key].position.y = f * 1.2; });
+    return { s, c, upd(t) { sube(0, 0); cnt.m.visible = false; K.ini(); K.fin(); mira(c, [4, 100, 95], [4, 0, 16], .0); },
+      acc: {
+        anatolia(lt, dur, t) { cnt.m.visible = false; const k = qd(lt, dur * .6); Object.values(mallas).forEach(m => m.visible = false); mallas['TURQUÍA'].visible = true; mallas['TURQUÍA'].position.y = .6 + .4 * Math.sin(t * 4);
+          K.ini(); const d = clamp((lt - dur * .45) / (dur * .3), 0, 1); if (d > 0) pin(30.7, 36.9, lerp(26, 1, ss(d)), P.red); for (let i = 0; i < 8; i++) K.pon(bmX(29.07), 1.5, bmZ(41.3) + i * .4, .6, .6, .6, (Math.floor(t * 6) + i) % 2 ? P.cyan : P.white); K.fin();
+          mira(c, [lerp(4, bmX(32), k), lerp(100, 60, k), lerp(95, bmZ(39) + 62, k)], [lerp(4, bmX(32), k), 0, lerp(16, bmZ(39) + 14, k)], .0); },
+        cinco_paises(lt, dur, t) { const k = clamp(lt / (dur * .8), 0, 1); sube(k, 5); const n = Math.min(5, Math.floor(k * 5.5)); cnt.m.visible = n > 0; rotular(cnt, [n + (n === 1 ? ' PAÍS' : ' PAÍSES')], '#fee761', '#181425', 50);
+          K.ini(); pin(30.7, 36.9, 1, P.red); K.fin(); const q = qd(lt, dur * .5); mira(c, [lerp(bmX(32), 4, q), lerp(60, 100, q), lerp(bmZ(39) + 62, 95, q)], [lerp(bmX(32), 4, q), 0, lerp(bmZ(39) + 14, 16, q)], .0); },
+      } };
+  },
+  // —— Balonmano 3: el mapa con las seis ciudades (pabellones); el autobús de España va de Antalya a Cluj; 2022: 3, 2024: 3, 2026: 5 ——
+  cinco_sedes: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x0b1028, 0x1e3a78, 0x4a7ab8, 0x8ab8e0]); luces(s, { cielo: 0xffffff, suelo: 0x304060, amb: 1.5, sol: 0xfff4e0, int: 1.1, dir: [-30, 120, 60], sombra: 90 });
+    const mallas = bmMapa(s); Object.values(mallas).forEach(m => { m.visible = true; m.position.y = 1.2; }); sueloP(s, P.navy, -1.1);
+    const nombres = Object.entries(BM_CIUD).map(([n, [lo, la]]) => { const gr = n === 'CLUJ' || n === 'ANTALYA', p = pantalla(gr ? 14 : 11, gr ? 3.6 : 2.6, 260, 64); rotular(p, [n], gr ? '#fee761' : '#ffffff', '#181425', 40); p.m.position.set(bmX(lo) + ({ BRATISLAVA: -9, BRNO: -10, KATOWICE: 2, ORADEA: -3, CLUJ: 7 }[n] || 0), 9, bmZ(la) + ({ KATOWICE: -4, BRNO: -1, BRATISLAVA: 2, ORADEA: 3, CLUJ: -2 }[n] || 0)); p.m.rotation.x = -.5; s.add(p.m); return p; });
+    const bus = actor('autobus_equipo', .25); s.add(bus);
+    const ped = [['2022', 3], ['2024', 3], ['2026', 5]].map(([a, n], i) => { const p = pantalla(10.5, 7, 200, 134); rotular(p, [a, n + ' PAÍSES'], [i === 2 ? '#fee761' : '#ffffff', i === 2 ? '#fee761' : '#c0cbdc'], '#181425', 34); p.m.position.set(-14 + i * 14, 0, 42); s.add(p.m); return p; });
+    const A = new Bloques(240), P2 = new Bloques(120), c = cam(46); s.add(A.im, P2.im);
+    const pabellones = (k) => { A.ini(); Object.entries(BM_CIUD).forEach(([n, [lo, la]], i) => { const f = clamp(k * 6.5 - i, 0, 1); if (f <= 0) return; const x = bmX(lo), z = bmZ(la), h = 3 * ss(f); A.pon(x, 1.5 + h / 2, z, 4, h, 3.4, P.white); A.pon(x, 1.5 + h + .5, z, 4.6, 1, 4, n === 'CLUJ' || n === 'ANTALYA' ? P.red : P.blue); }); A.fin(); };
+    const podio = (k) => { P2.ini(); [3, 3, 5].forEach((n, i) => { for (let j = 0; j < n; j++) { const f = clamp(k * 3 - i - j * .1, 0, 1); if (f > 0) P2.pon(-14 + i * 14, 2 + j * 4.2, 38, 6 * f, 3.8 * f, 6, i === 2 ? P.yellow : P.silver); } }); P2.fin(); ped.forEach((p, i) => { p.m.visible = k * 3 > i; p.m.position.y = 2 + [3, 3, 5][i] * 4.2 + 6; }); };
+    const busEn = (k) => { const a = BM_CIUD.ANTALYA, b = BM_CIUD.CLUJ, x = lerp(bmX(a[0]), bmX(b[0]), k), z = lerp(bmZ(a[1]), bmZ(b[1]), k); bus.position.set(x, 3 + Math.sin(k * Math.PI) * 12, z); bus.rotation.y = Math.atan2(-(bmZ(b[1]) - bmZ(a[1])), bmX(b[0]) - bmX(a[0])); };
+    return { s, c, upd(t) { pabellones(1); podio(0); busEn(0); mira(c, [4, 100, 95], [4, 0, 16], .0); },
+      acc: {
+        seis_ciudades(lt, dur, t) { pabellones(clamp(lt / (dur * .8), 0, 1)); podio(0); bus.visible = false; const q = qd(lt, dur); mira(c, [lerp(4, -4, q), lerp(100, 80, q), lerp(95, 70, q)], [lerp(4, -4, q), 0, lerp(16, 6, q)], .0); },
+        viaje_cluj(lt, dur, t) { pabellones(1); podio(0); bus.visible = true; const k = qd(lt, dur * .85); busEn(k); const q = qd(lt, dur); mira(c, [lerp(bmX(30), bmX(24), q), lerp(70, 60, q), lerp(bmZ(36.9) + 58, bmZ(46.8) + 50, q)], [lerp(bmX(30), bmX(24), q), 2, lerp(bmZ(37.5), bmZ(46.8), q)], .0); },
+        primera_vez(lt, dur, t) { pabellones(1); bus.visible = false; podio(clamp(lt / (dur * .75), 0, 1)); const q = qd(lt, dur * .5); mira(c, [0, lerp(60, 40, q), lerp(80, 140, q)], [0, lerp(0, 12, q), lerp(16, 38, q)], .0); },
+        final(lt, dur, t) { pabellones(1); bus.visible = false; podio(1); const q = qd(lt, dur); mira(c, [lerp(0, 4, q), lerp(40, 80, q), lerp(140, 120, q)], [lerp(0, 4, q), lerp(12, 4, q), lerp(38, 24, q)], .0); },
+      } };
+  },
+});

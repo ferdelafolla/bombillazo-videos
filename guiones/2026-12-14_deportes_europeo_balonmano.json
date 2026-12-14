@@ -56,8 +56,7 @@
      "destacar": [
       "Antalya,"
      ],
-     "accion": "antalya",
-     "rotulo": "ANTALYA"
+     "accion": "antalya"
     }
    ]
   },
@@ -101,8 +100,7 @@
      "destacar": [
       "Cluj,"
      ],
-     "accion": "viaje_cluj",
-     "rotulo": "CLUJ"
+     "accion": "viaje_cluj"
     },
     {
      "texto": "Curiosidad: es la primera vez que un Europeo femenino se reparte entre más de tres países.",
