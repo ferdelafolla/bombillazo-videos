@@ -1,0 +1,129 @@
+{
+ "id": "2026-12-14_curiosidades_anochecer",
+ "titulo": "¿Ya anochece más tarde? Si los días aún se acortan 🌇",
+ "serie": "CURIOSIDADES",
+ "tendencia": "Lo que se ve hoy en España: desde el 13-15/12 la puesta de sol empieza a retrasarse aunque el día más corto es el 21/12 (no estaba en el RSS de Google Trends ES del 14/12: telefónica, pensión, balonmano…)",
+ "fuentes": [
+  "Meteogram (tabla 2026, Madrid): puesta a las 17:48 del 2 al 14/12; 21/12 salida 8:34 y puesta 17:51; 14/12 mediodía solar 13:09",
+  "Tiempo.com (12/12/2026): el atardecer más temprano de Madrid hacia el 8/12 (17:48); las tardes crecen entre el 12 y el 15/12; solsticio 21/12 a las 21:50 (IGN); el amanecer más tardío ya en enero; ecuación del tiempo (inclinación del eje y velocidad desigual de la órbita)",
+  "Tarifaluzhora (08/12/2026, tablas del IGN): 17:48 del 3 al 12/12, se retrasa desde el 13/12; Sunnytracker: amanecer más tardío 8:38 el 2/1; OKdiario (25/11/2026): perihelio a comienzos de enero"
+ ],
+ "remate": "¿YA ANOCHECE MÁS TARDE?",
+ "rpg": {
+  "gancho_lugar": "ocaso_madrid",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "ocaso_madrid",
+    "era": "snes",
+    "nombre": "LA CIUDAD",
+    "nota": "17:48"
+   },
+   {
+    "lugar": "arco_sol",
+    "era": "snes",
+    "nombre": "EL CIELO",
+    "nota": "21 DIC"
+   },
+   {
+    "lugar": "orbita_elipse",
+    "era": "snes",
+    "nombre": "LA ÓRBITA",
+    "nota": "ENERO"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "ocaso_madrid",
+   "escenas": [
+    {
+     "texto": "¿Ya anochece más tarde?",
+     "tipo": "titulo",
+     "destacar": [
+      "tarde?"
+     ],
+     "accion": "ocaso",
+     "texto_grande": "¿YA ANOCHECE MÁS TARDE?"
+    },
+    {
+     "texto": "Sí: en Madrid, el sol llevaba días poniéndose a las seis menos doce, y ahora empieza a retrasarse.",
+     "tipo": "icono",
+     "destacar": [
+      "retrasarse."
+     ],
+     "accion": "reloj_ocaso",
+     "rotulo": "17:48"
+    }
+   ]
+  },
+  {
+   "id": "arco",
+   "lugar": "arco_sol",
+   "escenas": [
+    {
+     "texto": "Pero el día más corto todavía no ha llegado: es el veintiuno.",
+     "tipo": "icono",
+     "destacar": [
+      "veintiuno."
+     ],
+     "accion": "dia_corto",
+     "rotulo": "21 DIC"
+    },
+    {
+     "texto": "¿Cómo puede ser? Porque por la mañana el sol sale cada día más tarde.",
+     "tipo": "icono",
+     "destacar": [
+      "tarde."
+     ],
+     "accion": "amanecer_tarde"
+    },
+    {
+     "texto": "Y es que el mediodía del sol se va retrasando en el reloj durante diciembre.",
+     "tipo": "icono",
+     "destacar": [
+      "mediodía"
+     ],
+     "accion": "mediodia"
+    }
+   ]
+  },
+  {
+   "id": "orbita",
+   "lugar": "orbita_elipse",
+   "escenas": [
+    {
+     "texto": "La Tierra va más deprisa cerca del Sol, y además tiene el eje inclinado.",
+     "tipo": "icono",
+     "destacar": [
+      "deprisa"
+     ],
+     "accion": "deprisa"
+    },
+    {
+     "texto": "Curiosidad: el amanecer más tardío no llega hasta principios de enero.",
+     "tipo": "icono",
+     "destacar": [
+      "enero."
+     ],
+     "accion": "enero",
+     "rotulo": "ENERO"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "vidIQ Carolina UOIqAnmS11Reiei1Ytkc (ElevenLabs a través de vidIQ)"
+}

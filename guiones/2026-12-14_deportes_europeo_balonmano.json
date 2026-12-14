@@ -1,0 +1,128 @@
+{
+ "id": "2026-12-14_deportes_europeo_balonmano",
+ "titulo": "¿Un Europeo de balonmano en Asia? Las Guerreras en Antalya 🤾‍♀️",
+ "serie": "DEPORTES",
+ "tendencia": "Google Trends ES «balonmano» (200+), 14/12/2026: Europeo femenino 2026 (3-20/12)",
+ "fuentes": [
+  "Wikipedia (2026 European Women's Handball Championship): 3-20/12/2026, 24 selecciones, anfitriones Chequia, Polonia, Rumanía, Eslovaquia y Turquía; seis ciudades (Brno, Katowice, Oradea, Cluj-Napoca, Antalya, Bratislava); España en el grupo C de Antalya; ronda principal I en Cluj-Napoca; semifinales y final en Katowice (18 y 20/12); primera vez en más de tres países",
+  "Sportcal (08/03/2024): los cinco anfitriones y las seis sedes; 2022 (Montenegro, Macedonia del Norte, Eslovenia) y 2024 (Austria, Hungría, Suiza) fueron con tres",
+  "Herqles (05/12/2026): España-Grecia en Antalya, una de las cinco anfitrionas; Herqles (10/12/2026): España-Hungría en el BT Arena de Cluj-Napoca"
+ ],
+ "remate": "¿UN EUROPEO EN ASIA?",
+ "rpg": {
+  "gancho_lugar": "pista_antalya",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "pista_antalya",
+    "era": "snes",
+    "nombre": "LA PISTA",
+    "nota": "ANTALYA"
+   },
+   {
+    "lugar": "mapa_estrecho",
+    "era": "snes",
+    "nombre": "EL MAPA",
+    "nota": "ASIA"
+   },
+   {
+    "lugar": "cinco_sedes",
+    "era": "snes",
+    "nombre": "LAS SEDES",
+    "nota": "5 PAÍSES"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "pista_antalya",
+   "escenas": [
+    {
+     "texto": "¿Un Europeo de balonmano en Asia?",
+     "tipo": "titulo",
+     "destacar": [
+      "Asia?"
+     ],
+     "accion": "lanzamiento",
+     "texto_grande": "¿UN EUROPEO DE BALONMANO EN ASIA?"
+    },
+    {
+     "texto": "Las Guerreras jugaron la primera fase en Antalya, en Turquía.",
+     "tipo": "icono",
+     "destacar": [
+      "Antalya,"
+     ],
+     "accion": "antalya",
+     "rotulo": "ANTALYA"
+    }
+   ]
+  },
+  {
+   "id": "mapa",
+   "lugar": "mapa_estrecho",
+   "escenas": [
+    {
+     "texto": "Y Antalya está en Anatolia, la parte asiática de Turquía.",
+     "tipo": "icono",
+     "destacar": [
+      "asiática"
+     ],
+     "accion": "anatolia"
+    },
+    {
+     "texto": "¿Por qué allí? Porque este Europeo femenino tiene cinco países anfitriones.",
+     "tipo": "icono",
+     "destacar": [
+      "cinco"
+     ],
+     "accion": "cinco_paises"
+    }
+   ]
+  },
+  {
+   "id": "sedes",
+   "lugar": "cinco_sedes",
+   "escenas": [
+    {
+     "texto": "Polonia, Rumanía, Chequia, Eslovaquia y Turquía, con seis ciudades.",
+     "tipo": "icono",
+     "destacar": [
+      "seis"
+     ],
+     "accion": "seis_ciudades"
+    },
+    {
+     "texto": "Por eso, la segunda fase de España se juega en Cluj, en Rumanía.",
+     "tipo": "icono",
+     "destacar": [
+      "Cluj,"
+     ],
+     "accion": "viaje_cluj",
+     "rotulo": "CLUJ"
+    },
+    {
+     "texto": "Curiosidad: es la primera vez que un Europeo femenino se reparte entre más de tres países.",
+     "tipo": "icono",
+     "destacar": [
+      "primera"
+     ],
+     "accion": "primera_vez"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "vidIQ Carolina UOIqAnmS11Reiei1Ytkc (ElevenLabs a través de vidIQ)"
+}

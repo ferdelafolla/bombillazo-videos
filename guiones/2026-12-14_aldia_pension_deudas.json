@@ -1,0 +1,130 @@
+{
+ "id": "2026-12-14_aldia_pension_deudas",
+ "titulo": "¿Sin pensión por una deuda vieja? Lo que dicen los jueces 💼",
+ "serie": "AL DÍA",
+ "tendencia": "Google Trends ES «pensión» (5.000+), 14/12/2026",
+ "fuentes": [
+  "El Folio (14/12/2026): TSJ de Cataluña, sentencia 3315/2026 del 3/6/2026; deuda de ~13.195 € de cuotas del RETA de 2007-2011, prescritas como muy tarde en diciembre de 2015; plazo general de cuatro años (art. 24 LGSS); las cuotas prescritas no cuentan como cotizadas",
+  "Autónomos y Emprendedor (07/12/2026): mismo caso del TSJC; el INSS deniega por no estar al corriente e invita a pagar en 30 días",
+  "NoticiasTrabajo (14/10/2026): TSJ de Aragón confirma al Juzgado de lo Social n.º 1 de Huesca; casi 41 años cotizados; deuda de 28.259,43 € de 2007-2012; requisito del art. 47 LGSS e invitación al pago de 30 días; reconoce la pensión por estar prescrita la deuda",
+  "elEconomista (14/12/2026): «La justicia impide a la Seguridad Social negar la pensión de jubilación a los autónomos por deudas prescritas» (titular del RSS de Trends)"
+ ],
+ "remate": "¿SIN PENSIÓN POR UNA DEUDA VIEJA?",
+ "rpg": {
+  "gancho_lugar": "ventanilla_pension",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "ventanilla_pension",
+    "era": "snes",
+    "nombre": "LA OFICINA",
+    "nota": "30 DÍAS"
+   },
+   {
+    "lugar": "reloj_deuda",
+    "era": "snes",
+    "nombre": "LA DEUDA",
+    "nota": "4 AÑOS"
+   },
+   {
+    "lugar": "sala_tribunal",
+    "era": "snes",
+    "nombre": "EL TRIBUNAL",
+    "nota": "TSJ"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "ventanilla_pension",
+   "escenas": [
+    {
+     "texto": "¿Sin pensión por una deuda vieja?",
+     "tipo": "titulo",
+     "destacar": [
+      "vieja?"
+     ],
+     "accion": "denegada",
+     "texto_grande": "¿SIN PENSIÓN POR UNA DEUDA VIEJA?"
+    },
+    {
+     "texto": "Para jubilarse, un autónomo tiene que estar al corriente con la Seguridad Social.",
+     "tipo": "icono",
+     "destacar": [
+      "corriente"
+     ],
+     "accion": "al_corriente"
+    },
+    {
+     "texto": "Si debe cuotas, le dan treinta días para pagarlas, o no hay pensión.",
+     "tipo": "icono",
+     "destacar": [
+      "treinta"
+     ],
+     "accion": "treinta_dias",
+     "rotulo": "30 DÍAS"
+    }
+   ]
+  },
+  {
+   "id": "deuda",
+   "lugar": "reloj_deuda",
+   "escenas": [
+    {
+     "texto": "Pero si esa deuda tiene más de cuatro años, ya ha prescrito.",
+     "tipo": "icono",
+     "destacar": [
+      "cuatro"
+     ],
+     "accion": "prescribe",
+     "rotulo": "4 AÑOS"
+    },
+    {
+     "texto": "Y los tribunales de Cataluña y Aragón dicen que entonces no pueden negarle la pensión.",
+     "tipo": "icono",
+     "destacar": [
+      "Cataluña"
+     ],
+     "accion": "tribunales"
+    }
+   ]
+  },
+  {
+   "id": "sala",
+   "lugar": "sala_tribunal",
+   "escenas": [
+    {
+     "texto": "Eso sí: esos meses sin pagar no cuentan como cotizados.",
+     "tipo": "icono",
+     "destacar": [
+      "cotizados."
+     ],
+     "accion": "meses_fuera"
+    },
+    {
+     "texto": "Curiosidad: en Huesca, un autónomo que debía más de veintiocho mil euros recuperó así su pensión.",
+     "tipo": "icono",
+     "destacar": [
+      "veintiocho"
+     ],
+     "accion": "huesca",
+     "rotulo": "28.259 €"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "vidIQ Carolina UOIqAnmS11Reiei1Ytkc (ElevenLabs a través de vidIQ)"
+}
