@@ -468,3 +468,6 @@ Object.assign(NOMBRE, { sala_barrio: 'EL CINE', emulsion: 'LA PLATA', tira_fotog
 // 14/12/2026: ya anochece más tarde, la pensión con deudas prescritas y el Europeo de balonmano en cinco países
 Object.assign(BASE, { ocaso_madrid: hoy, arco_sol: hoy, orbita_elipse: hoy, ventanilla_pension: hoy, reloj_deuda: hoy, sala_tribunal: hoy, pista_antalya: hoy, mapa_estrecho: hoy, cinco_sedes: hoy });
 Object.assign(NOMBRE, { ocaso_madrid: 'LA CIUDAD', arco_sol: 'EL CIELO', orbita_elipse: 'LA ÓRBITA', ventanilla_pension: 'LA OFICINA', reloj_deuda: 'LA DEUDA', sala_tribunal: 'EL TRIBUNAL', pista_antalya: 'LA PISTA', mapa_estrecho: 'EL MAPA', cinco_sedes: 'LAS SEDES' });
+// 15/12/2026: la cencellada, las luces de Ciudad Rodrigo y la final de la Copa NBA que no cuenta
+Object.assign(BASE, { chopera_blanca: hoy, rama_helada: hoy, cumbre_nube: hoy, plaza_luces: hoy, tablero_pueblos: hoy, ciudad_amurallada: hoy, cancha_final: hoy, tabla_bolas: hoy, peana_copa: hoy });
+Object.assign(NOMBRE, { chopera_blanca: 'LA CHOPERA', rama_helada: 'LA RAMA', cumbre_nube: 'LA CUMBRE', plaza_luces: 'LA PLAZA', tablero_pueblos: 'EL DUELO', ciudad_amurallada: 'LA MURALLA', cancha_final: 'LA FINAL', tabla_bolas: 'LA LIGA', peana_copa: 'LA COPA' });
