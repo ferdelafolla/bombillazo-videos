@@ -1,0 +1,119 @@
+{
+ "id": "2026-12-15_aldia_ciudad_rodrigo_luces",
+ "titulo": "¿Qué pueblo brillará esta Navidad? Ya hay ganador ✨",
+ "serie": "AL DÍA",
+ "tendencia": "ES «ferrero rocher pueblos 2026» 2.000+ (15/12)",
+ "fuentes": [
+  "La Gaceta de Salamanca (14/12/2026): gala del miércoles 16 de diciembre a las 20:00 en la Plaza Mayor; el municipio conserva las luces",
+  "Tribuna de Salamanca (12/2026): 20:00 horas, Plaza Mayor",
+  "EFE/Infobae (14/12/2026): vence a Cazorla (Jaén) en la final; 34 municipios participantes",
+  "Guía Repsol (dos kilómetros de muralla, con cierta forma estelar), ¡Hola! Viajes (recinto estrellado) y Terranostrum (perímetro de más de dos kilómetros)"
+ ],
+ "remate": "¿QUÉ PUEBLO BRILLARÁ?",
+ "rpg": {
+  "gancho_lugar": "plaza_luces",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "plaza_luces",
+    "era": "snes",
+    "nombre": "LA PLAZA",
+    "nota": "20:00"
+   },
+   {
+    "lugar": "tablero_pueblos",
+    "era": "snes",
+    "nombre": "EL DUELO",
+    "nota": "34 PUEBLOS"
+   },
+   {
+    "lugar": "ciudad_amurallada",
+    "era": "snes",
+    "nombre": "LA MURALLA",
+    "nota": "ESTRELLA"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "plaza_luces",
+   "escenas": [
+    {
+     "texto": "¿Qué pueblo brillará esta Navidad?",
+     "tipo": "titulo",
+     "destacar": [
+      "brillará"
+     ],
+     "accion": "apagada",
+     "texto_grande": "¿QUÉ PUEBLO BRILLARÁ?"
+    },
+    {
+     "texto": "Ciudad Rodrigo, en Salamanca: ha ganado la votación de Ferrero Rocher.",
+     "tipo": "icono",
+     "destacar": [
+      "Rodrigo,"
+     ],
+     "accion": "nombre"
+    },
+    {
+     "texto": "Las luces se encienden el miércoles dieciséis, a las ocho de la tarde, en la Plaza Mayor.",
+     "tipo": "icono",
+     "destacar": [
+      "encienden"
+     ],
+     "accion": "encendido"
+    }
+   ]
+  },
+  {
+   "id": "duelo",
+   "lugar": "tablero_pueblos",
+   "escenas": [
+    {
+     "texto": "Competían treinta y cuatro pueblos, y en la final venció a Cazorla, en Jaén.",
+     "tipo": "icono",
+     "destacar": [
+      "final"
+     ],
+     "accion": "eliminatoria"
+    }
+   ]
+  },
+  {
+   "id": "muralla",
+   "lugar": "ciudad_amurallada",
+   "escenas": [
+    {
+     "texto": "Pero ¿y cuando acabe la Navidad? El pueblo se queda las luces para otros años.",
+     "tipo": "icono",
+     "destacar": [
+      "queda"
+     ],
+     "accion": "guardar"
+    },
+    {
+     "texto": "Curiosidad: su muralla, de unos dos kilómetros, dibuja una estrella.",
+     "tipo": "icono",
+     "destacar": [
+      "estrella."
+     ],
+     "accion": "estrella"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "vidIQ Carolina UOIqAnmS11Reiei1Ytkc (ElevenLabs a través de vidIQ)"
+}

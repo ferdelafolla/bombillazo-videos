@@ -1,0 +1,127 @@
+{
+ "id": "2026-12-15_curiosidades_cencellada",
+ "titulo": "¿Todo blanco y no ha nevado? Así es la cencellada ❄️",
+ "serie": "CURIOSIDADES",
+ "tendencia": "Lo que se ve hoy en España: nieblas con cencellada en Castilla y León (el tiempo no estaba entre las 10 entradas del RSS de ES del 15/12; en US «snow weather forecast» 1.000+)",
+ "fuentes": [
+  "ECOticias (15/12/2026, con datos de AEMET): nieblas persistentes con cencellada en Castilla y León, sobre todo en la meseta y El Bierzo",
+  "Infobae (15/12/2026, AEMET): nieblas densas, persistentes y localmente engelantes; mínimas de hasta -6 °C",
+  "AEMETblog (03/12/2017): definición de la OMM (gotitas de niebla o de nubes subfundidas que se congelan) y acumulación hacia el lado del que sopla el viento",
+  "Meteored/Tiempo.com: diferencias entre cencellada y escarcha"
+ ],
+ "remate": "¿BLANCO SIN NEVAR?",
+ "rpg": {
+  "gancho_lugar": "chopera_blanca",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "chopera_blanca",
+    "era": "snes",
+    "nombre": "LA CHOPERA",
+    "nota": "NIEBLA"
+   },
+   {
+    "lugar": "rama_helada",
+    "era": "snes",
+    "nombre": "LA RAMA",
+    "nota": "BAJO CERO"
+   },
+   {
+    "lugar": "cumbre_nube",
+    "era": "snes",
+    "nombre": "LA CUMBRE",
+    "nota": "NUBE"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "chopera_blanca",
+   "escenas": [
+    {
+     "texto": "¿Todo blanco y no ha nevado?",
+     "tipo": "titulo",
+     "destacar": [
+      "nevado?"
+     ],
+     "accion": "blanquea",
+     "texto_grande": "¿BLANCO SIN NEVAR?"
+    },
+    {
+     "texto": "Se llama cencellada, y hoy puede verse en Castilla y León.",
+     "tipo": "icono",
+     "destacar": [
+      "cencellada,"
+     ],
+     "accion": "paseo"
+    }
+   ]
+  },
+  {
+   "id": "rama",
+   "lugar": "rama_helada",
+   "escenas": [
+    {
+     "texto": "La culpa es de la niebla: sus gotitas siguen líquidas por debajo de cero grados.",
+     "tipo": "icono",
+     "destacar": [
+      "líquidas"
+     ],
+     "accion": "gotitas"
+    },
+    {
+     "texto": "Pero en cuanto tocan una rama, se congelan.",
+     "tipo": "icono",
+     "destacar": [
+      "congelan."
+     ],
+     "accion": "choque"
+    },
+    {
+     "texto": "Y si sopla viento, el hielo crece hacia el lado del que viene.",
+     "tipo": "icono",
+     "destacar": [
+      "crece"
+     ],
+     "accion": "viento"
+    },
+    {
+     "texto": "¿Y la escarcha? Esa no necesita niebla: sale del vapor del aire.",
+     "tipo": "icono",
+     "destacar": [
+      "escarcha?"
+     ],
+     "accion": "escarcha"
+    }
+   ]
+  },
+  {
+   "id": "cumbre",
+   "lugar": "cumbre_nube",
+   "escenas": [
+    {
+     "texto": "Curiosidad: en las cumbres también pasa, pero allí la niebla es una nube.",
+     "tipo": "icono",
+     "destacar": [
+      "nube."
+     ],
+     "accion": "nube"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (menos de 28 créditos en vidIQ)"
+}

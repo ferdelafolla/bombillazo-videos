@@ -1,0 +1,119 @@
+{
+ "id": "2026-12-15_deportes_final_no_cuenta",
+ "titulo": "¿Una final que no cuenta? Pasa en la NBA 🏀",
+ "serie": "DEPORTES",
+ "tendencia": "ES «hugo gonzález peña» 200+ (15/12)",
+ "fuentes": [
+  "NBA.com (12/12/2026): Celtics 94-84 Spurs; la final no cuenta para el balance ni para las estadísticas de la temporada regular",
+  "Khel Now (12/2026): final el 11 de diciembre en el Hinkle Fieldhouse de Indianápolis; el resto de partidos del torneo forman parte de los 82",
+  "EFE/Infobae (15/12/2026): 134-103 a los Wizards, sexta victoria seguida; Archysport: séptima seguida",
+  "Mundiario (13/12/2026): Hugo González, primer español que gana la Copa NBA (no jugó en la final)"
+ ],
+ "remate": "¿UNA FINAL QUE NO CUENTA?",
+ "rpg": {
+  "gancho_lugar": "cancha_final",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "cancha_final",
+    "era": "snes",
+    "nombre": "LA FINAL",
+    "nota": "94-84"
+   },
+   {
+    "lugar": "tabla_bolas",
+    "era": "snes",
+    "nombre": "LA LIGA",
+    "nota": "82 PARTIDOS"
+   },
+   {
+    "lugar": "peana_copa",
+    "era": "snes",
+    "nombre": "LA COPA",
+    "nota": "2026"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "cancha_final",
+   "escenas": [
+    {
+     "texto": "¿Una final que no cuenta?",
+     "tipo": "titulo",
+     "destacar": [
+      "final"
+     ],
+     "accion": "salto",
+     "texto_grande": "¿UNA FINAL QUE NO CUENTA?"
+    },
+    {
+     "texto": "Boston ganó la Copa de la NBA a San Antonio por noventa y cuatro a ochenta y cuatro.",
+     "tipo": "icono",
+     "destacar": [
+      "ganó"
+     ],
+     "accion": "mate"
+    }
+   ]
+  },
+  {
+   "id": "liga",
+   "lugar": "tabla_bolas",
+   "escenas": [
+    {
+     "texto": "Pero ese partido no suma en la liga. ¿Por qué?",
+     "tipo": "icono",
+     "destacar": [
+      "suma"
+     ],
+     "accion": "rechazo"
+    },
+    {
+     "texto": "Porque cada equipo juega ochenta y dos, y la final es el ochenta y tres.",
+     "tipo": "icono",
+     "destacar": [
+      "tres."
+     ],
+     "accion": "ochenta_tres"
+    },
+    {
+     "texto": "Por eso su racha es de seis victorias o de siete, según si cuentas la final.",
+     "tipo": "icono",
+     "destacar": [
+      "racha"
+     ],
+     "accion": "racha"
+    }
+   ]
+  },
+  {
+   "id": "copa",
+   "lugar": "peana_copa",
+   "escenas": [
+    {
+     "texto": "Curiosidad: en ese equipo está Hugo González, el primer español con esta copa.",
+     "tipo": "icono",
+     "destacar": [
+      "español"
+     ],
+     "accion": "primero"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (menos de 28 créditos en vidIQ)"
+}
