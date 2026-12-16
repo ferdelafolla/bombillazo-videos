@@ -1,0 +1,120 @@
+{
+ "id": "2026-12-16_curiosidades_lluvia_nieve",
+ "titulo": "¿La lluvia de hoy era nieve? 🌧️❄️",
+ "serie": "CURIOSIDADES",
+ "tendencia": "Lo que se ve hoy en España: frentes atlánticos con lluvia en el oeste y nieve en la montaña (el tiempo no estaba entre las 10 entradas del RSS de ES del 16/12)",
+ "fuentes": [
+  "ECOticias (16/12/2026, con datos de AEMET): lluvias de oeste a este; nieve en montañas del noroeste a 1.100-1.400 m",
+  "Infobae (16/12/2026, AEMET): cota de 1.100-1.400 m en el noroeste, localmente 900 m",
+  "Met Office, «Snow»: la mayor parte de la precipitación empieza como nieve o gotas subfundidas; nieva con el aire por debajo de 2 °C, no hace falta estar bajo cero",
+  "WeatherSTEM: casi toda la lluvia significativa de nuestras latitudes empieza como nieve y se funde antes de llegar al suelo",
+  "AEMET, «La nieve» (García de Pedraza): muchas veces la lluvia en el llano es nieve en la montaña"
+ ],
+ "remate": "¿ESTA LLUVIA ERA NIEVE?",
+ "rpg": {
+  "gancho_lugar": "calle_aguacero",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "calle_aguacero",
+    "era": "snes",
+    "nombre": "LA CALLE",
+    "nota": "LLUVIA"
+   },
+   {
+    "lugar": "nube_copos",
+    "era": "snes",
+    "nombre": "LA NUBE",
+    "nota": "HIELO"
+   },
+   {
+    "lugar": "ladera_cota",
+    "era": "snes",
+    "nombre": "EL MONTE",
+    "nota": "1.100 M"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "calle_aguacero",
+   "escenas": [
+    {
+     "texto": "¿La lluvia de hoy era nieve?",
+     "tipo": "titulo",
+     "destacar": [
+      "lluvia"
+     ],
+     "accion": "chaparron",
+     "texto_grande": "¿LA LLUVIA ERA NIEVE?"
+    }
+   ]
+  },
+  {
+   "id": "nube",
+   "lugar": "nube_copos",
+   "escenas": [
+    {
+     "texto": "Seguramente sí: la mayoría empieza como hielo, en lo alto de la nube.",
+     "tipo": "icono",
+     "destacar": [
+      "hielo,"
+     ],
+     "accion": "nace"
+    },
+    {
+     "texto": "Al caer, el copo encuentra aire más templado y se derrite.",
+     "tipo": "icono",
+     "destacar": [
+      "derrite."
+     ],
+     "accion": "derrite"
+    }
+   ]
+  },
+  {
+   "id": "monte",
+   "lugar": "ladera_cota",
+   "escenas": [
+    {
+     "texto": "Pero en la montaña no le da tiempo, y llega entero al suelo.",
+     "tipo": "icono",
+     "destacar": [
+      "entero"
+     ],
+     "accion": "cumbre"
+    },
+    {
+     "texto": "Por eso hoy llueve en el valle y nieva en los montes del noroeste, desde unos mil cien metros.",
+     "tipo": "icono",
+     "destacar": [
+      "nieva"
+     ],
+     "accion": "cota"
+    },
+    {
+     "texto": "Curiosidad: puede nevar con un grado sobre cero, porque el copo tarda en fundirse.",
+     "tipo": "icono",
+     "destacar": [
+      "grado"
+     ],
+     "accion": "un_grado"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (menos de 28 créditos en vidIQ)"
+}

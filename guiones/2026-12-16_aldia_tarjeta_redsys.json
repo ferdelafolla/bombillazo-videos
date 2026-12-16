@@ -1,0 +1,128 @@
+{
+ "id": "2026-12-16_aldia_tarjeta_redsys",
+ "titulo": "¿Está tu tarjeta entre las afectadas? 💳",
+ "serie": "AL DÍA",
+ "tendencia": "ES «cyberattack» 200+ (16/12): ciberataque a Redsys",
+ "fuentes": [
+  "wwwhatsnew (15/12/2026): unas 500.000 tarjetas según Redsys, el 0,34 % de su sistema; avisa cada banco",
+  "Evelb (15/12/2026): 0,34 %; compras online tecleando los datos; revisar cargos desde el 27 de noviembre; sin herramienta pública de consulta",
+  "Infobae (15/12/2026): no hay canal de consulta directa; contactar con la entidad por su número oficial",
+  "Demócrata (14/12/2026): operaciones del 27 al 30 de noviembre; El Confidencial eleva la cifra hasta tres millones",
+  "Batemat y Openbank: el pago sin contacto genera un código único en cada operación"
+ ],
+ "remate": "¿TU TARJETA ESTÁ AFECTADA?",
+ "rpg": {
+  "gancho_lugar": "mar_tarjetas",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "mar_tarjetas",
+    "era": "snes",
+    "nombre": "LAS TARJETAS",
+    "nota": "1 DE 300"
+   },
+   {
+    "lugar": "escritorio_compra",
+    "era": "snes",
+    "nombre": "LA COMPRA",
+    "nota": "INTERNET"
+   },
+   {
+    "lugar": "caja_tienda",
+    "era": "snes",
+    "nombre": "EL CHIP",
+    "nota": "CÓDIGO"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "mar_tarjetas",
+   "escenas": [
+    {
+     "texto": "¿Está tu tarjeta entre las afectadas?",
+     "tipo": "titulo",
+     "destacar": [
+      "tarjeta"
+     ],
+     "accion": "duda",
+     "texto_grande": "¿TARJETA AFECTADA?"
+    },
+    {
+     "texto": "Un ciberataque a Redsys, que procesa pagos, expuso unas quinientas mil: una de cada trescientas, según la empresa.",
+     "tipo": "icono",
+     "destacar": [
+      "trescientas,"
+     ],
+     "accion": "trescientas",
+     "rotulo": "1 DE CADA 300",
+     "voz": "Un ciberataque a Rédsis, que procesa pagos, expuso unas quinientas mil: una de cada trescientas, según la empresa."
+    }
+   ]
+  },
+  {
+   "id": "compra",
+   "lugar": "escritorio_compra",
+   "escenas": [
+    {
+     "texto": "Son tarjetas que se teclearon en compras por internet, a finales de noviembre.",
+     "tipo": "icono",
+     "destacar": [
+      "teclearon"
+     ],
+     "accion": "tecleo"
+    }
+   ]
+  },
+  {
+   "id": "banco",
+   "lugar": "oficina_banco",
+   "escenas": [
+    {
+     "texto": "Pero no hay ninguna web para comprobarlo: te avisa tu banco.",
+     "tipo": "icono",
+     "destacar": [
+      "avisa"
+     ],
+     "accion": "aviso"
+    },
+    {
+     "texto": "Mira tus cargos desde el veintisiete de noviembre, y si ves uno raro, llámale.",
+     "tipo": "icono",
+     "destacar": [
+      "raro,"
+     ],
+     "accion": "cargos"
+    }
+   ]
+  },
+  {
+   "id": "chip",
+   "lugar": "caja_tienda",
+   "escenas": [
+    {
+     "texto": "Curiosidad: al pagar acercando la tarjeta, el chip crea un código distinto cada vez.",
+     "tipo": "icono",
+     "destacar": [
+      "distinto"
+     ],
+     "accion": "codigos"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (menos de 28 créditos en vidIQ)"
+}

@@ -471,3 +471,6 @@ Object.assign(NOMBRE, { ocaso_madrid: 'LA CIUDAD', arco_sol: 'EL CIELO', orbita_
 // 15/12/2026: la cencellada, las luces de Ciudad Rodrigo y la final de la Copa NBA que no cuenta
 Object.assign(BASE, { chopera_blanca: hoy, rama_helada: hoy, cumbre_nube: hoy, plaza_luces: hoy, tablero_pueblos: hoy, ciudad_amurallada: hoy, cancha_final: hoy, tabla_bolas: hoy, peana_copa: hoy });
 Object.assign(NOMBRE, { chopera_blanca: 'LA CHOPERA', rama_helada: 'LA RAMA', cumbre_nube: 'LA CUMBRE', plaza_luces: 'LA PLAZA', tablero_pueblos: 'EL DUELO', ciudad_amurallada: 'LA MURALLA', cancha_final: 'LA FINAL', tabla_bolas: 'LA LIGA', peana_copa: 'LA COPA' });
+// 16/12/2026: la lluvia que era nieve, las tarjetas de Redsys y Marvel en Almería
+Object.assign(BASE, { calle_aguacero: hoy, nube_copos: hoy, ladera_cota: hoy, mar_tarjetas: hoy, escritorio_compra: hoy, oficina_banco: hoy, caja_tienda: hoy, desierto_tabernas: hoy, plato_mundos: hoy, poblado_oeste: hoy });
+Object.assign(NOMBRE, { calle_aguacero: 'LA CALLE', nube_copos: 'LA NUBE', ladera_cota: 'EL MONTE', mar_tarjetas: 'TARJETAS', escritorio_compra: 'LA COMPRA', oficina_banco: 'EL BANCO', caja_tienda: 'LA TIENDA', desierto_tabernas: 'EL DESIERTO', plato_mundos: 'EL PLATÓ', poblado_oeste: 'EL POBLADO' });

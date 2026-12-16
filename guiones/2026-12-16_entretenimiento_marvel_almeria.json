@@ -1,0 +1,114 @@
+{
+ "id": "2026-12-16_entretenimiento_marvel_almeria",
+ "titulo": "¿Los Vengadores, en Almería? 🎬",
+ "serie": "ENTRETENIMIENTO",
+ "tendencia": "ES «criticas doomsday» 500+ (16/12): Marvel mira hacia Almería",
+ "fuentes": [
+  "Infobae (14/12/2026, citando a EFE): rodaje de Secret Wars en Oasys MiniHollywood, en el desierto de Tabernas, del 9 al 12 de febrero de 2027",
+  "Moncloa.com (14/12/2026) y ESdiario (15/12/2026): mismas fechas; ESdiario: Marvel no se ha pronunciado públicamente",
+  "3DJuegos (14/12/2026): rodajes anteriores en Almería (El bueno, el feo y el malo; Lawrence de Arabia; Indiana Jones y la última cruzada en Mónsul)",
+  "Andalucía Destino de Cine y Wikipedia: poblado construido en 1965 para La muerte tenía un precio; los extras compraron el decorado"
+ ],
+ "remate": "¿VENGADORES EN ALMERÍA?",
+ "rpg": {
+  "gancho_lugar": "desierto_tabernas",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "desierto_tabernas",
+    "era": "snes",
+    "nombre": "EL DESIERTO",
+    "nota": "ALMERÍA"
+   },
+   {
+    "lugar": "plato_mundos",
+    "era": "snes",
+    "nombre": "LOS MUNDOS",
+    "nota": "PLANETA"
+   },
+   {
+    "lugar": "poblado_oeste",
+    "era": "snes",
+    "nombre": "EL POBLADO",
+    "nota": "1965"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "desierto_tabernas",
+   "escenas": [
+    {
+     "texto": "¿Los Vengadores, en Almería?",
+     "tipo": "titulo",
+     "destacar": [
+      "Vengadores,"
+     ],
+     "accion": "caravana",
+     "texto_grande": "¿VENGADORES EN ALMERÍA?"
+    },
+    {
+     "texto": "Eso cuenta la agencia Efe: Marvel rodaría allí Secret Wars en febrero.",
+     "tipo": "icono",
+     "destacar": [
+      "febrero."
+     ],
+     "accion": "rodaje",
+     "rotulo": "FEBRERO DE 2027",
+     "voz": "Eso cuenta la agencia Efe: Márvel rodaría allí Síkret Uórs en febrero."
+    }
+   ]
+  },
+  {
+   "id": "mundos",
+   "lugar": "plato_mundos",
+   "escenas": [
+    {
+     "texto": "¿Y por qué allí? Su desierto puede pasar por otro continente, o por otro planeta.",
+     "tipo": "icono",
+     "destacar": [
+      "planeta."
+     ],
+     "accion": "mundos"
+    },
+    {
+     "texto": "Y no es nuevo: por Almería ya pasaron Lawrence de Arabia, Clint Eastwood e Indiana Jones.",
+     "tipo": "icono",
+     "destacar": [
+      "pasaron"
+     ],
+     "accion": "epocas",
+     "voz": "Y no es nuevo: por Almería ya pasaron Lórens de Arabia, Clint Ístwud e Indiana Yons."
+    }
+   ]
+  },
+  {
+   "id": "poblado",
+   "lugar": "poblado_oeste",
+   "escenas": [
+    {
+     "texto": "Curiosidad: un poblado del Oeste, hecho allí para una película de los sesenta, lo compraron los propios extras.",
+     "tipo": "icono",
+     "destacar": [
+      "compraron"
+     ],
+     "accion": "extras"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (menos de 28 créditos en vidIQ)"
+}
