@@ -54,6 +54,12 @@ if '--con-sub' not in sys.argv:
         sg['start'] = round(sg['start'] - off, 4); nuevos.append(sg)
     d['segs'] = nuevos; d['dur'] = round(d['dur'] - off, 4); json.dump(d, open(jp, 'w'), ensure_ascii=False)
 
+# 4c) modo reel (17/12/2026): sin tarjeta final ni silencio inicial, acaba justo tras la última palabra para que haga bucle
+if g.get('rpg', {}).get('reel'):
+    jp = f'{R}/rpg/page/data/{gid}/Short1.json'; d = json.load(open(jp)); d['segs'] = [x for x in d['segs'] if x['kind'] == 'escena']; t0 = 0.0
+    for x in d['segs']: x['dur'] = x['vozDur']; x['start'] = round(t0, 4); t0 += x['dur']
+    d['dur'] = round(t0, 4); json.dump(d, open(jp, 'w'), ensure_ascii=False)
+
 # 5) render
 os.makedirs(f'{R}/rpg/out', exist_ok=True); o = f'{R}/rpg/out/{gid}'
 if '--png' in sys.argv:

@@ -1,0 +1,197 @@
+{
+ "id": "2026-12-18_curiosidades_nevera_calor",
+ "titulo": "Tu nevera no fabrica frío",
+ "serie": "CURIOSIDADES",
+ "tendencia": "Formato «lo de tu casa no hace lo que crees» (funcionanasi: freidora de aire, 850.000)",
+ "fuentes": [
+  "Beko: la nevera extrae el calor del interior y lo lanza al exterior por la rejilla trasera",
+  "Hisense: lo expulsa por detrás o por los laterales",
+  "Universidad de Illinois (Ask the Van) e Indiana Public Media: con la puerta abierta, la cocina se calienta"
+ ],
+ "remate": "Tu nevera no fabrica frío",
+ "rpg": {
+  "reel": true,
+  "gancho_lugar": "cocina_nevera",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "cocina_nevera",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "cocina_nevera",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "cocina_nevera",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "cocina_nevera",
+   "escenas": [
+    {
+     "texto": "Tu nevera no fabrica frío.",
+     "tipo": "titulo",
+     "destacar": [
+      "Tu"
+     ],
+     "accion": "nofrio",
+     "at": [
+      0,
+      0.32,
+      0.8,
+      1.04,
+      1.52
+     ],
+     "texto_grande": "TU NEVERA NO DA FRÍO"
+    },
+    {
+     "texto": "Lo que hace es robar calor.",
+     "tipo": "icono",
+     "destacar": [
+      "Lo"
+     ],
+     "accion": "roba",
+     "at": [
+      0.04,
+      0.16,
+      0.28,
+      0.72,
+      0.96,
+      1.36
+     ]
+    },
+    {
+     "texto": "Por dentro corre un líquido helado, que absorbe el calor de tu comida.",
+     "tipo": "icono",
+     "destacar": [
+      "Por"
+     ],
+     "accion": "liquido",
+     "at": [
+      0.04,
+      0.2,
+      0.6,
+      0.84,
+      1.0,
+      1.32,
+      1.92,
+      2.08,
+      2.4,
+      2.52,
+      2.8,
+      2.92,
+      3.08
+     ]
+    },
+    {
+     "texto": "Un motor lo comprime, lo calienta, y lo manda por detrás.",
+     "tipo": "icono",
+     "destacar": [
+      "Un"
+     ],
+     "accion": "motor",
+     "at": [
+      0.04,
+      0.36,
+      0.6,
+      0.8,
+      1.52,
+      1.64,
+      2.4,
+      2.52,
+      2.72,
+      2.92,
+      3.08
+     ]
+    },
+    {
+     "texto": "¿Notas ese calorcito? Ha salido de tus lentejas.",
+     "tipo": "icono",
+     "destacar": [
+      "¿Notas"
+     ],
+     "accion": "lentejas",
+     "at": [
+      0.04,
+      0.44,
+      0.6,
+      1.64,
+      1.8,
+      2.16,
+      2.28,
+      2.44
+     ]
+    },
+    {
+     "texto": "¿Y si la dejas abierta para refrescar la cocina?",
+     "tipo": "icono",
+     "destacar": [
+      "¿Y"
+     ],
+     "accion": "abierta",
+     "at": [
+      0.04,
+      0.12,
+      0.28,
+      0.4,
+      0.76,
+      1.16,
+      1.4,
+      1.84,
+      1.96
+     ]
+    },
+    {
+     "texto": "La calientas: el motor suelta más calor del que la nevera quita.",
+     "tipo": "icono",
+     "destacar": [
+      "La"
+     ],
+     "accion": "calienta",
+     "at": [
+      0.04,
+      0.2,
+      1.32,
+      1.56,
+      1.8,
+      2.28,
+      2.52,
+      2.84,
+      3.04,
+      3.12,
+      3.24,
+      3.6
+     ]
+    },
+    {
+     "texto": "Porque, recuerda:",
+     "tipo": "icono",
+     "destacar": [
+      "Porque,"
+     ],
+     "accion": "recuerda",
+     "at": [
+      0.04,
+      0.64
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "ElevenLabs Carolina (UOIqAnmS11Reiei1Ytkc, eleven_v4)"
+}

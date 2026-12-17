@@ -1,0 +1,220 @@
+{
+ "id": "2026-12-18_aldia_hora_espana",
+ "titulo": "España no vive en su hora",
+ "serie": "AL DÍA",
+ "tendencia": "Formato «por qué España… y los demás no» (aires acondicionados, 429.000; 118 veces su media)",
+ "fuentes": [
+  "BOE, Orden de 7/3/1940: el 16 de marzo se adelanta la hora 60 minutos «para marchar de acuerdo con otros países europeos»",
+  "IGN: el cambio «resultó ser definitivo»",
+  "Maldita.es: el meridiano de Greenwich cruza España; Portugal y Reino Unido, una hora menos que la Península",
+  "sunrise-sunset.org: mediodía solar en Madrid a las 13:11 (18/12/2026)"
+ ],
+ "remate": "España no vive en su hora",
+ "rpg": {
+  "reel": true,
+  "gancho_lugar": "mapa_husos",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "mapa_husos",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "mapa_husos",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "mapa_husos",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "mapa_husos",
+   "escenas": [
+    {
+     "texto": "España no vive en su hora.",
+     "tipo": "titulo",
+     "destacar": [
+      "España"
+     ],
+     "accion": "hora",
+     "at": [
+      0,
+      0.8,
+      0.96,
+      1.28,
+      1.44,
+      1.64
+     ],
+     "texto_grande": "ESPAÑA NO VIVE EN SU HORA"
+    },
+    {
+     "texto": "Mira el mapa: la línea de Greenwich nos cruza, igual que a Londres.",
+     "tipo": "icono",
+     "destacar": [
+      "Mira"
+     ],
+     "accion": "greenwich",
+     "at": [
+      0.04,
+      0.187,
+      0.307,
+      1.067,
+      1.187,
+      1.467,
+      1.587,
+      2.267,
+      2.427,
+      3.107,
+      3.347,
+      3.427,
+      3.507
+     ]
+    },
+    {
+     "texto": "Por el sol, nos tocaría la hora de Londres, y la de Lisboa.",
+     "tipo": "icono",
+     "destacar": [
+      "Por"
+     ],
+     "accion": "toca",
+     "at": [
+      0.04,
+      0.16,
+      0.28,
+      0.76,
+      0.92,
+      1.36,
+      1.48,
+      1.68,
+      1.8,
+      2.48,
+      2.56,
+      2.68,
+      2.76
+     ]
+    },
+    {
+     "texto": "Pero en mil novecientos cuarenta adelantamos el reloj, para ir con otros países de Europa.",
+     "tipo": "icono",
+     "destacar": [
+      "Pero"
+     ],
+     "accion": "adelanta",
+     "at": [
+      0.04,
+      0.227,
+      0.387,
+      0.547,
+      1.107,
+      1.747,
+      2.427,
+      2.547,
+      3.187,
+      3.347,
+      3.587,
+      3.787,
+      3.987,
+      4.347,
+      4.467
+     ]
+    },
+    {
+     "texto": "Iba a ser temporal. Y así se quedó.",
+     "tipo": "icono",
+     "destacar": [
+      "Iba"
+     ],
+     "accion": "temporal",
+     "at": [
+      0.04,
+      0.24,
+      0.32,
+      0.56,
+      1.56,
+      1.68,
+      1.92,
+      2.053
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "plaza_mediodia",
+   "escenas": [
+    {
+     "texto": "Por eso, cuando en Madrid dan las doce, al sol le falta más de una hora para llegar arriba.",
+     "tipo": "icono",
+     "destacar": [
+      "Por"
+     ],
+     "accion": "doce",
+     "at": [
+      0.04,
+      0.28,
+      0.64,
+      0.88,
+      1.0,
+      1.48,
+      1.64,
+      1.8,
+      2.44,
+      2.6,
+      2.92,
+      3.04,
+      3.533,
+      3.72,
+      3.88,
+      4.12,
+      4.36,
+      4.56,
+      4.84
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "mapa_husos",
+   "escenas": [
+    {
+     "texto": "Así que quizá no cenamos tarde: cenamos con la hora de Berlín.",
+     "tipo": "icono",
+     "destacar": [
+      "Así"
+     ],
+     "accion": "berlin",
+     "at": [
+      0.04,
+      0.28,
+      0.52,
+      1.0,
+      1.16,
+      1.56,
+      2.32,
+      2.84,
+      3.0,
+      3.16,
+      3.36,
+      3.48
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "ElevenLabs Carolina (UOIqAnmS11Reiei1Ytkc, eleven_v4)"
+}

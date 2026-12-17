@@ -161,6 +161,7 @@ def main(tl_path, ev_path, vdir, salida):
     musL = (mono_gb[:n] * eras['gb'] + mono_nes[:n] * eras['nes'] + L[:n] * eras['snes']) * .09
     musR = (mono_gb[:n] * eras['gb'] + mono_nes[:n] * eras['nes'] + R[:n] * eras['snes']) * .09
     fi, fo = int(1 * SR), int(2.5 * SR); ramp = np.ones(n); ramp[:fi] = np.linspace(0, 1, fi); ramp[-fo:] = np.linspace(1, 0, fo)
+    if (tl.get('rpg') or {}).get('reel'): ramp = np.ones(n); z = int(.05 * SR); ramp[:z] = np.linspace(0, 1, z); ramp[-z:] = np.linspace(1, 0, z)   # bucle sin fundidos
     # ducking bajo la voz
     env = uniform_filter1d(np.abs(voz), int(.2 * SR)); act = np.clip(env / (np.percentile(env, 90) + 1e-9) * 2, 0, 1)
     duck = 1 - .75 * uniform_filter1d(act, int(.35 * SR))   # 18/11: música más baja (el usuario la oía alta)

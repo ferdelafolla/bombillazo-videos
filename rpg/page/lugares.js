@@ -477,3 +477,6 @@ Object.assign(NOMBRE, { calle_aguacero: 'LA CALLE', nube_copos: 'LA NUBE', lader
 // 17/12/2026: el olor a lluvia, los interinos y la Nochevieja de Salamanca
 Object.assign(BASE, { calle_petricor: hoy, suelo_corte: hoy, nariz_cubos: hoy, oficina_publica: hoy, via_luxemburgo: hoy, plaza_cuatro: hoy, plaza_mayor_noche: hoy, residencia_maletas: hoy, mesa_gominolas: hoy });
 Object.assign(NOMBRE, { calle_petricor: 'EL CAMINO', suelo_corte: 'EL SUELO', nariz_cubos: 'LA NARIZ', oficina_publica: 'LA OFICINA', via_luxemburgo: 'EL TRIBUNAL', plaza_cuatro: 'LA PLAZA', plaza_mayor_noche: 'LA PLAZA', residencia_maletas: 'EL PISO', mesa_gominolas: 'LA MESA' });
+// 18/12/2026 (modo reel): el Gordo, la nevera y la hora
+Object.assign(BASE, { coliseo_gordo: hoy, mesa_decimo: hoy, cocina_nevera: hoy, mapa_husos: hoy, plaza_mediodia: hoy });
+Object.assign(NOMBRE, { coliseo_gordo: 'EL ESTADIO', mesa_decimo: 'EL DÉCIMO', cocina_nevera: 'LA NEVERA', mapa_husos: 'EL MAPA', plaza_mediodia: 'LA PLAZA' });

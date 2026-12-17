@@ -101,6 +101,7 @@ const trans = [];
     const esMicro = x => x.escena && x.escena.tipo === 'microscopio';
     if (ty === 'corte' && !(esMicro(A) && esMicro(B))) ty = 'minimo';   // el corte seco solo entre vistas de microscopio seguidas
     if (esMicro(A) && !esMicro(B) && ty !== 'maximo') ty = 'maximo';    // del microscopio se sale alejándose
+    if (RPG && RPG.reel) ty = 'seco';
     trans[k] = ty; last = ty;
   }
 }
@@ -209,8 +210,18 @@ function lineas(words, maxc) {
   words.forEach((w, i) => { const cur = out[out.length - 1]; if (cur.length && len + 1 + w.length > maxc) { out.push([i]); len = w.length; } else { cur.push(i); len += (cur.length > 1 ? 1 : 0) + w.length; } });
   return out;
 }
+// —— modo reel (17/12/2026, rpg.reel en el guion): subtítulos grandes sin caja, 2-3 palabras, la que suena en amarillo ——
+function subtReel(s, lt, fb) {
+  const e = s.escena, words = e.texto.split(/\s+/), at = e.at || (() => { const syl = words.map(silabas), tot = syl.reduce((a, b) => a + b, 0); let a = 0; return syl.map(v => { const q = .05 + a / tot * s.vozDur * .92; a += v; return q; }); })();
+  const gs = [[0]]; for (let i = 1; i < words.length; i++) { const g = gs[gs.length - 1], prev = words[i - 1]; if (textW([...g.map(j => words[j]), words[i]].join(' '), 2) > W - 14 || /[.:?!]$/.test(prev) || (/,$/.test(prev) && g.length > 1)) gs.push([i]); else g.push(i); }
+  let k = 0; gs.forEach((g, i) => { if (i === 0 || lt >= at[g[0]] - .04) k = i; });
+  const g = gs[k], wt = textW(g.map(j => words[j]).join(' '), 2), p = clamp((lt - at[g[0]] + .06) / .12, 0, 1); let x = Math.round((W - wt) / 2); const y = 212 + Math.round((1 - eo(p)) * 4);
+  let cur = g[0]; for (const j of g) if (lt >= at[j] - .03) cur = j;
+  for (const j of g) { textOutlined(fb, words[j], x, y, j === cur ? C.yellow : C.white, C.ink, 2); x += textW(words[j] + ' ', 2) + 2; }
+}
 function dialogo(s, lt, th, fb) {
   const e = s.escena; if (!e) return;
+  if (RPG && RPG.reel) { subtReel(s, lt, fb); return; }
   const { x, y, w, h } = L.dlg;
   win(fb, x, y, w, h, th.skin);
   const amp = ampAt(s, lt);
@@ -234,6 +245,7 @@ function dialogo(s, lt, th, fb) {
 
 // —— HUD: chapa de la marca + lugar ——
 function hud(s, th, fb) {
+  if (RPG && RPG.reel) return;
   const lug = (RPG && RPG.nombres && RPG.nombres[s.cap]) || NOMBRE[lugarOf(s)], a = 'CHISPAZO', w = textW(a) + textW(lug) + 22;
   win(fb, 4, L.hud, w, 15, th.skin);
   text(fb, a, 10, L.hud + 4, th.skin === 'gb' ? GBI[0] : C.yellow, th.sh);
@@ -489,7 +501,7 @@ function renderSeg(k, t, sep = false) {
   if (e.accion && voxActivo()) voxAccion(e.accion, lt, s.dur);
   // reacciones: salta en los acentos, se sorprende con las cifras, embiste en los combates
   let lunge = 0; if (e.tipo === 'comparar') for (const a of [c.h1, c.h2]) { const d = lt - a; if (d > 0 && d < .2) lunge = Math.round(Math.sin(d / .2 * Math.PI) * 6); }
-  chi(fb, (sub ? (VERT ? 90 : 56) : L.chx) + lunge, CHF, { t, s: sub ? 2 : 1, talk: ampAt(s, lt), wave: sub || (e.tipo === 'tarjetas' && c.items && c.items.some(a => lt - a > 0 && lt - a < .3)) ? 1 : 0, bob, hop, surprise: e.tipo === 'cifra' && lt > c.settle && lt < c.settle + .8 ? 1 : 0 });
+  if (!(RPG && RPG.reel)) chi(fb, (sub ? (VERT ? 90 : 56) : L.chx) + lunge, CHF, { t, s: sub ? 2 : 1, talk: ampAt(s, lt), wave: sub || (e.tipo === 'tarjetas' && c.items && c.items.some(a => lt - a > 0 && lt - a < .3)) ? 1 : 0, bob, hop, surprise: e.tipo === 'cifra' && lt > c.settle && lt < c.settle + .8 ? 1 : 0 });
   contenido(k, s, lt, th);
   // pistas numeradas: la etiqueta sale desde el primer instante («Primera pista: …»)
   const mp = /^(primera|segunda|tercera|cuarta|quinta) pista/i.exec(e.texto || '');
@@ -538,13 +550,14 @@ function compose(ty, p, k) {
 function frame(t) {
   voxApagar(); FUNDIDO = 0; DESTELLO = 0; T3 = t;
   let k = 0; for (let i = 0; i < segs.length; i++) if (segs[i].start <= t) k = i;
-  let a = -1, b = -1, p = 0;
-  if (k > 0 && t < segs[k].start + POST(k)) { a = k - 1; b = k; p = (t - (segs[k].start - PRE(k))) / (PRE(k) + POST(k)); }
+  let a = -1, b = -1, p = 0; const reel = !!(RPG && RPG.reel);
+  if (reel) { /* cortes secos: sin transiciones ni fundido final, para que el bucle no se note */ }
+  else if (k > 0 && t < segs[k].start + POST(k)) { a = k - 1; b = k; p = (t - (segs[k].start - PRE(k))) / (PRE(k) + POST(k)); }
   else if (k + 1 < segs.length && t > segs[k + 1].start - PRE(k + 1)) { a = k; b = k + 1; p = (t - (segs[k + 1].start - PRE(k + 1))) / (PRE(k + 1) + POST(k + 1)); }
   if (a < 0) {
     fb.clear(C.ink); const lut = renderSeg(k, t, true);
-    let Lx = lut; if (t > D.dur - .4) Lx = darken(lut, (t - (D.dur - .4)) / .4);
-    if (voxActivo() && t > D.dur - .4) FUNDIDO = (t - (D.dur - .4)) / .4;
+    let Lx = lut; if (!reel && t > D.dur - .4) Lx = darken(lut, (t - (D.dur - .4)) / .4);
+    if (!reel && voxActivo() && t > D.dur - .4) FUNDIDO = (t - (D.dur - .4)) / .4;
     out.present(fb, Lx); const cz = segs[k].kind === 'escena' && segs[k].escena.tipo === 'microscopio' ? { z: 1, fx: W / 2, fy: H / 2 } : segs[k].kind === 'escena' ? camZoom(k, t - segs[k].start) : { z: 1 + .06 * Math.sin((t - segs[k].start) * 1.5) ** 2, fx: W / 2, fy: H / 2 };
     show(cz.z, cz.fx, cz.fy, true, Lx); return;
   }

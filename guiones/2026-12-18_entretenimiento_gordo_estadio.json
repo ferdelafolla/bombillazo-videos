@@ -1,0 +1,211 @@
+{
+ "id": "2026-12-18_entretenimiento_gordo_estadio",
+ "titulo": "Así de difícil es que te toque el Gordo",
+ "serie": "ENTRETENIMIENTO",
+ "tendencia": "Lotería de Navidad, sorteo del 22/12; formato «escala con algo conocido» (45segundosdeciencia, 1,3 M)",
+ "fuentes": [
+  "Loterías y Apuestas del Estado, dossier Navidad 2026: 100.000 números, 400.000 € por décimo",
+  "BBVA y Artículo 14 (15/12/2026): 40.000 € exentos y 20 % del resto: 328.000 € netos",
+  "El Español (9/12/2026): 1 entre 100.000"
+ ],
+ "remate": "Así de difícil es que te toque el Gordo",
+ "rpg": {
+  "reel": true,
+  "gancho_lugar": "coliseo_gordo",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "coliseo_gordo",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "coliseo_gordo",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "coliseo_gordo",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "coliseo_gordo",
+   "escenas": [
+    {
+     "texto": "Así de difícil es que te toque el Gordo.",
+     "tipo": "titulo",
+     "destacar": [
+      "Así"
+     ],
+     "accion": "dificil",
+     "at": [
+      0,
+      0.36,
+      0.48,
+      1,
+      1.12,
+      1.24,
+      1.36,
+      1.56,
+      1.68
+     ],
+     "texto_grande": "¿TE TOCARÁ EL GORDO?"
+    },
+    {
+     "texto": "Llena un estadio entero: ochenta mil personas.",
+     "tipo": "icono",
+     "destacar": [
+      "Llena"
+     ],
+     "accion": "llena",
+     "at": [
+      0.04,
+      0.32,
+      0.44,
+      1.04,
+      1.64,
+      2.28,
+      2.52
+     ]
+    },
+    {
+     "texto": "Cada una lleva un número distinto, y aún quedan veinte mil en la calle.",
+     "tipo": "icono",
+     "destacar": [
+      "Cada"
+     ],
+     "accion": "sobran",
+     "at": [
+      0.04,
+      0.36,
+      0.6,
+      0.84,
+      1.0,
+      1.24,
+      2.16,
+      2.28,
+      2.52,
+      2.92,
+      3.32,
+      3.52,
+      3.64,
+      3.8
+     ]
+    },
+    {
+     "texto": "Ahora apaga la luz, y enciende un solo foco, al azar.",
+     "tipo": "icono",
+     "destacar": [
+      "Ahora"
+     ],
+     "accion": "foco",
+     "at": [
+      0.04,
+      0.6,
+      0.92,
+      1.08,
+      1.72,
+      1.8,
+      2.36,
+      2.6,
+      2.84,
+      3.4,
+      3.64
+     ]
+    },
+    {
+     "texto": "¿Te ilumina a ti? Pues eso es acertar el Gordo: uno entre cien mil.",
+     "tipo": "icono",
+     "destacar": [
+      "¿Te"
+     ],
+     "accion": "toca",
+     "at": [
+      0.04,
+      0.16,
+      0.52,
+      0.6,
+      1.4,
+      1.8,
+      2.12,
+      2.28,
+      2.72,
+      2.84,
+      3.6,
+      3.88,
+      4.28,
+      4.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "mesa_decimo",
+   "escenas": [
+    {
+     "texto": "Y de los cuatrocientos mil euros del décimo, Hacienda se queda setenta y dos mil.",
+     "tipo": "icono",
+     "destacar": [
+      "Y"
+     ],
+     "accion": "hacienda",
+     "at": [
+      0.04,
+      0.12,
+      0.2,
+      0.36,
+      1.0,
+      1.16,
+      1.48,
+      1.6,
+      2.24,
+      2.76,
+      2.92,
+      3.24,
+      3.72,
+      3.8,
+      4.04
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "coliseo_gordo",
+   "escenas": [
+    {
+     "texto": "¿Compras otro número? Solo enciendes un foco más.",
+     "tipo": "icono",
+     "destacar": [
+      "¿Compras"
+     ],
+     "accion": "otro",
+     "at": [
+      0.04,
+      0.44,
+      0.64,
+      1.4,
+      1.64,
+      2.28,
+      2.44,
+      2.76
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "ElevenLabs Carolina (UOIqAnmS11Reiei1Ytkc, eleven_v4)"
+}
