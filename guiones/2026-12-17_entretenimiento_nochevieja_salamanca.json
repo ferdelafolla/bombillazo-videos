@@ -1,0 +1,125 @@
+{
+ "id": "2026-12-17_entretenimiento_nochevieja_salamanca",
+ "titulo": "¿Por qué Salamanca celebra hoy la Nochevieja? 🎉",
+ "serie": "ENTRETENIMIENTO",
+ "tendencia": "Lo que se celebra hoy en España (no estaba entre las 10 entradas del RSS de ES; la de entretenimiento disponible, el reto del coche de Culleredo, se descartó por la denuncia y un desmayo)",
+ "fuentes": [
+  "La Gaceta de Salamanca y El Español (14/12/2026): 20:00, Plaza Mayor, máximo 18.000 personas, antes de que los estudiantes vuelvan a casa",
+  "SalamancArtv (14/12/2026) y Salamanca24horas: campanadas a medianoche, 12 gominolas por paquete",
+  "Wikipedia, inoutviajes y La Maleta Inquieta: los primeros estudiantes no tenían uvas, solo gominolas; finales de los 90 (1997 o 1999 según la fuente)"
+ ],
+ "remate": "¿POR QUÉ HOY ES NOCHEVIEJA?",
+ "rpg": {
+  "gancho_lugar": "plaza_mayor_noche",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "plaza_mayor_noche",
+    "era": "snes",
+    "nombre": "LA PLAZA",
+    "nota": "20:00"
+   },
+   {
+    "lugar": "residencia_maletas",
+    "era": "snes",
+    "nombre": "EL PISO",
+    "nota": "MALETAS"
+   },
+   {
+    "lugar": "mesa_gominolas",
+    "era": "snes",
+    "nombre": "LA MESA",
+    "nota": "DOCE"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "plaza_mayor_noche",
+   "escenas": [
+    {
+     "texto": "¿Por qué Salamanca celebra hoy la Nochevieja?",
+     "tipo": "titulo",
+     "destacar": [
+      "Nochevieja?"
+     ],
+     "accion": "fiesta",
+     "texto_grande": "¿HOY ES NOCHEVIEJA?"
+    }
+   ]
+  },
+  {
+   "id": "piso",
+   "lugar": "residencia_maletas",
+   "escenas": [
+    {
+     "texto": "Porque los estudiantes vuelven a casa por Navidad, y la adelantan para celebrarla juntos.",
+     "tipo": "icono",
+     "destacar": [
+      "casa"
+     ],
+     "accion": "maletas"
+    }
+   ]
+  },
+  {
+   "id": "plaza",
+   "lugar": "plaza_mayor_noche",
+   "escenas": [
+    {
+     "texto": "Empieza a las ocho de la tarde en la Plaza Mayor, con un máximo de dieciocho mil personas.",
+     "tipo": "icono",
+     "destacar": [
+      "dieciocho"
+     ],
+     "accion": "llenar",
+     "rotulo": "MÁX. 18.000"
+    },
+    {
+     "texto": "Pero las campanadas son a medianoche, como las de verdad.",
+     "tipo": "icono",
+     "destacar": [
+      "medianoche,"
+     ],
+     "accion": "campanadas"
+    }
+   ]
+  },
+  {
+   "id": "mesa",
+   "lugar": "mesa_gominolas",
+   "escenas": [
+    {
+     "texto": "Y no se toman uvas, sino doce gominolas.",
+     "tipo": "icono",
+     "destacar": [
+      "gominolas."
+     ],
+     "accion": "doce"
+    },
+    {
+     "texto": "Curiosidad: cuentan que los primeros, en los noventa, no tenían uvas a mano, solo gominolas.",
+     "tipo": "icono",
+     "destacar": [
+      "primeros,"
+     ],
+     "accion": "primeros"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (menos de 28 créditos en vidIQ)"
+}

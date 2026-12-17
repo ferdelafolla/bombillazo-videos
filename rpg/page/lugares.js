@@ -474,3 +474,6 @@ Object.assign(NOMBRE, { chopera_blanca: 'LA CHOPERA', rama_helada: 'LA RAMA', cu
 // 16/12/2026: la lluvia que era nieve, las tarjetas de Redsys y Marvel en Almería
 Object.assign(BASE, { calle_aguacero: hoy, nube_copos: hoy, ladera_cota: hoy, mar_tarjetas: hoy, escritorio_compra: hoy, oficina_banco: hoy, caja_tienda: hoy, desierto_tabernas: hoy, plato_mundos: hoy, poblado_oeste: hoy });
 Object.assign(NOMBRE, { calle_aguacero: 'LA CALLE', nube_copos: 'LA NUBE', ladera_cota: 'EL MONTE', mar_tarjetas: 'TARJETAS', escritorio_compra: 'LA COMPRA', oficina_banco: 'EL BANCO', caja_tienda: 'LA TIENDA', desierto_tabernas: 'EL DESIERTO', plato_mundos: 'EL PLATÓ', poblado_oeste: 'EL POBLADO' });
+// 17/12/2026: el olor a lluvia, los interinos y la Nochevieja de Salamanca
+Object.assign(BASE, { calle_petricor: hoy, suelo_corte: hoy, nariz_cubos: hoy, oficina_publica: hoy, via_luxemburgo: hoy, plaza_cuatro: hoy, plaza_mayor_noche: hoy, residencia_maletas: hoy, mesa_gominolas: hoy });
+Object.assign(NOMBRE, { calle_petricor: 'EL CAMINO', suelo_corte: 'EL SUELO', nariz_cubos: 'LA NARIZ', oficina_publica: 'LA OFICINA', via_luxemburgo: 'EL TRIBUNAL', plaza_cuatro: 'LA PLAZA', plaza_mayor_noche: 'LA PLAZA', residencia_maletas: 'EL PISO', mesa_gominolas: 'LA MESA' });

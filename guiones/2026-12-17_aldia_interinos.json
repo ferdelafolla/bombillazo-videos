@@ -1,0 +1,120 @@
+{
+ "id": "2026-12-17_aldia_interinos",
+ "titulo": "¿Eres interino? ¿Cambia algo hoy? ⚖️",
+ "serie": "AL DÍA",
+ "tendencia": "ES «interinos» 10.000+ (17/12): la Comisión Europea lleva a España al TJUE",
+ "fuentes": [
+  "Infobae y Ara (16/12/2026): la Comisión decide llevar a España ante el TJUE por los contratos temporales públicos",
+  "Demócrata (16/12/2026): la denuncia no convierte automáticamente en fijos a los interinos",
+  "Comisión Europea, procedimiento de infracción, y Crónica del Henares (12/2026): la multa solo puede llegar tras una segunda demanda",
+  "CCOO y CSIF (27/10/2026), con datos de la EPA del tercer trimestre: 27,3 % de temporalidad pública; 12,6 % privada"
+ ],
+ "remate": "¿CAMBIA ALGO PARA TI?",
+ "rpg": {
+  "gancho_lugar": "oficina_publica",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "oficina_publica",
+    "era": "snes",
+    "nombre": "LA OFICINA",
+    "nota": "HOY NO"
+   },
+   {
+    "lugar": "via_luxemburgo",
+    "era": "snes",
+    "nombre": "EL TRIBUNAL",
+    "nota": "SIN FECHA"
+   },
+   {
+    "lugar": "plaza_cuatro",
+    "era": "snes",
+    "nombre": "LA PLAZA",
+    "nota": "1 DE 4"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "oficina_publica",
+   "escenas": [
+    {
+     "texto": "¿Eres interino? ¿Cambia algo hoy?",
+     "tipo": "titulo",
+     "destacar": [
+      "interino?"
+     ],
+     "accion": "duda",
+     "texto_grande": "¿INTERINO? ¿CAMBIA ALGO?"
+    },
+    {
+     "texto": "De momento, no: nadie pasa a ser fijo automáticamente.",
+     "tipo": "icono",
+     "destacar": [
+      "no:"
+     ],
+     "accion": "sello"
+    }
+   ]
+  },
+  {
+   "id": "viaje",
+   "lugar": "via_luxemburgo",
+   "escenas": [
+    {
+     "texto": "Bruselas ha decidido llevar a España ante la justicia europea, por el abuso de contratos temporales.",
+     "tipo": "icono",
+     "destacar": [
+      "justicia"
+     ],
+     "accion": "tren"
+    },
+    {
+     "texto": "Pero falta el juicio: España se defiende, y la sentencia aún no tiene fecha.",
+     "tipo": "icono",
+     "destacar": [
+      "fecha."
+     ],
+     "accion": "juicio",
+     "rotulo": "SIN FECHA"
+    },
+    {
+     "texto": "Si pierde, tendrá que corregirlo. Y si no lo hace, podría llegar una multa.",
+     "tipo": "icono",
+     "destacar": [
+      "multa."
+     ],
+     "accion": "multa"
+    }
+   ]
+  },
+  {
+   "id": "plaza",
+   "lugar": "plaza_cuatro",
+   "escenas": [
+    {
+     "texto": "Curiosidad: en el sector público es temporal más de uno de cada cuatro: el doble que en el privado.",
+     "tipo": "icono",
+     "destacar": [
+      "cuatro:"
+     ],
+     "accion": "cuatro"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (menos de 28 créditos en vidIQ)"
+}
