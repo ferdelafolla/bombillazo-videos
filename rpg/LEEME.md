@@ -380,6 +380,9 @@ En `audio_rpg.py` la música va a 0,09 (antes 0,22) y baja un 75 % cuando habla 
 - **YouTube (cupo de 3 al día por vidIQ): el 19/12 ya está ocupada 1 subida** con `2026-12-18_curiosidades_punto_ciego` (la publica otra sesión a las 9:02). Ese día la tarea diaria hace y sube solo 2 Shorts a YouTube (decisión del usuario: «solo el mejor» de los nuevos).
 - El usuario permitió Metricool el 18/12 («súbelo con metricool o lo que veas»), pero su cupo de diciembre (20 publicaciones) está agotado desde el 3/12.
 
+- **Voz: conector de ElevenLabs directo** (Carolina, `UOIqAnmS11Reiei1Ytkc`, eleven_v4, 1 generación; ~206 créditos por 400 caracteres). Sustituye a la regla del 02/12 de usar vidIQ para la voz. vidIQ queda solo para publicar.
+- Cada día, 1 Short «pruébalo tú» (modo reel, con Chispa) + 2 de tendencias.
+
 ## Qué se viraliza (análisis del 18/12/2026: vidIQ, Reels, TikTok y Shorts en español del último mes)
 - Cuentas pequeñas con 1-2,4 M de vistas: animaciones de 15-60 s que hacen **probar algo con el propio cuerpo** («empuja una pared», 1,5 M; «pellízcate el codo», 2,3 M) o explican **algo que le pasa a todo el mundo** (ojos al dormir, 2,4 M; la piña raspa la lengua, 960.000). También España en mapas y datos (465.000-970.000). Final en bucle y subtítulos palabra a palabra.
 - Nuestro YouTube: de los diez más vistos, la mayoría retiene el 26-46 % en vídeos de ~40 s. Mejor 25-33 s.
