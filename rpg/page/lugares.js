@@ -480,3 +480,6 @@ Object.assign(NOMBRE, { calle_petricor: 'EL CAMINO', suelo_corte: 'EL SUELO', na
 // 18/12/2026 (modo reel): el Gordo, la nevera y la hora
 Object.assign(BASE, { coliseo_gordo: hoy, mesa_decimo: hoy, cocina_nevera: hoy, mapa_husos: hoy, plaza_mediodia: hoy });
 Object.assign(NOMBRE, { coliseo_gordo: 'EL ESTADIO', mesa_decimo: 'EL DÉCIMO', cocina_nevera: 'LA NEVERA', mapa_husos: 'EL MAPA', plaza_mediodia: 'LA PLAZA' });
+// 18/12/2026 tarde (modo reel): el punto ciego
+Object.assign(BASE, { pared_punto: hoy, ojo_corte: hoy, pared_cerebro: hoy, fondo_pulpo: hoy });
+Object.assign(NOMBRE, { pared_punto: 'LA PRUEBA', ojo_corte: 'EL OJO', pared_cerebro: 'EL CEREBRO', fondo_pulpo: 'EL MAR' });

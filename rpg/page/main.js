@@ -177,6 +177,7 @@ function sincroniza(k, s, c) {
 }
 // zoom de cámara: alterna acercarse / alejarse en cada escena, con golpes de zoom en los momentos fuertes
 function camZoom(k, lt) {
+  if (segs[k].escena && segs[k].escena.fijo) return { z: 1, fx: W / 2, fy: H / 2 };   // experimento visual: nada se mueve ni se amplía
   const s = segs[k], c = cues(k), u = clamp(lt / Math.max(1, s.dur), 0, 1), dir = k % 2 ? -1 : 1;
   const za = VERT ? .04 : .07; let z = dir > 0 ? 1 + za * eio(u) : 1 + za - za * eio(u);
   for (const a of c.acc) { const d = lt - a; if (d > -.3 && d < 2) z += (VERT ? .03 : .05) * (d < 0 ? (1 + d / .3) : Math.exp(-d * 2.5)); }

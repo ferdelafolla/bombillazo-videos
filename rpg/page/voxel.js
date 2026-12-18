@@ -9207,3 +9207,61 @@ Object.assign(FABE, {
   },
 });
 function dimHex(h) { return new THREE.Color(h).multiplyScalar(.86).getHex(); }
+
+// ———————————————————— 18/12/2026 tarde (modo reel): el punto ciego; el espectador hace desaparecer a Chispa ————————————————————
+// pared de rayas: el cerebro completa las rayas en el hueco. 90 × 160 unidades = la pantalla entera (cámara ortográfica): 1 unidad = 12 px
+const RAYA = y => (Math.floor(y / 5) & 1 ? 0x14508c : 0x1b66ac);
+const camPared = () => { const c = new THREE.OrthographicCamera(0, 90, 160, 0, -200, 200); c.position.set(0, 0, 60); return c; };
+Object.assign(FAB, {
+  cerebro18: () => { const v = new Vox(); v.ball(0, 0, 0, 10, (x, y, z) => Math.abs(x) < 1 ? P.rose : Math.sin(x * .9 + Math.sin(y * .8) * 2) + Math.sin(y * 1.1 + z * .7) > .75 ? P.rose : P.pink, .8); for (const x of [-5, 3]) { v.box(x, -2, 9, x + 3, 2, 11, P.white); v.box(x + 1, -1, 11, x + 3, 1, 12, P.ink); } v.box(-5, -13, -1, -3, -7, 2, P.pink); v.box(3, -13, -1, 5, -7, 2, P.pink); v.box(-6, -14, -1, -3, -13, 4, P.red); v.box(3, -14, -1, 6, -13, 4, P.red); return v.build({ jit: .04 }); },
+  pulpo18: () => { const v = new Vox(); v.ball(0, 8, 0, 11, (x, y, z) => hsh(x >> 1, y >> 1, z >> 1) > .82 ? P.amber : P.orange, 1.15); for (const x of [-6, 6]) { v.ball(x, 4, 9, 3.6, P.white); v.box(x - 2, 4, 12, x + 3, 5, 14, P.ink); v.box(x - 2, 3, 12, x + 3, 4, 14, P.ink); } v.box(-2, -2, 11, 3, -1, 12, P.crimson); return v.build({ jit: .05 }); },
+});
+const OJO_HUECO = [23, -7];
+Object.assign(FABE, {
+  pared_punto: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x1b66ac); luces(s, { cielo: 0xffffff, suelo: 0x8090c0, amb: 1.9, sol: 0xfff4e0, int: 1.3, dir: [-30, 60, 90], mira: [0, 0, 0], sombra: 170 });
+    const W2 = new Bloques(37 * 65); let k = 0; W2.ini(); for (let y = 0; y < 64; y++) for (let x = 0; x < 36; x++) { const z = -20 + (hsh(x, y, 3) > .9 ? .6 : 0); W2.pon(x * 2.5 + 1.25, y * 2.5 + 1.25, z, 2.5, 2.5, 2.5, new THREE.Color(RAYA(y * 2.5)).multiplyScalar(.97 + hsh(x, y, 4) * .06)); } W2.fin(); s.add(W2.im);
+    const ch = chispaVox(); s.add(ch); const boca = ch.getObjectByName('boca'), br = ch.getObjectByName('brazo'); const B = new Bloques(260, true), c = camPared(); s.add(B.im);
+    const CX = 9, CY = 85, HX = 69; const cruz = (e = 1, col = P.white) => { for (let i = -3; i <= 3; i++) { B.pon(CX + i * 1.5 * e, CY, 0, 1.6 * e, 1.6 * e, 1.6, i ? col : P.red); if (i) B.pon(CX, CY + i * 1.5 * e, 0, 1.6 * e, 1.6 * e, 1.6, col); } };
+    const chis = (t, o = {}) => { const e = o.e ?? .72; ch.visible = true; ch.scale.setScalar(e); ch.position.set(o.x ?? HX, (o.y ?? CY) - 12 * e, 5); ch.rotation.set(.05, o.ry ?? 0, 0); boca.scale.set(1, 1 + (o.h || 0) * 2, 1); br.rotation.z = o.s ? .5 + Math.sin(t * 11) * .45 : -.25; };
+    // ojos de instrucción: el izquierdo cerrado y el derecho abierto, arriba, fuera de la línea del experimento
+    const ojos = (t, p) => { const y0 = 128; for (const [x, ab] of [[31, 1 - p], [59, 1]]) { const h = Math.max(.12, ab) * 9; B.pon(x, y0, 0, 20, h + 3, 1.5, P.ink); B.pon(x, y0, 1, 17, h, 1.5, ab < .15 ? P.skin : P.white); if (ab > .3) { B.pon(x, y0, 2, 7, Math.min(7, h), 1.5, P.blue); B.pon(x, y0, 3, 3.4, Math.min(3.4, h), 1.5, P.ink); } else for (let i = -3; i <= 3; i++) B.pon(x + i * 2.6, y0 - 3, 3, .9, 3, 1, P.ink); } };
+    // móvil que se acerca a una cara de perfil
+    const movil = (t, u) => { const y0 = 126, mx = lerp(66, 45, u); B.pon(25, y0, 0, 14, 17, 1.5, P.skin); B.pon(25, y0 + 8, 1, 15, 5, 1.6, P.dbrown); B.pon(33, y0 - 1, 0, 3, 3.4, 1.5, P.tan); B.pon(29, y0 + 2, 2, 3, 3, 1, P.white); B.pon(30, y0 + 2, 3, 1.5, 2, 1, P.ink); B.pon(mx, y0, 0, 3.4, 17, 1.5, P.ink); B.pon(mx - 1.2, y0, 1, 1.2, 14, 1.5, P.cyan); for (let i = 0; i < 3; i++) { const q = mx + 6 + i * 4 - (t * 6 % 4); B.pon(q, y0, 0, 1.6, 4 - i, 1.5, P.yellow); } };
+    const aro = (t) => { const r = 8.4 + Math.sin(t * 6) * .6; for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283; B.pon(Math.max(1, CX + Math.cos(a) * r), CY + Math.sin(a) * r, 0, 1.2, 1.2, 1.2, P.yellow); } };
+    return { s, c, upd(t) { chis(t); B.ini(); cruz(); B.fin(); }, acc: {
+      voy(lt, dur, t) { chis(t, { s: 1, h: Math.abs(Math.sin(t * 11)), y: CY + Math.abs(Math.sin(t * 5)) * 2 }); B.ini(); cruz(); B.fin(); },
+      mirala(lt, dur, t) { chis(t); B.ini(); cruz(); if (lt > dur * .42) aro(t); ojos(t, ss(clamp((lt - .25) / .3, 0, 1))); B.fin(); },
+      acerca(lt, dur, t) { chis(t); B.ini(); cruz(); if (lt < 2.6) movil(t, ss(clamp(lt / 2.2, 0, 1))); else { const n = clamp((lt - 2.6) / Math.max(.1, dur - 2.6), 0, 1); for (let i = 0; i < 12; i++) B.pon(26.5 + i * 3.4, 126, 0, 2.6, 2.6, 1.5, i / 12 < n ? P.yellow : 0x0c3560); } B.fin(); },
+      truco(lt, dur, t) { const u = ss(clamp((lt - 1.15) / .5, 0, 1)); chis(t, { x: lerp(HX, 45, u), y: lerp(CY, 92, u) + u * Math.abs(Math.sin(t * 6)) * 5, e: lerp(.72, 2.1, u), s: u > .3, h: u * Math.abs(Math.sin(t * 12)), ry: u * Math.sin(t * 3) * .4 }); B.ini(); if (u < .5) cruz(); B.fin(); },
+      repite(lt, dur, t) { const u = ss(clamp(lt / .55, 0, 1)); chis(t, { x: lerp(104, HX, u), s: 1, h: Math.abs(Math.sin(t * 11)), y: CY + Math.abs(Math.sin(t * 5)) * 2 * u }); B.ini(); cruz(ss(clamp(lt / .3, 0, 1)) || .01); B.fin(); } } };
+  },
+  // el ojo, cortado por la mitad: sensores de colores por todo el fondo, menos donde sale el cable
+  ojo_corte: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x1a1030, 0x3a1c4c, 0x68386c]); luces(s, { cielo: 0xffffff, suelo: 0x806090, amb: 1.6, sol: 0xfff0e0, int: 1.7, dir: [-30, 50, 90], sombra: 70 });
+    const v = new Vox(), R0 = 27, [HX, HY] = OJO_HUECO; for (let x = -R0; x <= R0; x++) for (let y = -R0; y <= R0; y++) for (let z = -R0; z <= 0; z++) { const r = Math.hypot(x, y, z); if (r > R0 + .3 || r < R0 - 3.2) continue; if (x < -18 && Math.hypot(y, z) < 7) continue; const hu = x > 0 && Math.hypot(y - HY, z) < 5; if (r > R0 - 1.6) { if (!hu) v.set(x, y, z, x < -17 ? (Math.hypot(y, z) < 13 ? P.blue : P.white) : P.white); } else if (x > -12) { if (!hu) v.set(x, y, z, [P.red, P.lime, P.cyan, P.silver][Math.floor(hsh(x, y, z) * 4)]); } else v.set(x, y, z, P.skin); }
+    for (let y = -9; y <= 9; y++) for (let z = -9; z <= 0; z++) for (let x = -20; x < -14; x++) if (((x + 17) / 3.4) ** 2 + (y * y + z * z) / 81 < 1) v.set(x, y, z, 0xbfe8ff); s.add(v.build({ jit: .06 }));
+    const n = new Vox(); for (let i = 0; i < 46; i++) n.ball(HX - 1 + i, HY - Math.round(i * i / 90), -2, 4, (x, y, z) => (Math.abs(y * 2 + z * 3) % 5 < 2 ? P.amber : P.yellow)); s.add(n.build({ jit: .05 }));
+    const B = new Bloques(500, true), c = cam(46); s.add(B.im);
+    return { s, c, upd(t) { B.ini(); B.fin(); mira(c, [0, 10, 190], [4, -2, 0], .06); }, acc: {
+      agujero(lt, dur, t) { const u = lt / dur; B.ini(); for (let k = 0; k < 9; k++) { const ang = lerp(-.95, .95, k / 8), q = [Math.cos(ang) * 24.4, Math.sin(ang) * 24.4], hu = Math.abs(q[1] - HY) < 4; for (let i = 0; i < 12; i++) { const w = (t * .7 + i / 12 + k * .13) % 1, p = w < .4 ? [lerp(-52, -17, w / .4), lerp(-q[1] * .55, 0, w / .4)] : [lerp(-17, q[0], (w - .4) / .6), lerp(0, q[1], (w - .4) / .6)]; B.pon(p[0], p[1], 1, 1.5, 1.5, 1.5, hu ? P.yellow : P.white); } if (!hu) { const f = 1 + Math.abs(Math.sin(t * 9 + k)); B.pon(q[0], q[1], 1.2, 1.6 * f, 1.6 * f, 1.6, P.white); } }
+        if (u > .18) for (let i = 0; i < 22; i++) { const a = i / 22 * 6.283 + t * 1.5, r = 8 + Math.sin(t * 7) * .6; B.pon(HX + 1 + Math.cos(a) * r, HY + Math.sin(a) * r, 4, 1.4, 1.4, 1.4, P.red); } if (u > .55) for (let i = 0; i < 9; i++) { const w = (t * .8 + i / 9) % 1, x = w * 44; B.pon(HX + x, HY - x * x / 90, 4, 2.2, 2.2, 2.2, P.white); } B.fin();
+        const q = ss(clamp(u / .4, 0, 1)), w = ss(clamp((u - .6) / .4, 0, 1)); mira(c, [lerp(-14, 18, q) + w * 12, 10, lerp(205, 96, q) + w * 26], [lerp(0, 21, q) + w * 6, lerp(0, -9, q), 0], .06); } } };
+  },
+  // el cerebro tapa el hueco con rayas inventadas
+  pared_cerebro: () => {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x1b66ac); luces(s, { cielo: 0xffffff, suelo: 0x8090c0, amb: 1.7, sol: 0xfff4e0, int: 1.6, dir: [-40, 60, 90], sombra: 80 }); const HU = [5, 12, 13]; const HE = [];
+    const G = new Bloques(60 * 90), H = new Bloques(260), c = cam(46); G.ini(); for (let y = -45; y < 45; y++) for (let x = -30; x < 30; x++) { const X = x * 2.5, Y = y * 2.5, d = Math.hypot(X - HU[0], Y - HU[1]), col = new THREE.Color(RAYA(Y + 200)).multiplyScalar(.96 + hsh(x, y, 5) * .08); if (d < HU[2]) HE.push([X, Y, d, col]); else G.pon(X, Y, 0, 2.5, 2.5, 2.5, col); } G.fin(); s.add(G.im, H.im); const ne = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ color: 0x07060e })); ne.position.set(HU[0], HU[1], -6); s.add(ne); HE.sort((a, b) => b[2] - a[2]);
+    const ce = actor('cerebro18', .95); s.add(ce);
+    return { s, c, upd(t) { H.ini(); H.fin(); mira(c, [0, 4, 130], [2, 2, 0], .04); }, acc: {
+      tapa(lt, dur, t) { const u = lt / dur, n = HE.length; const ry = Math.sin(t * 8) * .12, cx = -8, cy = -14 + Math.abs(Math.sin(t * 7)) * 2.4; ce.position.set(cx, cy, 14); ce.rotation.set(0, u > .72 ? Math.sin(t * 2.5) * .5 : .35 + ry, ry); H.ini(); HE.forEach(([X, Y, d, col], i) => { const w = ss(clamp((u - .03 - i / n * .5) / .16, 0, 1)); if (w <= 0) return; const p = tiroP([cx + 6, cy + 6, 22], [X, Y, 0], 12, w), e = 2.5 * lerp(.5, 1, w); H.pon(p[0], p[1], p[2], e, e, e, w < .98 ? P.yellow : col); }); H.fin(); const q = qd(lt, dur); mira(c, [lerp(-12, 10, q), lerp(2, 10, q), lerp(112, 138, q)], [1, 2, 0], .04); } } };
+  },
+  // el pulpo, en el fondo del mar
+  fondo_pulpo: () => {
+    const s = new THREE.Scene(); s.background = cielo([0x1a78a8, 0x0e4a7c, 0x0a2448]); s.fog = new THREE.Fog(0x0e4a7c, 120, 330); luces(s, { cielo: 0xbfeaff, suelo: 0x305070, amb: 1.6, sol: 0xe0f8ff, int: 1.8, dir: [-30, 90, 60], sombra: 80 }); sueloP(s, 0xb89a70, -15);
+    const v = new Vox(); for (let i = 0; i < 16; i++) { const x = Math.round((hsh(i, 1, 98) - .5) * 120), z = -20 - Math.round(hsh(i, 2, 98) * 50), h = 6 + Math.round(hsh(i, 3, 98) * 22); for (let y = 0; y < h; y++) v.box(x + Math.round(Math.sin(y * .5 + i) * 2), y - 15, z, x + Math.round(Math.sin(y * .5 + i) * 2) + 2, y - 14, z + 2, i % 3 ? P.green : P.rose); } s.add(v.build({ jit: .08 }));
+    const pu = actor('pulpo18', 1); s.add(pu); const B = new Bloques(420), c = cam(46); s.add(B.im);
+    return { s, c, upd(t) { B.ini(); B.fin(); mira(c, [0, 8, 130], [0, 2, 0], .05); }, acc: {
+      pulpo(lt, dur, t) { const u = clamp(lt / dur, 0, 1), ap = ss(clamp((u - .68) / .12, 0, 1)), y0 = Math.sin(t * 2) * 1.5; pu.position.set(0, y0, 0); pu.rotation.set(0, Math.sin(t * 1.4) * .22 * (1 - ap), 0); B.ini(); for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283 + .39; for (let i = 0; i < 18; i++) { const f = i / 17, r = 7 + i * 1.15, e = lerp(4.6, 1.5, f); let p = [Math.cos(a) * r, y0 - 3 - Math.sin(f * 1.9) * 10 + Math.sin(t * 4 + i * .45 + k) * 2.2 * f, Math.sin(a) * r * .8]; if (k === 1) { const q = [4 + Math.sin(i * .3) * 3, y0 - 4 + f * 1, 10 + i * 2.1]; p = p.map((z, j) => lerp(z, q[j], ap)); } B.pon(p[0], p[1], p[2], e, e, e, i % 4 === 3 ? P.amber : P.orange); } } for (let i = 0; i < 40; i++) { const w = (t * .16 + hsh(i, 5, 98)) % 1, e = .8 + hsh(i, 6, 98) * 1.6; B.pon(-34 + hsh(i, 7, 98) * 68 + Math.sin(t * 2 + i), -15 + w * 90, -14 + hsh(i, 8, 98) * 34, e, e, e, 0xbfeaff); } B.fin(); const q = qd(lt, dur); mira(c, [lerp(-26, 4, q), lerp(14, 6, q), lerp(150, 118, q)], [0, 2, 0], .05); } } };
+  },
+});
