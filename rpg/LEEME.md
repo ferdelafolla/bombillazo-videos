@@ -374,3 +374,6 @@ En `audio_rpg.py` la música va a 0,09 (antes 0,22) y baja un 75 % cuando habla 
 - Recursos nuevos en `voxel.js`: modelos `olla_lentejas`, `compresor18`, `decimo_generico`, `torre_reloj18`; escenas `coliseo_gordo`, `mesa_decimo`, `cocina_nevera`, `mapa_husos`, `plaza_mediodia`.
 - Encuadre: en modo reel el subtítulo va al ~68 % y el ancho útil sigue siendo ~0,34 × distancia. Para dos ciudades lejanas del mapa (Lisboa y Berlín), la cámara a ~225. Los objetos detrás de `texto_grande` (27-40 %) van por debajo del 41 %.
 - Publicación: YouTube por vidIQ. TikTok, sin programar (falta que el usuario acepte la confirmación de música); Instagram no está conectado.
+
+### Decisiones del usuario (18/12/2026, tarde)
+- **TikTok: confirmación de música aceptada por el usuario** (18/12/2026: «Sí, acepto siempre»): en público y con comentarios, también en la tarea diaria. Publicar por vidIQ.
