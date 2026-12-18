@@ -13,7 +13,7 @@ if not all(os.environ.get(k) for k in ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_R
     # sin claves no se marca nada como hecho: los vídeos siguen pendientes y se suben en cuanto estén
     print('FALTAN LAS CLAVES de YouTube en los secretos del repositorio. Pendientes:', pend)
     if os.path.exists('publicar/youtube/comprobar'):
-        json.dump({'error': 'faltan los secretos YT_CLIENT_ID, YT_CLIENT_SECRET y YT_REFRESH_TOKEN', 'pendientes': pend}, open('publicar/youtube/comprobar.hecho.json', 'w'), ensure_ascii=False, indent=1)
+        json.dump({'error': 'faltan secretos', 'faltan': [k for k in ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN') if not os.environ.get(k)], 'pendientes': pend}, open('publicar/youtube/comprobar.hecho.json', 'w'), ensure_ascii=False, indent=1)
         os.remove('publicar/youtube/comprobar')
     sys.exit(0)
 cred = Credentials(None, refresh_token=os.environ['YT_REFRESH_TOKEN'], token_uri='https://oauth2.googleapis.com/token',
