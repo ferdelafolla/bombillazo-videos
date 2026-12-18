@@ -1,0 +1,242 @@
+{
+ "id": "2026-12-18_curiosidades_punto_ciego",
+ "titulo": "Voy a desaparecer de tu pantalla",
+ "serie": "CURIOSIDADES",
+ "tendencia": "Formato «pruébalo con tu cuerpo» (curiosfer: empuja una pared, 1,5 M; kevinexplica: pellízcate el codo, 2,3 M)",
+ "fuentes": [
+  "Universidad de Washington (Neuroscience for Kids): experimento, causa y el pulpo no tiene punto ciego",
+  "Scientific American, «Mind the Gap»: el cerebro rellena el hueco con el fondo",
+  "Hanover College (ISLE): en el disco óptico no hay receptores"
+ ],
+ "remate": "Voy a desaparecer",
+ "rpg": {
+  "reel": true,
+  "gancho_lugar": "pared_punto",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "pared_punto",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "pared_punto",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "pared_punto",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "pared_punto",
+   "escenas": [
+    {
+     "texto": "Voy a desaparecer de tu pantalla.",
+     "tipo": "titulo",
+     "destacar": [
+      "Voy"
+     ],
+     "accion": "voy",
+     "at": [
+      0.03,
+      0.182,
+      0.335,
+      1.096,
+      1.248,
+      1.401
+     ],
+     "fijo": true,
+     "texto_grande": "VOY A DESAPARECER"
+    },
+    {
+     "texto": "Cierra el ojo izquierdo. Con el derecho, mira la cruz. Solo la cruz.",
+     "tipo": "icono",
+     "destacar": [
+      "Cierra"
+     ],
+     "accion": "mirala",
+     "at": [
+      0.104,
+      0.442,
+      0.612,
+      0.951,
+      1.922,
+      2.083,
+      2.244,
+      2.891,
+      3.31,
+      3.52,
+      4.09,
+      4.624,
+      4.891
+     ],
+     "fijo": true
+    },
+    {
+     "texto": "Ahora acerca el móvil, muy despacio.",
+     "tipo": "icono",
+     "destacar": [
+      "Ahora"
+     ],
+     "accion": "acerca",
+     "at": [
+      0.087,
+      0.608,
+      1.128,
+      1.302,
+      1.998,
+      2.253
+     ],
+     "fijo": true
+    },
+    {
+     "texto": "¿Ya no estoy? No es un truco del vídeo.",
+     "tipo": "icono",
+     "destacar": [
+      "¿Ya"
+     ],
+     "accion": "truco",
+     "at": [
+      0.065,
+      0.262,
+      0.459,
+      1.236,
+      1.417,
+      1.598,
+      1.779,
+      2.14,
+      2.321
+     ],
+     "fijo": true
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "ojo_corte",
+   "escenas": [
+    {
+     "texto": "En el fondo de tu ojo hay un agujero sin sensores: por ahí sale el cable que va al cerebro.",
+     "tipo": "icono",
+     "destacar": [
+      "En"
+     ],
+     "accion": "agujero",
+     "at": [
+      0.117,
+      0.285,
+      0.452,
+      0.786,
+      0.953,
+      1.121,
+      1.455,
+      1.622,
+      1.789,
+      2.458,
+      2.625,
+      3.429,
+      3.593,
+      3.92,
+      4.247,
+      4.41,
+      4.737,
+      4.901,
+      5.064,
+      5.228
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "pared_cerebro",
+   "escenas": [
+    {
+     "texto": "Y tu cerebro lo tapa: se inventa el fondo, y no te avisa.",
+     "tipo": "icono",
+     "destacar": [
+      "Y"
+     ],
+     "accion": "tapa",
+     "at": [
+      0.107,
+      0.257,
+      0.406,
+      0.854,
+      1.003,
+      1.575,
+      1.756,
+      2.299,
+      2.48,
+      3.098,
+      3.23,
+      3.362,
+      3.494
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "fondo_pulpo",
+   "escenas": [
+    {
+     "texto": "Los pulpos no tienen ese agujero. Tú, sí.",
+     "tipo": "icono",
+     "destacar": [
+      "Los"
+     ],
+     "accion": "pulpo",
+     "at": [
+      0.118,
+      0.299,
+      0.659,
+      0.84,
+      1.201,
+      1.561,
+      2.568,
+      3.027
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "pared_punto",
+   "escenas": [
+    {
+     "texto": "¿No te ha salido? Prueba otra vez.",
+     "tipo": "icono",
+     "destacar": [
+      "¿No"
+     ],
+     "accion": "repite",
+     "at": [
+      0.093,
+      0.234,
+      0.376,
+      0.517,
+      1.382,
+      1.693,
+      2.004
+     ],
+     "fijo": true
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "Carolina (vidIQ)"
+}

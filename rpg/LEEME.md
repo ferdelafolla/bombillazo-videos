@@ -377,3 +377,11 @@ En `audio_rpg.py` la música va a 0,09 (antes 0,22) y baja un 75 % cuando habla 
 
 ### Decisiones del usuario (18/12/2026, tarde)
 - **TikTok: confirmación de música aceptada por el usuario** (18/12/2026: «Sí, acepto siempre»): en público y con comentarios, también en la tarea diaria. Publicar por vidIQ.
+- **YouTube (cupo de 3 al día por vidIQ): el 19/12 ya está ocupada 1 subida** con `2026-12-18_curiosidades_punto_ciego` (la publica otra sesión a las 9:02). Ese día la tarea diaria hace y sube solo 2 Shorts a YouTube (decisión del usuario: «solo el mejor» de los nuevos).
+- El usuario permitió Metricool el 18/12 («súbelo con metricool o lo que veas»), pero su cupo de diciembre (20 publicaciones) está agotado desde el 3/12.
+
+## Qué se viraliza (análisis del 18/12/2026: vidIQ, Reels, TikTok y Shorts en español del último mes)
+- Cuentas pequeñas con 1-2,4 M de vistas: animaciones de 15-60 s que hacen **probar algo con el propio cuerpo** («empuja una pared», 1,5 M; «pellízcate el codo», 2,3 M) o explican **algo que le pasa a todo el mundo** (ojos al dormir, 2,4 M; la piña raspa la lengua, 960.000). También España en mapas y datos (465.000-970.000). Final en bucle y subtítulos palabra a palabra.
+- Nuestro YouTube: de los diez más vistos, la mayoría retiene el 26-46 % en vídeos de ~40 s. Mejor 25-33 s.
+- Primer vídeo con esta fórmula: el punto ciego (escenas `pared_punto`, `ojo_corte`, `pared_cerebro`, `fondo_pulpo`; modelos `cerebro18`, `pulpo18`). Experimento medido: con Chispa a 60 unidades de la cruz desaparece entera a 15-19 cm de la cara. Nada de sombras ni zoom en un experimento visual (`"fijo": true` en la escena).
+- Idea pendiente para los días 26-31/12: ensayo de las campanadas (bola a las 23:59:32, cuatro cuartos dobles que NO cuentan, doce campanadas cada 3 s).
