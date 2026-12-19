@@ -483,3 +483,6 @@ Object.assign(NOMBRE, { coliseo_gordo: 'EL ESTADIO', mesa_decimo: 'EL DÉCIMO', 
 // 18/12/2026 tarde (modo reel): el punto ciego
 Object.assign(BASE, { pared_punto: hoy, ojo_corte: hoy, pared_cerebro: hoy, fondo_pulpo: hoy });
 Object.assign(NOMBRE, { pared_punto: 'LA PRUEBA', ojo_corte: 'EL OJO', pared_cerebro: 'EL CEREBRO', fondo_pulpo: 'EL MAR' });
+// 19/12/2026: olas de 10 metros y contraseña de Renfe
+Object.assign(BASE, { faro_temporal: hoy, pista_viento: hoy, corte_ola: hoy, ola_gigante: hoy, anden_datos: hoy, taller_claves: hoy, muelle_anzuelo: hoy, teclado_gigante: hoy });
+Object.assign(NOMBRE, { faro_temporal: 'LA COSTA', pista_viento: 'EL VIENTO', corte_ola: 'LA OLA', ola_gigante: 'LA BOYA', anden_datos: 'LA ESTACIÓN', taller_claves: 'LAS LLAVES', muelle_anzuelo: 'EL ANZUELO', teclado_gigante: 'EL TECLADO' });

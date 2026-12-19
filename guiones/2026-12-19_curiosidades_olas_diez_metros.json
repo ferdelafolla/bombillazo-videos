@@ -1,0 +1,132 @@
+{
+ "id": "2026-12-19_curiosidades_olas_diez_metros",
+ "titulo": "¿Por qué hoy hay olas de 10 metros? 🌊",
+ "serie": "CURIOSIDADES",
+ "tendencia": "Borrasca Diane: aviso rojo costero hoy en Galicia y el Cantábrico (no está en las 10 entradas del RSS de ES; se elige por verse hoy en España)",
+ "fuentes": [
+  "elDiario.es (19/12/2026), GaliciaPress (18/12/2026) y ECOticias (18/12/2026): aviso rojo hoy por olas de 8 a 10 m en Galicia, Asturias y Cantabria",
+  "Universidad de Columbia Británica (ATSC 113): velocidad, duración y distancia del viento; NOAA: viaja la energía, no el agua",
+  "Puertos del Estado (21/10/2014): boya de Villano-Sisargas, 27,81 m el 6/1/2014"
+ ],
+ "remate": "¿OLAS DE 10 METROS?",
+ "rpg": {
+  "gancho_lugar": "faro_temporal",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "faro_temporal",
+    "era": "snes",
+    "nombre": "LA COSTA",
+    "nota": "AVISO ROJO"
+   },
+   {
+    "lugar": "pista_viento",
+    "era": "snes",
+    "nombre": "EL VIENTO",
+    "nota": "LA PISTA"
+   },
+   {
+    "lugar": "ola_gigante",
+    "era": "snes",
+    "nombre": "LA BOYA",
+    "nota": "27,81 M"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "faro_temporal",
+   "escenas": [
+    {
+     "texto": "¿Por qué hay olas de diez metros?",
+     "tipo": "titulo",
+     "destacar": [
+      "olas"
+     ],
+     "accion": "rompe",
+     "texto_grande": "¿POR QUÉ HAY OLAS DE 10 METROS?"
+    },
+    {
+     "texto": "Hoy hay aviso rojo en la costa de Galicia, Asturias y Cantabria: mejor verlas de lejos.",
+     "tipo": "icono",
+     "destacar": [
+      "rojo"
+     ],
+     "accion": "aviso"
+    }
+   ]
+  },
+  {
+   "id": "viento",
+   "lugar": "pista_viento",
+   "escenas": [
+    {
+     "texto": "Las fabrica el viento: empuja el agua y la arruga.",
+     "tipo": "icono",
+     "destacar": [
+      "viento:"
+     ],
+     "accion": "sopla"
+    },
+    {
+     "texto": "Cuanto más fuerte sopla, más tiempo y más distancia recorre, más crece la ola.",
+     "tipo": "icono",
+     "destacar": [
+      "crece"
+     ],
+     "accion": "pista"
+    }
+   ]
+  },
+  {
+   "id": "corte",
+   "lugar": "corte_ola",
+   "escenas": [
+    {
+     "texto": "Pero el agua casi no avanza: da vueltas en el sitio. Lo que viaja es la energía.",
+     "tipo": "icono",
+     "destacar": [
+      "energía."
+     ],
+     "accion": "vueltas"
+    }
+   ]
+  },
+  {
+   "id": "boya",
+   "lugar": "ola_gigante",
+   "escenas": [
+    {
+     "texto": "Curiosidad: en dos mil catorce, una boya gallega midió una ola de casi veintiocho metros.",
+     "tipo": "icono",
+     "destacar": [
+      "veintiocho"
+     ],
+     "accion": "boya"
+    },
+    {
+     "texto": "¡Como un edificio de nueve plantas!",
+     "tipo": "icono",
+     "destacar": [
+      "nueve"
+     ],
+     "accion": "edificio"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (0 créditos en vidIQ)"
+}

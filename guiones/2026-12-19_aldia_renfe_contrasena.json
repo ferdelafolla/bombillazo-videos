@@ -1,0 +1,132 @@
+{
+ "id": "2026-12-19_aldia_renfe_contrasena",
+ "titulo": "¿Tienes cuenta en Renfe? Cambia la contraseña 🔑",
+ "serie": "AL DÍA",
+ "tendencia": "ES «renfe» 1.000+ (19/12)",
+ "fuentes": [
+  "Xataka (18/12/2026), Teknófilo y Capital (19/12/2026): correos, teléfonos, contraseñas protegidas con hash y números de Más Renfe; no consta que salieran tarjetas de crédito ni documentos de identidad",
+  "Renfe recomienda cambiar la contraseña y hacerlo también donde se reutilice",
+  "NordPass vía Xataka Móvil (2024) y WWWhatsnew (2026): 123456, entre las más usadas en España; menos de un segundo"
+ ],
+ "remate": "¿CUENTA EN RENFE?",
+ "rpg": {
+  "gancho_lugar": "anden_datos",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "anden_datos",
+    "era": "snes",
+    "nombre": "LA ESTACIÓN",
+    "nota": "DATOS"
+   },
+   {
+    "lugar": "taller_claves",
+    "era": "snes",
+    "nombre": "LAS LLAVES",
+    "nota": "UNA POR WEB"
+   },
+   {
+    "lugar": "teclado_gigante",
+    "era": "snes",
+    "nombre": "EL TECLADO",
+    "nota": "123456"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "anden_datos",
+   "escenas": [
+    {
+     "texto": "¿Tienes cuenta en Renfe? Cambia la contraseña.",
+     "tipo": "titulo",
+     "destacar": [
+      "Renfe?"
+     ],
+     "accion": "cuenta",
+     "texto_grande": "¿TIENES CUENTA EN RENFE?"
+    },
+    {
+     "texto": "Un ciberataque se llevó correos, teléfonos y contraseñas protegidas de usuarios.",
+     "tipo": "icono",
+     "destacar": [
+      "correos,"
+     ],
+     "accion": "roban"
+    },
+    {
+     "texto": "Según Renfe, no consta que salieran tarjetas de crédito.",
+     "tipo": "icono",
+     "destacar": [
+      "tarjetas"
+     ],
+     "accion": "tarjetas"
+    }
+   ]
+  },
+  {
+   "id": "claves",
+   "lugar": "taller_claves",
+   "escenas": [
+    {
+     "texto": "Pero ¿por qué, si estaban protegidas? Porque una clave fácil se puede adivinar, probando y probando.",
+     "tipo": "icono",
+     "destacar": [
+      "adivinar,"
+     ],
+     "accion": "prueba"
+    },
+    {
+     "texto": "Y si la repites en otras webs, cámbiala también allí.",
+     "tipo": "icono",
+     "destacar": [
+      "repites"
+     ],
+     "accion": "repite"
+    }
+   ]
+  },
+  {
+   "id": "anzuelo",
+   "lugar": "muelle_anzuelo",
+   "escenas": [
+    {
+     "texto": "¿Te llega un correo con prisas? No pulses: entra tú en la web oficial.",
+     "tipo": "icono",
+     "destacar": [
+      "pulses:"
+     ],
+     "accion": "pica"
+    }
+   ]
+  },
+  {
+   "id": "teclado",
+   "lugar": "teclado_gigante",
+   "escenas": [
+    {
+     "texto": "Curiosidad: una de las contraseñas más usadas en España es uno, dos, tres, cuatro, cinco, seis.",
+     "tipo": "icono",
+     "destacar": [
+      "uno,"
+     ],
+     "accion": "teclas"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (0 créditos en vidIQ)"
+}

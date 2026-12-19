@@ -385,3 +385,12 @@ En `audio_rpg.py` la música va a 0,09 (antes 0,22) y baja un 75 % cuando habla 
 - Nuestro YouTube: de los diez más vistos, la mayoría retiene el 26-46 % en vídeos de ~40 s. Mejor 25-33 s.
 - Primer vídeo con esta fórmula: el punto ciego (escenas `pared_punto`, `ojo_corte`, `pared_cerebro`, `fondo_pulpo`; modelos `cerebro18`, `pulpo18`). Experimento medido: con Chispa a 60 unidades de la cruz desaparece entera a 15-19 cm de la cara. Nada de sombras ni zoom en un experimento visual (`"fijo": true` en la escena).
 - Idea pendiente para los días 26-31/12: ensayo de las campanadas (bola a las 23:59:32, cuatro cuartos dobles que NO cuentan, doce campanadas cada 3 s).
+
+## 19/12/2026 (tarea diaria, sábado): las olas de 10 metros y la contraseña de Renfe
+- Solo 2 Shorts (decisión del usuario del 18/12: la tercera subida a YouTube del día es la del punto ciego). Formato normal, con Chispa y cierre de suscripción (no modo reel: sigue sin confirmarse). 34,5 y 35,7 s.
+- Voz: piper en los dos (vidIQ con 0 créditos; se recargan el 11/01/2027), `--pausa 0.3 --ritmo 1.08` / `1.12` y `PAD_CAP=0.5`. Con 96-98 palabras salen ~35 s.
+- Tendencias por el relevo (ES «renfe» 1.000+). Las olas no estaban en las 10 entradas: se eligieron por el aviso rojo de hoy (borrasca Diane). Descartados: loterías, «estibador» (sucesos), «juanma moreno» (cotilleo), NBA y Marvel (ya hechos).
+- Dato con matiz: el Short dice «contraseñas protegidas» (hash) y «según Renfe, no consta…»: no hay cifra de afectados ni se pudo leer el aviso original de renfe.com.
+- Recursos nuevos en `voxel.js`: modelos `faro_rocoso`, `nube_sopla`, `pato_goma`, `boya_mar` (olas), `tren_blanco19`, `iman_rojo`, `candado_gordo` (hijo 'arco'), `anzuelo_gordo` (Renfe); escenas `faro_temporal`, `pista_viento` (el mar viene hacia la cámara y la ola crece), `corte_ola` (gotas en órbita y cresta amarilla que pasa), `ola_gigante` (boya, regla y edificio de nueve plantas), `anden_datos`, `taller_claves`, `muelle_anzuelo`, `teclado_gigante`.
+- Utilidades nuevas: `marB(M, x0, x1, z0, z1, paso, h(x, z), esp, fondo, cols)` (mar de columnas con espuma), `llaveB`, `sobreB`, `candB`.
+- Encuadre: bajo un mar de columnas hace falta `sueloP` del mismo color; la espuma va como tapa aparte (si pintas la columna entera, la cara frontal parece un pilar blanco). Un letrero a la altura de la cabecera se tapa aunque esté a la derecha.
