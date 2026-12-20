@@ -1,0 +1,133 @@
+{
+ "id": "2026-12-20_curiosidades_dia_mas_corto",
+ "titulo": "¿El día más corto es el más frío? ❄️",
+ "serie": "CURIOSIDADES",
+ "tendencia": "Solsticio de invierno: lunes 21/12 a las 21:50 (no está en las 10 entradas del RSS de ES; se elige por verse hoy y mañana en España)",
+ "fuentes": [
+  "IGN, Observatorio Astronómico Nacional: solsticio el 21/12/2026 a las 21:50 (hora peninsular); 9 h 17 min de sol en Madrid",
+  "Star Walk (12/12/2026): desfase estacional, la tierra y los océanos tardan en enfriarse",
+  "tiempoyradar.es: las semanas más frías, las dos últimas de enero y las primeras de febrero",
+  "mallorca.com: agua de Mallorca, mínimo en febrero (13,7 °C)"
+ ],
+ "remate": "¿EL MÁS CORTO?",
+ "rpg": {
+  "gancho_lugar": "pueblo_corto",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "pueblo_corto",
+    "era": "snes",
+    "nombre": "EL PUEBLO",
+    "nota": "9 H 17 MIN"
+   },
+   {
+    "lugar": "cocina_sopa",
+    "era": "snes",
+    "nombre": "LA SOPA",
+    "nota": "AÚN QUEMA"
+   },
+   {
+    "lugar": "cala_fria",
+    "era": "snes",
+    "nombre": "LA CALA",
+    "nota": "FEBRERO"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "pueblo_corto",
+   "escenas": [
+    {
+     "texto": "Mañana es el día más corto.",
+     "tipo": "titulo",
+     "destacar": [
+      "corto."
+     ],
+     "accion": "corto",
+     "texto_grande": "¿EL DÍA MÁS CORTO ES EL MÁS FRÍO?"
+    },
+    {
+     "texto": "En Madrid, solo nueve horas y diecisiete minutos de sol.",
+     "tipo": "icono",
+     "destacar": [
+      "diecisiete"
+     ],
+     "accion": "horas"
+    },
+    {
+     "texto": "Pero no suele ser el más frío: eso llega a finales de enero.",
+     "tipo": "icono",
+     "destacar": [
+      "enero."
+     ],
+     "accion": "semanas"
+    }
+   ]
+  },
+  {
+   "id": "sopa",
+   "lugar": "cocina_sopa",
+   "escenas": [
+    {
+     "texto": "¿Por qué? Es como una sopa: apagas el fuego, y tarda en enfriarse.",
+     "tipo": "icono",
+     "destacar": [
+      "fuego,"
+     ],
+     "accion": "apaga"
+    }
+   ]
+  },
+  {
+   "id": "calor",
+   "lugar": "tierra_calor",
+   "escenas": [
+    {
+     "texto": "La tierra y el mar guardan calor del verano, y lo van soltando poco a poco.",
+     "tipo": "icono",
+     "destacar": [
+      "calor"
+     ],
+     "accion": "suelta"
+    },
+    {
+     "texto": "Los días ya crecen, pero todavía entra menos calor del que se escapa.",
+     "tipo": "icono",
+     "destacar": [
+      "menos"
+     ],
+     "accion": "balance"
+    }
+   ]
+  },
+  {
+   "id": "mar",
+   "lugar": "cala_fria",
+   "escenas": [
+    {
+     "texto": "Curiosidad: el mar es el más lento. En Mallorca, el agua más fría llega en febrero.",
+     "tipo": "icono",
+     "destacar": [
+      "febrero."
+     ],
+     "accion": "baño"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (0 créditos en vidIQ)"
+}

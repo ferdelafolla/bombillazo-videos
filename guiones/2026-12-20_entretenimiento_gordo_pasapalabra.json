@@ -1,0 +1,123 @@
+{
+ "id": "2026-12-20_entretenimiento_gordo_pasapalabra",
+ "titulo": "¿Quién paga más a Hacienda: el Gordo o Pasapalabra? 💰",
+ "serie": "CURIOSIDADES",
+ "tendencia": "ES «pasapalabra» 200+ (20/12)",
+ "fuentes": [
+  "Artículo14 (15/12/2026) y Demócrata (10/12/2026): Gordo de 400.000 € por décimo, gravamen del 20 % sobre lo que pasa de 40.000 €; 72.000 € para Hacienda (18 %) y 328.000 € netos; cuartos premios y menores, sin retención",
+  "Maldita.es (9/2/2026), Vertele/elDiario.es (6/2/2026) y Bankinter (6/2/2026): bote de 2.716.000 €; va a la base general del IRPF; entre 1,28 y 1,34 millones de impuestos según la comunidad (47-49 %), son estimaciones"
+ ],
+ "remate": "¿QUIÉN PAGA MÁS?",
+ "rpg": {
+  "gancho_lugar": "plato_premios",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "plato_premios",
+    "era": "snes",
+    "nombre": "EL PLATÓ",
+    "nota": "EL DUELO"
+   },
+   {
+    "lugar": "mesa_cien",
+    "era": "snes",
+    "nombre": "LA MESA",
+    "nota": "18 DE 100"
+   },
+   {
+    "lugar": "escalera_premios",
+    "era": "snes",
+    "nombre": "LOS PREMIOS",
+    "nota": "LIBRES"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "plato_premios",
+   "escenas": [
+    {
+     "texto": "¿Quién paga más: el Gordo o Pasapalabra?",
+     "tipo": "titulo",
+     "destacar": [
+      "Gordo"
+     ],
+     "accion": "duelo",
+     "texto_grande": "¿QUIÉN PAGA MÁS A HACIENDA?"
+    }
+   ]
+  },
+  {
+   "id": "cien",
+   "lugar": "mesa_cien",
+   "escenas": [
+    {
+     "texto": "De cada cien euros del Gordo, Hacienda se queda dieciocho.",
+     "tipo": "icono",
+     "destacar": [
+      "dieciocho."
+     ],
+     "accion": "gordo"
+    },
+    {
+     "texto": "Del mayor bote de Pasapalabra, dos millones setecientos mil, se va casi la mitad.",
+     "tipo": "icono",
+     "destacar": [
+      "mitad."
+     ],
+     "accion": "bote"
+    }
+   ]
+  },
+  {
+   "id": "reglas",
+   "lugar": "dos_caminos",
+   "escenas": [
+    {
+     "texto": "¿Por qué? La lotería tiene su propio impuesto, y los primeros cuarenta mil euros están libres.",
+     "tipo": "icono",
+     "destacar": [
+      "libres."
+     ],
+     "accion": "propio"
+    },
+    {
+     "texto": "Pero el premio de un concurso se suma a la renta, como si fuera un sueldo enorme.",
+     "tipo": "icono",
+     "destacar": [
+      "sueldo"
+     ],
+     "accion": "renta"
+    }
+   ]
+  },
+  {
+   "id": "abajo",
+   "lugar": "escalera_premios",
+   "escenas": [
+    {
+     "texto": "Curiosidad: en la lotería de Navidad, del cuarto premio para abajo no se paga nada.",
+     "tipo": "icono",
+     "destacar": [
+      "nada."
+     ],
+     "accion": "nada"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (0 créditos en vidIQ)"
+}

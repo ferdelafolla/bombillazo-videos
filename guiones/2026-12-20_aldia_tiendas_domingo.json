@@ -1,0 +1,124 @@
+{
+ "id": "2026-12-20_aldia_tiendas_domingo",
+ "titulo": "¿Abren hoy las tiendas donde vives? 🛍️",
+ "serie": "AL DÍA",
+ "tendencia": "Compras del domingo antes de Navidad (no está en las 10 entradas del RSS de ES; duda práctica de hoy en España)",
+ "fuentes": [
+  "Ministerio de Economía, Comercio y Empresa: calendario de domingos y festivos de apertura comercial 2026",
+  "CatalunyaInfo (18/12/2026) y MapaLocal (14/12/2026): el 20 pueden abrir en todas las comunidades con calendario salvo Cantabria; Madrid, libertad de horarios; País Vasco, sin calendario; las tiendas de menos de 300 m² pueden abrir siempre, con condiciones",
+  "Demócrata (19/12/2026): abrir es decisión de cada cadena y tienda"
+ ],
+ "remate": "¿ABREN DONDE VIVES?",
+ "rpg": {
+  "gancho_lugar": "galeria_compras",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "galeria_compras",
+    "era": "snes",
+    "nombre": "LA GALERÍA",
+    "nota": "ABIERTO"
+   },
+   {
+    "lugar": "mapa_compras",
+    "era": "snes",
+    "nombre": "EL MAPA",
+    "nota": "MENOS UNA"
+   },
+   {
+    "lugar": "muro_domingos",
+    "era": "snes",
+    "nombre": "CEUTA",
+    "nota": "TODO EL AÑO"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "galeria_compras",
+   "escenas": [
+    {
+     "texto": "¿Abren hoy las tiendas donde vives?",
+     "tipo": "titulo",
+     "destacar": [
+      "tiendas"
+     ],
+     "accion": "abre",
+     "texto_grande": "¿ABREN HOY LAS TIENDAS DONDE VIVES?"
+    },
+    {
+     "texto": "Casi seguro que sí: este domingo pueden abrir en casi toda España.",
+     "tipo": "icono",
+     "destacar": [
+      "sí:"
+     ],
+     "accion": "entra"
+    }
+   ]
+  },
+  {
+   "id": "mapa",
+   "lugar": "mapa_compras",
+   "escenas": [
+    {
+     "texto": "La excepción es Cantabria: allí, las tiendas grandes esperan al domingo veintisiete.",
+     "tipo": "icono",
+     "destacar": [
+      "Cantabria:"
+     ],
+     "accion": "cantabria"
+    },
+    {
+     "texto": "En Madrid decide cada tienda, y el País Vasco no tiene calendario.",
+     "tipo": "icono",
+     "destacar": [
+      "decide"
+     ],
+     "accion": "libres"
+    }
+   ]
+  },
+  {
+   "id": "puerta",
+   "lugar": "puerta_barrio",
+   "escenas": [
+    {
+     "texto": "Pero ojo: pueden, no están obligadas. Mira el horario antes de salir.",
+     "tipo": "icono",
+     "destacar": [
+      "horario"
+     ],
+     "accion": "ojo"
+    }
+   ]
+  },
+  {
+   "id": "ceuta",
+   "lugar": "muro_domingos",
+   "escenas": [
+    {
+     "texto": "Curiosidad: en Ceuta pueden abrir todos los domingos y festivos del año.",
+     "tipo": "icono",
+     "destacar": [
+      "todos"
+     ],
+     "accion": "todos"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (0 créditos en vidIQ)"
+}

@@ -486,3 +486,6 @@ Object.assign(NOMBRE, { pared_punto: 'LA PRUEBA', ojo_corte: 'EL OJO', pared_cer
 // 19/12/2026: olas de 10 metros y contraseña de Renfe
 Object.assign(BASE, { faro_temporal: hoy, pista_viento: hoy, corte_ola: hoy, ola_gigante: hoy, anden_datos: hoy, taller_claves: hoy, muelle_anzuelo: hoy, teclado_gigante: hoy });
 Object.assign(NOMBRE, { faro_temporal: 'LA COSTA', pista_viento: 'EL VIENTO', corte_ola: 'LA OLA', ola_gigante: 'LA BOYA', anden_datos: 'LA ESTACIÓN', taller_claves: 'LAS LLAVES', muelle_anzuelo: 'EL ANZUELO', teclado_gigante: 'EL TECLADO' });
+// 20/12/2026: el día más corto, las tiendas del domingo y los impuestos del Gordo y del bote
+Object.assign(BASE, { pueblo_corto: hoy, cocina_sopa: hoy, tierra_calor: hoy, cala_fria: hoy, galeria_compras: hoy, mapa_compras: hoy, puerta_barrio: hoy, muro_domingos: hoy, plato_premios: hoy, mesa_cien: hoy, dos_caminos: hoy, escalera_premios: hoy });
+Object.assign(NOMBRE, { pueblo_corto: 'EL PUEBLO', cocina_sopa: 'LA COCINA', tierra_calor: 'EL CALOR', cala_fria: 'LA CALA', galeria_compras: 'LAS TIENDAS', mapa_compras: 'EL MAPA', puerta_barrio: 'EL BARRIO', muro_domingos: 'CEUTA', plato_premios: 'EL PLATÓ', mesa_cien: 'LAS CUENTAS', dos_caminos: 'LAS REGLAS', escalera_premios: 'LOS PREMIOS' });
