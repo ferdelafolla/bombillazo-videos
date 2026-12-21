@@ -438,3 +438,19 @@ En `audio_rpg.py` la música va a 0,09 (antes 0,22) y baja un 75 % cuando habla 
 - Escenas: objeto con `idle(t)` y una función por acción `(lt, dur, t)` que dibuja todo y devuelve el zoom de cámara (1 = sin zoom). Utilidades: `R`/`RO` (rectángulo con borde negro), `O` (elipse con borde), `POLY`, `LN`, `DITH`/`GRAD` (degradado tramado Bayer), `TXT`, `CARTEL` (cartel de etapa que cae), `CHISPA`, y la mano `mano(x, y, t, rojo)`.
 - Estilo: contorno oscuro de 1 px, dos tonos por color (luz arriba), fondos con degradado tramado, cortes de lado muy legibles, movimiento continuo y carteles de etapa arriba (y ≈ 52).
 - Primera escena: `cocina_px` y `piel_px` (guion `2026-12-21_cuerpo_quemadura_px`).
+
+## 21/12/2026 (mediodía): NANO BANANA (Gemini) como capas base
+
+El usuario pidió "usa nano banana de gemini". La quemadura (`2026-12-21_cuerpo_quemadura_px`) ya va así y es el nuevo listón.
+
+**Cómo se hace:**
+1. Generar con ElevenLabs `creative_generate_image`, model `gemini-nano-banana-3`, 9:16, estilo "detailed pixel art illustration". Todas en el MISMO flow_id. Cada estado (sana → quemada → pelando) se saca como EDICIÓN de la base con `connect_from` (el nodo de la base), para que la composición sea idéntica y se pueda hacer fundido. Los sprites (mano…) en PNG con fondo transparente.
+2. Descargar: `creative_get_generations` da `full_res_url`. Copiarla ENTERA (incluido `response-content-disposition`: la firma lo cubre; si se recorta da 403) a `descargas/fotos/<nombre>.url` y hacer push. El relevo deja `fotos_src/<nombre>.jpg|png` (tarda unos 10–20 min). Mientras tanto, la vista previa que guarda `creative_get_generations` en tool-results vale para maquetar.
+3. Copiar a `rpg/page/img/` (PNG reducido a ≤900 px). `pix2d.js` las carga con top-level await (`NB`). Si están todas (`HAYNB`), las escenas usan las versiones NB (`COCINA_NB`, `PIEL_NB`). `?nb=0` vuelve al pixel art por código.
+4. Las escenas NB se dibujan a resolución completa (`RW×RH`, K=6 → 1080×1920) sin cuantizar. Coordenadas lógicas 270×480 (`BASE()`). Encima: partículas, agua, glóbulos, copos, flechas y la mano. Cada acción puede devolver `[zoom, focoX, focoY]`. Los `CARTEL` se pintan después del recorte, en pantalla, para que nunca queden cortados.
+
+**Presupuesto (Starter, unos 30.000 créditos al mes; se recarga hacia el 12 de cada mes):**
+- Voz: unos 190 por Short.
+- Imagen: unos 102. Edición con referencia: unos 153.
+- Regla: Nano Banana SOLO en el Short 1 del día, con un máximo de 3 imágenes (base + 2 ediciones), reutilizando sprites y fondos (`img/`). Los Shorts 2 y 3 van en pixel art por código.
+- Antes de generar, `account_get_usage`. Si quedan menos de 3.000, nada de Nano Banana hasta la recarga.
