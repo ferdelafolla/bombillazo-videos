@@ -1,0 +1,129 @@
+{
+ "id": "2026-12-21_curiosidades_superluna_nochebuena",
+ "titulo": "¿Por qué la Luna se verá enorme en Nochebuena? 🌕",
+ "serie": "CURIOSIDADES",
+ "tendencia": "«luna llena diciembre 2026» (México, 200+): superluna de Nochebuena, visible desde toda España",
+ "fuentes": [
+  "Tutiempo.net (19/12/2026): luna llena el 24/12 a las 2:28 (peninsular) a 356.729 km; la más cercana desde enero de 2018",
+  "Demócrata (20/12/2026), con datos del IGN: luna llena a las 2:28; mayor acercamiento anual",
+  "Diario de Avisos y UnoTV (dic. 2026): la más cercana desde 2018",
+  "NASA, The Moon Illusion: la Luna mide lo mismo en el horizonte y arriba; la prueba de la uña"
+ ],
+ "remate": "¿LUNA GIGANTE?",
+ "rpg": {
+  "gancho_lugar": "terraza_luna",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "terraza_luna",
+    "era": "snes",
+    "nombre": "LA AZOTEA",
+    "nota": "LUNA LLENA"
+   },
+   {
+    "lugar": "orbita_huevo",
+    "era": "snes",
+    "nombre": "EL CAMINO",
+    "nota": "357.000 KM"
+   },
+   {
+    "lugar": "balcon_una",
+    "era": "snes",
+    "nombre": "LA PRUEBA",
+    "nota": "TU UÑA"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "terraza_luna",
+   "escenas": [
+    {
+     "texto": "Mira la Luna esta Nochebuena.",
+     "tipo": "titulo",
+     "destacar": [
+      "Luna"
+     ],
+     "accion": "asoma",
+     "texto_grande": "¿LUNA ENORME EN NOCHEBUENA?"
+    },
+    {
+     "texto": "Será la luna llena más cercana desde dos mil dieciocho.",
+     "tipo": "icono",
+     "destacar": [
+      "dieciocho."
+     ],
+     "accion": "crece",
+     "rotulo": "LA MÁS CERCANA DESDE 2018"
+    }
+   ]
+  },
+  {
+   "id": "camino",
+   "lugar": "orbita_huevo",
+   "escenas": [
+    {
+     "texto": "¿Por qué? Porque su camino no es un círculo: unas veces pasa lejos, y otras, cerca.",
+     "tipo": "icono",
+     "destacar": [
+      "círculo:"
+     ],
+     "accion": "camino"
+    },
+    {
+     "texto": "Esta vez, a unos trescientos cincuenta y siete mil kilómetros.",
+     "tipo": "icono",
+     "destacar": [
+      "kilómetros."
+     ],
+     "accion": "cerca",
+     "rotulo": "357.000 KM"
+    }
+   ]
+  },
+  {
+   "id": "prueba",
+   "lugar": "balcon_una",
+   "escenas": [
+    {
+     "texto": "Pero al salir parece aún más grande, y ahí te engaña el cerebro.",
+     "tipo": "icono",
+     "destacar": [
+      "cerebro."
+     ],
+     "accion": "engana"
+    },
+    {
+     "texto": "Haz la prueba: estira el brazo, y tápala con la uña.",
+     "tipo": "icono",
+     "destacar": [
+      "uña."
+     ],
+     "accion": "prueba"
+    },
+    {
+     "texto": "Curiosidad: cuando esté arriba, la tapará la misma uña. ¡No ha cambiado de tamaño!",
+     "tipo": "icono",
+     "destacar": [
+      "misma"
+     ],
+     "accion": "arriba"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (vidIQ con menos de 28 créditos)"
+}

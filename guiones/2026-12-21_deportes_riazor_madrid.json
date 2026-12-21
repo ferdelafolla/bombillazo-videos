@@ -1,0 +1,130 @@
+{
+ "id": "2026-12-21_deportes_riazor_madrid",
+ "titulo": "¿Por qué Riazor era una pesadilla para el Madrid? ⚽",
+ "serie": "DEPORTES",
+ "tendencia": "«pablo gonzález fuertes» (España, 100+): Deportivo 0-3 Real Madrid, domingo 20/12/2026",
+ "fuentes": [
+  "EFE en Infobae (19/12/2026): 18 visitas oficiales seguidas sin ganar, de noviembre de 1991 al 30/1/2010",
+  "OKDiario (20/12/2026): 18 años; taconazo de Guti a Benzema; Liga del Deportivo en 1999-2000",
+  "Yahoo Sports / Madrid Universal (12/2026): 17 partidos de Liga y uno de Supercopa",
+  "El Gol Digital, Infobae y VAVEL (20/12/2026): Deportivo 0-3 Real Madrid, dos goles de Mbappé en su 28.º cumpleaños y uno de Bellingham"
+ ],
+ "remate": "¿Y TU EQUIPO?",
+ "rpg": {
+  "gancho_lugar": "riazor_mar",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "riazor_mar",
+    "era": "snes",
+    "nombre": "RIAZOR",
+    "nota": "0-3"
+   },
+   {
+    "lugar": "muralla_rayas",
+    "era": "snes",
+    "nombre": "EL MURO",
+    "nota": "18 AÑOS"
+   },
+   {
+    "lugar": "area_tacon",
+    "era": "snes",
+    "nombre": "EL TACONAZO",
+    "nota": "30 ENE 2010"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "riazor_mar",
+   "escenas": [
+    {
+     "texto": "Dieciocho años sin ganar en Riazor.",
+     "tipo": "titulo",
+     "destacar": [
+      "Dieciocho"
+     ],
+     "accion": "olas",
+     "texto_grande": "¿POR QUÉ RIAZOR ERA UNA PESADILLA?"
+    },
+    {
+     "texto": "Le pasó al Real Madrid, que ayer sí ganó allí: cero a tres.",
+     "tipo": "icono",
+     "destacar": [
+      "tres."
+     ],
+     "accion": "ayer"
+    }
+   ]
+  },
+  {
+   "id": "muro",
+   "lugar": "muralla_rayas",
+   "escenas": [
+    {
+     "texto": "¿Por qué? Enfrente estaba el Superdépor, campeón de Liga en el dos mil.",
+     "tipo": "icono",
+     "destacar": [
+      "campeón"
+     ],
+     "accion": "super",
+     "voz": "¿Por qué? Enfrente estaba el Súper Dépor, campeón de Liga en el dos mil."
+    },
+    {
+     "texto": "Dieciocho visitas seguidas, y siempre volvía sin la victoria.",
+     "tipo": "icono",
+     "destacar": [
+      "siempre"
+     ],
+     "accion": "visitas"
+    }
+   ]
+  },
+  {
+   "id": "tacon",
+   "lugar": "area_tacon",
+   "escenas": [
+    {
+     "texto": "Pero en enero de dos mil diez, Guti, solo ante el portero, la dio de tacón. Gol de Benzema.",
+     "tipo": "icono",
+     "destacar": [
+      "tacón."
+     ],
+     "accion": "tacon",
+     "voz": "Pero en enero de dos mil diez, Guti, solo ante el portero, la dio de tacón. Gol de Bencemá."
+    },
+    {
+     "texto": "Aquel uno a tres rompió la racha.",
+     "tipo": "icono",
+     "destacar": [
+      "racha."
+     ],
+     "accion": "fin_racha"
+    },
+    {
+     "texto": "Curiosidad: ayer Mbappé marcó dos goles el día que cumplía veintiocho años.",
+     "tipo": "icono",
+     "destacar": [
+      "cumplía"
+     ],
+     "accion": "tarta",
+     "voz": "Curiosidad: ayer Embapé marcó dos goles el día que cumplía veintiocho años."
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (vidIQ con menos de 28 créditos)"
+}

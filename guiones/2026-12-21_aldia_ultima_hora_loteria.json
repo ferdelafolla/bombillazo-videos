@@ -1,0 +1,120 @@
+{
+ "id": "2026-12-21_aldia_ultima_hora_loteria",
+ "titulo": "¿Hasta qué hora puedes comprar lotería hoy? 🎟️",
+ "serie": "AL DÍA",
+ "tendencia": "Lotería de Navidad: último día de venta, lunes 21/12 (no está en las 10 entradas del RSS de ES; se elige por ser la duda práctica de hoy)",
+ "fuentes": [
+  "Libertad Digital (20/12/2026), elDiario.es, RTVC, El Nacional, El Diario de Madrid: sin hora única; muchas administraciones cierran entre las 20:00 y las 21:00; el 22 no se vende",
+  "Venta por internet: 23:45 según RTVC, El Nacional y Artículo14 (calendario de SELAE); 22:00 según Libertad Digital",
+  "Ara y Artículo14 (dic. 2026), dossier de SELAE: 205 millones de décimos (205 series)",
+  "Artículo14: los décimos no vendidos no dan premio a ningún comprador, aunque salga su número"
+ ],
+ "remate": "¿LLEGAS A TIEMPO?",
+ "rpg": {
+  "gancho_lugar": "calle_loteria",
+  "fin": [
+   "¡SÍGUENOS!",
+   "CADA DÍA EN EL CANAL"
+  ],
+  "partidas": [
+   {
+    "lugar": "calle_loteria",
+    "era": "snes",
+    "nombre": "LA CALLE",
+    "nota": "20 A 21 H"
+   },
+   {
+    "lugar": "escritorio_decimo",
+    "era": "snes",
+    "nombre": "INTERNET",
+    "nota": "ANTES DE LAS 10"
+   },
+   {
+    "lugar": "almacen_decimos",
+    "era": "snes",
+    "nombre": "EL ALMACÉN",
+    "nota": "205 MILLONES"
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "gancho",
+   "lugar": "calle_loteria",
+   "escenas": [
+    {
+     "texto": "¿Hasta qué hora hay lotería hoy?",
+     "tipo": "titulo",
+     "destacar": [
+      "hora"
+     ],
+     "accion": "cola",
+     "texto_grande": "¿HASTA QUÉ HORA HAY LOTERÍA HOY?"
+    },
+    {
+     "texto": "No hay una hora única: muchas administraciones cierran entre las ocho y las nueve de la noche.",
+     "tipo": "icono",
+     "destacar": [
+      "nueve"
+     ],
+     "accion": "cierran"
+    }
+   ]
+  },
+  {
+   "id": "internet",
+   "lugar": "escritorio_decimo",
+   "escenas": [
+    {
+     "texto": "Por internet hay más margen, pero no apures: mejor antes de las diez.",
+     "tipo": "icono",
+     "destacar": [
+      "diez."
+     ],
+     "accion": "reloj"
+    },
+    {
+     "texto": "Y mañana, día del sorteo, ya no se vende ninguno.",
+     "tipo": "icono",
+     "destacar": [
+      "ninguno."
+     ],
+     "accion": "manana"
+    }
+   ]
+  },
+  {
+   "id": "sobran",
+   "lugar": "almacen_decimos",
+   "escenas": [
+    {
+     "texto": "Pero ¿y si el Gordo cae en un décimo que nadie compró? Entonces, nadie lo cobra.",
+     "tipo": "icono",
+     "destacar": [
+      "nadie"
+     ],
+     "accion": "sobra"
+    },
+    {
+     "texto": "Curiosidad: hay doscientos cinco millones de décimos. ¡Unos cuatro por habitante!",
+     "tipo": "icono",
+     "destacar": [
+      "cuatro"
+     ],
+     "accion": "montana",
+     "rotulo": "205 MILLONES"
+    },
+    {
+     "texto": "Suscríbete a Chispazo, y en el canal tienes muchas más curiosidades como esta.",
+     "tipo": "suscribete",
+     "destacar": [
+      "Suscríbete"
+     ],
+     "accion": "final"
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "piper es_ES-sharvard-medium (vidIQ con menos de 28 créditos)"
+}
