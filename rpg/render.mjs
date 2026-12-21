@@ -11,7 +11,7 @@ const port = srv.address().port;
 const browser = await chromium.launch({ executablePath: process.env.HS || '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage();
 page.on('pageerror', e => console.error('PAGE', e));
-await page.goto(`http://localhost:${port}/index.html?id=${id}${V ? "&v=1" : ""}${opt("--d") ? "&d=" + opt("--d") : ""}`);
+await page.goto(`http://localhost:${port}/index.html?id=${id}${V ? "&v=1" : ""}${opt("--d") ? "&d=" + opt("--d") : ""}${opt("--q") ? "&" + opt("--q") : ""}`);
 await page.waitForFunction(() => window.READY || window.ERR, null, { timeout: 60000 });
 const err = await page.evaluate(() => window.ERR); if (err) { console.error(err); process.exit(1); }
 const [W, H] = await page.evaluate(() => window.SIZE), DUR = await page.evaluate(() => window.DUR);

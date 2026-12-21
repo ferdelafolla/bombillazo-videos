@@ -8,7 +8,8 @@
 import * as THREE from './vendor/three.module.js';
 import { W, H } from './px.js';
 
-export const K = 2, RW = W * K, RH = H * K;
+// 21/12/2026: K por la URL (?k=3: 540×960, más detalle; por defecto 3). Con ?k=2 se vuelve al aspecto antiguo
+export const K = +(new URLSearchParams(location.search).get('k') || 3), RW = W * K, RH = H * K;
 const cv = document.createElement('canvas'); cv.width = RW; cv.height = RH;
 let R = null;
 try {

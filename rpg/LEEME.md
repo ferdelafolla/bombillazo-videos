@@ -421,3 +421,14 @@ En `audio_rpg.py` la música va a 0,09 (antes 0,22) y baja un 75 % cuando habla 
 - Utilidades nuevas: `aparP(c, x, y, z)` (coloca un objeto a cualquier profundidad para que en pantalla caiga en el punto x, y del plano z = 0: sirve para tapar algo lejano con algo cercano; llámala DESPUÉS de `encua`), `aroB` (anillo de cubos), `decB` (décimo genérico).
 - Encuadre: `texto_grande` solo muestra 3 líneas de ~12 letras: con más palabras se corta el final de la pregunta. En la franja del gancho, las ventanas encendidas estropean la lectura: déjalas apagadas. `lt` puede ser negativo al entrar en una escena: protege los índices con `Math.max(0, …)`.
 - Publicación: los tres enviados a YouTube y TikTok por vidIQ a las 9:01 (13:00, 17:00 y 20:00; TikTok, 8 min después). Instagram sigue sin conectar.
+
+## 21/12/2026 (tarde): cambios del usuario y mejora visual
+- **Voz:** conector de ElevenLabs directo (Carolina, `UOIqAnmS11Reiei1Ytkc`, eleven_v4, 1 generación). vidIQ solo para publicar.
+- **Formato:** todos los Shorts en modo reel (≤ 30 s, final en bucle) y uno participativo al día a las 13:00 (calendario en la tarea diaria).
+- **Acabado del 3D** (`main.js`, `postFx`): el mundo se pinta a 540×960 (`K = 3`, antes 2), con resplandor en lo brillante, algo más de contraste y saturación, y viñeta suave. Render ~23 % más lento. Para el aspecto antiguo: `node render.mjs … --q "k=2&post=0"`. `render.mjs` acepta `--q` para pasar parámetros a la página.
+- **Reglas de calidad visual para escenas nuevas:**
+  1. Profundidad: algo en primer plano (desenfocado por la niebla o más oscuro), la acción en el medio y un fondo con luz o cielo; nada de escenas sobre un fondo plano salvo experimentos visuales.
+  2. Luz con intención: una luz principal cálida y otra fría de contorno; lo importante, con `luz()` (brilla y lleva resplandor).
+  3. Algo se mueve siempre: partículas, gente, agua o luces; la cámara nunca quieta (empuje o giro lento), salvo con `"fijo": true`.
+  4. Un único foco de atención por frase: lo demás, más oscuro o desaturado.
+  5. Colores saturados de la paleta para lo importante; el fondo, en tonos apagados.

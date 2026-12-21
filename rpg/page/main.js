@@ -40,10 +40,22 @@ const g2 = cv.getContext('2d'); g2.imageSmoothingEnabled = false;
 const loO = document.createElement('canvas'); loO.width = W; loO.height = H;
 const gO = loO.getContext('2d'), imgO = gO.createImageData(W, H), u32O = new Uint32Array(imgO.data.buffer);
 let FUNDIDO = 0, DESTELLO = 0, T3 = 0;
+// —— acabado del 3D (21/12/2026): resplandor en lo brillante, color algo más vivo y viñeta. ?post=0 lo quita ——
+const POSTFX = q.get("post") !== "0";
+const bl = document.createElement('canvas'); bl.width = W; bl.height = H; const gPF = bl.getContext('2d');
+const vin = (() => { const c = document.createElement('canvas'); c.width = BW; c.height = BH; const g = c.getContext('2d'), r = g.createRadialGradient(BW / 2, BH * .42, BH * .3, BW / 2, BH * .42, BH * .78); r.addColorStop(0, 'rgba(10,8,20,0)'); r.addColorStop(1, 'rgba(10,8,20,.42)'); g.fillStyle = r; g.fillRect(0, 0, BW, BH); return c; })();
+function postFx(v3, sx, sy, sw, sh) {
+  // color: un poco más de contraste y saturación sobre el 3D ya dibujado
+  g2.save(); g2.globalCompositeOperation = 'source-over'; g2.filter = 'contrast(1.08) saturate(1.2)'; g2.drawImage(cv, 0, 0); g2.restore();
+  // resplandor: versión pequeña, solo lo claro, desenfocada y sumada en «screen»
+  gPF.filter = 'brightness(.62) contrast(2.6) blur(2.2px)'; gPF.clearRect(0, 0, W, H); gPF.drawImage(v3, sx * VK, sy * VK, sw * VK, sh * VK, 0, 0, W, H); gPF.filter = 'none';
+  g2.save(); g2.imageSmoothingEnabled = true; g2.globalCompositeOperation = 'screen'; g2.globalAlpha = .7; g2.drawImage(bl, 0, 0, BW, BH); g2.restore();
+  g2.drawImage(vin, 0, 0); g2.imageSmoothingEnabled = false;
+}
 function show(z = 1, fx = W / 2, fy = H / 2, overlay = false, lutO = null) {
   const sw = W / z, sh = H / z, sx = clamp(fx - sw / 2, 0, W - sw), sy = clamp(fy - sh / 2, 0, H - sh);
   g2.imageSmoothingEnabled = false; g2.fillStyle = '#181425'; g2.fillRect(0, 0, BW, BH);
-  const v3 = voxActivo() ? voxRender(T3) : null; if (v3) g2.drawImage(v3, sx * VK, sy * VK, sw * VK, sh * VK, 0, 0, BW, BH);
+  const v3 = voxActivo() ? voxRender(T3) : null; if (v3) { g2.drawImage(v3, sx * VK, sy * VK, sw * VK, sh * VK, 0, 0, BW, BH); if (POSTFX) postFx(v3, sx, sy, sw, sh); }
   g2.drawImage(out.lo, sx, sy, sw, sh, 0, 0, BW, BH);
   if (DESTELLO > 0) { g2.globalAlpha = DESTELLO; g2.fillStyle = '#ffffff'; g2.fillRect(0, 0, BW, BH); g2.globalAlpha = 1; }
   if (overlay) { const d = fbO.d; for (let i = 0; i < d.length; i++) u32O[i] = d[i] === T ? 0 : lutO[d[i]]; gO.putImageData(imgO, 0, 0); g2.drawImage(loO, 0, 0, BW, BH); }
