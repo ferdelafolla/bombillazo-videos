@@ -491,3 +491,6 @@ Object.assign(BASE, { pueblo_corto: hoy, cocina_sopa: hoy, tierra_calor: hoy, ca
 Object.assign(NOMBRE, { pueblo_corto: 'EL PUEBLO', cocina_sopa: 'LA COCINA', tierra_calor: 'EL CALOR', cala_fria: 'LA CALA', galeria_compras: 'LAS TIENDAS', mapa_compras: 'EL MAPA', puerta_barrio: 'EL BARRIO', muro_domingos: 'CEUTA', plato_premios: 'EL PLATÓ', mesa_cien: 'LAS CUENTAS', dos_caminos: 'LAS REGLAS', escalera_premios: 'LOS PREMIOS' });
 Object.assign(BASE, { terraza_luna: hoy, orbita_huevo: hoy, balcon_una: hoy, calle_loteria: hoy, escritorio_decimo: hoy, almacen_decimos: hoy, riazor_mar: hoy, muralla_rayas: hoy, area_tacon: hoy });
 Object.assign(NOMBRE, { terraza_luna: 'LA AZOTEA', orbita_huevo: 'EL CAMINO', balcon_una: 'LA PRUEBA', calle_loteria: 'LA CALLE', escritorio_decimo: 'INTERNET', almacen_decimos: 'EL ALMACÉN', riazor_mar: 'RIAZOR', muralla_rayas: 'EL MURO', area_tacon: 'EL TACONAZO' });
+// 21/12/2026 (modo reel, proceso por dentro): la quemadura del horno
+Object.assign(BASE, { cocina_horno: hoy, piel_corte: hoy });
+Object.assign(NOMBRE, { cocina_horno: 'LA COCINA', piel_corte: 'LA PIEL' });
