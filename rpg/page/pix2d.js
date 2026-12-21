@@ -123,7 +123,7 @@ const PIEL = {
 
 // ===================== NANO BANANA (Gemini): ilustraciones como capas base, animadas encima =====================
 // Las imágenes (img/nb_*.jpg, 9:16) se dibujan a resolución completa (RW×RH) sin cuantizar; encima van partículas, agua, letreros y la mano.
-const QS = new URLSearchParams(location.search), USANB = QS.get('nb') !== '0';
+const QS = new URLSearchParams(location.search), USANB = QS.get('nb') === '1';   // 21/12: el usuario quiere todo por código (nada de imágenes); ?nb=1 recupera las ilustraciones
 async function cargaImg(src, llave) { try { const im = new Image(); im.src = src; await im.decode(); if (!llave) return im; const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, c.width, c.height); for (let i = 0; i < d.data.length; i += 4) { const m = Math.min(d.data[i], d.data[i + 1], d.data[i + 2]); if (m > 232) d.data[i + 3] = 0; else if (m > 214) d.data[i + 3] = (232 - m) / 18 * 255; } x.putImageData(d, 0, 0); return c; } catch (e) { return null; } }
 const NB = {};
 if (USANB) { const L = { cocina: 'nb_cocina.jpg', sana: 'nb_piel_sana.jpg', quemada: 'nb_piel_quemada.jpg', pela: 'nb_piel_pela.jpg', mano: 'nb_mano.png' }; await Promise.all(Object.entries(L).map(async ([k, f]) => { NB[k] = await cargaImg('img/' + f, f.endsWith('.jpg') && k === 'mano'); })); }
@@ -189,5 +189,24 @@ export function pixRender(nombre, acc, t, RW, RH) {
   const sx = clamp(fx - sw / 2, 0, PW - sw), sy = fy == null ? (PH - sh) * .38 : clamp(fy - sh * .45, 0, PH - sh);
   go.imageSmoothingEnabled = HD; go.imageSmoothingQuality = 'high'; go.clearRect(0, 0, RW, RH); go.drawImage(src, sx * k, sy * k, sw * k, sh * k, 0, 0, RW, RH);
   if (COLA && COLA.length) { const q = COLA; COLA = null; g = go; g.setTransform(RW / PW, 0, 0, RW / PW, 0, 0); g.imageSmoothingEnabled = false; for (const a of q) CARTEL(...a); g.setTransform(1, 0, 0, 1, 0, 0); }
-  COLA = null; g = g0; return out;
+  COLA = null; g = g0;
+  // —— transiciones entre acciones y escenas: disolución en píxeles (o iris al volver a la cocina) ——
+  const clave = nombre + ':' + (acc ? acc.n : 'idle'), lt = acc ? acc.lt : 99;
+  if (clave !== ultClave) { if (ultClave !== null && lt < TD && !(acc && SIN_TR.has(acc.n))) { if (!prev) { prev = document.createElement('canvas'); prev.width = RW; prev.height = RH; gp = prev.getContext('2d'); } gp.globalCompositeOperation = 'copy'; gp.drawImage(last, 0, 0); gp.globalCompositeOperation = 'source-over'; trOK = true; } else trOK = false; ultClave = clave; }
+  if (trOK && lt < TD) transicion(acc && IRIS.has(acc.n) ? 'iris' : 'pix', ss(clamp(lt / TD, 0, 1)), RW, RH, t);
+  if (!last) { last = document.createElement('canvas'); last.width = RW; last.height = RH; gl = last.getContext('2d'); }
+  gl.globalCompositeOperation = 'copy'; gl.drawImage(out, 0, 0); gl.globalCompositeOperation = 'source-over';
+  return out;
+}
+const TD = .42, SIN_TR = new Set(['dentro']), IRIS = new Set(['otra']);
+let ultClave = null, prev = null, gp = null, last = null, gl = null, trOK = false, msk = null, gm = null, tmp = null, gt = null;
+function transicion(tipo, k, RW, RH, t) {
+  if (!tmp) { tmp = document.createElement('canvas'); tmp.width = RW; tmp.height = RH; gt = tmp.getContext('2d'); msk = document.createElement('canvas'); msk.width = PW / 6; msk.height = PH / 6; gm = msk.getContext('2d'); }
+  gt.globalCompositeOperation = 'copy'; gt.drawImage(prev, 0, 0); gt.globalCompositeOperation = 'destination-in';
+  if (tipo === 'iris') { const r = k * Math.hypot(RW, RH) * .6; gt.fillStyle = '#000'; gt.beginPath(); gt.rect(0, 0, RW, RH); gt.arc(RW * .7, RH * .56, r, 0, 6.2832, true); gt.fill('evenodd'); }
+  else { gm.clearRect(0, 0, msk.width, msk.height); gm.fillStyle = '#000'; for (let y = 0; y < msk.height; y++) for (let x = 0; x < msk.width; x++) { const umbral = hsh(x, y, 77) * .7 + (y / msk.height) * .3; if (umbral > k) gm.fillRect(x, y, 1, 1); } gt.imageSmoothingEnabled = false; gt.drawImage(msk, 0, 0, RW, RH); }
+  gt.globalCompositeOperation = 'source-over'; go.drawImage(tmp, 0, 0);
+  if (tipo === 'iris') { const r = k * Math.hypot(RW, RH) * .6; go.strokeStyle = '#ffffff'; go.lineWidth = RW / 90; go.beginPath(); go.arc(RW * .7, RH * .56, r, 0, 6.2832); go.stroke(); }
+  else { // destello de píxeles en el borde de la disolución
+    go.fillStyle = '#fee761'; const b = RW / msk.width; for (let i = 0; i < 40; i++) { const x = hsh(i, 3, Math.floor(t * 24)) * msk.width | 0, y = hsh(i, 4, Math.floor(t * 24)) * msk.height | 0, u = hsh(x, y, 77) * .7 + (y / msk.height) * .3; if (Math.abs(u - k) < .06) go.fillRect(x * b, y * b, b, b); } }
 }
