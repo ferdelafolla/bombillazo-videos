@@ -6,7 +6,7 @@ const PAL = ['#be4a2f', '#d77643', '#ead4aa', '#e4a672', '#b86f50', '#733e39', '
 const PRGB = PAL.map(h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]);
 export const K2 = { ink: '#181425', night: '#262b44', dslate: '#3a4466', slate: '#5a6988', steel: '#8b9bb4', silver: '#c0cbdc', white: '#ffffff', red: '#e43b44', crimson: '#a22633', orange: '#f77622', amber: '#feae34', yellow: '#fee761', lime: '#63c74d', green: '#3e8948', dgreen: '#265c42', teal: '#193c3e', navy: '#124e89', blue: '#0099db', cyan: '#2ce8f5', sand: '#ead4aa', tan: '#e4a672', brown: '#b86f50', dbrown: '#733e39', umber: '#3e2731', plum: '#68386c', rose: '#b55088', pink: '#f6757a', skin: '#e8b796', skin2: '#c28569', rust: '#be4a2f', clay: '#d77643', hot: '#ff0044' };
 const C = K2;
-const cv = document.createElement('canvas'); cv.width = PW; cv.height = PH; const g = cv.getContext('2d', { willReadFrequently: true }); g.imageSmoothingEnabled = false;
+const cv = document.createElement('canvas'); cv.width = PW; cv.height = PH; const g0 = cv.getContext('2d', { willReadFrequently: true }); g0.imageSmoothingEnabled = false; let g = g0;
 let out = null, go = null; const cache = new Map();
 function cuantiza() { const im = g.getImageData(0, 0, PW, PH), d = im.data; for (let i = 0; i < d.length; i += 4) { const k = (d[i] << 16) | (d[i + 1] << 8) | d[i + 2]; let c = cache.get(k); if (c === undefined) { let b = 1e9; for (let j = 0; j < PRGB.length; j++) { const p = PRGB[j], e = (p[0] - d[i]) ** 2 * .3 + (p[1] - d[i + 1]) ** 2 * .59 + (p[2] - d[i + 2]) ** 2 * .11; if (e < b) { b = e; c = j; } } cache.set(k, c); } const p = PRGB[c]; d[i] = p[0]; d[i + 1] = p[1]; d[i + 2] = p[2]; d[i + 3] = 255; } g.putImageData(im, 0, 0); }
 // —— utilidades de dibujo (todo en píxeles de 270×480) ——
@@ -22,7 +22,8 @@ const DITH = (x0, y0, w, h, c0, c1, vert = true) => { for (let y = 0; y < h; y++
 const GRAD = (y0, y1, cols) => { const n = cols.length - 1, h = (y1 - y0) / n; for (let i = 0; i < n; i++) DITH(0, y0 + i * h, PW, Math.ceil(h), cols[i], cols[i + 1]); };
 const TXT = (s, x, y, c, px = 12, o = C.ink) => { g.font = `bold ${px}px monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = o; for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1]]) g.fillText(s, x + dx, y + dy); g.fillStyle = c; g.fillText(s, x, y); };
 // cartel de etapa: caja con borde y texto, entra cayendo
-const CARTEL = (s, bg, k = 1) => { if (!s) return; g.font = 'bold 15px monospace'; const w = Math.min(250, g.measureText(s).width + 20), y = 52 - (1 - ss(clamp(k, 0, 1))) * 30; RO(PW / 2 - w / 2, y - 12, w, 24, bg); R(PW / 2 - w / 2, y - 12, w, 3, 'rgba(255,255,255,.35)'); TXT(s, PW / 2, y + 1, C.white, 15); };
+let COLA = null;
+const CARTEL = (s, bg, k = 1) => { if (!s) return; if (COLA) { COLA.push([s, bg, k]); return; } g.font = 'bold 15px monospace'; const w = Math.min(250, g.measureText(s).width + 20), y = 52 - (1 - ss(clamp(k, 0, 1))) * 30; RO(PW / 2 - w / 2, y - 12, w, 24, bg); R(PW / 2 - w / 2, y - 12, w, 3, 'rgba(255,255,255,.35)'); TXT(s, PW / 2, y + 1, C.white, 15); };
 const CHISPA = (x, y, k, t, cols = [C.yellow, C.white, C.orange]) => { for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283 + t * 2, r = 4 + k * 22; R(x + Math.cos(a) * r - 1, y + Math.sin(a) * r - 1, 3 - k * 2 + 1, 3 - k * 2 + 1, cols[i % cols.length]); } };
 // zoom suave de cámara: escala alrededor de (cx, cy)
 const CAM = (z, cx = PW / 2, cy = PH * .4) => { g.setTransform(z, 0, 0, z, cx - cx * z, cy - cy * z); };
@@ -119,12 +120,74 @@ const PIEL = {
   pela(lt, dur, t) { const u = lt / dur; piel(t, { quema: .7, roja: .25, pela: ss(clamp(u * 1.3, 0, 1)), nueva: ss(clamp((u - .25) / .5, 0, 1)) }); CARTEL('DÍAS DESPUÉS', C.plum, lt * 4); return 1.14 - .06 * qd(lt, dur); },
   sana(lt, dur, t) { piel(t); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283 + t * 1.5; R(PW / 2 + Math.cos(a) * 70, Y0 - 34 + Math.sin(a) * 18, 3, 3, i % 2 ? C.yellow : C.white); } CARTEL('1-2 SEMANAS', C.dgreen, lt * 4); return 1.08 - .08 * qd(lt, dur); },
 };
-export const PIX = { cocina_px: COCINA, piel_px: PIEL };
+
+// ===================== NANO BANANA (Gemini): ilustraciones como capas base, animadas encima =====================
+// Las imágenes (img/nb_*.jpg, 9:16) se dibujan a resolución completa (RW×RH) sin cuantizar; encima van partículas, agua, letreros y la mano.
+const QS = new URLSearchParams(location.search), USANB = QS.get('nb') !== '0';
+async function cargaImg(src, llave) { try { const im = new Image(); im.src = src; await im.decode(); if (!llave) return im; const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, c.width, c.height); for (let i = 0; i < d.data.length; i += 4) { const m = Math.min(d.data[i], d.data[i + 1], d.data[i + 2]); if (m > 232) d.data[i + 3] = 0; else if (m > 214) d.data[i + 3] = (232 - m) / 18 * 255; } x.putImageData(d, 0, 0); return c; } catch (e) { return null; } }
+const NB = {};
+if (USANB) { const L = { cocina: 'nb_cocina.jpg', sana: 'nb_piel_sana.jpg', quemada: 'nb_piel_quemada.jpg', pela: 'nb_piel_pela.jpg', mano: 'nb_mano.png' }; await Promise.all(Object.entries(L).map(async ([k, f]) => { NB[k] = await cargaImg('img/' + f, f.endsWith('.jpg') && k === 'mano'); })); }
+const HAYNB = USANB && NB.cocina && NB.sana && NB.quemada && NB.pela && NB.mano;
+let hd = null, gh = null, SCX = 1;
+const BASE = () => g.setTransform(SCX, 0, 0, SCX, 0, 0);
+function IMG(im, a = 1) { if (!im || a <= 0) return; g.save(); g.globalAlpha = clamp(a, 0, 1); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, PW, PH); g.restore(); }
+// mano NB: punta del índice en (x, y); el brazo sale por la derecha
+function manoNB(x, y, rojo = 0, W = 200, rot = .75) { const im = NB.mano, h = W * im.height / im.width; g.save(); g.imageSmoothingEnabled = true; g.translate(x, y); g.rotate(rot); g.drawImage(im, -.185 * W, -.47 * h, W, h); g.restore(); if (rojo > 0) brillo(x + 6, y + 2, 14, '#e43b44', rojo * .8); }
+// la bandeja: borde derecho donde toca el dedo
+const TX = 212, TY = 272;
+function cocinaNB(t) { IMG(NB.cocina); brillo(140, 300, 120, '#f77622', .18 + Math.sin(t * 7) * .05);
+  for (let i = 0; i < 6; i++) { const x = 95 + i * 22, ph = (t * .7 + i * .37) % 1; const pts = []; for (let q = 0; q < 8; q++) pts.push([x + Math.sin(q * .8 + t * 4 + i) * 3, 262 - ph * 50 - q * 5]); g.globalAlpha = (1 - ph) * .5; LN(pts, '#ffffff', 2); g.globalAlpha = 1; } }
+const COCINA_NB = {
+  idle(t) { cocinaNB(t); manoNB(320, TY + 60, 0); },
+  toca(lt, dur, t) { const u = lt / dur; cocinaNB(t); const k = u < .62 ? ss(u / .62) : 1 - ss(clamp((u - .7) / .2, 0, 1)) * .5; const x = lerp(330, TX, k), yy = lerp(TY + 80, TY, k), sh = u > .64 && u < .85 ? Math.sin(t * 70) * 2 : 0; manoNB(x + sh, yy + sh * .5, u > .64 ? 1 : 0); if (u > .62 && u < .92) { CHISPA(TX, TY, (u - .62) / .3, t, [C.yellow, C.white, C.red]); brillo(TX, TY, 40, '#ff0044', .5 * (1 - (u - .62) / .3)); } return [1 + .3 * ss(clamp((u - .45) / .3, 0, 1)), TX, TY + 10]; },
+  otra(lt, dur, t) { const u = lt / dur; cocinaNB(t); { const k = ss(clamp(u * 1.05, 0, 1)); manoNB(lerp(330, TX + 2, k), lerp(TY + 80, TY, k), 0); }; return [1 + .25 * ss(u), TX, TY + 10]; },
+};
+// piel: la quemadura está en x≈167, la superficie en y≈145; epidermis 140–192, dermis 192–315
+const BX = 167, BY = 150;
+function pielNB(t, o = {}) { const { q = 0, p = 0, s = 0 } = o; IMG(NB.sana); IMG(NB.quemada, q); IMG(NB.pela, p); IMG(NB.sana, s);
+  // glóbulos que circulan por la arteria (y≈303) y la vena (y≈318) del dibujo
+  for (let i = 0; i < 14; i++) { const x = ((t * 30 + i * 21) % (PW + 20)) - 10; O(x, 300 + Math.sin(x * .05) * 1.5, 2, 1.5, '#e43b44'); }
+  // pulso suave en el nervio
+  const nx = (t * 60) % 120; g.globalAlpha = .7; O(138 + nx * .4, 300 - nx * .9, 3, 3, '#fee761'); g.globalAlpha = 1; }
+const PIEL_NB = {
+  idle(t) { pielNB(t); },
+  dentro(lt, dur, t) { const u = lt / dur; pielNB(t, { q: ss(clamp(u * 1.4, 0, 1)) });
+    for (let i = 0; i < 26; i++) { const w = (t * 1.1 + hsh(i, 1, 9)) % 1, x = BX - 40 + hsh(i, 2, 9) * 80; R(x, 30 + w * (BY - 30), 3, 3, w > .7 ? C.red : C.orange); }
+    const k = (lt - .5) * 3; etiqueta('EPIDERMIS', 40, 168, 62, 100, k); etiqueta('DERMIS', 230, 250, 222, 100, k - .3);
+    BASE(); const r = lerp(10, 420, ss(clamp(u * 1.6, 0, 1))); g.globalCompositeOperation = 'destination-in'; O(BX, BY, r, r, '#000'); g.globalCompositeOperation = 'destination-over'; cocinaNB(t); manoNB(TX, TY, 1); g.globalCompositeOperation = 'source-over'; LN(Array.from({ length: 41 }, (_, i) => [BX + Math.cos(i / 40 * 6.283) * r, BY + Math.sin(i / 40 * 6.283) * r]), C.white, 3); return [1, BX, BY]; },
+  capa(lt, dur, t) { const u = lt / dur; pielNB(t, { q: 1 }); const a = ss(clamp(u * 3, 0, 1)); g.globalAlpha = a; for (const x of [BX - 42, BX + 42]) { const y0 = 140, y1 = 190; LN([[x, y0 + 4], [x, y1 - 4]], C.ink, 4); LN([[x, y0 + 4], [x, y1 - 4]], C.yellow, 2); POLY([[x - 4, y0 + 5], [x + 4, y0 + 5], [x, y0]], C.yellow, C.ink); POLY([[x - 4, y1 - 5], [x + 4, y1 - 5], [x, y1]], C.yellow, C.ink); }
+    g.setLineDash([4, 3]); LN([[BX - 42, 192], [BX + 42, 192]], C.yellow, 1.5); g.setLineDash([]); g.globalAlpha = 1; CARTEL(u > .55 ? '1.er GRADO' : 'SOLO ARRIBA', C.crimson, u * 5); return [1 + .5 * qd(lt, dur), BX, 175]; },
+  roja(lt, dur, t) { const k = ss(clamp(lt / dur * 1.5, 0, 1)); pielNB(t, { q: 1 }); brillo(BX, 160, 60, '#ff0044', k * (.35 + Math.sin(t * 6) * .12));
+    // hinchazón: se abomba la zona con un trozo de la propia imagen
+    if (k > 0) { g.save(); g.beginPath(); g.ellipse(BX, 165, 48, 30, 0, 0, 6.283); g.clip(); const sc = 1 + k * .08; g.translate(BX, 175); g.scale(sc, sc); g.translate(-BX, -175 - k * 6); IMG(NB.quemada); g.restore(); }
+    for (let i = 0; i < 8; i++) { const w = (t * .7 + i / 8) % 1, x = BX - 35 + i * 10; g.globalAlpha = (1 - w) * .6 * k; LN([[x, 135 - w * 50], [x + 3, 128 - w * 50], [x, 121 - w * 50]], '#feae34', 2); } g.globalAlpha = 1;
+    CARTEL('ROJA E HINCHADA', C.crimson, lt * 4); return [1.4, BX, 170]; },
+  agua(lt, dur, t) { const u = lt / dur; pielNB(t, { q: 1 - u * .55 });
+    const gx = BX + 8; RO(gx - 6, 58, 74, 11, '#c0cbdc'); R(gx - 6, 58, 74, 3, C.white); RO(gx - 6, 58, 13, 34, '#c0cbdc'); R(gx - 6, 58, 3, 34, C.white); RO(gx + 52, 46, 18, 12, '#8b9bb4'); R(gx + 56, 42, 10, 4, '#5a6988');
+    for (let i = 0; i < 30; i++) { const w = (t * 2.4 + i / 30) % 1, y = 92 + w * (142 - 92); O(gx + Math.sin(i * 1.7 + t * 9) * 2, y, 3, 4, i % 3 ? '#2ce8f5' : C.white); }
+    for (let i = 0; i < 16; i++) { const w = (t * 2 + i / 16) % 1, d = i % 2 ? 1 : -1; R(gx + d * w * 48, 140 - Math.sin(w * Math.PI) * 16, 3, 3, '#2ce8f5'); }
+    g.globalAlpha = .25; R(BX - 60, 138, 120, 8, '#2ce8f5'); g.globalAlpha = 1;
+    for (let i = 0; i < 14; i++) { const w = (t * .8 + hsh(i, 3, 9)) % 1; g.globalAlpha = (1 - w) * .7; O(BX - 50 + hsh(i, 4, 9) * 100, 132 - w * 70, 4 + w * 6, 3 + w * 4, '#c0cbdc'); g.globalAlpha = 1; }
+    if (u < .55) { const a = ss(clamp(u / .12, 0, 1)); g.save(); g.translate(50, 100); g.scale(a, a); RO(-18, -8, 36, 16, '#fee761'); R(-18, -8, 36, 4, C.white); R(-18, 4, 36, 4, '#feae34'); g.restore(); g.save(); g.translate(96, 98); g.scale(a, a); RO(-11, -11, 22, 22, '#c0f4ff'); R(-11, -11, 22, 5, C.white); R(4, -6, 4, 12, '#2ce8f5'); g.restore(); TXT('MANTEQUILLA', 50, 122, '#fee761', 8); TXT('HIELO', 96, 122, '#2ce8f5', 8); if (u > .1) for (const cx of [50, 96]) { LN([[cx - 17, 84], [cx + 17, 114]], C.ink, 6); LN([[cx - 17, 114], [cx + 17, 84]], C.ink, 6); LN([[cx - 17, 84], [cx + 17, 114]], C.red, 3); LN([[cx - 17, 114], [cx + 17, 84]], C.red, 3); } }
+    CARTEL(u > .55 ? '20 MINUTOS' : 'AGUA FRESCA', C.navy, lt * 4); return [1.15, BX - 30, 140]; },
+  pela(lt, dur, t) { const u = lt / dur, k = ss(clamp(u * 1.3, 0, 1)); pielNB(t, { q: 1 - k, p: k });
+    for (let i = 0; i < 18; i++) { const w = clamp(k * 1.6 - hsh(i, 7, 3) * .6, 0, 1); if (w <= 0) continue; const fx = BX - 35 + hsh(i, 8, 3) * 70 + (hsh(i, 9, 3) - .5) * 60 * w + Math.sin(t * 3 + i) * 3 * w, fy = 142 - w * 55; g.save(); g.globalAlpha = 1 - w * .85; g.translate(fx, fy); g.rotate(w * (hsh(i, 10, 3) - .5) * 5); O(0, 0, 5, 2, '#f0c0a0', '#b86f50'); g.restore(); }
+    CARTEL('DÍAS DESPUÉS', C.plum, lt * 4); return [1.3 - .1 * qd(lt, dur), BX, 160]; },
+  sana(lt, dur, t) { const u = lt / dur; pielNB(t, { p: 1 - ss(clamp(u * 2, 0, 1)), s: ss(clamp(u * 2, 0, 1)) }); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283 + t * 1.5; R(BX + Math.cos(a) * 60 - 1, 140 + Math.sin(a) * 14, 3, 3, i % 2 ? C.yellow : C.white); } CARTEL('1-2 SEMANAS', C.dgreen, lt * 4); return [1.15 - .15 * qd(lt, dur), BX, 180]; },
+};
+export const PIX = HAYNB ? { cocina_px: COCINA_NB, piel_px: PIEL_NB } : { cocina_px: COCINA, piel_px: PIEL };
+const ESHD = HAYNB ? new Set(['cocina_px', 'piel_px']) : new Set();
 export function pixRender(nombre, acc, t, RW, RH) {
-  if (!out) { out = document.createElement('canvas'); out.width = RW; out.height = RH; go = out.getContext('2d'); go.imageSmoothingEnabled = false; }
-  const S = PIX[nombre]; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, PW, PH);
+  if (!out) { out = document.createElement('canvas'); out.width = RW; out.height = RH; go = out.getContext('2d'); }
+  const S = PIX[nombre], HD = ESHD.has(nombre);
+  COLA = HD ? [] : null; if (HD) { if (!hd) { hd = document.createElement('canvas'); hd.width = RW; hd.height = RH; gh = hd.getContext('2d'); } g = gh; SCX = RW / PW; } else { g = g0; SCX = 1; }
+  BASE(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, PW, PH); g.imageSmoothingEnabled = false;
   let z = 1; if (acc && S[acc.n]) { z = S[acc.n](acc.lt, acc.dur, t) || 1; } else S.idle(t);
-  g.setTransform(1, 0, 0, 1, 0, 0); cuantiza();
-  // zoom de cámara: se aplica al ampliar (centrado algo por encima del medio)
-  go.clearRect(0, 0, RW, RH); const sw = PW / z, sh = PH / z, sx = (PW - sw) / 2, sy = (PH - sh) * .38; go.drawImage(cv, sx, sy, sw, sh, 0, 0, RW, RH); return out;
+  let fx = PW / 2, fy = null; if (Array.isArray(z)) [z, fx, fy] = z;
+  BASE(); if (!HD) cuantiza();
+  const src = HD ? hd : cv, k = HD ? SCX : 1, sw = PW / z, sh = PH / z;
+  const sx = clamp(fx - sw / 2, 0, PW - sw), sy = fy == null ? (PH - sh) * .38 : clamp(fy - sh * .45, 0, PH - sh);
+  go.imageSmoothingEnabled = HD; go.imageSmoothingQuality = 'high'; go.clearRect(0, 0, RW, RH); go.drawImage(src, sx * k, sy * k, sw * k, sh * k, 0, 0, RW, RH);
+  if (COLA && COLA.length) { const q = COLA; COLA = null; g = go; g.setTransform(RW / PW, 0, 0, RW / PW, 0, 0); g.imageSmoothingEnabled = false; for (const a of q) CARTEL(...a); g.setTransform(1, 0, 0, 1, 0, 0); }
+  COLA = null; g = g0; return out;
 }

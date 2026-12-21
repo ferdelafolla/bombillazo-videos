@@ -10,7 +10,7 @@ import { W, H } from './px.js';
 import { PIX, pixRender } from './pix2d.js';
 
 // 21/12/2026: K por la URL (?k=3: 540×960, más detalle; por defecto 3). Con ?k=2 se vuelve al aspecto antiguo
-export const K = +(new URLSearchParams(location.search).get('k') || 3), RW = W * K, RH = H * K;
+export const K = +(new URLSearchParams(location.search).get('k') || 6), RW = W * K, RH = H * K;
 const cv = document.createElement('canvas'); cv.width = RW; cv.height = RH;
 let R = null;
 try {

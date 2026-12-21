@@ -5,7 +5,7 @@ import { spawn } from 'child_process'; import fs from 'fs'; import http from 'ht
 const [id, outPath, ...rest] = process.argv.slice(2);
 const V = rest.includes('--v'), opt = k => { const i = rest.indexOf(k); return i >= 0 ? rest[i + 1] : null; };
 const ROOT = path.resolve('page');
-const MIME = { '.js': 'text/javascript', '.json': 'application/json', '.html': 'text/html', '.jpg': 'image/jpeg' };
+const MIME = { '.js': 'text/javascript', '.json': 'application/json', '.html': 'text/html', '.jpg': 'image/jpeg', '.png': 'image/png' };
 const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); }).listen(0);
 const port = srv.address().port;
 const browser = await chromium.launch({ executablePath: process.env.HS || '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
