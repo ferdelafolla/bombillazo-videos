@@ -454,3 +454,13 @@ El usuario pidió "usa nano banana de gemini". La quemadura (`2026-12-21_cuerpo_
 - Imagen: unos 102. Edición con referencia: unos 153.
 - Regla: Nano Banana SOLO en el Short 1 del día, con un máximo de 3 imágenes (base + 2 ediciones), reutilizando sprites y fondos (`img/`). Los Shorts 2 y 3 van en pixel art por código.
 - Antes de generar, `account_get_usage`. Si quedan menos de 3.000, nada de Nano Banana hasta la recarga.
+
+## TODO POR CÓDIGO + TRANSICIONES (21/12, tarde)
+
+El usuario dijo: «recréalo con código, nada de imagen, con transiciones». **Esto ANULA la sección de Nano Banana de arriba.** No se generan imágenes: todo se dibuja con código en `pix2d.js`. Las escenas NB siguen en el código, pero apagadas; solo se activan con `?nb=1`, que no se usa.
+
+**Transiciones en `pixRender`:**
+- Al cambiar de acción o de escena, se guarda el último fotograma y durante `TD` = 0,42 s se disuelve en píxeles, con un orden aleatorio que va de arriba abajo y un destello amarillo en el borde.
+- Las acciones en `IRIS` (p. ej. `otra`) se abren con un círculo.
+- Las de `SIN_TR` (p. ej. `dentro`) llevan su propia transición.
+- Ojo: con `--png` cada fotograma se pinta suelto, así que la transición solo se ve si el fotograma anterior que pediste es de otra acción. Revísalas en el MP4.
