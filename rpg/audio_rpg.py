@@ -132,6 +132,21 @@ SFX = {
     'tr_era': lambda: np.concatenate([pulse(hz(m), .1, .5, .35) for m in (84, 79, 76, 72)]),
 }
 
+_env = lambda d, dec: np.exp(-np.arange(int(d * SR)) / SR * dec)
+FX2 = {
+    'chisporroteo': lambda: hp(noise(.7), 3000) * (np.random.default_rng(3).random(int(.7 * SR)) > .93) * _env(.7, 3) * .9 + hp(noise(.7), 5000) * _env(.7, 5) * .15,
+    'golpe': lambda: lp(noise(.18), 900) * _env(.18, 22) * .9 + sweep(180, 60, .18, .5, .5),
+    'zoom': lambda: sweep(180, 2200, .55, .5, .25, steps=40) + lp(noise(.55), 2500) * np.sin(np.linspace(0, np.pi, int(.55 * SR))) ** 2 * .35,
+    'zoom_out': lambda: sweep(2200, 180, .55, .5, .25, steps=40) + lp(noise(.55), 2500) * np.sin(np.linspace(0, np.pi, int(.55 * SR))) ** 2 * .35,
+    'tic': lambda: np.concatenate([pulse(1568, .05, .5, .35), np.zeros(int(.04 * SR)), pulse(2093, .08, .5, .3)]),
+    'latido': lambda: np.concatenate([lp(noise(.09), 200) * _env(.09, 30) * 1.2 + tri(55, .09, .6), np.zeros(int(.12 * SR)), lp(noise(.08), 200) * _env(.08, 35) + tri(50, .08, .5)]),
+    'no': lambda: np.concatenate([pulse(220, .09, .5, .35), np.zeros(int(.03 * SR)), pulse(165, .16, .5, .35)]),
+    'grifo': lambda: lp(hp(noise(2.2), 700), 5000) * np.minimum(1, np.arange(int(2.2 * SR)) / SR * 6) * np.minimum(1, (2.2 - np.arange(int(2.2 * SR)) / SR) * 3) * .45,
+    'pelar': lambda: hp(noise(.45), 2000) * (np.random.default_rng(7).random(int(.45 * SR)) > .7) * np.sin(np.linspace(0, np.pi, int(.45 * SR))) * .5,
+    'pop': lambda: sweep(500, 1400, .07, .5, .4) * _env(.07, 20),
+    'brillo': lambda: arp([84, 88, 91, 96, 100], .05, .25, .125, .25),
+}
+
 def mp3(path):
     raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'])
     return np.frombuffer(raw, np.float32).astype(np.float64)
@@ -171,6 +186,10 @@ def main(tl_path, ev_path, vdir, salida):
     for e in ([] if True else evj['ev']):   # sin efectos de sonido (decisión del usuario)
         f = SFX.get(e['type'])
         if f: add(fx, f(e) if e['type'] in ('letters', 'slots') else f(), e['t'], .4)
+    # 21/12/2026: efectos pedidos por el guion (rpg.sfx = [[segundo, tipo], ...]); sin la lista, el vídeo sigue sin efectos
+    for t_, tipo in ((tl.get('rpg') or {}).get('sfx') or []):
+        f = FX2.get(tipo)
+        if f: add(fx, f(), t_, .55)
     fx = np.tanh(fx * 1.5) / 1.5
     vv = 0 if os.environ.get('SIN_VOZ') else voz   # para HyperFrames: la voz va en sus propias pistas
     mix = np.stack([vv + musL + fx, vv + musR + fx], 1)
