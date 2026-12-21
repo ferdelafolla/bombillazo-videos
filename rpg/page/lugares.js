@@ -494,3 +494,6 @@ Object.assign(NOMBRE, { terraza_luna: 'LA AZOTEA', orbita_huevo: 'EL CAMINO', ba
 // 21/12/2026 (modo reel, proceso por dentro): la quemadura del horno
 Object.assign(BASE, { cocina_horno: hoy, piel_corte: hoy });
 Object.assign(NOMBRE, { cocina_horno: 'LA COCINA', piel_corte: 'LA PIEL' });
+// 21/12/2026: escenas de pixel art 2D (pix2d.js)
+Object.assign(BASE, { cocina_px: hoy, piel_px: hoy });
+Object.assign(NOMBRE, { cocina_px: 'LA COCINA', piel_px: 'LA PIEL' });

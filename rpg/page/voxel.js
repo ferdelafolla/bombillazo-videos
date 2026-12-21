@@ -7,6 +7,7 @@
 // encuadran por su esfera envolvente: nunca se cortan por los bordes.
 import * as THREE from './vendor/three.module.js';
 import { W, H } from './px.js';
+import { PIX, pixRender } from './pix2d.js';
 
 // 21/12/2026: K por la URL (?k=3: 540×960, más detalle; por defecto 3). Con ?k=2 se vuelve al aspecto antiguo
 export const K = +(new URLSearchParams(location.search).get('k') || 3), RW = W * K, RH = H * K;
@@ -910,7 +911,7 @@ function hemiSitios() { const out = []; const filas = 10; let quedan = 350; for 
   // orden de izquierda a derecha (por ángulo) para que la mayoría se llene como un abanico
   return out.map(p => [p[0], -20 - Math.cos(p[3]) * (14 + p[4] * 3.6), p[2], p[3], p[4], p[5]]).sort((A, B2) => A[3] - B2[3]); }
 
-export const voxTiene = n => HAYVOX && !!FABE[n];
+export const voxTiene = n => HAYVOX && (!!FABE[n] || !!PIX[n]);
 function esc(n) { return ESC[n] || (ESC[n] = FABE[n]()); }
 
 // —— pasada de objetos: cámara ortográfica en coordenadas del búfer (x → derecha, y → abajo) ——
@@ -947,6 +948,7 @@ export function voxChispa(x, floor, o = {}) {
 // render: escenario completo + objetos encima
 export function voxRender(t) {
   if (!actual) return null;
+  if (PIX[actual]) return pixRender(actual, accion, t, RW, RH);   // escena de pixel art 2D
   const e = esc(actual); e.upd(t); if (accion && e.acc && e.acc[accion.n]) e.acc[accion.n](accion.lt, accion.dur, t);
   R.clear(); R.render(e.s, e.c); R.clearDepth(); R.render(PS, PC);
   return cv;

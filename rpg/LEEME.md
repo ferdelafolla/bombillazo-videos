@@ -432,3 +432,9 @@ En `audio_rpg.py` la música va a 0,09 (antes 0,22) y baja un 75 % cuando habla 
   3. Algo se mueve siempre: partículas, gente, agua o luces; la cámara nunca quieta (empuje o giro lento), salvo con `"fijo": true`.
   4. Un único foco de atención por frase: lo demás, más oscuro o desaturado.
   5. Colores saturados de la paleta para lo importante; el fondo, en tonos apagados.
+
+## 21/12/2026: ADIÓS A LOS VÓXELES → PIXEL ART 2D (decisión del usuario: «que ya no sea como vóxeles», «animación y diseño»)
+- Motor nuevo `rpg/page/pix2d.js`: cada escena se dibuja con canvas 2D a 270×480, se ajusta a la paleta ENDESGA-32 (píxeles limpios) y se amplía. Se usa como un lugar más (`"lugar": "piel_px"`); `voxel.js` lo detecta con `PIX[nombre]`.
+- Escenas: objeto con `idle(t)` y una función por acción `(lt, dur, t)` que dibuja todo y devuelve el zoom de cámara (1 = sin zoom). Utilidades: `R`/`RO` (rectángulo con borde negro), `O` (elipse con borde), `POLY`, `LN`, `DITH`/`GRAD` (degradado tramado Bayer), `TXT`, `CARTEL` (cartel de etapa que cae), `CHISPA`, y la mano `mano(x, y, t, rojo)`.
+- Estilo: contorno oscuro de 1 px, dos tonos por color (luz arriba), fondos con degradado tramado, cortes de lado muy legibles, movimiento continuo y carteles de etapa arriba (y ≈ 52).
+- Primera escena: `cocina_px` y `piel_px` (guion `2026-12-21_cuerpo_quemadura_px`).
