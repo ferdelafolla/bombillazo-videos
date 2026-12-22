@@ -492,3 +492,10 @@ El usuario dijo: «recréalo con código, nada de imagen, con transiciones». **
 - **Voz divertida (22/12, decisión del usuario)**: Carolina con `eleven_v4` y una indicación de actuación por frase, entre corchetes y en inglés: `[excited]`, `[mischievously]`, `[laughs]`, `[whispers]`, `[playful]`, `[surprised]`; exclamaciones y UNA palabra clave en mayúsculas. En lo triste, `[softly]` y sin risas. En `words` las indicaciones salen como palabras: quítalas (una escena que empieza con `[laughs]` arranca en la risa). Los susurros salen 6-12 dB más bajos: súbelos antes de mezclar.
 - **Descartado (22/12, captura del usuario: «deja de hacer esto así»)**: vóxeles, cartel «CHISPAZO · LUGAR», cuadro de diálogo con la cara de Chispa y Chispa 3D en la esquina. Solo modo reel con pixel art 2D.
 - Subir con la Action de GitHub sigue sin funcionar: faltan `YT_CLIENT_ID`, `YT_CLIENT_SECRET` y `YT_REFRESH_TOKEN` en los secretos (comprobado a las 12:07).
+
+## 22/12/2026 (tanda pedida por el usuario, «haz muchos más»): hipo, piel de gallina, tripa que ruge y pie dormido
+- Formato: algo que le pasa a todo el mundo → viaje dentro con dibujos animados → chiste final en bucle. 20-22 s. Guiones `2026-12-22_cuerpo_{hipo,piel_gallina,tripa,pie_dormido}`; NO repetir estos temas. Estado de publicación: mirar `publicar/youtube/<id>.hecho.json` (si no existe, están sin publicar).
+- **`tio(x, y, {ojos, boca, mira, cejas, sudor, hombros, melena, cascos, brazos…})`**: personaje cartoon grande de medio cuerpo, con expresiones; es el protagonista por defecto de los vídeos nuevos. También `pieC` (pie con cara), `cerebro`, `gatoG(…, k bufido)`, `torso` (corte con pulmones, diafragma y estómago), `buche` (estómago en corte), `pielG` (pelos y músculos), `piernaC` (nervio), `GRITO` (onomatopeya), `ONDAS`, `RUGE`.
+- Lo que más gracia tiene: darle cara a la parte del cuerpo (pie, cerebro) y exagerar la reacción.
+- **`herramientas/remezcla.py guion voz.mp3`**: sube los susurros y rehace solo el audio, sin volver a renderizar. Pasarlo siempre que la voz lleve `[whispers]` o `[softly]`.
+- Efecto nuevo `grrr` en `FX2`.
