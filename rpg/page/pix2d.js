@@ -437,7 +437,8 @@ function figura(p0, o) {
   const p = { ...p0, mi: [p0.mi[0], p0.mi[1] - 9], md: [p0.md[0], p0.md[1] - 9] }, c = [p.c[0], -27 + p.c[1]], hb = [c[0] + Math.sin(p.l) * 17, c[1] - Math.cos(p.l) * 17], piel = o.piel || C.skin, w = o.pierna || '#3e2731', v = o.vuelo || 0;
   for (const [q, d] of [[p.pi, -1], [p.pd, 1]]) { const ca = [c[0] + d * 3, c[1]], [r0, e] = codo(ca, q, 13.8, 13.8, -d), r = [lerp((ca[0] + e[0]) / 2, r0[0], .45), r0[1]];   // de frente la rodilla se dobla hacia la cámara: apenas se abre
      hueso([[c[0] + d * 3, c[1]], r, e], w, o.piernaLuz, 4); if (o.media) hueso([[lerp(r[0], e[0], .35), lerp(r[1], e[1], .35)], e], o.media, null, 4); RO(e[0] - 3 + d, e[1] - 2, 6, 3, o.bota || C.ink); }
-  const atras = o.atras, brazo = (q, d) => { const s0 = [hb[0] + d * 6, hb[1] + 2], [r, e] = codo(s0, q, 11, 10.5, d > 0 && o.codoD ? o.codoD : d); O(s0[0], s0[1], 3, 3, o.ropa, C.ink); hueso([s0, r, e], piel, null, 3); hueso([s0, r, [lerp(r[0], e[0], o.manga ?? .55), lerp(r[1], e[1], o.manga ?? .55)]], o.ropa, null, 4); O(e[0], e[1], 2.9, 2.9, piel, C.ink); R(e[0] - 1, e[1] - 2, 2, 1, '#ead4aa'); };
+  const atras = o.atras, brazo = (q, d) => { const s0 = [hb[0] + d * 6, hb[1] + 2], c1 = codo(s0, q, 11, 10.5, 1), c2 = codo(s0, q, 11, 10.5, -1), peso = z => z[0][0] * d + z[0][1] * .7, [r, e] = peso(c1) > peso(c2) ? c1 : c2;   // el codo siempre cae hacia fuera y hacia abajo
+     O(s0[0], s0[1], 3, 3, o.ropa, C.ink); hueso([s0, r, e], piel, null, 3); hueso([s0, r, [lerp(r[0], e[0], o.manga ?? .55), lerp(r[1], e[1], o.manga ?? .55)]], o.ropa, null, 4); O(e[0], e[1], 2.9, 2.9, piel, C.ink); R(e[0] - 1, e[1] - 2, 2, 1, '#ead4aa'); };
   if (!atras) brazo(p.mi, -1);
   const n = [Math.cos(p.l), Math.sin(p.l)], pt = (x, y) => [lerp(c[0], hb[0], y) + n[0] * x, lerp(c[1], hb[1], y) + n[1] * x];
   if (o.mujer) { const hem = c[1] + 19, L = [pt(-6, 1), pt(6, 1), pt(5, .25), [c[0] + 12 + v, hem - Math.max(0, v) * .5], [c[0] + 4 + v * 1.2, hem + 2], [c[0] - 4 + v * 1.2, hem + 1], [c[0] - 12 + v, hem + Math.min(0, v) * .5], pt(-5, .25)]; POLY(L, o.ropa, C.ink); LN([pt(0, .1), [c[0] + v, hem]], o.osc || C.umber, 1); LN([pt(-3, .1), [c[0] - 7 + v, hem - 1]], o.osc || C.umber, 1); POLY([pt(-4, .85), pt(4, .85), pt(3, .1), [c[0] + 4 + v * .8, hem - 5], [c[0] - 4 + v * .8, hem - 5], pt(-3, .1)], '#ead4aa'); LN([pt(-5, .22), pt(5, .22)], C.ink, 1); }
@@ -618,7 +619,7 @@ const masa = (T, col) => { for (const [a, b, w] of T) LN([a, b], C.ink, w + 2.4)
 function manga(a, b, w0, w1) { const an = Math.atan2(b[1] - a[1], b[0] - a[0]), n = [-Math.sin(an), Math.cos(an)], q = (p, w, k) => [p[0] + n[0] * w * k, p[1] + n[1] * w * k]; POLY([q(a, w0, -.5), q(b, w1, -.5), q(b, w1, .5), q(a, w0, .5)], '#124e89', C.ink); POLY([q(a, w0, .12), q(b, w1, .12), q(b, w1, .4), q(a, w0, .4)], '#0099db'); const c = [a[0] + Math.cos(an) * 9, a[1] + Math.sin(an) * 9]; POLY([q(a, w0 + 5, -.5), q(c, w0 + 6, -.5), q(c, w0 + 6, .5), q(a, w0 + 5, .5)], '#c0cbdc', C.ink); LN([q(a, w0, .1), q(a, w0, .42)], C.white, 2); }
 // agarra el papel por las esquinas de abajo: dedos por detrás (asoman los nudillos), base del pulgar y pulgar por delante
 sujeta = function (x, y, w, h) { for (const d of [-1, 1]) { g.save(); g.translate(d < 0 ? x : x + w, y + h); g.scale(d, 1);
-  g.save(); g.beginPath(); g.rect(1, -70, 60, 140); g.clip(); for (const [fx, fy, l] of [[-2, -31, 9], [0, -19, 12], [1, -7, 13]]) { masa([[[fx - 8, fy + 2], [fx + l - 4, fy], 11]], C.skin2); LN([[fx, fy - 3], [fx + l - 5, fy - 4]], C.skin, 3); } g.restore();
+  g.save(); g.beginPath(); g.rect(1, -70, 60, 140); g.clip(); masa([[[17, 14], [15, -6], 23], [[15, -6], [6, -25], 18], [[6, -25], [-14, -36], 15]], C.skin); LN([[25, 10], [23, -7], [14, -26]], C.skin2, 3); LN([[13, -8], [6, -22]], '#ead4aa', 3); LN([[17, -17], [10, -14]], C.skin2, 1); g.restore();
   manga([25, 43], [74, 230], 29, 46);
   const T = [[[23, 42], [17, 22], 27], [[16, 20], [7, 9], 29], [[5, 8], [-9, -4], 21], [[-9, -4], [-17, -17], 17]];
   g.globalAlpha = .28; for (const [a, b, t] of T.slice(2)) LN([[a[0] - 3, a[1] + 4], [b[0] - 3, b[1] + 4]], C.ink, t); g.globalAlpha = 1;
@@ -627,10 +628,10 @@ sujeta = function (x, y, w, h) { for (const d of [-1, 1]) { g.save(); g.translat
   LN([[-14, 1], [-9, 4]], C.skin2, 1); LN([[-12, -3], [-8, 0]], C.skin2, 1); LN([[14, 19], [6, 21]], C.skin2, 1);
   g.save(); g.translate(-18.5, -19); g.rotate(-.55); O(0, 0, 5.2, 6.8, C.skin2); O(0, 0, 4.2, 5.8, '#f6d0c0'); R(-2, -5, 3, 2, C.white); g.restore(); g.restore(); } };
 // mano que tira del cajón: dorso, cuatro dedos doblados sobre el tirador y pulgar encima. (x, y) = tirador
-function manoTira(x, y) { g.save(); g.translate(x, y); manga([68, 7], [300, 40], 28, 40);
-  masa([[[66, 7], [48, 2], 24], [[46, 1], [33, 0], 31]], C.skin); LN([[64, 17], [48, 15], [34, 14]], C.skin2, 4); LN([[58, -3], [42, -9], [32, -11]], '#ead4aa', 3);
-  for (let i = 3; i >= 0; i--) { const yy = -11 + i * 7.6, l = [2, 0, 0, 4][i]; masa([[[31, yy], [15 + l, yy - 2], 7.5], [[15 + l, yy - 2], [8 + l, yy + 4], 7]], i > 2 ? C.skin2 : C.skin); LN([[29, yy - 2], [16 + l, yy - 4]], '#ead4aa', 1); O(32, yy, 2, 2.5, C.skin2); }
-  masa([[[44, -11], [31, -20], 11], [[31, -20], [19, -17], 9]], C.skin); LN([[42, -14], [31, -23]], '#ead4aa', 2); O(19, -18, 3, 2.4, '#f6d0c0'); g.restore(); }
+function manoTira(x, y) { g.save(); g.translate(x, y); manga([68, -5], [300, 30], 28, 40); g.scale(1, -1);
+  masa([[[66, 7], [48, 2], 24], [[46, 1], [33, 0], 31]], C.skin); LN([[62, 14], [48, 11], [36, 10]], '#ead4aa', 3); LN([[60, -4], [46, -11]], C.skin2, 3);
+  for (let i = 3; i >= 0; i--) { const yy = -11 + i * 7.6, l = [2, 0, 0, 4][i]; masa([[[31, yy], [15 + l, yy - 2], 7.5], [[15 + l, yy - 2], [8 + l, yy + 4], 7]], i < 1 ? C.skin2 : C.skin); LN([[29, yy + 2], [16 + l, yy]], '#ead4aa', 1); O(32, yy, 2, 2.5, C.skin2); }
+  masa([[[44, -11], [31, -20], 11], [[31, -20], [19, -17], 9]], C.skin); LN([[42, -9], [31, -17]], '#ead4aa', 2); O(19, -17, 3, 2.4, '#f6d0c0'); g.restore(); }
 Object.assign(PIX, { decimo_px: DECIMO, sorteo_px: SORTEO, baile_px: BAILE, barca_px: BARCA });
 const ESHD = HAYNB ? new Set(['cocina_px', 'piel_px']) : new Set();
 export function pixRender(nombre, acc, t, RW, RH) {
