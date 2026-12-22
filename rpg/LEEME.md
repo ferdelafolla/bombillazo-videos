@@ -501,3 +501,5 @@ El usuario dijo: «recréalo con código, nada de imagen, con transiciones». **
 - Efecto nuevo `grrr` en `FX2`.
 - **Brazos (22/12, dos quejas del usuario: «qué mal rollo el brazo», «da miedo»)**: SIEMPRE con `brazoC()` (una curva suave que se afina, manga con puño y mano `manoC`) y unidos al hombro. Nunca un brazo suelto en primer plano, ni pelos, bultos o texturas repetidas sobre la piel. Si el tema es la piel, se cuenta con el gesto (temblor con rayitas) y un chiste (la gallina `gallinaP`), y el detalle solo en el corte por dentro.
 - Regla general: si una parte del cuerpo se ve grande, tiene que ser lisa, redondeada y con pocas líneas.
+- **Publicación (22/12, 13:46):** los cuatro van a TikTok por vidIQ el mismo 22/12 (14:15, 16:30, 19:00 y 21:30). En **YouTube están pendientes**: los 3 huecos del día de vidIQ ya estaban usados. No repetir en TikTok.
+- **Metricool:** el usuario lo volvió a permitir el 22/12 «si es necesario… y si hay créditos». Se probó UNA vez (13:44, YouTube) y dio «You have reached your Metricool account limit»: sigue sin cupo en diciembre. No volver a intentarlo este mes.
