@@ -194,8 +194,8 @@ function decimo(x, y, w, num, o = {}) {
   for (let i = 0; i < n; i++) { const cx = x0 + i * (cw + 2), on = lit.includes(i);
     RO(cx, cy, cw, h * .34, on ? (verde ? '#63c74d' : '#fee761') : '#ffffff'); R(cx, cy, cw, 2, on ? C.white : '#ead4aa');
     TXT(num[i], cx + cw / 2, cy + h * .18, dim && !on ? '#8b9bb4' : C.ink, Math.round(h * .27), on ? '#feae34' : '#ffffff'); }
-  TXT('20 €', x + w * .32, y + h * .86, '#3e2731', fs + 1, '#ead4aa'); TXT('22 DIC', x + w * .86, y + h * .86, '#3e2731', fs, '#ead4aa');
-  for (let i = 0; i < 9; i++) R(x + w * .46 + i * 5, y + h * .84, 3, 3, i % 2 ? '#b86f50' : '#733e39');
+  TXT('20 €', x + w * .34, y + h * .86, '#3e2731', fs + 1, '#ead4aa'); TXT('22 DIC', x + w * .74, y + h * .86, '#3e2731', fs, '#ead4aa');
+  for (let i = 0; i < 9; i++) R(x + w * .435 + i * 4, y + h * .84, 3, 3, i % 2 ? '#b86f50' : '#733e39');
   if (verde) for (const [a, b, c2, d] of [[x - 3, y - 3, w + 6, 3], [x - 3, y + h, w + 6, 3], [x - 3, y, 3, h], [x + w, y, 3, h]]) R(a, b, c2, d, Math.sin(t * 5) > 0 ? '#63c74d' : '#3e8948');
   if (dim) { g.globalAlpha = dim * .6; R(x, y, w, h, '#262b44'); g.globalAlpha = 1; }
   g.restore();
@@ -425,7 +425,7 @@ function hueso(pts, col, luz, w) { LN(pts, C.ink, w + 2); LN(pts, col, w); if (l
 const mezcla = (a, b, k) => { const o = {}; for (const q in a) o[q] = Array.isArray(a[q]) ? [lerp(a[q][0], b[q][0], k), lerp(a[q][1], b[q][1], k)] : lerp(a[q], b[q], k); return o; };
 const espejo = p => ({ c: [-p.c[0], p.c[1]], l: -p.l, h: -p.h, mi: [-p.md[0], p.md[1]], md: [-p.mi[0], p.mi[1]], pi: [-p.pd[0], p.pd[1]], pd: [-p.pi[0], p.pi[1]] });
 const P_PIE = { c: [0, 0], l: 0, h: 0, mi: [-10, -18], md: [10, -18], pi: [-5, 0], pd: [5, 0] };
-const P_BAJA = { c: [0, 5], l: 0, h: .1, mi: [-13, -22], md: [13, -22], pi: [-7, 0], pd: [7, 0] };
+const P_BAJA = { c: [0, 4], l: 0, h: .1, mi: [-13, -22], md: [13, -22], pi: [-7, 0], pd: [7, 0] };
 const P_PATADA = { c: [-3, -1], l: -.18, h: .2, mi: [-15, -48], md: [15, -36], pi: [-5, 0], pd: [15, -9] };
 const P_SALTO = { c: [0, -9], l: 0, h: -.1, mi: [-13, -53], md: [13, -53], pi: [-10, -8], pd: [10, -8] };
 const P_GIRO = { c: [1, -2], l: .1, h: -.25, mi: [-17, -36], md: [16, -40], pi: [3, 0], pd: [-4, -3] };
@@ -435,8 +435,9 @@ function danza(f, can) { const u = Math.max(0, f) / 2.4, i = Math.floor(u), k = 
 // figura completa: torso, ropa con inercia (falda), brazos y piernas articulados, cabeza y cara
 function figura(p0, o) {
   const p = { ...p0, mi: [p0.mi[0], p0.mi[1] - 9], md: [p0.md[0], p0.md[1] - 9] }, c = [p.c[0], -27 + p.c[1]], hb = [c[0] + Math.sin(p.l) * 17, c[1] - Math.cos(p.l) * 17], piel = o.piel || C.skin, w = o.pierna || '#3e2731', v = o.vuelo || 0;
-  for (const [q, d] of [[p.pi, -1], [p.pd, 1]]) { const [r, e] = codo([c[0] + d * 3, c[1]], q, 14, 14, -d); hueso([[c[0] + d * 3, c[1]], r, e], w, o.piernaLuz, 4); if (o.media) hueso([[lerp(r[0], e[0], .35), lerp(r[1], e[1], .35)], e], o.media, null, 4); RO(e[0] - 3 + d, e[1] - 2, 6, 3, o.bota || C.ink); }
-  const atras = o.atras, brazo = (q, d) => { const s0 = [hb[0] + d * 6, hb[1] + 2], [r, e] = codo(s0, q, 11, 10.5, d); hueso([s0, r, e], piel, null, 3); hueso([s0, r, [lerp(r[0], e[0], o.manga ?? .55), lerp(r[1], e[1], o.manga ?? .55)]], o.ropa, null, 4); O(e[0], e[1], 2.3, 2.5, piel, C.ink); };
+  for (const [q, d] of [[p.pi, -1], [p.pd, 1]]) { const ca = [c[0] + d * 3, c[1]], [r0, e] = codo(ca, q, 13.8, 13.8, -d), r = [lerp((ca[0] + e[0]) / 2, r0[0], .45), r0[1]];   // de frente la rodilla se dobla hacia la cámara: apenas se abre
+     hueso([[c[0] + d * 3, c[1]], r, e], w, o.piernaLuz, 4); if (o.media) hueso([[lerp(r[0], e[0], .35), lerp(r[1], e[1], .35)], e], o.media, null, 4); RO(e[0] - 3 + d, e[1] - 2, 6, 3, o.bota || C.ink); }
+  const atras = o.atras, brazo = (q, d) => { const s0 = [hb[0] + d * 6, hb[1] + 2], [r, e] = codo(s0, q, 11, 10.5, d > 0 && o.codoD ? o.codoD : d); O(s0[0], s0[1], 3, 3, o.ropa, C.ink); hueso([s0, r, e], piel, null, 3); hueso([s0, r, [lerp(r[0], e[0], o.manga ?? .55), lerp(r[1], e[1], o.manga ?? .55)]], o.ropa, null, 4); O(e[0], e[1], 2.9, 2.9, piel, C.ink); R(e[0] - 1, e[1] - 2, 2, 1, '#ead4aa'); };
   if (!atras) brazo(p.mi, -1);
   const n = [Math.cos(p.l), Math.sin(p.l)], pt = (x, y) => [lerp(c[0], hb[0], y) + n[0] * x, lerp(c[1], hb[1], y) + n[1] * x];
   if (o.mujer) { const hem = c[1] + 19, L = [pt(-6, 1), pt(6, 1), pt(5, .25), [c[0] + 12 + v, hem - Math.max(0, v) * .5], [c[0] + 4 + v * 1.2, hem + 2], [c[0] - 4 + v * 1.2, hem + 1], [c[0] - 12 + v, hem + Math.min(0, v) * .5], pt(-5, .25)]; POLY(L, o.ropa, C.ink); LN([pt(0, .1), [c[0] + v, hem]], o.osc || C.umber, 1); LN([pt(-3, .1), [c[0] - 7 + v, hem - 1]], o.osc || C.umber, 1); POLY([pt(-4, .85), pt(4, .85), pt(3, .1), [c[0] + 4 + v * .8, hem - 5], [c[0] - 4 + v * .8, hem - 5], pt(-3, .1)], '#ead4aa'); LN([pt(-5, .22), pt(5, .22)], C.ink, 1); }
@@ -457,7 +458,7 @@ function bailarin(x, y, f, s = 1, ropa = '#a22633', o = {}) {
   sombra(x, y + 1, (12 + p.c[1] * .5 + cae * 12) * s, .4);
   g.save(); g.translate(x, y); g.scale(s, s);
   let pp = p; if (cae > 0) { pp = mezcla(p, { c: [0, 9], l: .3, h: .7, mi: [-10, -10], md: [12, -9], pi: [-7, 0], pd: [7, 0] }, clamp(cae * 2.2, 0, 1)); const k = caeY(clamp((cae - .25) / .75, 0, 1), 1); g.scale(sg, 1); g.rotate(k * 1.45); g.translate(-k * 5, 0); }
-  figura(pp, { mujer: o.mujer, ropa, piel: o.piel, pelo: o.pelo, can, vuelo: clamp((q.c[0] - p.c[0]) * 1.6 + (q.l - p.l) * 22, -7, 7), guino: (f % 9) < .5 || cae > .5, chistera: o.chistera });
+  figura(pp, { mujer: o.mujer, ropa, piel: o.piel, pelo: o.pelo, can, vuelo: clamp((q.c[0] - p.c[0]) * 1.6 + (q.l - p.l) * 22, -7, 7), guino: (f % 9) < .5 || cae > .5, chistera: o.chistera, codoD: o.codoD });
   if (can > .35 && !cae) for (let i = 0; i < 3; i++) { const k = (f * .25 + i / 3) % 1; O((i - 1) * 9 + (i - 1) * k * 10, -56 - Math.sin(k * 3.14) * 8 + k * 10, 1.4, 2, C.cyan); }
   g.restore();
 }
@@ -497,7 +498,7 @@ Object.assign(BARCA, {
   raphinha(lt, dur, t) { estadioN(t); const H = dur / 2, n = lt < H ? 0 : 1, q = lt - n * H, L = n ? -1 : 1, bx = 135 - L * 4, by = 300, tx = 135 + L * 62, ty = 182 + n * 5, T1 = .5, T2 = .78, T3 = T2 + .42;   // carrera, armado, impacto y gol
     const en = clamp((q - T2) / (T3 - T2), 0, 1), gol = q > T3, dq = q - T3, hit = gol ? [tx, ty, Math.exp(-dq * 4) * Math.cos(dq * 10) * 1.3] : null; porteria(34, 166, 202, 70, hit);
     // portero: espera, y se tira tarde
-    const dv = back(clamp((q - T2 - .12) / .4, 0, 1), 1); { const px = 135 + L * dv * 44, py = 238 - Math.sin(Math.min(1, dv) * 2.2) * 26; g.save(); g.translate(px, py); g.scale(.92, .92); g.rotate(L * dv * 1.05); figura(q < T2 ? { ...P_BAJA, c: [Math.sin(t * 7) * 2, 4], mi: [-15, -26], md: [15, -26] } : mezcla(P_BAJA, { c: [0, -2], l: 0, h: 0, mi: [-7, -54], md: [7, -54], pi: [-6, 3], pd: [7, -2] }, clamp(dv, 0, 1)), { ropa: '#63c74d', pierna: C.dgreen, pelo: C.umber, manga: .8, can: gol ? 1 : 0 }); g.restore(); }
+    const dv = back(clamp((q - T2 - .12) / .4, 0, 1), 1); { const px = 135 + L * dv * 44, py = 238 - Math.sin(Math.min(1, dv) * 2.2) * 26; g.save(); g.translate(px, py); g.scale(.92, .92); g.rotate(L * dv * 1.05); figura(q < T2 ? { ...P_BAJA, c: [Math.sin(t * 7) * 2, 4], mi: [-15, -26], md: [15, -26] } : mezcla(P_BAJA, { c: [0, -2], l: 0, h: 0, mi: [-8, -57], md: [8, -57], pi: [-6, 3], pd: [7, -2] }, clamp(dv, 0, 1)), { ropa: '#63c74d', pierna: C.dgreen, pelo: C.umber, manga: .8, can: gol ? 1 : 0 }); g.restore(); }
     const bola = () => { if (q < T2) balonP(bx, by, 9, 0); else if (!gol) { for (let i = 4; i > 0; i--) { const e = clamp(en - i * .07, 0, 1); g.globalAlpha = .16 * (5 - i); O(lerp(bx, tx, e), lerp(by, ty, e) - Math.sin(e * 3.14) * 22, lerp(9, 5, e), lerp(9, 5, e), C.white); g.globalAlpha = 1; } balonP(lerp(bx, tx, en), lerp(by, ty, en) - Math.sin(en * 3.14) * 22, lerp(9, 5, en), en * 14, en < .12 ? -1 : 0); } else balonP(tx, lerp(ty, 230, caeY(Math.min(1, dq * 1.5), 1)), 5, 14 + dq * 2); };
     let pose, x = bx - L * 14; if (q < T1) { pose = corre(q * 11); x = lerp(bx - L * 62, bx - L * 14, ss(q / T1)); } else if (q < T2) pose = mezcla(corre(T1 * 11), P_ARMA, back((q - T1) / (T2 - T1 - .06), 1)); else if (!gol) pose = mezcla(P_ARMA, P_CHUTE, back((q - T2 + .06) / .16, 1.2)); else pose = mezcla(P_CHUTE, festeja(dq * 2.4 + .1), clamp(dq * 6, 0, 1));
     if (q >= T2) bola(); jugadorR(x, 308, 0, 1.45, '11', { pose, lado: L }); if (q < T2) bola(); if (q > T2 && q < T2 + .12) CHISPA(bx, by, (q - T2) / .12, t, [C.white, C.lime]);
@@ -540,7 +541,7 @@ Object.assign(BAILE, {
     // tambor: cada baqueta golpea a contratiempo y el parche se hunde
     const kt = clamp((f - .5) * 4, 0, 1); if (kt > 0) { const b1 = Math.max(0, Math.sin(t * 13)), b2 = Math.max(0, -Math.sin(t * 13)), yy = ty - (1 - caeY(kt, 1)) * 60; bailarin(196, yy, 1, 1.35, '#124e89', { pose: { ...P_PIE, c: [0, b1 + b2], h: Math.sin(t * 13) * .25, mi: [-7, -31 + b1 * 9], md: [8, -31 + b2 * 9] } }); RO(184, yy - 44, 25, 17, '#e43b44'); R(184, yy - 44, 25, 3, '#ead4aa'); R(184, yy - 30, 25, 3, '#feae34'); for (const [d, b] of [[-1, b1], [1, b2]]) { LN([[196 + d * 10, yy - 54 + b * 11], [196 + d * 4, yy - 53 + b * 8]], C.ink, 3); if (b > .92) CHISPA(196 + d * 5, yy - 45, .1, t); }
       // flauta
-      bailarin(238, yy, 1, 1.35, '#3e8948', { pose: { ...P_PIE, l: Math.sin(t * 4) * .14, h: Math.sin(t * 4 - .6) * .3, c: [Math.sin(t * 4) * 2, 1], mi: [-14, -38 + Math.sin(t * 15)], md: [-5, -38 - Math.sin(t * 15)] } }); LN([[213 + Math.sin(t * 4) * 6, yy - 62], [236 + Math.sin(t * 4) * 6, yy - 67]], C.ink, 5); LN([[213 + Math.sin(t * 4) * 6, yy - 62], [236 + Math.sin(t * 4) * 6, yy - 67]], '#e4a672', 3); musica(212, ty - 88, lt, 5); }
+      bailarin(238, yy, 1, 1.35, '#3e8948', { pose: { ...P_PIE, l: Math.sin(t * 4) * .14, h: Math.sin(t * 4 - .6) * .3, c: [Math.sin(t * 4) * 2, 1], mi: [-15, -35 + Math.sin(t * 15)], md: [-7, -34 - Math.sin(t * 15)] }, codoD: -1 }); LN([[212 + Math.sin(t * 4) * 5, yy - 58], [237 + Math.sin(t * 4) * 5, yy - 62]], C.ink, 5); LN([[212 + Math.sin(t * 4) * 5, yy - 58], [237 + Math.sin(t * 4) * 5, yy - 62]], '#e4a672', 3); musica(212, ty - 88, lt, 5); }
     CARTEL('¡A BAILAR MÁS!', C.navy, lt * 4); return [1.02 + .07 * qd(lt, dur), 135, 222]; },
   caen(lt, dur, t) { const u = lt / dur; estrasburgo(t, .3); const X = [34, 236, 96, 176, 62, 208, 135]; X.forEach((x, i) => { const c = clamp((lt - .1 - i * .2) / .75, 0, 1), y = 284 + (i % 3) * 12; bailarin(x, y, t * 3.4 + i * 2, 1.35, ROPAS[i], { mujer: i % 2 === 0, can: .85, cae: c, lado: x < 135 ? 1 : -1 }); const p = lt - .1 - i * .2 - .5; if (p > 0 && p < .5) for (let q = 0; q < 6; q++) O(x + (q - 2.5) * (8 + p * 50), y - 2 - p * 14, 5 * (1 - p * 2), 4 * (1 - p * 2), '#c0cbdc'); });
     g.globalAlpha = .45 * ss(clamp(u * 1.4, 0, 1)); R(0, 0, PW, PH, '#181425'); g.globalAlpha = 1; CARTEL('AGOTADOS', '#3a4466', lt * 4); return [1.1 - .06 * qd(lt, dur), 135, 236]; },
@@ -558,7 +559,7 @@ Object.assign(DECIMO, {
   cajon(lt, dur, t) { salon(t); const o = back(clamp((lt - .1) / .45, 0, 1), 1.5), dy = o * 20, k = clamp((lt - .5) / .75, 0, 1), y = 246 - back(k, 1.5) * 62;
     RO(24, 226, 222, 72, '#b86f50'); R(24, 226, 222, 4, '#e4a672'); RO(36, 236, 198, 48, '#3e2731');
     if (k > 0) { g.save(); g.beginPath(); g.rect(0, 0, PW, k > .55 ? PH : 240 + dy); g.clip(); decimo(35, y, 200, NUM, { t, rot: Math.sin(k * 9) * (1 - k) * .16 }); g.restore(); }
-    if (k < .55) { RO(34, 240 + dy, 202, 42, '#d77643'); R(34, 240 + dy, 202, 3, '#e4a672'); R(34, 278 + dy, 202, 4, '#be4a2f'); RO(118, 256 + dy, 34, 7, '#feae34'); R(118, 256 + dy, 34, 2, '#fee761'); const h = clamp(lt / .3, 0, 1); mano(lerp(300, 150, ss(h)) + ss(clamp((lt - .55) / .25, 0, 1)) * 170, 262 + dy, t); }
+    if (k < .55) { RO(34, 240 + dy, 202, 42, '#d77643'); R(34, 240 + dy, 202, 3, '#e4a672'); R(34, 278 + dy, 202, 4, '#be4a2f'); RO(118, 256 + dy, 34, 7, '#feae34'); R(118, 256 + dy, 34, 2, '#fee761'); const h = clamp(lt / .3, 0, 1); manoTira(lerp(290, 132, ss(h)) + ss(clamp((lt - .55) / .25, 0, 1)) * 170, 259 + dy); }
     if (k > .55) sujeta(35, y + (1 - clamp((k - .55) * 5, 0, 1)) * 120, 200, 100); if (k > .3 && k < .8) for (let i = 0; i < 10; i++) { const q = (k - .3) * 2; R(135 + (i - 4.5) * (12 + q * 14), 238 - Math.sin(q * 3) * 26 - i % 3 * 8, 3, 3, i % 2 ? C.yellow : C.white); } return [1.02 + .06 * qd(lt, dur), 135, 206]; },
 });
 Object.assign(SORTEO, {
@@ -612,11 +613,24 @@ salaSorteo = function (t) {
   R(0, 300, PW, 180, '#b86f50'); R(0, 300, PW, 3, '#ead4aa'); for (let k = -8; k < 9; k++) LN([[135 + k * 20, 303], [FUGA(135 + k * 20, PH, 300, PH, 3.4), PH]], '#733e39', 1); PISO(303, PH, 7, (i, a) => R(0, a, PW, 1, '#8a4e3c')); brillo(135, 330, 130, '#fee761', .3); 
   for (let i = 0; i < 18; i++) { const ph = (t * .08 + hsh(i, 3, 7)) % 1; g.globalAlpha = .6; R(hsh(i, 4, 7) * PW, 300 - ph * 300, 2, 2, C.yellow); g.globalAlpha = 1; } TXT('+18 · JUEGA CON RESPONSABILIDAD', PW / 2, 462, '#ead4aa', 8);
 };
-// manos que sujetan el papel: antebrazo, puño detrás y pulgar delante
-sujeta = function (x, y, w, h) { for (const d of [-1, 1]) { g.save(); g.translate(d < 0 ? x + 20 : x + w - 20, y + h); g.scale(d, 1);
-  POLY([[-6, 22], [15, 14], [62, 230], [16, 230]], '#124e89', C.ink); POLY([[-2, 24], [4, 22], [38, 230], [24, 230]], '#0099db'); POLY([[-9, 18], [14, 9], [18, 19], [-5, 29]], '#c0cbdc', C.ink);
-  POLY([[-11, 2], [12, -2], [16, 12], [8, 18], [-6, 21], [-12, 14]], C.skin, C.ink); LN([[-4, 19], [10, 14]], C.skin2, 2); for (let i = 0; i < 3; i++) LN([[14 - i, 1 + i * 4], [18 - i, 0 + i * 4]], C.skin2, 2);
-  POLY([[-7, 8], [-10, -9], [-7, -17], [-1, -18], [2, -11], [4, 6]], C.skin, C.ink); LN([[-7, -8], [-5, 4]], '#f0c8a8', 2); POLY([[-7, -11], [-6, -16], [-2, -16], [-1, -11]], '#f6d0c0', C.skin2); g.restore(); } };
+// —— manos con volumen: se dibujan como unión de tramos gruesos (muñeca, palma, falanges) con un solo contorno ——
+const masa = (T, col) => { for (const [a, b, w] of T) LN([a, b], C.ink, w + 2.4); for (const [a, b, w] of T) LN([a, b], col, w); };
+function manga(a, b, w0, w1) { const an = Math.atan2(b[1] - a[1], b[0] - a[0]), n = [-Math.sin(an), Math.cos(an)], q = (p, w, k) => [p[0] + n[0] * w * k, p[1] + n[1] * w * k]; POLY([q(a, w0, -.5), q(b, w1, -.5), q(b, w1, .5), q(a, w0, .5)], '#124e89', C.ink); POLY([q(a, w0, .12), q(b, w1, .12), q(b, w1, .4), q(a, w0, .4)], '#0099db'); const c = [a[0] + Math.cos(an) * 9, a[1] + Math.sin(an) * 9]; POLY([q(a, w0 + 5, -.5), q(c, w0 + 6, -.5), q(c, w0 + 6, .5), q(a, w0 + 5, .5)], '#c0cbdc', C.ink); LN([q(a, w0, .1), q(a, w0, .42)], C.white, 2); }
+// agarra el papel por las esquinas de abajo: dedos por detrás (asoman los nudillos), base del pulgar y pulgar por delante
+sujeta = function (x, y, w, h) { for (const d of [-1, 1]) { g.save(); g.translate(d < 0 ? x : x + w, y + h); g.scale(d, 1);
+  g.save(); g.beginPath(); g.rect(1, -70, 60, 140); g.clip(); for (const [fx, fy, l] of [[-2, -31, 9], [0, -19, 12], [1, -7, 13]]) { masa([[[fx - 8, fy + 2], [fx + l - 4, fy], 11]], C.skin2); LN([[fx, fy - 3], [fx + l - 5, fy - 4]], C.skin, 3); } g.restore();
+  manga([25, 43], [74, 230], 29, 46);
+  const T = [[[23, 42], [17, 22], 27], [[16, 20], [7, 9], 29], [[5, 8], [-9, -4], 21], [[-9, -4], [-17, -17], 17]];
+  g.globalAlpha = .28; for (const [a, b, t] of T.slice(2)) LN([[a[0] - 3, a[1] + 4], [b[0] - 3, b[1] + 4]], C.ink, t); g.globalAlpha = 1;
+  masa(T, C.skin); // sombra por fuera y luz por dentro
+  LN([[33, 40], [28, 22], [19, 6]], C.skin2, 4); LN([[14, 44], [6, 24], [-5, 11]], C.skin2, 2); LN([[-13, 1], [0, 13]], '#ead4aa', 0.1); LN([[0, -3], [9, 5]], '#ead4aa', 3); LN([[-10, -13], [-6, -6]], '#ead4aa', 2);
+  LN([[-14, 1], [-9, 4]], C.skin2, 1); LN([[-12, -3], [-8, 0]], C.skin2, 1); LN([[14, 19], [6, 21]], C.skin2, 1);
+  g.save(); g.translate(-18.5, -19); g.rotate(-.55); O(0, 0, 5.2, 6.8, C.skin2); O(0, 0, 4.2, 5.8, '#f6d0c0'); R(-2, -5, 3, 2, C.white); g.restore(); g.restore(); } };
+// mano que tira del cajón: dorso, cuatro dedos doblados sobre el tirador y pulgar encima. (x, y) = tirador
+function manoTira(x, y) { g.save(); g.translate(x, y); manga([68, 7], [300, 40], 28, 40);
+  masa([[[66, 7], [48, 2], 24], [[46, 1], [33, 0], 31]], C.skin); LN([[64, 17], [48, 15], [34, 14]], C.skin2, 4); LN([[58, -3], [42, -9], [32, -11]], '#ead4aa', 3);
+  for (let i = 3; i >= 0; i--) { const yy = -11 + i * 7.6, l = [2, 0, 0, 4][i]; masa([[[31, yy], [15 + l, yy - 2], 7.5], [[15 + l, yy - 2], [8 + l, yy + 4], 7]], i > 2 ? C.skin2 : C.skin); LN([[29, yy - 2], [16 + l, yy - 4]], '#ead4aa', 1); O(32, yy, 2, 2.5, C.skin2); }
+  masa([[[44, -11], [31, -20], 11], [[31, -20], [19, -17], 9]], C.skin); LN([[42, -14], [31, -23]], '#ead4aa', 2); O(19, -18, 3, 2.4, '#f6d0c0'); g.restore(); }
 Object.assign(PIX, { decimo_px: DECIMO, sorteo_px: SORTEO, baile_px: BAILE, barca_px: BARCA });
 const ESHD = HAYNB ? new Set(['cocina_px', 'piel_px']) : new Set();
 export function pixRender(nombre, acc, t, RW, RH) {
