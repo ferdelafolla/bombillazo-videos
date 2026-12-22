@@ -17,47 +17,47 @@
     "pop"
    ],
    [
-    6.35,
+    7.66,
     "zoom"
    ],
    [
-    10.75,
+    12.19,
     "zoom"
    ],
    [
-    12.75,
+    15.04,
     "latido"
    ],
    [
-    13.35,
+    15.64,
     "latido"
    ],
    [
-    13.95,
+    16.24,
     "latido"
    ],
    [
-    15.95,
+    17.95,
     "zoom"
    ],
    [
-    16.4,
+    18.4,
     "golpe"
    ],
    [
-    21.65,
+    23.49,
     "golpe"
    ],
    [
-    22.05,
+    23.89,
     "golpe"
    ],
    [
-    22.5,
+    24.34,
     "golpe"
    ],
    [
-    23.45,
+    25.29,
     "zoom_out"
    ]
   ],
@@ -101,50 +101,50 @@
      "accion": "empieza",
      "texto_grande": "¿UNA EPIDEMIA DE BAILE?",
      "at": [
-      0,
-      0.24,
-      0.4,
-      0.88,
-      1.72,
-      1.84,
-      2.96,
-      3.2,
-      3.6,
-      4.12,
-      4.2
+      0.08,
+      0.32,
+      0.56,
+      1.12,
+      2.08,
+      2.2,
+      3.44,
+      3.68,
+      4.24,
+      4.68,
+      4.76
      ]
     },
     {
-     "texto": "Y no paraba.",
+     "texto": "¡Y no paraba!",
      "tipo": "icono",
      "destacar": [
-      "Y"
+      "¡Y"
      ],
      "accion": "noparaba",
      "at": [
-      0.12,
-      0.28,
-      0.52
+      0.747,
+      0.96,
+      1.2
      ]
     },
     {
-     "texto": "En un mes, hasta cuatrocientas personas bailaban sin poder parar.",
+     "texto": "¡En un mes, hasta CUATROCIENTAS personas bailaban sin poder parar!",
      "tipo": "icono",
      "destacar": [
-      "En"
+      "¡En"
      ],
      "accion": "contagio",
      "at": [
       0.12,
-      0.28,
-      0.44,
-      0.88,
-      1.24,
-      2.04,
-      2.56,
-      3.08,
-      3.32,
-      3.64
+      0.246,
+      0.406,
+      0.966,
+      1.286,
+      2.166,
+      2.606,
+      3.166,
+      3.326,
+      3.686
      ]
     }
    ]
@@ -162,24 +162,24 @@
      "accion": "miedo",
      "at": [
       0.12,
-      0.52,
+      0.44,
       0.68,
-      0.84,
-      1.68,
-      1.8,
+      0.92,
       2.04,
-      2.16,
-      2.36,
-      2.6,
+      2.24,
+      2.52,
+      2.68,
       2.84,
-      3.84,
-      4.04,
+      3.0,
+      3.24,
       4.36,
-      4.48
+      4.52,
+      4.8,
+      4.92
      ]
     },
     {
-     "texto": "Lo más raro: los médicos mandaron bailar más, con escenario y músicos.",
+     "texto": "Lo más raro: ¡los médicos mandaron bailar MÁS, con escenario y músicos!",
      "tipo": "icono",
      "destacar": [
       "Lo"
@@ -188,16 +188,16 @@
      "at": [
       0.12,
       0.28,
-      0.44,
-      1.24,
-      1.4,
-      1.8,
-      2.2,
-      2.68,
-      3.24,
-      3.44,
-      4.12,
-      4.28
+      0.52,
+      1.293,
+      1.56,
+      1.96,
+      2.32,
+      2.76,
+      3.16,
+      3.32,
+      3.88,
+      4.0
      ]
     },
     {
@@ -209,9 +209,9 @@
      "accion": "caen",
      "at": [
       0.12,
-      0.84,
-      1.0,
-      1.24,
+      0.8,
+      0.92,
+      1.2,
       1.68
      ]
     }
@@ -230,17 +230,17 @@
      "accion": "vuelve",
      "at": [
       0.12,
-      0.36,
+      0.4,
       0.6,
-      1.24,
-      1.48,
-      1.72,
-      2.04
+      1.16,
+      1.4,
+      1.56,
+      1.88
      ]
     }
    ]
   }
  ],
  "lang": "es",
- "voz": "ElevenLabs Carolina (directo)"
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación"
 }

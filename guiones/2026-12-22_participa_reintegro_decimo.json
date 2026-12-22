@@ -16,31 +16,35 @@
     "tic"
    ],
    [
-    4.75,
+    5.06,
     "zoom"
    ],
    [
-    5.45,
+    5.76,
     "golpe"
    ],
    [
-    6.65,
+    6.96,
     "tic"
    ],
    [
-    8.7,
+    8.61,
     "brillo"
    ],
    [
-    12.0,
+    11.63,
     "zoom"
    ],
    [
-    13.2,
+    12.83,
     "pop"
    ],
    [
-    16.65,
+    16.0,
+    "pop"
+   ],
+   [
+    16.7,
     "pop"
    ],
    [
@@ -48,19 +52,15 @@
     "pop"
    ],
    [
-    18.0,
-    "pop"
-   ],
-   [
-    18.62,
+    17.97,
     "brillo"
    ],
    [
-    20.1,
+    19.48,
     "zoom_out"
    ],
    [
-    20.95,
+    20.33,
     "pop"
    ]
   ],
@@ -96,21 +96,21 @@
    "lugar": "decimo_px",
    "escenas": [
     {
-     "texto": "Mira la última cifra de tu décimo.",
+     "texto": "¡Mira la última cifra de tu décimo!",
      "tipo": "titulo",
      "destacar": [
-      "Mira"
+      "¡Mira"
      ],
      "accion": "mira",
      "texto_grande": "¿TE HA TOCADO ALGO?",
      "at": [
-      0,
-      0.24,
-      0.4,
-      0.72,
-      1.04,
-      1.12,
-      1.36
+      0.08,
+      0.36,
+      0.48,
+      0.88,
+      1.2,
+      1.32,
+      1.44
      ]
     },
     {
@@ -122,14 +122,14 @@
      "accion": "duda",
      "at": [
       0.12,
-      0.24,
-      0.32,
-      0.68,
-      1.0,
-      1.24,
-      1.4,
-      1.72,
-      1.88
+      0.178,
+      0.298,
+      0.698,
+      1.018,
+      1.258,
+      1.418,
+      1.658,
+      1.858
      ]
     }
    ]
@@ -147,55 +147,55 @@
      "accion": "gordo",
      "at": [
       0.12,
-      0.52,
-      1.24,
-      1.4,
-      1.56,
-      1.96,
-      2.28,
-      2.44
+      0.371,
+      0.931,
+      1.051,
+      1.131,
+      1.491,
+      1.811,
+      1.971
      ]
     },
     {
-     "texto": "Si es la misma, recuperas tus veinte euros: el reintegro.",
+     "texto": "¡Si es la misma, recuperas tus veinte euros: el reintegro!",
      "tipo": "icono",
      "destacar": [
-      "Si"
+      "¡Si"
      ],
      "accion": "reintegro",
      "at": [
       0.12,
-      0.28,
-      0.4,
-      0.52,
-      1.08,
-      1.72,
-      1.92,
-      2.28,
-      3.0,
-      3.16
+      0.293,
+      0.413,
+      0.533,
+      1.093,
+      1.706,
+      1.853,
+      2.213,
+      2.853,
+      3.013
      ]
     },
     {
-     "texto": "Le toca a uno de cada diez números.",
+     "texto": "¡Le toca a uno de cada diez números!",
      "tipo": "icono",
      "destacar": [
-      "Le"
+      "¡Le"
      ],
      "accion": "unodiez",
      "at": [
       0.12,
-      0.28,
-      0.6,
-      0.84,
-      1.08,
-      1.2,
-      1.48,
-      1.72
+      0.253,
+      0.533,
+      0.653,
+      0.893,
+      1.026,
+      1.213,
+      1.533
      ]
     },
     {
-     "texto": "Y si aciertas las dos últimas del primero, segundo o tercer premio, cien euros.",
+     "texto": "Y si aciertas las dos últimas del primero, segundo o tercer premio, ¡CIEN euros!",
      "tipo": "icono",
      "destacar": [
       "Y"
@@ -203,19 +203,19 @@
      "accion": "dosultimas",
      "at": [
       0.12,
-      0.24,
-      0.36,
-      0.96,
-      1.16,
-      1.4,
-      1.84,
-      1.96,
-      2.64,
-      3.16,
-      3.32,
-      3.72,
-      4.48,
-      4.76
+      0.213,
+      0.373,
+      0.853,
+      1.093,
+      1.253,
+      1.733,
+      1.893,
+      2.573,
+      3.093,
+      3.253,
+      3.653,
+      4.442,
+      4.853
      ]
     }
    ]
@@ -232,18 +232,18 @@
      ],
      "accion": "cajon",
      "at": [
-      0.12,
-      0.36,
-      0.76,
-      1.08,
-      1.16,
-      1.56,
-      1.72
+      0.62,
+      0.82,
+      1.14,
+      1.42,
+      1.54,
+      1.9,
+      2.02
      ]
     }
    ]
   }
  ],
  "lang": "es",
- "voz": "ElevenLabs Carolina (directo)"
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación"
 }

@@ -20,43 +20,43 @@
     "brillo"
    ],
    [
-    4.3,
+    4.36,
     "tic"
    ],
    [
-    6.5,
+    6.41,
     "zoom"
    ],
    [
-    10.52,
+    10.17,
     "zoom"
    ],
    [
-    13.46,
+    12.97,
     "golpe"
    ],
    [
-    13.9,
+    13.41,
     "brillo"
    ],
    [
-    15.54,
+    14.89,
     "golpe"
    ],
    [
-    16.0,
+    15.35,
     "brillo"
    ],
    [
-    16.85,
+    16.04,
     "zoom"
    ],
    [
-    17.6,
+    16.79,
     "pop"
    ],
    [
-    19.3,
+    18.38,
     "zoom_out"
    ]
   ],
@@ -92,21 +92,21 @@
    "lugar": "barca_px",
    "escenas": [
     {
-     "texto": "El Barça cierra el año ganando diecisiete de dieciocho partidos.",
+     "texto": "¡El Barça cierra el año ganando diecisiete de dieciocho partidos!",
      "tipo": "titulo",
      "destacar": [
-      "El"
+      "¡El"
      ],
      "accion": "racha",
      "texto_grande": "17 DE 18",
      "at": [
-      0,
+      0.12,
       0.24,
       0.64,
       0.92,
       1.04,
       1.28,
-      1.76,
+      1.84,
       2.56,
       2.84,
       3.36
@@ -121,11 +121,11 @@
      "accion": "cuantos",
      "at": [
       0.12,
-      0.48,
-      0.76,
-      1.0,
-      1.36,
-      1.64
+      0.496,
+      0.736,
+      1.096,
+      1.376,
+      1.656
      ]
     }
    ]
@@ -135,7 +135,7 @@
    "lugar": "barca_px",
    "escenas": [
     {
-     "texto": "Pero la cifra loca es otra: setenta y un goles.",
+     "texto": "Pero la cifra loca es otra: ¡setenta y un GOLES!",
      "tipo": "icono",
      "destacar": [
       "Pero"
@@ -143,49 +143,49 @@
      "accion": "setenta",
      "at": [
       0.12,
-      0.32,
-      0.44,
-      0.84,
-      1.24,
-      1.56,
-      2.2,
-      2.84,
-      3.0,
-      3.24
+      0.33,
+      0.53,
+      0.85,
+      1.17,
+      1.33,
+      1.959,
+      2.69,
+      2.77,
+      3.01
      ]
     },
     {
-     "texto": "Casi cuatro por partido.",
+     "texto": "¡Casi cuatro por partido!",
      "tipo": "icono",
      "destacar": [
-      "Casi"
+      "¡Casi"
      ],
      "accion": "cuatro",
      "at": [
       0.12,
-      0.6,
-      1.0,
-      1.32
+      0.547,
+      0.867,
+      1.107
      ]
     },
     {
-     "texto": "El sábado, Raphinha marcó dos en los cinco primeros minutos.",
+     "texto": "¡El sábado, Raphinha marcó DOS en los cinco primeros minutos!",
      "tipo": "icono",
      "destacar": [
-      "El"
+      "¡El"
      ],
      "accion": "raphinha",
      "at": [
       0.12,
-      0.28,
-      0.84,
-      1.36,
-      1.8,
-      2.12,
-      2.28,
-      2.52,
-      2.84,
-      3.32
+      0.333,
+      0.893,
+      1.373,
+      1.813,
+      2.093,
+      2.213,
+      2.413,
+      2.693,
+      3.093
      ]
     },
     {
@@ -197,12 +197,12 @@
      "accion": "ocho",
      "at": [
       0.12,
-      0.2,
-      0.36,
-      0.84,
-      1.16,
-      1.56,
-      1.72
+      0.211,
+      0.371,
+      0.851,
+      1.171,
+      1.531,
+      1.651
      ]
     }
    ]
@@ -212,7 +212,7 @@
    "lugar": "barca_px",
    "escenas": [
     {
-     "texto": "Así llega a Navidad:",
+     "texto": "Así llega a Navidad.",
      "tipo": "icono",
      "destacar": [
       "Así"
@@ -220,14 +220,14 @@
      "accion": "navidad",
      "at": [
       0.12,
-      0.36,
-      0.613,
-      0.76
+      0.52,
+      0.733,
+      0.88
      ]
     }
    ]
   }
  ],
  "lang": "es",
- "voz": "ElevenLabs Carolina (directo)"
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación"
 }
