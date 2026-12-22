@@ -1,0 +1,234 @@
+{
+ "id": "2026-12-22_historia_baile_1518",
+ "titulo": "La epidemia de baile de 1518",
+ "serie": "HISTORIA",
+ "tendencia": "Caso histórico truculento (permitido por el usuario el 21/12/2026): la epidemia de baile de Estrasburgo, julio-septiembre de 1518",
+ "fuentes": [
+  "National Geographic (Olivia Campbell, 31/10/2025): empezó el 14 de julio de 1518 con Frau Troffea; más de 30 en una semana; 400 en un mes; algunos murieron de agotamiento; la teoría más sólida es una enfermedad psicógena colectiva; en septiembre los llevaron al santuario de San Vito",
+  "History.com (Evan Andrews): hasta 400 en agosto; los médicos lo achacaron a la «sangre caliente»; se construyó un escenario, se trajeron bailarines y se contrató una banda; histeria por estrés tras hambre y enfermedad",
+  "The Public Domain Review (Ned Pennant-Rea, 2018): los gremios abrieron salones de baile y se montaron tarimas en los mercados; malas cosechas e inestabilidad"
+ ],
+ "remate": "¿Una epidemia de baile?",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    4.25,
+    "pop"
+   ],
+   [
+    6.35,
+    "zoom"
+   ],
+   [
+    8.0,
+    "latido"
+   ],
+   [
+    10.75,
+    "zoom"
+   ],
+   [
+    13.2,
+    "latido"
+   ],
+   [
+    15.95,
+    "zoom"
+   ],
+   [
+    17.0,
+    "tic"
+   ],
+   [
+    21.15,
+    "golpe"
+   ],
+   [
+    23.45,
+    "zoom_out"
+   ]
+  ],
+  "gancho_lugar": "baile_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "baile_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "baile_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "baile_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "baile_px",
+   "escenas": [
+    {
+     "texto": "En mil quinientos dieciocho, en Estrasburgo, una mujer empezó a bailar.",
+     "tipo": "titulo",
+     "destacar": [
+      "En"
+     ],
+     "accion": "empieza",
+     "texto_grande": "¿UNA EPIDEMIA DE BAILE?",
+     "at": [
+      0,
+      0.24,
+      0.4,
+      0.88,
+      1.72,
+      1.84,
+      2.96,
+      3.2,
+      3.6,
+      4.12,
+      4.2
+     ]
+    },
+    {
+     "texto": "Y no paraba.",
+     "tipo": "icono",
+     "destacar": [
+      "Y"
+     ],
+     "accion": "noparaba",
+     "at": [
+      0.12,
+      0.28,
+      0.52
+     ]
+    },
+    {
+     "texto": "En un mes, hasta cuatrocientas personas bailaban sin poder parar.",
+     "tipo": "icono",
+     "destacar": [
+      "En"
+     ],
+     "accion": "contagio",
+     "at": [
+      0.12,
+      0.28,
+      0.44,
+      0.88,
+      1.24,
+      2.04,
+      2.56,
+      3.08,
+      3.32,
+      3.64
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "baile_px",
+   "escenas": [
+    {
+     "texto": "Pero no era magia: se cree que fue un miedo contagioso, tras años de hambre.",
+     "tipo": "icono",
+     "destacar": [
+      "Pero"
+     ],
+     "accion": "miedo",
+     "at": [
+      0.12,
+      0.52,
+      0.68,
+      0.84,
+      1.68,
+      1.8,
+      2.04,
+      2.16,
+      2.36,
+      2.6,
+      2.84,
+      3.84,
+      4.04,
+      4.36,
+      4.48
+     ]
+    },
+    {
+     "texto": "Lo más raro: los médicos mandaron bailar más, con escenario y músicos.",
+     "tipo": "icono",
+     "destacar": [
+      "Lo"
+     ],
+     "accion": "escenario",
+     "at": [
+      0.12,
+      0.28,
+      0.44,
+      1.24,
+      1.4,
+      1.8,
+      2.2,
+      2.68,
+      3.24,
+      3.44,
+      4.12,
+      4.28
+     ]
+    },
+    {
+     "texto": "Algunos no se levantaron más.",
+     "tipo": "icono",
+     "destacar": [
+      "Algunos"
+     ],
+     "accion": "caen",
+     "at": [
+      0.12,
+      0.84,
+      1.0,
+      1.24,
+      1.68
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "baile_px",
+   "escenas": [
+    {
+     "texto": "Y todo empezó con una mujer bailando.",
+     "tipo": "icono",
+     "destacar": [
+      "Y"
+     ],
+     "accion": "vuelve",
+     "at": [
+      0.12,
+      0.36,
+      0.6,
+      1.24,
+      1.48,
+      1.72,
+      2.04
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "ElevenLabs Carolina (directo)"
+}

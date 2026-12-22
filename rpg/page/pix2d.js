@@ -299,7 +299,99 @@ const SORTEO = {
 };
 
 export const PIX = HAYNB ? { cocina_px: COCINA_NB, piel_px: PIEL_NB } : { cocina_px: COCINA, piel_px: PIEL };
-Object.assign(PIX, { decimo_px: DECIMO, sorteo_px: SORTEO });
+
+// ===================== 22/12/2026 · HISTORIA: la epidemia de baile de Estrasburgo (1518) =====================
+function NOTA(x, y, c) { R(x + 3, y - 10, 2, 10, C.ink); R(x + 3, y - 10, 6, 2, C.ink); O(x + 1, y, 4, 3, c, C.ink); R(x + 4, y - 9, 1, 8, c); }
+// bailarín genérico de 1518: cuerpo con vestido o jubón, brazos y piernas que se mueven con la fase f; s = escala; can = cansancio (0-1)
+function bailarin(x, y, f, s = 1, ropa = '#a22633', o = {}) {
+  const can = o.can || 0, cae = o.cae || 0, mujer = o.mujer, piel = o.piel || C.skin, pelo = o.pelo || '#733e39';
+  g.save(); g.translate(x, y); g.scale(s, s); if (cae) { g.rotate(cae * 1.45); g.translate(0, cae * 6); }
+  const b = Math.sin(f) * (1 - can * .6), up = Math.abs(Math.sin(f)) * 4 * (1 - can);
+  g.translate(0, -up);
+  // piernas
+  LN([[-3, -14], [-4 - b * 5, -6], [-3 - b * 8, 0]], C.ink, 5); LN([[-3, -14], [-4 - b * 5, -6], [-3 - b * 8, 0]], '#3e2731', 3);
+  LN([[3, -14], [4 + b * 5, -6], [3 + b * 8, 0]], C.ink, 5); LN([[3, -14], [4 + b * 5, -6], [3 + b * 8, 0]], '#3e2731', 3);
+  R(-6 - b * 8, -1, 6, 3, C.ink); R(1 + b * 8, -1, 6, 3, C.ink);
+  // cuerpo
+  if (mujer) POLY([[-5, -32], [5, -32], [10, -10], [-10, -10]], ropa, C.ink); else { RO(-5, -32, 10, 18, ropa); }
+  R(-4, -31, 8, 2, 'rgba(255,255,255,.35)'); if (mujer) { R(-4, -24, 8, 2, '#ead4aa'); }
+  // brazos arriba
+  const a1 = -2.4 + Math.sin(f + 1) * .7 * (1 - can) + can * 1.6, a2 = -.7 - Math.sin(f + 1) * .7 * (1 - can) - can * 1.6;
+  for (const a of [a1, a2]) { const ex = Math.cos(a) * 8, ey = -30 + Math.sin(a) * 8, hx = ex + Math.cos(a - .5) * 7, hy = ey + Math.sin(a - .5) * 7; LN([[0, -30], [ex, ey], [hx, hy]], C.ink, 4); LN([[0, -30], [ex, ey], [hx, hy]], ropa, 2); O(hx, hy, 2, 2, piel, C.ink); }
+  // cabeza
+  O(0, -38, 6, 6, piel, C.ink); if (mujer) { O(0, -42, 7, 4, '#ead4aa', C.ink); R(-6, -42, 12, 3, C.white); } else { O(0, -42, 6, 3, pelo); }
+  R(-3, -38, 1, 2, C.ink); R(2, -38, 1, 2, C.ink); if (can > .3) R(-2, -34, 4, 1, C.ink); else R(-1, -35, 2, 1, C.ink);
+  if (can > .4) { R(7, -42 + (f % 1) * 3, 2, 3, C.cyan); }
+  g.restore();
+}
+// la plaza de Estrasburgo de noche: casas con entramado, catedral al fondo, luna, empedrado
+function estrasburgo(t, luz = 0) {
+  GRAD(0, 270, ['#181425', '#262b44', '#3a4466']); O(206, 66, 16, 16, '#fee761'); O(201, 62, 14, 14, '#ead4aa'); brillo(206, 66, 60, '#fee761', .18);
+  for (let i = 0; i < 26; i++) if (hsh(i, 1, 1) > .3) R(hsh(i, 2, 1) * PW, hsh(i, 3, 1) * 110, 1, 1, Math.sin(t * 2 + i) > 0 ? C.white : '#8b9bb4');
+  // catedral (silueta con una sola torre)
+  R(100, 60, 22, 140, '#262b44'); POLY([[98, 62], [124, 62], [111, 14]], '#262b44'); R(110, 8, 2, 8, '#262b44'); R(60, 120, 110, 80, '#262b44'); for (let i = 0; i < 4; i++) { R(108, 80 + i * 22, 6, 12, '#3a4466'); }
+  O(111, 140, 10, 10, '#3a4466'); O(111, 140, 6, 6, luz ? '#feae34' : '#5a6988');
+  // casas con entramado
+  const casa = (x, w, h, col) => { const y = 270 - h; RO(x, y, w, h, col); POLY([[x - 4, y], [x + w + 4, y], [x + w / 2, y - w * .55]], '#733e39', C.ink); for (let k = 0; k < 3; k++) R(x, y + h * k / 3, w, 2, '#3e2731'); R(x, y, 2, h, '#3e2731'); R(x + w - 2, y, 2, h, '#3e2731'); LN([[x, y + h / 3], [x + w / 2, y]], '#3e2731', 2); LN([[x + w, y + h / 3], [x + w / 2, y]], '#3e2731', 2);
+    for (let k = 0; k < 2; k++) for (let j = 0; j < 2; j++) { const on = hsh(x, k * 2 + j, Math.floor(t * .5)) > .4; RO(x + w * .2 + j * w * .4, y + 8 + k * h / 3, w * .2, 10, on ? '#feae34' : '#193c3e'); if (on) brillo(x + w * .3 + j * w * .4, y + 13 + k * h / 3, 14, '#feae34', .3); } };
+  casa(-6, 46, 110, '#ead4aa'); casa(44, 40, 90, '#e4a672'); casa(174, 44, 96, '#e8b796'); casa(222, 54, 120, '#ead4aa');
+  // empedrado
+  R(0, 268, PW, 212, '#5a6988'); for (let y = 270; y < 480; y += 8) for (let x = ((y / 8) & 1) * 7; x < PW; x += 14) { R(x, y, 12, 6, '#8b9bb4'); R(x, y, 12, 1, '#c0cbdc'); }
+  brillo(PW / 2, 300, 150, '#feae34', .12 + luz * .2);
+}
+const BAILE = {
+  idle(t) { estrasburgo(t); bailarin(135, 312, t * 7, 1.9, '#a22633', { mujer: 1 }); },
+  empieza(lt, dur, t) { const u = lt / dur; estrasburgo(t);
+    // vecinos que miran desde las ventanas y la puerta
+    for (const [x, y] of [[30, 232], [238, 228]]) { O(x, y, 6, 6, C.skin, C.ink); O(x, y - 4, 6, 3, '#3e2731'); }
+    const f = u < .15 ? 0 : (lt - dur * .15) * 9; bailarin(135, 312, f, 1.9, '#a22633', { mujer: 1 });
+    if (u > .2) for (let i = 0; i < 4; i++) { const ph = (t * .8 + i / 4) % 1; g.globalAlpha = 1 - ph; NOTA(100 + i * 22, 210 - ph * 60, i % 2 ? C.yellow : C.white); g.globalAlpha = 1; }
+    CARTEL('JULIO DE 1518', C.crimson, (lt - .2) * 4); return [1.03 + .06 * qd(lt, dur), 135, 240]; },
+  noparaba(lt, dur, t) { const u = lt / dur; estrasburgo(t);
+    // el sol y la luna dan vueltas: pasan días
+    const dia = Math.floor(lt * 2.2); g.globalAlpha = .9; RO(20, 80, 52, 24, C.ink); TXT('DÍA ' + (1 + dia), 46, 92, C.yellow, 12); g.globalAlpha = 1;
+    bailarin(135, 312, t * 9, 2.1, '#a22633', { mujer: 1, can: clamp(u, 0, .8) });
+    for (let i = 0; i < 6; i++) { const ph = (t * 1.3 + i / 6) % 1; R(120 + Math.sin(i * 2) * 30, 230 + ph * 60, 2, 3, C.cyan); }
+    return 1.15; },
+  contagio(lt, dur, t) { const u = lt / dur; estrasburgo(t, .6);
+    const n = Math.floor(lerp(3, 46, ss(clamp(u * 1.2, 0, 1)))), ropas = ['#a22633', '#124e89', '#3e8948', '#68386c', '#b86f50', '#feae34', '#5a6988'];
+    const P = []; for (let i = 0; i < n; i++) { const x = 16 + hsh(i, 1, 6) * 238, y = 248 + hsh(i, 2, 6) * 62; P.push([y, x, i]); } P.sort((a, b) => a[0] - b[0]);
+    for (const [y, x, i] of P) { const s = .8 + (y - 248) / 62 * .5, born = i / 46 / 1.2; const k = clamp((u - born) * 6, 0, 1); if (k <= 0) continue; bailarin(x, y, t * (7 + hsh(i, 3, 6) * 4) + i, s * k, ropas[i % 7], { mujer: i % 2 }); }
+    const cuenta = Math.round(lerp(1, 400, ss(clamp(u * 1.15, 0, 1)))); RO(PW / 2 - 50, 92, 100, 30, C.ink); TXT(String(cuenta), PW / 2, 108, C.yellow, 22);
+    CARTEL('UN MES DESPUÉS', C.plum, lt * 4); return [1.1 - .08 * qd(lt, dur), PW / 2, 230]; },
+  miedo(lt, dur, t) { const u = lt / dur;
+    // corte: cabeza de perfil con el miedo que se contagia como ondas; espigas secas de la hambruna
+    R(0, 0, PW, PH, '#262b44'); brillo(PW / 2, 200, 200, '#68386c', .5);
+    // campo seco abajo (hambre)
+    R(0, 280, PW, 200, '#733e39'); for (let i = 0; i < 30; i++) { const x = 6 + i * 9, h = 20 + hsh(i, 1, 3) * 16; LN([[x, 300], [x + Math.sin(t + i) * 2, 300 - h]], '#b86f50', 2); R(x - 1 + Math.sin(t + i) * 2, 296 - h, 3, 5, '#e4a672'); }
+    TXT('AÑOS DE HAMBRE', PW / 2, 318, '#ead4aa', 9);
+    // cabezas que se pasan el miedo
+    const cab = [[60, 210], [135, 175], [210, 210]]; cab.forEach(([x, y], i) => { const k = clamp(u * 3 - i * .6, 0, 1);
+      O(x, y, 26, 28, C.skin, C.ink); O(x - 4, y - 6, 18, 18, '#f0c8a8'); O(x, y - 22, 24, 10, '#733e39', C.ink); R(x - 9, y - 3, 4, 4, C.ink); R(x + 5, y - 3, 4, 4, C.ink); R(x - 4, y + 12, 8, 3, C.ink);
+      if (k > 0) { g.globalAlpha = k; O(x, y - 4, 12, 9, '#a22633', C.ink); TXT('!', x, y - 4, C.yellow, 12, '#a22633'); g.globalAlpha = 1; }
+      if (i < 2 && k > .5) { const ph = (t * 1.5) % 1, nx = cab[i + 1][0], ny = cab[i + 1][1]; for (let j = 0; j < 3; j++) { const q = (ph + j / 3) % 1; O(lerp(x, nx, q), lerp(y, ny, q) - Math.sin(q * Math.PI) * 30, 4, 4, j % 2 ? C.red : C.pink, C.ink); } } });
+    CARTEL(u > .5 ? 'MIEDO CONTAGIOSO' : 'NO ERA MAGIA', C.crimson, lt * 4); return 1.04 + .06 * qd(lt, dur); },
+  escenario(lt, dur, t) { const u = lt / dur; estrasburgo(t, 1);
+    // tarima de madera con músicos (tambor y flauta) y bailarines encima
+    const k = ss(clamp(u * 2.5, 0, 1)), ty = lerp(420, 268, k); RO(20, ty, 230, 16, '#b86f50'); R(20, ty, 230, 3, '#e4a672'); for (let x = 30; x < 250; x += 40) RO(x, ty + 16, 6, 60, '#733e39');
+    // médico con sombrero señalando
+    const mx = 30, my = 250; bailarin(mx, my, 0, 1.6, '#181425', { can: .9 }); RO(mx - 8, my - 78, 16, 4, C.ink); RO(mx - 5, my - 88, 10, 10, C.ink);
+    // músicos
+    bailarin(214, ty, t * 2, 1.5, '#124e89'); O(226, ty - 22, 8, 8, '#e43b44', C.ink); R(220, ty - 24, 12, 2, '#feae34'); if (Math.sin(t * 12) > .7) CHISPA(226, ty - 30, .3, t);
+    bailarin(186, ty, t * 2 + 1, 1.5, '#3e8948'); LN([[180, ty - 44], [200, ty - 52]], '#e4a672', 3);
+    for (let i = 0; i < 4; i++) bailarin(70 + i * 28, ty, t * (9 + i) + i, 1.6, ['#a22633', '#68386c', '#feae34', '#5a6988'][i], { mujer: i % 2, can: .35 });
+    for (let i = 0; i < 6; i++) { const ph = (t * .9 + i / 6) % 1; g.globalAlpha = 1 - ph; NOTA(180 + i * 10, ty - 60 - ph * 70, i % 2 ? C.yellow : C.cyan); g.globalAlpha = 1; }
+    CARTEL('¡A BAILAR MÁS!', C.navy, lt * 4); return 1.02 + .06 * qd(lt, dur); },
+  caen(lt, dur, t) { const u = lt / dur; estrasburgo(t, .3);
+    // la plaza se vacía: los bailarines se desploman de agotamiento (sin sangre); quedan zapatos y una vela
+    for (let i = 0; i < 7; i++) { const x = 30 + i * 34, y = 282 + (i % 2) * 18, c = clamp(u * 2 - i * .12, 0, 1); bailarin(x, y, t * 5 + i, 1.5, ['#a22633', '#124e89', '#3e8948', '#68386c', '#b86f50', '#feae34', '#5a6988'][i], { mujer: i % 2, can: .9, cae: ss(c) }); }
+    g.globalAlpha = .5 * ss(clamp(u * 2, 0, 1)); R(0, 0, PW, PH, '#181425'); g.globalAlpha = 1;
+    RO(128, 236, 14, 22, '#ead4aa'); O(135, 230, 3, 5 + Math.sin(t * 9), '#feae34'); brillo(135, 230, 40, '#feae34', .35);
+    CARTEL('AGOTADOS', '#3a4466', lt * 4); return 1.08 - .04 * qd(lt, dur); },
+  vuelve(lt, dur, t) { const u = lt / dur; estrasburgo(t); bailarin(135, 312, u < .4 ? 0 : (lt - dur * .4) * 9, 1.9, '#a22633', { mujer: 1 }); return [1.1 - .07 * qd(lt, dur), 135, 240]; },
+};
+
+Object.assign(PIX, { decimo_px: DECIMO, sorteo_px: SORTEO, baile_px: BAILE });
 const ESHD = HAYNB ? new Set(['cocina_px', 'piel_px']) : new Set();
 export function pixRender(nombre, acc, t, RW, RH) {
   if (!out) { out = document.createElement('canvas'); out.width = RW; out.height = RH; go = out.getContext('2d'); }
@@ -322,7 +414,7 @@ export function pixRender(nombre, acc, t, RW, RH) {
   gl.globalCompositeOperation = 'copy'; gl.drawImage(out, 0, 0); gl.globalCompositeOperation = 'source-over';
   return out;
 }
-const TD = .42, SIN_TR = new Set(['dentro']), IRIS = new Set(['otra', 'cajon']), BARRIDO = new Set(['gordo']), PERSIANA = new Set(['unodiez']);   // 22/12: barrido diagonal y persiana de píxeles
+const TD = .42, SIN_TR = new Set(['dentro']), IRIS = new Set(['otra', 'cajon', 'vuelve']), BARRIDO = new Set(['gordo', 'escenario']), PERSIANA = new Set(['unodiez', 'miedo']);   // 22/12: barrido diagonal y persiana de píxeles
 let ultClave = null, prev = null, gp = null, last = null, gl = null, trOK = false, msk = null, gm = null, tmp = null, gt = null;
 function transicion(tipo, k, RW, RH, t) {
   if (!tmp) { tmp = document.createElement('canvas'); tmp.width = RW; tmp.height = RH; gt = tmp.getContext('2d'); msk = document.createElement('canvas'); msk.width = PW / 6; msk.height = PH / 6; gm = msk.getContext('2d'); }

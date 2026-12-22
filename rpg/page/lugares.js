@@ -500,3 +500,6 @@ Object.assign(NOMBRE, { cocina_px: 'LA COCINA', piel_px: 'LA PIEL' });
 // 22/12/2026: el reintegro (pixel art 2D)
 Object.assign(BASE, { decimo_px: hoy, sorteo_px: hoy });
 Object.assign(NOMBRE, { decimo_px: 'EL DÉCIMO', sorteo_px: 'EL SORTEO' });
+// 22/12/2026: la epidemia de baile de 1518 (pixel art 2D)
+Object.assign(BASE, { baile_px: hoy });
+Object.assign(NOMBRE, { baile_px: 'ESTRASBURGO' });
