@@ -1,0 +1,228 @@
+{
+ "id": "2026-12-22_cuerpo_hipo",
+ "titulo": "¿Por qué tienes hipo?",
+ "serie": "CUERPO",
+ "tendencia": "Tanda pedida por el usuario el 22/12 («haz muchos más»): proceso por dentro de algo que le pasa a todo el mundo",
+ "fuentes": [
+  "MedlinePlus (Hiccups): espasmo involuntario del diafragma, seguido del cierre rápido de las cuerdas vocales",
+  "Cleveland Clinic (Hiccups): el diafragma baja de golpe y la glotis se cierra; comer mucho o deprisa y bebidas con gas; consultar si dura más de 48 horas"
+ ],
+ "remate": "¿POR QUÉ TIENES HIPO?",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    0.07,
+    "pop"
+   ],
+   [
+    2.36,
+    "zoom"
+   ],
+   [
+    7.6,
+    "zoom"
+   ],
+   [
+    10.65,
+    "golpe"
+   ],
+   [
+    11.76,
+    "zoom"
+   ],
+   [
+    15.06,
+    "golpe"
+   ],
+   [
+    16.8,
+    "pop"
+   ],
+   [
+    17.65,
+    "pop"
+   ],
+   [
+    18.5,
+    "zoom_out"
+   ],
+   [
+    20.5,
+    "tic"
+   ]
+  ],
+  "gancho_lugar": "hipo_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "hipo_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "hipo_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "hipo_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "hipo_px",
+   "escenas": [
+    {
+     "texto": "¡HIP! ¿Otra vez el hipo?",
+     "tipo": "titulo",
+     "destacar": [
+      "¡HIP!"
+     ],
+     "accion": "hip",
+     "at": [
+      0.07,
+      0.8,
+      1.2,
+      1.36,
+      1.52
+     ],
+     "texto_grande": "¿POR QUÉ TIENES HIPO?"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "hipo_px",
+   "escenas": [
+    {
+     "texto": "Vamos dentro de tu pecho.",
+     "tipo": "icono",
+     "destacar": [
+      "Vamos"
+     ],
+     "accion": "pecho",
+     "at": [
+      0.12,
+      0.44,
+      0.68,
+      0.76,
+      0.92
+     ]
+    },
+    {
+     "texto": "Este músculo es el diafragma, y te ayuda a respirar.",
+     "tipo": "icono",
+     "destacar": [
+      "Este"
+     ],
+     "accion": "dia",
+     "at": [
+      0.12,
+      0.44,
+      1.0,
+      1.2,
+      1.32,
+      2.08,
+      2.2,
+      2.36,
+      2.627,
+      2.68
+     ]
+    },
+    {
+     "texto": "Pero si comes deprisa, o bebes con gas, ¡da un TIRÓN!",
+     "tipo": "icono",
+     "destacar": [
+      "Pero"
+     ],
+     "accion": "tiron",
+     "at": [
+      0.12,
+      0.236,
+      0.396,
+      0.716,
+      1.396,
+      1.516,
+      1.916,
+      2.076,
+      2.716,
+      2.956,
+      3.116
+     ]
+    },
+    {
+     "texto": "Entra aire de golpe, y tus cuerdas vocales se cierran: ¡HIP!",
+     "tipo": "icono",
+     "destacar": [
+      "Entra"
+     ],
+     "accion": "porta",
+     "at": [
+      0.12,
+      0.44,
+      0.6,
+      0.72,
+      1.28,
+      1.4,
+      1.6,
+      1.96,
+      2.4,
+      2.56,
+      3.35
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "hipo_px",
+   "escenas": [
+    {
+     "texto": "Ese portazo es el ruido.",
+     "tipo": "icono",
+     "destacar": [
+      "Ese"
+     ],
+     "accion": "ruido",
+     "at": [
+      0.78,
+      1.1,
+      1.74,
+      1.98,
+      2.14
+     ]
+    },
+    {
+     "texto": "Casi siempre se va solo, hasta que...",
+     "tipo": "icono",
+     "destacar": [
+      "Casi"
+     ],
+     "accion": "solo",
+     "at": [
+      0.12,
+      0.453,
+      0.853,
+      1.013,
+      1.173,
+      1.973,
+      2.373
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación"
+}

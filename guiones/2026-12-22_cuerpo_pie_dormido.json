@@ -1,0 +1,245 @@
+{
+ "id": "2026-12-22_cuerpo_pie_dormido",
+ "titulo": "¿Por qué se te duerme el pie?",
+ "serie": "CUERPO",
+ "tendencia": "Tanda pedida por el usuario el 22/12 («haz muchos más»): proceso por dentro de algo que le pasa a todo el mundo",
+ "fuentes": [
+  "Manual MSD (When the Foot Is Asleep): se duerme al presionar el nervio que llega al pie; al aliviar la presión, moviéndose, se pasa",
+  "KidsHealth/Nemours (foot asleep): los nervios aplastados no pueden mandar mensajes al cerebro",
+  "Cleveland Clinic (Pins and needles): las señales vuelven todas a la vez; se pasa en un par de minutos"
+ ],
+ "remate": "¿SE DUERME EL PIE?",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    2.19,
+    "zoom"
+   ],
+   [
+    3.9,
+    "no"
+   ],
+   [
+    5.77,
+    "zoom"
+   ],
+   [
+    6.85,
+    "golpe"
+   ],
+   [
+    10.24,
+    "zoom"
+   ],
+   [
+    12.51,
+    "zoom"
+   ],
+   [
+    14.05,
+    "brillo"
+   ],
+   [
+    15.45,
+    "chisporroteo"
+   ],
+   [
+    16.6,
+    "zoom"
+   ],
+   [
+    18.5,
+    "tic"
+   ],
+   [
+    20.08,
+    "golpe"
+   ]
+  ],
+  "gancho_lugar": "pie_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "pie_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "pie_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "pie_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "pie_px",
+   "escenas": [
+    {
+     "texto": "¡Ay! ¡Se te ha dormido el pie!",
+     "tipo": "titulo",
+     "destacar": [
+      "¡Ay!"
+     ],
+     "accion": "ay",
+     "at": [
+      0.309,
+      0.72,
+      0.88,
+      1.0,
+      1.08,
+      1.44,
+      1.6
+     ],
+     "texto_grande": "¿SE DUERME EL PIE?"
+    },
+    {
+     "texto": "Pero tu pie no duerme: ¡se ha quedado sin LÍNEA!",
+     "tipo": "icono",
+     "destacar": [
+      "Pero"
+     ],
+     "accion": "linea",
+     "at": [
+      0.12,
+      0.37,
+      0.61,
+      0.77,
+      0.93,
+      1.703,
+      1.85,
+      1.97,
+      2.49,
+      2.69
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "pie_px",
+   "escenas": [
+    {
+     "texto": "Al sentarte encima, aplastas un nervio, el cable que habla con tu cerebro.",
+     "tipo": "icono",
+     "destacar": [
+      "Al"
+     ],
+     "accion": "nervio",
+     "at": [
+      0.12,
+      0.272,
+      0.672,
+      1.272,
+      1.752,
+      1.912,
+      2.552,
+      2.712,
+      3.032,
+      3.192,
+      3.392,
+      3.512,
+      3.632
+     ]
+    },
+    {
+     "texto": "Sin mensajes, no sientes nada.",
+     "tipo": "icono",
+     "destacar": [
+      "Sin"
+     ],
+     "accion": "nada",
+     "at": [
+      0.12,
+      0.32,
+      1.12,
+      1.28,
+      1.76
+     ]
+    },
+    {
+     "texto": "Te levantas, la señal vuelve de golpe, ¡y llega el HORMIGUEO!",
+     "tipo": "icono",
+     "destacar": [
+      "Te"
+     ],
+     "accion": "senal",
+     "at": [
+      0.12,
+      0.213,
+      1.093,
+      1.253,
+      1.613,
+      1.933,
+      2.053,
+      2.64,
+      2.773,
+      3.066,
+      3.173
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "pie_px",
+   "escenas": [
+    {
+     "texto": "Muévelo, y en un par de minutos se pasa.",
+     "tipo": "icono",
+     "destacar": [
+      "Muévelo,"
+     ],
+     "accion": "mueve",
+     "at": [
+      0.12,
+      0.8,
+      0.88,
+      1.0,
+      1.12,
+      1.24,
+      1.32,
+      1.8,
+      1.987
+     ]
+    },
+    {
+     "texto": "Hasta que te sientas encima otra vez.",
+     "tipo": "icono",
+     "destacar": [
+      "Hasta"
+     ],
+     "accion": "encima",
+     "at": [
+      0.12,
+      0.44,
+      0.52,
+      0.68,
+      1.12,
+      1.4,
+      1.72
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación"
+}

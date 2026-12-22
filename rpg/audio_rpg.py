@@ -144,6 +144,7 @@ FX2 = {
     'grifo': lambda: lp(hp(noise(2.2), 700), 5000) * np.minimum(1, np.arange(int(2.2 * SR)) / SR * 6) * np.minimum(1, (2.2 - np.arange(int(2.2 * SR)) / SR) * 3) * .45,
     'pelar': lambda: hp(noise(.45), 2000) * (np.random.default_rng(7).random(int(.45 * SR)) > .7) * np.sin(np.linspace(0, np.pi, int(.45 * SR))) * .5,
     'pop': lambda: sweep(500, 1400, .07, .5, .4) * _env(.07, 20),
+    'grrr': lambda: lp(noise(.75) * .5 + sum(tri(f, .75, .5) for f in (62, 83, 97)), 420) * (.55 + .45 * np.sin(np.arange(int(.75 * SR)) / SR * 2 * np.pi * 23)) * np.sin(np.linspace(0, np.pi, int(.75 * SR))) ** .7 * 1.3,   # tripa que ruge
     'brillo': lambda: arp([84, 88, 91, 96, 100], .05, .25, .125, .25),
 }
 

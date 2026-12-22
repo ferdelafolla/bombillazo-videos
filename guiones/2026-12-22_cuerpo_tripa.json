@@ -1,0 +1,227 @@
+{
+ "id": "2026-12-22_cuerpo_tripa",
+ "titulo": "¿Por qué te ruge la tripa?",
+ "serie": "CUERPO",
+ "tendencia": "Tanda pedida por el usuario el 22/12 («haz muchos más»): proceso por dentro de algo que le pasa a todo el mundo",
+ "fuentes": [
+  "Scientific American (Why does your stomach growl): el ruido se produce al apretar comida, gases y líquidos; suena más con el estómago vacío; empieza unas dos horas después de vaciarse, dura 10-20 minutos y se repite cada una o dos horas; limpia los restos",
+  "Harvard Health (Stomach growling and other digestive noise): se llama borborigmo; no significa necesariamente que tengas hambre"
+ ],
+ "remate": "¿QUIÉN RUGE?",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    0.15,
+    "grrr"
+   ],
+   [
+    2.94,
+    "pop"
+   ],
+   [
+    4.11,
+    "zoom"
+   ],
+   [
+    8.27,
+    "zoom"
+   ],
+   [
+    11.15,
+    "grrr"
+   ],
+   [
+    13.29,
+    "zoom"
+   ],
+   [
+    15.5,
+    "pop"
+   ],
+   [
+    16.6,
+    "pelar"
+   ],
+   [
+    17.3,
+    "pelar"
+   ],
+   [
+    18.36,
+    "zoom_out"
+   ],
+   [
+    20.0,
+    "grrr"
+   ]
+  ],
+  "gancho_lugar": "tripa_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "tripa_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "tripa_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "tripa_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "tripa_px",
+   "escenas": [
+    {
+     "texto": "¡Te ruge la tripa en pleno silencio!",
+     "tipo": "titulo",
+     "destacar": [
+      "¡Te"
+     ],
+     "accion": "ruge",
+     "at": [
+      0.07,
+      0.24,
+      0.6,
+      0.8,
+      1.2,
+      1.36,
+      1.68
+     ],
+     "texto_grande": "¿QUIÉN RUGE?"
+    },
+    {
+     "texto": "¿Será hambre?",
+     "tipo": "icono",
+     "destacar": [
+      "¿Será"
+     ],
+     "accion": "hambre",
+     "at": [
+      0.12,
+      0.34
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "tripa_px",
+   "escenas": [
+    {
+     "texto": "Tu estómago aprieta y mueve aire y líquido, ¡como una LAVADORA!",
+     "tipo": "icono",
+     "destacar": [
+      "Tu"
+     ],
+     "accion": "lava",
+     "at": [
+      0.12,
+      0.213,
+      0.773,
+      1.213,
+      1.333,
+      1.653,
+      1.933,
+      2.053,
+      2.693,
+      3.013,
+      3.173
+     ]
+    },
+    {
+     "texto": "Lleno, casi no se oye.",
+     "tipo": "icono",
+     "destacar": [
+      "Lleno,"
+     ],
+     "accion": "lleno",
+     "at": [
+      0.12,
+      0.693,
+      1.053,
+      1.173,
+      1.333
+     ]
+    },
+    {
+     "texto": "Pero vacío, ¡retumba como un TAMBOR!",
+     "tipo": "icono",
+     "destacar": [
+      "Pero"
+     ],
+     "accion": "tambor",
+     "at": [
+      0.12,
+      0.449,
+      1.062,
+      1.809,
+      1.969,
+      2.129
+     ]
+    },
+    {
+     "texto": "Dos horas después de vaciarse, empieza la limpieza: barre todos los restos.",
+     "tipo": "icono",
+     "destacar": [
+      "Dos"
+     ],
+     "accion": "limpia",
+     "at": [
+      0.12,
+      0.232,
+      0.472,
+      0.752,
+      0.832,
+      1.672,
+      2.152,
+      2.352,
+      3.392,
+      3.752,
+      4.152,
+      4.392
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "tripa_px",
+   "escenas": [
+    {
+     "texto": "Y siempre elige el peor momento...",
+     "tipo": "icono",
+     "destacar": [
+      "Y"
+     ],
+     "accion": "peor",
+     "at": [
+      0.12,
+      0.36,
+      0.88,
+      1.16,
+      1.32,
+      1.64
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación"
+}

@@ -506,3 +506,6 @@ Object.assign(NOMBRE, { baile_px: 'ESTRASBURGO' });
 // 22/12/2026: el Barça, 17 de 18 (pixel art 2D)
 Object.assign(BASE, { barca_px: hoy });
 Object.assign(NOMBRE, { barca_px: 'EL ESTADIO' });
+// 22/12/2026: tanda del cuerpo (pixel art 2D)
+Object.assign(BASE, { hipo_px: hoy, gallina_px: hoy, tripa_px: hoy, pie_px: hoy });
+Object.assign(NOMBRE, { hipo_px: 'EL HIPO', gallina_px: 'LA PIEL', tripa_px: 'LA TRIPA', pie_px: 'EL PIE' });
