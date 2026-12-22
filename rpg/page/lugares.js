@@ -497,3 +497,6 @@ Object.assign(NOMBRE, { cocina_horno: 'LA COCINA', piel_corte: 'LA PIEL' });
 // 21/12/2026: escenas de pixel art 2D (pix2d.js)
 Object.assign(BASE, { cocina_px: hoy, piel_px: hoy });
 Object.assign(NOMBRE, { cocina_px: 'LA COCINA', piel_px: 'LA PIEL' });
+// 22/12/2026: el reintegro (pixel art 2D)
+Object.assign(BASE, { decimo_px: hoy, sorteo_px: hoy });
+Object.assign(NOMBRE, { decimo_px: 'EL DÉCIMO', sorteo_px: 'EL SORTEO' });

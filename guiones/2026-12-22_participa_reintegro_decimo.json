@@ -1,0 +1,241 @@
+{
+ "id": "2026-12-22_participa_reintegro_decimo",
+ "titulo": "¿Te ha tocado algo? Mira la última cifra de tu décimo",
+ "serie": "PARTICIPA",
+ "tendencia": "Sorteo de la Lotería de Navidad, 22/12/2026 (calendario participativo de la tarea)",
+ "fuentes": [
+  "Loterías y Apuestas del Estado, Dossier Navidad 2026: décimo de 20 €; 9.999 reintegros de 200 € por serie para los billetes cuya última cifra sea igual a la del primer premio; 999 premios de 1.000 € por serie para las dos últimas cifras de cada uno de los tres primeros premios; plazo de cobro de tres meses (hasta el 22/3/2027)",
+  "Vozpópuli (14/12/2026 y 20/12/2026): el reintegro devuelve los 20 € del décimo; dos últimas cifras del 1.º, 2.º o 3.º premio = 100 € por décimo"
+ ],
+ "remate": "¿Te ha tocado algo?",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    0.95,
+    "tic"
+   ],
+   [
+    4.75,
+    "zoom"
+   ],
+   [
+    6.95,
+    "tic"
+   ],
+   [
+    7.65,
+    "pop"
+   ],
+   [
+    11.75,
+    "brillo"
+   ],
+   [
+    12.0,
+    "zoom"
+   ],
+   [
+    14.4,
+    "pop"
+   ],
+   [
+    16.5,
+    "tic"
+   ],
+   [
+    17.2,
+    "pop"
+   ],
+   [
+    20.1,
+    "zoom_out"
+   ],
+   [
+    21.0,
+    "pop"
+   ]
+  ],
+  "gancho_lugar": "decimo_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "decimo_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "decimo_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "decimo_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "decimo_px",
+   "escenas": [
+    {
+     "texto": "Mira la última cifra de tu décimo.",
+     "tipo": "titulo",
+     "destacar": [
+      "Mira"
+     ],
+     "accion": "mira",
+     "texto_grande": "¿TE HA TOCADO ALGO?",
+     "at": [
+      0,
+      0.24,
+      0.4,
+      0.72,
+      1.04,
+      1.12,
+      1.36
+     ]
+    },
+    {
+     "texto": "¿Te ha tocado algo sin que salga tu número?",
+     "tipo": "icono",
+     "destacar": [
+      "¿Te"
+     ],
+     "accion": "duda",
+     "at": [
+      0.12,
+      0.24,
+      0.32,
+      0.68,
+      1.0,
+      1.24,
+      1.4,
+      1.72,
+      1.88
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "sorteo_px",
+   "escenas": [
+    {
+     "texto": "Pero compárala con la última cifra del Gordo.",
+     "tipo": "icono",
+     "destacar": [
+      "Pero"
+     ],
+     "accion": "gordo",
+     "at": [
+      0.12,
+      0.52,
+      1.24,
+      1.4,
+      1.56,
+      1.96,
+      2.28,
+      2.44
+     ]
+    },
+    {
+     "texto": "Si es la misma, recuperas tus veinte euros: el reintegro.",
+     "tipo": "icono",
+     "destacar": [
+      "Si"
+     ],
+     "accion": "reintegro",
+     "at": [
+      0.12,
+      0.28,
+      0.4,
+      0.52,
+      1.08,
+      1.72,
+      1.92,
+      2.28,
+      3.0,
+      3.16
+     ]
+    },
+    {
+     "texto": "Le toca a uno de cada diez números.",
+     "tipo": "icono",
+     "destacar": [
+      "Le"
+     ],
+     "accion": "unodiez",
+     "at": [
+      0.12,
+      0.28,
+      0.6,
+      0.84,
+      1.08,
+      1.2,
+      1.48,
+      1.72
+     ]
+    },
+    {
+     "texto": "Y si aciertas las dos últimas del primero, segundo o tercer premio, cien euros.",
+     "tipo": "icono",
+     "destacar": [
+      "Y"
+     ],
+     "accion": "dosultimas",
+     "at": [
+      0.12,
+      0.24,
+      0.36,
+      0.96,
+      1.16,
+      1.4,
+      1.84,
+      1.96,
+      2.64,
+      3.16,
+      3.32,
+      3.72,
+      4.48,
+      4.76
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "decimo_px",
+   "escenas": [
+    {
+     "texto": "Así que saca el décimo del cajón.",
+     "tipo": "icono",
+     "destacar": [
+      "Así"
+     ],
+     "accion": "cajon",
+     "at": [
+      0.12,
+      0.36,
+      0.76,
+      1.08,
+      1.16,
+      1.56,
+      1.72
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "ElevenLabs Carolina (directo)"
+}
