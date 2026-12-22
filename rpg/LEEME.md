@@ -476,3 +476,10 @@ El usuario dijo: «recréalo con código, nada de imagen, con transiciones». **
 - Encuadre (270×480): `texto_grande` ocupa y ≈ 130-192 y el subtítulo del reel y ≈ 315-345: lo importante entre 195 y 300; nada importante por debajo de 305 (badges, etiquetas y barras se tapaban).
 - Lotería: no se dibuja el décimo oficial (diseño genérico) ni se da el número del Gordo (la bola sale «????8»); las bolas del 2.º y 3.º llevan «EJEMPLO». «+18 · JUEGA CON RESPONSABILIDAD» en pantalla y en los textos.
 - Publicación: YouTube (13:00, 17:00, 20:00) y TikTok (+8 min) por vidIQ. Instagram sigue sin conectar. Ojo: a las 8:45 de Madrid vidIQ aún decía «today's 3 YouTube uploads are used» (se renueva a las 9:00): TikTok se programó antes y YouTube después de las 9:01 con el mismo borrador (`publicationIds`).
+
+## 22/12/2026 (animación rehecha con Opus 5.6, a petición del usuario): este es el nuevo mínimo de movimiento
+- **Personajes con esqueleto** (bloque «ANIMACIÓN» de `pix2d.js`): `figura(pose, aspecto)` con codos y rodillas por cinemática inversa (`codo()`), poses clave (`P_PIE`, `P_BAJA`, `P_SALTO`, `P_ARMA`, `P_CHUTE`…) mezcladas con `mezcla()` y volteadas con `espejo()`. `danza(fase)`, `corre(fase)`, `festeja(fase)`. La falda y la cofia llegan tarde (inercia). Nada de muñecos con piernas en `Math.sin`.
+- **Tiempo y peso**: `back()` (entra pasándose), `muelle()` (rebote), `caeY()` (cae y bota), aplastamiento al tocar suelo, `sombra()` bajo todo lo que salta y sacudida de cámara breve solo en impactos.
+- **Acción completa**: anticipación → acción → consecuencia. Un gol es carrera, armado, disparo con estela, red que se abomba (`porteria(…, hit)`), portero que llega tarde y celebración.
+- **Revisar SIEMPRE con fotogramas seguidos** (8 por segundo, en tira) y no solo con instantes sueltos: así se vio que el décimo parpadeaba entero en verde (un `RO` con relleno transparente pinta el borde como relleno) y que el balón atravesaba la cabeza del jugador. Nada debe parpadear a pantalla grande.
+- Espera a que el log diga `OK` antes de mirar el MP4: si no, se revisa el anterior.

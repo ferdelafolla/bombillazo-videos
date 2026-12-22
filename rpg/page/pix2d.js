@@ -196,7 +196,7 @@ function decimo(x, y, w, num, o = {}) {
     TXT(num[i], cx + cw / 2, cy + h * .18, dim && !on ? '#8b9bb4' : C.ink, Math.round(h * .27), on ? '#feae34' : '#ffffff'); }
   TXT('20 €', x + w * .32, y + h * .86, '#3e2731', fs + 1, '#ead4aa'); TXT('22 DIC', x + w * .86, y + h * .86, '#3e2731', fs, '#ead4aa');
   for (let i = 0; i < 9; i++) R(x + w * .46 + i * 5, y + h * .84, 3, 3, i % 2 ? '#b86f50' : '#733e39');
-  if (verde) { g.globalAlpha = verde * (.5 + .2 * Math.sin(t * 8)); RO(x - 3, y - 3, w + 6, h + 6, 'rgba(0,0,0,0)', '#63c74d'); g.globalAlpha = 1; }
+  if (verde) for (const [a, b, c2, d] of [[x - 3, y - 3, w + 6, 3], [x - 3, y + h, w + 6, 3], [x - 3, y, 3, h], [x + w, y, 3, h]]) R(a, b, c2, d, Math.sin(t * 5) > 0 ? '#63c74d' : '#3e8948');
   if (dim) { g.globalAlpha = dim * .6; R(x, y, w, h, '#262b44'); g.globalAlpha = 1; }
   g.restore();
   return { x0, cw, cy, ch: h * .34 };
@@ -303,27 +303,6 @@ export const PIX = HAYNB ? { cocina_px: COCINA_NB, piel_px: PIEL_NB } : { cocina
 // ===================== 22/12/2026 · HISTORIA: la epidemia de baile de Estrasburgo (1518) =====================
 function NOTA(x, y, c) { R(x + 3, y - 10, 2, 10, C.ink); R(x + 3, y - 10, 6, 2, C.ink); O(x + 1, y, 4, 3, c, C.ink); R(x + 4, y - 9, 1, 8, c); }
 // bailarín genérico de 1518: cuerpo con vestido o jubón, brazos y piernas que se mueven con la fase f; s = escala; can = cansancio (0-1)
-function bailarin(x, y, f, s = 1, ropa = '#a22633', o = {}) {
-  const can = o.can || 0, cae = o.cae || 0, mujer = o.mujer, piel = o.piel || C.skin, pelo = o.pelo || '#733e39';
-  g.save(); g.translate(x, y); g.scale(s, s); if (cae) { g.rotate(cae * 1.45); g.translate(0, cae * 6); }
-  const b = Math.sin(f) * (1 - can * .6), up = Math.abs(Math.sin(f)) * 4 * (1 - can);
-  g.translate(0, -up);
-  // piernas
-  LN([[-3, -14], [-4 - b * 5, -6], [-3 - b * 8, 0]], C.ink, 5); LN([[-3, -14], [-4 - b * 5, -6], [-3 - b * 8, 0]], '#3e2731', 3);
-  LN([[3, -14], [4 + b * 5, -6], [3 + b * 8, 0]], C.ink, 5); LN([[3, -14], [4 + b * 5, -6], [3 + b * 8, 0]], '#3e2731', 3);
-  R(-6 - b * 8, -1, 6, 3, C.ink); R(1 + b * 8, -1, 6, 3, C.ink);
-  // cuerpo
-  if (mujer) POLY([[-5, -32], [5, -32], [10, -10], [-10, -10]], ropa, C.ink); else { RO(-5, -32, 10, 18, ropa); }
-  R(-4, -31, 8, 2, 'rgba(255,255,255,.35)'); if (mujer) { R(-4, -24, 8, 2, '#ead4aa'); }
-  // brazos arriba
-  const a1 = -2.4 + Math.sin(f + 1) * .7 * (1 - can) + can * 1.6, a2 = -.7 - Math.sin(f + 1) * .7 * (1 - can) - can * 1.6;
-  for (const a of [a1, a2]) { const ex = Math.cos(a) * 8, ey = -30 + Math.sin(a) * 8, hx = ex + Math.cos(a - .5) * 7, hy = ey + Math.sin(a - .5) * 7; LN([[0, -30], [ex, ey], [hx, hy]], C.ink, 4); LN([[0, -30], [ex, ey], [hx, hy]], ropa, 2); O(hx, hy, 2, 2, piel, C.ink); }
-  // cabeza
-  O(0, -38, 6, 6, piel, C.ink); if (mujer) { O(0, -42, 7, 4, '#ead4aa', C.ink); R(-6, -42, 12, 3, C.white); } else { O(0, -42, 6, 3, pelo); }
-  R(-3, -38, 1, 2, C.ink); R(2, -38, 1, 2, C.ink); if (can > .3) R(-2, -34, 4, 1, C.ink); else R(-1, -35, 2, 1, C.ink);
-  if (can > .4) { R(7, -42 + (f % 1) * 3, 2, 3, C.cyan); }
-  g.restore();
-}
 // la plaza de Estrasburgo de noche: casas con entramado, catedral al fondo, luna, empedrado
 function estrasburgo(t, luz = 0) {
   GRAD(0, 270, ['#181425', '#262b44', '#3a4466']); O(206, 66, 16, 16, '#fee761'); O(201, 62, 14, 14, '#ead4aa'); brillo(206, 66, 60, '#fee761', .18);
@@ -403,22 +382,6 @@ function estadioN(t, nieve = 0) {
   for (let i = 0; i < 12; i++) R(0, 250 + i * 20, PW, 20, i % 2 ? '#3e8948' : '#4a9a50'); R(0, 250, PW, 2, C.white); LN([[PW / 2, 250], [PW / 2, 480]], 'rgba(255,255,255,.6)', 2);
   if (nieve) for (let i = 0; i < 50; i++) { const y = (t * 22 + hsh(i, 1, 8) * 480) % 480, x = (hsh(i, 2, 8) * PW + Math.sin(t + i) * 6); R(x, y, 2, 2, C.white); }
 }
-function jugadorR(x, y, f, s = 1, dorsal = '', o = {}) {
-  g.save(); g.translate(x, y); g.scale(s, s); const b = Math.sin(f) * (o.quieto ? 0 : 1);
-  LN([[-3, -14], [-3 - b * 6, -6], [-4 - b * 9, 0]], C.ink, 5); LN([[-3, -14], [-3 - b * 6, -6], [-4 - b * 9, 0]], C.skin, 3);
-  LN([[3, -14], [3 + b * 6, -6], [4 + b * 9, 0]], C.ink, 5); LN([[3, -14], [3 + b * 6, -6], [4 + b * 9, 0]], C.skin, 3);
-  R(-7 - b * 9, -2, 7, 3, C.ink); R(1 + b * 9, -2, 7, 3, C.ink); RO(-6, -17, 12, 5, '#124e89');
-  RO(-7, -34, 14, 18, '#a22633'); for (let i = 0; i < 3; i++) R(-6 + i * 5, -34, 2, 18, '#124e89'); R(-6, -33, 12, 2, 'rgba(255,255,255,.3)');
-  if (dorsal) TXT(dorsal, 0, -25, C.yellow, 7, '#a22633');
-  const br = o.brazos ? -2.2 : .4; for (const d of [-1, 1]) LN([[d * 6, -32], [d * (9 + Math.cos(br) * 3), -32 + Math.sin(br) * 10 * (o.brazos ? 1 : 1)]], C.ink, 4), LN([[d * 6, -32], [d * (9 + Math.cos(br) * 3), -32 + Math.sin(br) * 10]], C.skin, 2);
-  O(0, -40, 6, 6, C.skin, C.ink); O(0, -44, 6, 3, '#3e2731');
-  g.restore();
-}
-function balonP(x, y, r = 5) { O(x, y, r, r, C.white, C.ink); R(x - 1, y - 1, 3, 3, C.ink); R(x - r + 1, y, 2, 2, '#5a6988'); R(x + r - 3, y - 2, 2, 2, '#5a6988'); }
-function porteria(x, y, w, h) { for (let i = 0; i <= w; i += 6) LN([[x + i, y], [x + i, y + h]], 'rgba(192,203,220,.5)', 1); for (let j = 0; j <= h; j += 6) LN([[x, y + j], [x + w, y + j]], 'rgba(192,203,220,.5)', 1); RO(x - 3, y - 3, w + 6, 4, C.white); RO(x - 3, y, 4, h, C.white); RO(x + w - 1, y, 4, h, C.white); }
-function casillas(t, k, y0 = 190) { for (let i = 0; i < 18; i++) { const c = i % 9, r = i / 9 | 0, x = 22 + c * 26, y = y0 + r * 28, a = clamp(k * 20 - i, 0, 1); if (a <= 0) continue; const pierde = i === 6;
-  g.save(); g.translate(x + 11, y + 11); g.scale(a, a); RO(-11, -11, 22, 22, pierde ? '#a22633' : '#3e8948'); R(-11, -11, 22, 3, pierde ? '#e43b44' : '#63c74d');
-  if (pierde) { LN([[-5, -5], [5, 5]], C.white, 3); LN([[-5, 5], [5, -5]], C.white, 3); } else LN([[-6, 0], [-2, 5], [6, -6]], C.white, 3); g.restore(); } }
 const BARCA = {
   idle(t) { estadioN(t); casillas(t, 1); },
   racha(lt, dur, t) { const u = lt / dur; estadioN(t); casillas(t, u * 1.3); jugadorR(135, 318, t * 2, 1.5, '', { brazos: 1, quieto: 1 }); if (u > .8) CHISPA(135, 240, (u - .8) * 5, t); return 1.03 + .04 * qd(lt, dur); },
@@ -450,6 +413,167 @@ const BARCA = {
     return 1.05 - .02 * qd(lt, dur); },
 };
 
+// ===================== 22/12/2026 (Opus 5.6) · ANIMACIÓN: esqueleto con cinemática inversa, poses clave, muelles y física =====================
+const back = (k, s = 1.9) => { k = clamp(k, 0, 1) - 1; return 1 + (s + 1) * k * k * k + s * k * k; };          // entra pasándose un poco
+const muelle = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 - Math.exp(-6 * k) * Math.cos(k * 17);                           // rebote de muelle
+const caeY = (k, n = 2) => { k = clamp(k, 0, 1); if (k < .5) return (k / .5) ** 2; let a = .5, w = .25, h = .22; for (let i = 0; i < n; i++) { if (k < a + w) { const q = (k - a) / w * 2 - 1; return 1 - h * (1 - q * q); } a += w; w *= .55; h *= .3; } return 1; };   // cae y bota (0 = arriba, 1 = suelo)
+const sombra = (x, y, w, a = .35) => { g.globalAlpha = a; g.fillStyle = C.ink; g.beginPath(); g.ellipse(x, y, Math.max(1, w), Math.max(1, w * .25), 0, 0, 6.2832); g.fill(); g.globalAlpha = 1; };
+// codo o rodilla: devuelve la articulación entre a y b con huesos de largo l1 y l2, doblada hacia el lado dir
+function codo(a, b, l1, l2, dir) { let dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || .01; const m = Math.min(d, l1 + l2 - .1); dx *= m / d; dy *= m / d; const p = (l1 * l1 - l2 * l2 + m * m) / (2 * m), h = Math.sqrt(Math.max(0, l1 * l1 - p * p)); return [[a[0] + dx * p / m - dy * h / m * dir, a[1] + dy * p / m + dx * h / m * dir], [a[0] + dx, a[1] + dy]]; }
+function hueso(pts, col, luz, w) { LN(pts, C.ink, w + 2); LN(pts, col, w); if (luz && w > 3) LN(pts.map(([x, y]) => [x - w * .2, y - w * .15]), luz, 1); }
+// pose = { c: cadera, l: inclinación, h: cabeceo, mi/md: manos, pi/pd: pies } en unidades del cuerpo (suelo = 0, alto ≈ 52)
+const mezcla = (a, b, k) => { const o = {}; for (const q in a) o[q] = Array.isArray(a[q]) ? [lerp(a[q][0], b[q][0], k), lerp(a[q][1], b[q][1], k)] : lerp(a[q], b[q], k); return o; };
+const espejo = p => ({ c: [-p.c[0], p.c[1]], l: -p.l, h: -p.h, mi: [-p.md[0], p.md[1]], md: [-p.mi[0], p.mi[1]], pi: [-p.pd[0], p.pd[1]], pd: [-p.pi[0], p.pi[1]] });
+const P_PIE = { c: [0, 0], l: 0, h: 0, mi: [-10, -18], md: [10, -18], pi: [-5, 0], pd: [5, 0] };
+const P_BAJA = { c: [0, 5], l: 0, h: .1, mi: [-13, -22], md: [13, -22], pi: [-7, 0], pd: [7, 0] };
+const P_PATADA = { c: [-3, -1], l: -.18, h: .2, mi: [-15, -48], md: [15, -36], pi: [-5, 0], pd: [15, -9] };
+const P_SALTO = { c: [0, -9], l: 0, h: -.1, mi: [-13, -53], md: [13, -53], pi: [-10, -8], pd: [10, -8] };
+const P_GIRO = { c: [1, -2], l: .1, h: -.25, mi: [-17, -36], md: [16, -40], pi: [3, 0], pd: [-4, -3] };
+const P_CANSA = { c: [0, 5], l: .32, h: .5, mi: [-3, -15], md: [13, -14], pi: [-6, 0], pd: [6, 0] };
+const DANZA = [P_BAJA, P_PATADA, P_BAJA, espejo(P_PATADA), P_BAJA, P_SALTO, P_BAJA, P_GIRO];
+function danza(f, can) { const u = Math.max(0, f) / 2.4, i = Math.floor(u), k = u - i, e = back(Math.min(1, k * 1.5), 1.4); const p = mezcla(DANZA[i % 8], DANZA[(i + 1) % 8], e); return can > 0 ? mezcla(p, P_CANSA, clamp(can, 0, 1) * .8) : p; }
+// figura completa: torso, ropa con inercia (falda), brazos y piernas articulados, cabeza y cara
+function figura(p, o) {
+  const c = [p.c[0], -20 + p.c[1]], hb = [c[0] + Math.sin(p.l) * 15, c[1] - Math.cos(p.l) * 15], piel = o.piel || C.skin, w = o.pierna || '#3e2731', v = o.vuelo || 0;
+  for (const [q, d] of [[p.pi, -1], [p.pd, 1]]) { const [r, e] = codo([c[0] + d * 3, c[1]], q, 10.5, 10.5, -d); hueso([[c[0] + d * 3, c[1]], r, e], w, o.piernaLuz, 4); if (o.media) hueso([[lerp(r[0], e[0], .35), lerp(r[1], e[1], .35)], e], o.media, null, 4); RO(e[0] - 3 + d, e[1] - 2, 6, 3, o.bota || C.ink); }
+  const atras = o.atras, brazo = (q, d) => { const s0 = [hb[0] + d * 5, hb[1] + 2], [r, e] = codo(s0, q, 9.5, 9.5, d); hueso([s0, r, e], piel, null, 3); hueso([s0, r, [lerp(r[0], e[0], o.manga ?? .55), lerp(r[1], e[1], o.manga ?? .55)]], o.ropa, null, 4); O(e[0], e[1], 2.6, 2.6, piel, C.ink); };
+  if (!atras) brazo(p.mi, -1);
+  const n = [Math.cos(p.l), Math.sin(p.l)], pt = (x, y) => [lerp(c[0], hb[0], y) + n[0] * x, lerp(c[1], hb[1], y) + n[1] * x];
+  if (o.mujer) { const hem = c[1] + 12, L = [pt(-6, 1), pt(6, 1), pt(5, .25), [c[0] + 12 + v, hem - Math.max(0, v) * .5], [c[0] + 4 + v * 1.2, hem + 2], [c[0] - 4 + v * 1.2, hem + 1], [c[0] - 12 + v, hem + Math.min(0, v) * .5], pt(-5, .25)]; POLY(L, o.ropa, C.ink); LN([pt(0, .1), [c[0] + v, hem]], o.osc || C.umber, 1); LN([pt(-3, .1), [c[0] - 7 + v, hem - 1]], o.osc || C.umber, 1); POLY([pt(-4, .85), pt(4, .85), pt(3, .1), [c[0] + 4 + v * .7, hem - 4], [c[0] - 4 + v * .7, hem - 4], pt(-3, .1)], '#ead4aa'); LN([pt(-5, .22), pt(5, .22)], C.ink, 1); }
+  else { POLY([pt(-7, 1.05), pt(7, 1.05), pt(6, -.12), pt(-6, -.12)], o.ropa, C.ink); if (o.rayas) for (const x of [-4.5, 0, 4.5]) LN([pt(x, 1), pt(x, 0)], o.rayas, 2); LN([pt(-5, .98), pt(4, .98)], 'rgba(255,255,255,.4)', 1); if (o.calzon) POLY([pt(-6, .05), pt(6, .05), [c[0] + 8, c[1] + 7], [c[0], c[1] + 5], [c[0] - 8, c[1] + 7]], o.calzon, C.ink); else LN([pt(-6, .1), pt(6, .1)], C.ink, 2); }
+  if (o.dorsal) TXT(o.dorsal, pt(0, .55)[0], pt(0, .55)[1], C.yellow, 9);
+  if (atras) brazo(p.mi, -1); brazo(p.md, 1);
+  // cabeza (con retraso respecto al cuerpo: p.h)
+  g.save(); g.translate(hb[0], hb[1] - 1); g.rotate(p.l * .5 + p.h * .6); O(0, -8, 7, 7.5, piel, C.ink);
+  if (atras) { O(0, -9, 6, 6, o.pelo || C.umber); R(-3, -3, 6, 2, piel); }
+  else { const mira = o.mira || 0, par = o.guino ? 1 : 3; O(-3, -11, 5, 2, 'rgba(255,255,255,.35)'); R(-4 + mira, -9, 2, par, C.ink); R(2 + mira, -9, 2, par, C.ink); if (o.can > .3) { R(-2, -5, 4, 3, '#a22633'); R(-1, -4, 2, 2, C.pink); } else R(-2 + mira, -4, 4, 1, C.dbrown); R(-6, -6, 2, 1, C.pink); R(4, -6, 2, 1, C.pink);
+    if (o.mujer) { O(0, -13, 8, 4, C.white, C.ink); RO(-7, -12, 14, 2, C.white); POLY([[6, -12], [11 - v * .5, -5], [7, -4]], C.white, C.ink); } else { O(0, -13, 7, 3.4, o.pelo || C.dbrown, C.ink); } }
+  if (o.chistera) { RO(-9, -16, 18, 5, C.night); R(-9, -16, 18, 1, C.slate); POLY([[-5, -16], [5, -16], [3, -20], [-3, -20]], C.night, C.ink); }
+  if (o.gorro) { const m = o.gorro === true ? 0 : o.gorro; POLY([[-8, -12], [8, -12], [12 + m, -24], [2, -22]], C.red, C.ink); O(12 + m, -23, 3, 3, C.white, C.ink); RO(-8, -14, 16, 3, C.white); }
+  g.restore();
+}
+function bailarin(x, y, f, s = 1, ropa = '#a22633', o = {}) {
+  const can = o.can || 0, cae = o.cae || 0, sg = o.lado || 1, p = o.pose || danza(f, can), q = o.pose || danza(f - .9, can);
+  sombra(x, y + 1, (12 + p.c[1] * .5 + cae * 12) * s, .4);
+  g.save(); g.translate(x, y); g.scale(s, s);
+  let pp = p; if (cae > 0) { pp = mezcla(p, { c: [0, 9], l: .3, h: .7, mi: [-10, -10], md: [12, -9], pi: [-7, 0], pd: [7, 0] }, clamp(cae * 2.2, 0, 1)); const k = caeY(clamp((cae - .25) / .75, 0, 1), 1); g.scale(sg, 1); g.rotate(k * 1.45); g.translate(-k * 5, 0); }
+  figura(pp, { mujer: o.mujer, ropa, piel: o.piel, pelo: o.pelo, can, vuelo: clamp((q.c[0] - p.c[0]) * 1.6 + (q.l - p.l) * 22, -7, 7), guino: (f % 9) < .5 || cae > .5, chistera: o.chistera });
+  if (can > .35 && !cae) for (let i = 0; i < 3; i++) { const k = (f * .25 + i / 3) % 1; O((i - 1) * 9 + (i - 1) * k * 10, -46 - Math.sin(k * 3.14) * 8 + k * 10, 1.4, 2, C.cyan); }
+  g.restore();
+}
+// —— futbolista de espaldas: carrera, disparo y celebración ——
+const P_CARR = [{ c: [0, 0], l: .14, h: 0, mi: [-13, -26], md: [9, -34], pi: [-3, -9], pd: [5, 0] }, { c: [0, -4], l: .14, h: 0, mi: [-11, -30], md: [11, -30], pi: [-6, -3], pd: [6, -5] }];
+const CARRERA = [P_CARR[0], P_CARR[1], espejo(P_CARR[0]), espejo(P_CARR[1])];
+const P_ARMA = { c: [-2, 1], l: -.22, h: .15, mi: [-17, -38], md: [15, -24], pi: [-6, 0], pd: [15, -15] };
+const P_CHUTE = { c: [1, -2], l: .22, h: -.1, mi: [-10, -22], md: [17, -40], pi: [-5, 0], pd: [-9, -17] };
+const P_FESTEJA = { c: [0, -8], l: 0, h: 0, mi: [-15, -52], md: [15, -52], pi: [-9, -7], pd: [9, -7] };
+const corre = (f) => { const i = Math.floor(f), k = f - i, p = mezcla(CARRERA[i & 3], CARRERA[(i + 1) & 3], ss(k)); p.l = .1; return p; };
+const festeja = f => { const k = (f % 1 + 1) % 1, a = Math.sin(k * Math.PI); return mezcla({ ...P_BAJA, mi: [-15, -40], md: [15, -40] }, P_FESTEJA, ss(a)); };
+function jugadorR(x, y, f, s = 1, dorsal = '', o = {}) {
+  const p = o.pose || (o.brazos ? festeja(f * .32) : corre(f)); sombra(x, y + 1, (13 + p.c[1] * .6) * s, .4);
+  g.save(); g.translate(x, y); g.scale(s * (o.lado || 1), s); figura(p, { atras: !o.cara, ropa: o.ropa || '#a22633', rayas: o.rayas === undefined ? '#124e89' : o.rayas, calzon: o.calzon || '#124e89', pierna: C.skin, media: o.media || '#a22633', dorsal: o.lado === -1 ? '' : dorsal, manga: .35, gorro: o.gorro, pelo: o.pelo, bota: C.yellow });
+  if (o.lado === -1 && dorsal) { g.scale(-1, 1); TXT(dorsal, -p.c[0], -28 + p.c[1], C.yellow, 9); } g.restore();
+}
+// balón con giro, estela y aplastamiento
+function balonP(x, y, r = 5, a = 0, sq = 0) { g.save(); g.translate(Math.round(x), Math.round(y)); g.scale(1 + sq * .35, 1 - sq * .35); O(0, 0, r, r, C.white, C.ink); O(r * .15, r * .35, r * .65, r * .45, '#c0cbdc'); O(-r * .15, -r * .15, r * .7, r * .6, C.white); for (let i = 0; i < 3; i++) { const b = a + i * 2.1, q = r * .52; R(Math.cos(b) * q - r * .18, Math.sin(b) * q - r * .18, Math.max(1, r * .4), Math.max(1, r * .4), C.ink); } g.restore(); }
+// portería cuya red se abomba donde entra el balón: hit = [x, y, fuerza]
+function porteria(x, y, w, h, hit) { const d = (px, py) => { if (!hit || hit[2] <= 0) return [px, py]; const dx = px - hit[0], dy = py - hit[1], e = Math.exp(-(dx * dx + dy * dy) / 700) * hit[2]; return [px + dx * e * .5, py + dy * e * .5 - e * 7]; };
+  for (let i = 0; i <= w; i += 7) { const L = []; for (let j = 0; j <= h; j += 7) L.push(d(x + i, y + j)); LN(L, '#8b9bb4', 1); } for (let j = 0; j <= h; j += 7) { const L = []; for (let i = 0; i <= w; i += 7) L.push(d(x + i, y + j)); LN(L, '#8b9bb4', 1); }
+  sombra(x + w / 2, y + h + 2, w * .55, .3); for (const [a, b, c, e] of [[x - 4, y - 4, w + 8, 5], [x - 4, y, 5, h], [x + w - 1, y, 5, h]]) RO(a, b, c, e, C.white); R(x - 4, y, w + 8, 1, '#c0cbdc'); }
+function casillas(t, k, y0 = 190) { for (let i = 0; i < 18; i++) { const c = i % 9, r = i / 9 | 0, x = 22 + c * 26, y = y0 + r * 28, u = clamp((k * 24 - i) / 3, 0, 1); if (u <= 0) continue; const a = back(u, 2.6), pierde = i === 6, ola = k >= 1 ? Math.max(0, Math.sin(t * 4 - c * .5)) * 2 : 0;
+  g.save(); g.translate(x + 11, y + 11 - ola); g.scale(a, a); if (u < 1) g.rotate((1 - u) * .5); RO(-11, -11, 22, 22, pierde ? '#a22633' : '#3e8948'); R(-11, -11, 22, 3, pierde ? '#e43b44' : '#63c74d'); R(-11, 8, 22, 3, pierde ? '#733e39' : '#265c42');
+  if (pierde) { LN([[-5, -5], [5, 5]], C.white, 3); LN([[-5, 5], [5, -5]], C.white, 3); } else LN([[-6, 0], [-2, 5], [6, -6]], C.white, 3); g.restore(); } }
+const confeti = (t0, n, x, y, sem = 1) => { if (t0 < 0) return; for (let i = 0; i < n; i++) { const vx = (hsh(i, sem, 1) - .5) * 190, vy = -60 - hsh(i, sem, 2) * 130, X = x + vx * t0 * (1 - t0 * .2), Y = y + vy * t0 + 170 * t0 * t0; if (Y > 470) continue; const w = Math.abs(Math.cos(t0 * 9 + i)) * 4 + 1; R(X, Y, w, 3, [C.yellow, C.red, C.blue, C.white, C.lime][i % 5]); } };
+Object.assign(BARCA, {
+  racha(lt, dur, t) { const u = lt / dur; estadioN(t); casillas(t, u * 1.35); jugadorR(135, 312, lt * 5, 1.35, '', { brazos: 1 }); confeti(lt - dur * .74, 34, 135, 235); return 1.02 + .05 * qd(lt, dur); },
+  cuantos(lt, dur, t) { estadioN(t); let hit = null; const B = []; for (let i = 0; i < 4; i++) { const k = (lt - .1 - i * .52) / .5; if (k < 0 || k > 2.4) continue; const tx = [95, 178, 128, 160][i], ty = [182, 176, 200, 186][i]; if (k < 1) B.push([lerp([60, 215, 100, 190][i], tx, k), lerp(330, ty, k) - Math.sin(k * 3.14) * 34, lerp(11, 5.5, k), k * 9]); else { const q = k - 1; hit = [tx, ty, Math.exp(-q * 4) * Math.cos(q * 9)]; B.push([tx, lerp(ty, 228, caeY(Math.min(1, q * 1.1), 1)), 5.5, 9 + q]); } }
+    porteria(50, 160, 170, 72, hit); for (const b of B) balonP(...b); const a = back(lt * 4); g.save(); g.translate(135, 107); g.scale(a, a); RO(-48, -17, 96, 34, C.ink); TXT('¿ GOLES ?', 0, 1, C.yellow, 15); g.restore(); return 1.03 + .04 * qd(lt, dur); },
+  setenta(lt, dur, t) { estadioN(t); porteria(36, 146, 198, 92); const T = dur * .62; let n = 0;
+    for (let i = 0; i < 71; i++) { const t0 = .15 + i / 71 * T, k = (lt - t0) / .5; if (k < 0) continue; if (k > .5) n++; const r = Math.floor(i / 19), ofs = r % 2 ? 5 : 0, j = (i * 7) % 19, x = Math.min(228, 43 + j * 10 + ofs), y = 233 - r * 9; const yy = lerp(-10, y, caeY(k, 1)); balonP(x, yy, 5, k < 1 ? k * 6 + i : i, k > .48 && k < .56 ? 1 : 0); }
+    const z = 1 + .16 * Math.max(0, 1 - Math.abs(lt - T - .6) * 4); g.save(); g.translate(135, 104); g.scale(z, z); RO(-60, -20, 120, 40, C.ink); TXT(n + ' GOLES', 0, 1, n === 71 ? C.yellow : C.white, 19); g.restore(); confeti(lt - T - .6, 40, 135, 170, 4); CARTEL('EN 18 PARTIDOS', C.navy, lt * 4); return [1.03 + .05 * qd(lt, dur), 135 + (n > 0 && n < 71 ? Math.sin(t * 60) * .8 : 0), 200]; },
+  cuatro(lt, dur, t) { estadioN(t); RO(35, 118, 200, 104, '#181425'); R(35, 118, 200, 4, '#5a6988'); for (let y = 126; y < 220; y += 4) R(37, y, 196, 1, '#262b44');
+    const pop = (s, x, y, t0, px, c) => { const a = muelle((lt - t0) / .7); if (a > 0) { g.save(); g.translate(x, y); g.scale(a, a); TXT(s, 0, 0, c, px, '#181425'); g.restore(); } }; pop('71', 90, 148, .05, 24, C.white); pop('÷', 135, 148, .25, 20, C.cyan); pop('18', 180, 148, .4, 24, C.white); pop('= 3,9', 135, 192, .75, 34, C.yellow);
+    for (let i = 0; i < 4; i++) { const k = (lt - .35 - i * .16) / .8, y = lerp(60, 272, caeY(k)); if (k > 0) { sombra(78 + i * 38, 283, 12 * clamp(k * 2, .2, 1)); balonP(78 + i * 38, y, 11, i + Math.min(1, k) * 4, Math.abs(k - .5) < .05 ? 1 : 0); } } CARTEL('CASI 4 POR PARTIDO', C.plum, lt * 4); return 1.02 + .05 * qd(lt, dur); },
+  raphinha(lt, dur, t) { estadioN(t); const H = dur / 2, n = lt < H ? 0 : 1, q = lt - n * H, L = n ? -1 : 1, bx = 135 - L * 4, by = 300, tx = 135 + L * 52, ty = 172 + n * 8, T1 = .5, T2 = .78, T3 = T2 + .42;   // carrera, armado, impacto y gol
+    const en = clamp((q - T2) / (T3 - T2), 0, 1), gol = q > T3, dq = q - T3, hit = gol ? [tx, ty, Math.exp(-dq * 4) * Math.cos(dq * 10) * 1.3] : null; porteria(46, 150, 178, 84, hit);
+    // portero: espera, y se tira tarde
+    const dv = back(clamp((q - T2 - .12) / .4, 0, 1), 1); { const px = 135 + L * dv * 36, py = 236 - Math.sin(Math.min(1, dv) * 2.2) * 26; g.save(); g.translate(px, py); g.scale(1.05, 1.05); g.rotate(L * dv * 1.05); figura(q < T2 ? { ...P_BAJA, c: [Math.sin(t * 7) * 2, 4], mi: [-15, -26], md: [15, -26] } : mezcla(P_BAJA, { c: [0, -2], l: 0, h: 0, mi: [-7, -54], md: [7, -54], pi: [-6, 3], pd: [7, -2] }, clamp(dv, 0, 1)), { ropa: '#63c74d', pierna: C.dgreen, pelo: C.umber, manga: .8, can: gol ? 1 : 0 }); g.restore(); }
+    const bola = () => { if (q < T2) balonP(bx, by, 9, 0); else if (!gol) { for (let i = 4; i > 0; i--) { const e = clamp(en - i * .07, 0, 1); g.globalAlpha = .16 * (5 - i); O(lerp(bx, tx, e), lerp(by, ty, e) - Math.sin(e * 3.14) * 22, lerp(9, 5, e), lerp(9, 5, e), C.white); g.globalAlpha = 1; } balonP(lerp(bx, tx, en), lerp(by, ty, en) - Math.sin(en * 3.14) * 22, lerp(9, 5, en), en * 14, en < .12 ? -1 : 0); } else balonP(tx, lerp(ty, 230, caeY(Math.min(1, dq * 1.5), 1)), 5, 14 + dq * 2); };
+    let pose, x = bx - L * 14; if (q < T1) { pose = corre(q * 11); x = lerp(bx - L * 62, bx - L * 14, ss(q / T1)); } else if (q < T2) pose = mezcla(corre(T1 * 11), P_ARMA, back((q - T1) / (T2 - T1 - .06), 1)); else if (!gol) pose = mezcla(P_ARMA, P_CHUTE, back((q - T2 + .06) / .16, 1.2)); else pose = mezcla(P_CHUTE, festeja(dq * 2.4 + .1), clamp(dq * 6, 0, 1));
+    if (q >= T2) bola(); jugadorR(x, 306, 0, 1.55, '11', { pose, lado: L }); if (q < T2) bola(); if (q > T2 && q < T2 + .12) CHISPA(bx, by, (q - T2) / .12, t, [C.white, C.lime]);
+    if (gol) { confeti(dq, 30, tx, ty, 7 + n); const a = muelle(dq * 1.6); g.save(); g.translate(135, 128); g.rotate(-.06); g.scale(a, a); TXT('¡GOL!', 0, 0, C.yellow, 30); g.restore(); }
+    const m = n + (gol ? 1 : 0); RO(16, 80, 66, 26, C.ink); TXT(m + (m === 1 ? ' GOL' : ' GOLES'), 49, 94, C.white, 11); RO(202, 80, 50, 26, C.ink); TXT(n ? "MIN 5" : "MIN 1", 227, 94, C.yellow, 11);
+    CARTEL('EN 5 MINUTOS', C.crimson, lt * 4); const sh = gol ? Math.exp(-dq * 7) * 4 : 0; return [1.04 + .06 * ss(en), 135 + Math.sin(t * 80) * sh, 205 + Math.cos(t * 70) * sh]; },
+  ocho(lt, dur, t) { estadioN(t); const bar = (x, pts, col, col2, lab, t0) => { const e = muelle((lt - t0) / 1.1), h = Math.max(1, pts * 2.4 * e); sombra(x + 28, 282, 34); RO(x, 262 - h, 56, h, col); for (let i = 0; i < 3; i++) R(x + 8 + i * 18, 262 - h, 6, h, col2); R(x, 262 - h, 56, 3, 'rgba(255,255,255,.5)'); R(x + 53, 262 - h, 3, h, 'rgba(24,20,37,.3)'); TXT(String(Math.round(pts * clamp((lt - t0) / .55, 0, 1))), x + 28, 250 - h, C.white, 18); RO(x, 266, 56, 14, C.ink); TXT(lab, x + 28, 273, C.white, 9); };
+    bar(55, 51, '#a22633', '#124e89', 'BARÇA', .05); bar(160, 43, '#c0cbdc', '#ffffff', 'MADRID', .2);
+    const a = muelle((lt - .75) / .8); if (a > 0) { for (let x = 114; x < 170; x += 6) R(x, 139, 3, 2, C.yellow); g.save(); g.translate(188, 112); g.scale(a, a); RO(-30, -15, 60, 30, '#fee761'); R(-30, -15, 60, 3, C.white); TXT('+8', 0, 1, '#a22633', 22, '#fee761'); g.restore(); } CARTEL('PUNTOS', C.navy, lt * 4); return 1.02 + .04 * qd(lt, dur); },
+  navidad(lt, dur, t) { estadioN(t, 1); casillas(t, 1); jugadorR(135, 312, lt * 5, 1.35, '', { brazos: 1, gorro: Math.sin(t * 10) * 3 }); return 1.05 - .03 * qd(lt, dur); },
+});
+// —— el baile de 1518, con vecinos en las ventanas, luna que cruza el cielo y músicos que tocan de verdad ——
+function curioso(x, y, k, t, sem) { RO(x - 11, y - 13, 22, 24, '#feae34'); brillo(x, y, 24, '#feae34', .35); if (k > 0) { g.save(); g.beginPath(); g.rect(x - 11, y - 13, 22, 24); g.clip(); const yy = y + 16 - back(k) * 14; O(x + Math.sin(t * 2 + sem) * 2, yy, 7, 7, C.skin, C.ink); O(x + Math.sin(t * 2 + sem) * 2, yy - 5, 7, 3, C.dbrown); const m = x < 135 ? 1 : -1; R(x - 3 + m, yy - 1, 2, 3, C.ink); R(x + 2 + m, yy - 1, 2, 3, C.ink); O(x + m, yy + 4, 1.6, 2, C.dbrown); g.restore(); } R(x - 13, y + 11, 26, 3, C.dbrown); }
+const ROPAS = ['#a22633', '#124e89', '#3e8948', '#68386c', '#b86f50', '#feae34', '#5a6988'];
+function musica(x, y, lt, n = 5) { for (let i = 0; i < n; i++) { const ph = (lt * .55 + i / n) % 1; g.globalAlpha = Math.min(1, (1 - ph) * 2); NOTA(x + Math.sin(ph * 7 + i * 2) * 12 + (i - n / 2) * 6, y - ph * 70, i % 2 ? C.yellow : C.cyan); g.globalAlpha = 1; } }
+Object.assign(BAILE, {
+  idle(t) { estrasburgo(t); bailarin(135, 306, t * 7, 1.9, '#a22633', { mujer: 1 }); },
+  empieza(lt, dur, t) { const u = lt / dur; estrasburgo(t); curioso(26, 236, clamp((lt - 1.1) * 3, 0, 1), t, 1); curioso(247, 232, clamp((lt - 1.7) * 3, 0, 1), t, 2);
+    const T0 = .55; bailarin(135, 308, (lt - T0) * 7.4, 1.75, '#a22633', { mujer: 1, pose: lt < T0 ? mezcla(P_PIE, P_BAJA, ss(lt / T0)) : null }); if (lt > T0) { musica(92, 262, lt, 3); musica(182, 262, lt + .3, 3); } CARTEL('JULIO DE 1518', C.crimson, (lt - .2) * 4); return [1.02 + .08 * qd(lt, dur), 135, 232]; },
+  noparaba(lt, dur, t) { const u = lt / dur; estrasburgo(t); curioso(26, 236, 1, t, 1); curioso(247, 232, 1, t, 2); bailarin(135, 308, (lt + 4.4) * 9, 1.95, '#a22633', { mujer: 1, can: .15 + u * .5 }); const d = 1 + Math.floor(lt / dur * 4), k = (lt / dur * 4) % 1, a = back(k * 3); g.save(); g.translate(135, 100); g.scale(a, a); RO(-40, -16, 80, 32, '#ead4aa'); R(-40, -16, 80, 7, '#a22633'); TXT('DÍA ' + d, 0, 4, '#3e2731', 15, '#ead4aa'); g.restore(); return [1.1 + .06 * u, 135, 210]; },
+  contagio(lt, dur, t) { const u = lt / dur; estrasburgo(t, .6); const N = 40, P = []; for (let i = 0; i < N; i++) { const r = i % 4, j = i / 4 | 0; P.push([252 + r * 18, 14 + j * 27 + (r % 2) * 13 + (hsh(i, 1, 6) - .5) * 8, i]); } P.sort((a, b) => a[0] - b[0]);
+    for (const [y, x, i] of P) { const d = Math.abs(x - 135) / 135, k = clamp((u - .02 - d * .5 - hsh(i, 4, 6) * .12) * 7, 0, 1); if (k <= 0) continue; const s = .78 + (y - 252) / 54 * .42; bailarin(x, y + (1 - back(k)) * -14, t * (6.5 + hsh(i, 3, 6) * 2) + i * 1.7, s * Math.max(.1, back(k)), ROPAS[i * 3 % 7], { mujer: i % 2, pelo: [C.dbrown, C.umber, C.tan][i % 3] }); }
+    const c = Math.round(lerp(1, 400, ss(clamp(u * 1.2, 0, 1)))), z = 1 + (c === 400 ? .18 * Math.max(0, 1 - (u - .83) * 9) : 0); g.save(); g.translate(135, 104); g.scale(z, z); RO(-46, -17, 92, 34, C.ink); TXT(String(c), 0, 1, C.yellow, 25); g.restore(); CARTEL('UN MES DESPUÉS', C.plum, lt * 4); return [1.12 - .09 * qd(lt, dur), 135, 206]; },
+  miedo(lt, dur, t) { const u = lt / dur; GRAD(0, 250, ['#181425', '#262b44', '#68386c']);
+    // trigo seco que cabecea (el hambre)
+    R(0, 250, PW, 230, '#733e39'); for (let y = 262; y < 480; y += 14) R(0, y, PW, 2, '#5a2e2a'); for (let i = 0; i < 40; i++) { const x = i * 7 + 2, h = 22 + hsh(i, 1, 3) * 20, w = Math.sin(t * 1.6 + i * .35) * 5, y = 262 + (i % 3) * 10; LN([[x, y], [x + w * .3, y - h * .6], [x + w, y - h]], '#b86f50', 2); O(x + w, y - h, 2.5, 5, '#e4a672', '#733e39'); }
+    // el miedo salta de una cara a otra: cada una lo ve venir, se encoge y abre la boca
+    const cab = [[50, 170], [135, 158], [220, 170]], T = [1.9, 2.5, 3.1]; cab.forEach(([x, y], i) => { const a = clamp((lt - T[i]) / .35, 0, 1), m = muelle((lt - T[i]) / .9), sh = a > 0 ? Math.sin(t * 42 + i) * 1.4 : 0, sq = a > 0 && a < 1 ? Math.sin(a * 3.14) * .16 : 0;
+      g.save(); g.translate(x + sh, y); g.scale(1 + sq, 1 - sq); POLY([[-30, 62], [-22, 34], [22, 34], [30, 62]], ['#3e8948', '#a22633', '#124e89'][i], C.ink); RO(-7, 24, 14, 14, C.skin2); O(0, 4, 25, 28, a > .5 ? '#ead4aa' : C.skin, C.ink); O(-5, -4, 16, 15, a > .5 ? '#fff0d8' : '#f0c8a8');
+      if (i === 1) { O(0, -20, 28, 13, C.white, C.ink); RO(-25, -17, 50, 6, C.white); } else { O(0, -21, 25, 10, C.dbrown, C.ink); if (a > .3) for (let q = -2; q <= 2; q++) LN([[q * 8, -28], [q * 10, -28 - 11 * m]], C.dbrown, 3); }
+      const o = lerp(4, 8, m), mi = a > 0 ? 0 : clamp(lt - T[i] + 1, 0, 1) * (i ? -3 : 0), gu = (t + i * .7) % 2.6 < .1 && !a; for (const d of [-9, 9]) { if (gu) R(d - 4, 1, 8, 2, C.ink); else { O(d, 1, o, o + 1, C.white, C.ink); O(d + mi, 1, a > .5 ? 2 : 3, a > .5 ? 2 : 3, C.ink); } LN([[d - 6, -8 - 4 * m + (d < 0 ? 3 : 0)], [d + 6, -8 - 4 * m + (d < 0 ? 0 : 3)]], C.umber, 2); }
+      O(0, 18, lerp(5, 7, m), lerp(1.5, 8, m), a > 0 ? '#733e39' : C.dbrown, C.ink); if (a > .5) { O(0, 22, 4, 3, C.pink); O(20, -4 + ((t * 20) % 16), 2, 3, C.cyan); O(-21, -8 + ((t * 20 + 8) % 16), 2, 3, C.cyan); } g.restore();
+      const pr = i ? cab[i - 1] : [-20, 120], k = (lt - T[i] + .38) / .38; if (k > 0 && k < 1) for (let q = 0; q < 6; q++) { const e = clamp(k - q * .05, 0, 1); O(lerp(pr[0], x, e), lerp(pr[1] - 20, y - 20, e) - Math.sin(e * 3.14) * 46, 9 - q * 1.3, 9 - q * 1.3, q ? '#68386c' : '#b55088', C.ink); } });
+    CARTEL(lt > 3.7 ? 'AÑOS DE HAMBRE' : lt > 1.9 ? 'MIEDO CONTAGIOSO' : 'NO ERA MAGIA', lt > 3.7 ? '#b86f50' : C.crimson, lt > 3.7 ? (lt - 3.7) * 5 : lt > 1.9 ? (lt - 1.9) * 5 : lt * 4); return [1.02 + .08 * qd(lt, dur), 135, 185]; },
+  escenario(lt, dur, t) { estrasburgo(t, 1); const kb = clamp((lt - .1) / .7, 0, 1), ty = lerp(130, 270, caeY(kb, 1)) + 0, T1 = .75, bote = Math.exp(-Math.max(0, lt - .45) * 5) * (lt > .45 ? 1 : 0);
+    // el médico llega y ordena con el brazo
+    const or = lt > 1.2 ? Math.sin((lt - 1.2) * 11) * 5 : 0; bailarin(lerp(-20, 40, back(lt * 2, 1)), 306, 1, 1.4, '#3a4466', { chistera: 1, pose: { ...P_PIE, l: .08, mi: [-10, -18], md: lt > 1 ? [20, -40 + or] : [11, -20], c: [0, Math.abs(or) * .2] } });
+    for (let x = 82; x < 262; x += 34) RO(x, ty + 14, 6, Math.max(2, 296 - ty), '#733e39'); RO(66, ty, 198, 14, '#b86f50'); R(66, ty, 198, 3, '#e4a672'); for (let x = 84; x < 262; x += 26) R(x, ty + 3, 1, 11, '#733e39'); if (bote > .05 && lt < 1.2) for (let i = 0; i < 12; i++) { const d = i % 2 ? 1 : -1; O(160 + d * (60 + (1 - bote) * 60 + i * 3), 300 - (1 - bote) * 12, 5 * bote, 4 * bote, '#c0cbdc'); }
+    const f = lt - T1; if (f > 0) for (let i = 0; i < 3; i++) { const k = clamp((f - i * .12) * 4, 0, 1); if (k > 0) bailarin(88 + i * 36, ty - (1 - caeY(k, 1)) * 60, t * 8 + i * 2.6, 1.4, ['#a22633', '#68386c', '#feae34'][i], { mujer: (i + 1) % 2, can: .25 }); }
+    // tambor: cada baqueta golpea a contratiempo y el parche se hunde
+    const kt = clamp((f - .5) * 4, 0, 1); if (kt > 0) { const b1 = Math.max(0, Math.sin(t * 13)), b2 = Math.max(0, -Math.sin(t * 13)), yy = ty - (1 - caeY(kt, 1)) * 60; bailarin(196, yy, 1, 1.35, '#124e89', { pose: { ...P_PIE, c: [0, b1 + b2], h: Math.sin(t * 13) * .25, mi: [-7, -31 + b1 * 9], md: [8, -31 + b2 * 9] } }); RO(184, yy - 32, 25, 17, '#e43b44'); R(184, yy - 32 + 0, 25, 3, '#ead4aa'); R(184, yy - 18, 25, 3, '#feae34'); for (const [d, b] of [[-1, b1], [1, b2]]) { LN([[196 + d * 10, yy - 42 + b * 11], [196 + d * 4, yy - 41 + b * 8]], C.ink, 3); if (b > .92) CHISPA(196 + d * 5, yy - 33, .1, t); }
+      // flauta
+      bailarin(238, yy, 1, 1.35, '#3e8948', { pose: { ...P_PIE, l: Math.sin(t * 4) * .14, h: Math.sin(t * 4 - .6) * .3, c: [Math.sin(t * 4) * 2, 1], mi: [-14, -38 + Math.sin(t * 15)], md: [-5, -38 - Math.sin(t * 15)] } }); LN([[213 + Math.sin(t * 4) * 6, yy - 50], [236 + Math.sin(t * 4) * 6, yy - 55]], C.ink, 5); LN([[213 + Math.sin(t * 4) * 6, yy - 50], [236 + Math.sin(t * 4) * 6, yy - 55]], '#e4a672', 3); musica(212, ty - 74, lt, 5); }
+    CARTEL('¡A BAILAR MÁS!', C.navy, lt * 4); return [1.02 + .07 * qd(lt, dur), 135, 222]; },
+  caen(lt, dur, t) { const u = lt / dur; estrasburgo(t, .3); const X = [34, 236, 96, 176, 62, 208, 135]; X.forEach((x, i) => { const c = clamp((lt - .1 - i * .2) / .75, 0, 1), y = 284 + (i % 3) * 12; bailarin(x, y, t * 3.4 + i * 2, 1.35, ROPAS[i], { mujer: i % 2 === 0, can: .85, cae: c, lado: x < 135 ? 1 : -1 }); const p = lt - .1 - i * .2 - .5; if (p > 0 && p < .5) for (let q = 0; q < 6; q++) O(x + (q - 2.5) * (8 + p * 50), y - 2 - p * 14, 5 * (1 - p * 2), 4 * (1 - p * 2), '#c0cbdc'); });
+    g.globalAlpha = .45 * ss(clamp(u * 1.4, 0, 1)); R(0, 0, PW, PH, '#181425'); g.globalAlpha = 1; CARTEL('AGOTADOS', '#3a4466', lt * 4); return [1.1 - .06 * qd(lt, dur), 135, 236]; },
+  vuelve(lt, dur, t) { const T0 = .75; estrasburgo(t); curioso(26, 236, clamp((lt - 1) * 3, 0, 1), t, 1); curioso(247, 232, clamp((lt - 1.4) * 3, 0, 1), t, 2); bailarin(135, 308, (lt - T0) * 7.4, 1.75, '#a22633', { mujer: 1, pose: lt < T0 ? mezcla(P_PIE, P_BAJA, ss(lt / T0)) : null }); if (lt > T0) { musica(92, 262, lt, 3); musica(182, 262, lt + .3, 3); } return [1.12 - .1 * qd(lt, dur), 135, 232]; },
+});
+// —— el reintegro: papel con peso, bola que bota y monedas con gravedad ——
+function monedaG(x, y, a, s = 1) { const w = Math.abs(Math.cos(a)); O(x, y, 8 * s * Math.max(.22, w), 8 * s, '#feae34', C.ink); if (w > .35) { O(x, y, 5.5 * s * w, 5.5 * s, '#fee761'); R(x - 1.5 * w, y - 3 * s, 3 * w, 6 * s, '#be4a2f'); } else R(x - 1, y - 5 * s, 1, 10 * s, C.yellow); }
+const fuente = (lt, n, x, y, sem) => { for (let i = 0; i < n; i++) { const q = lt - i * .07; if (q < 0) continue; const vx = (hsh(i, sem, 1) - .5) * 170, vy = -150 - hsh(i, sem, 2) * 90, Y = y + vy * q + 210 * q * q; if (Y < 470) monedaG(x + vx * q, Y, q * 9 + i, .8 + hsh(i, sem, 3) * .35); } };
+const placa = (s, x, y, k) => { const a = muelle(k); if (a <= 0) return; g.save(); g.translate(x, y); g.rotate(-.05); g.scale(a, a); RO(-40, -16, 80, 32, '#63c74d'); R(-40, -16, 80, 4, '#ead4aa'); R(-40, 12, 80, 4, '#3e8948'); TXT(s, 0, 0, C.white, 19, '#265c42'); g.restore(); };
+const gordoB = (t, lit = 1) => { bola(PW / 2, 112, 42, '????8', lit ? [4] : [], t); TXT('EL', 46, 104, C.yellow, 12); TXT('GORDO', 46, 118, C.yellow, 12); };
+const caja5 = (d, i) => [d.x0 + i * (d.cw + 2) + d.cw / 2, d.cy + d.ch / 2];
+Object.assign(DECIMO, {
+  mira(lt, dur, t) { salon(t); const e = muelle(lt / 1.1), y = lerp(204, 184, e) + Math.sin(t * 2.2) * 1.5, r = Math.sin(t * 1.7) * .012 + (1 - e) * .05, on = lt > .4, d = decimo(35, y, 200, NUM, { lit: on ? [4] : [], t, rot: r }); sujeta(35, y, 200, 100); const [cx, cy] = caja5(d, 4);
+    if (on) { const a = muelle((lt - .4) / .8); g.save(); g.translate(cx, cy); g.scale(.5 + a * .65, .5 + a * .65); RO(-13, -17, 26, 34, '#fee761'); R(-13, -17, 26, 3, C.white); TXT('8', 0, 1, C.ink, 27, '#feae34'); g.restore(); aro(cx, cy, 30 + Math.sin(t * 6) * 1.5, clamp((lt - .5) * 3, 0, 1), t); } const k = ss(clamp(lt / dur, 0, 1)); return [1 + .13 * k, lerp(135, cx, k * .4), 206]; },
+  cajon(lt, dur, t) { salon(t); const o = back(clamp((lt - .1) / .45, 0, 1), 1.5), dy = o * 20, k = clamp((lt - .5) / .75, 0, 1), y = 246 - back(k, 1.5) * 62;
+    RO(24, 226, 222, 72, '#b86f50'); R(24, 226, 222, 4, '#e4a672'); RO(36, 236, 198, 48, '#3e2731');
+    if (k > 0) { g.save(); g.beginPath(); g.rect(0, 0, PW, k > .55 ? PH : 240 + dy); g.clip(); decimo(35, y, 200, NUM, { t, rot: Math.sin(k * 9) * (1 - k) * .16 }); g.restore(); }
+    if (k < .55) { RO(34, 240 + dy, 202, 42, '#d77643'); R(34, 240 + dy, 202, 3, '#e4a672'); R(34, 278 + dy, 202, 4, '#be4a2f'); RO(118, 256 + dy, 34, 7, '#feae34'); R(118, 256 + dy, 34, 2, '#fee761'); const h = clamp(lt / .3, 0, 1); mano(lerp(300, 150, ss(h)) + ss(clamp((lt - .55) / .25, 0, 1)) * 170, 262 + dy, t); }
+    if (k > .55) sujeta(35, y + (1 - clamp((k - .55) * 5, 0, 1)) * 120, 200, 100); if (k > .3 && k < .8) for (let i = 0; i < 10; i++) { const q = (k - .3) * 2; R(135 + (i - 4.5) * (12 + q * 14), 238 - Math.sin(q * 3) * 26 - i % 3 * 8, 3, 3, i % 2 ? C.yellow : C.white); } return [1.02 + .06 * qd(lt, dur), 135, 206]; },
+});
+Object.assign(SORTEO, {
+  gordo(lt, dur, t) { salaSorteo(t); const kb = clamp((lt - .55) / .5, 0, 1), sale = ss(kb); if (kb < 1) { g.globalAlpha = 1 - sale; bombo(135, 162, 78, t, 2.6 - lt * 2); g.globalAlpha = 1; }
+    // la bola cae del bombo, bota en el suelo y salta hacia la cámara
+    const f = clamp((lt - .35) / .35, 0, 1), s = clamp((lt - .7) / .55, 0, 1); if (lt > .35) { const y = s > 0 ? lerp(286, 112, back(s, 1.6)) : lerp(236, 286, f * f), r = s > 0 ? lerp(12, 42, back(s, 1.6)) : 12, q = lt > .66 && lt < .78 ? .3 : 0; if (s < 1) sombra(135, 298, 16 * (1 - s) + 3); g.save(); g.translate(135, y); g.scale(1 + q, 1 - q); g.rotate((1 - Math.min(1, s)) * 6); bola(0, 0, r, '????8', lt > 1.5 ? [4] : [], t); g.restore(); if (s >= 1) { TXT('EL', 46, 104, C.yellow, 12); TXT('GORDO', 46, 118, C.yellow, 12); } }
+    const e = muelle((lt - 1) / .9); if (e > 0) { const y = lerp(330, 196, e), d = decimo(35, y, 200, NUM, { lit: lt > 1.9 ? [4] : [], t }), [cx] = caja5(d, 4); rayo(135 + 28, 136, cx, d.cy, t, clamp((lt - 1.75) * 6, 0, 1)); if (lt > 1.9 && lt < 2.3) CHISPA(cx, d.cy + 14, (lt - 1.9) / .4, t); }
+    CARTEL('ÚLTIMA CIFRA', C.navy, (lt - .3) * 4); const sh = lt > 1.9 ? Math.exp(-(lt - 1.9) * 9) * 3 : 0; return [1 + .05 * qd(lt, dur), 135 + Math.sin(t * 80) * sh, 200]; },
+  reintegro(lt, dur, t) { salaSorteo(t); gordoB(t); const gz = 1 + .07 * Math.exp(-Math.max(0, lt - .9) * 5) * Math.sin(Math.max(0, lt - .9) * 24), y = 196 + Math.sin(t * 2) * 1.5; g.save(); g.translate(135, y + 50); g.scale(gz, gz); g.translate(-135, -y - 50); const d = decimo(35, y, 200, NUM, { lit: [4], verde: 1, t }); g.restore(); const [cx, cy] = caja5(d, 4); if (lt < .9) rayo(163, 136, cx, d.cy, t, 1); if (lt > .9) { if (lt < 1.3) CHISPA(cx, cy, (lt - .9) / .4, t); fuente(lt - .9, 26, cx, cy, 5); } placa('+20 €', 212, 178, (lt - 1.7) / .9); CARTEL('REINTEGRO', C.dgreen, (lt - (lt > 2.8 ? 2.8 : 0)) * 4); return [1.02 + .06 * qd(lt, dur), 140, 208]; },
+  unodiez(lt, dur, t) { salaSorteo(t); bola(135, 98, 30, '????8', [4], t); const T = 1.15; for (let i = 0; i < 10; i++) { const x = 42 + (i % 5) * 47, y = 178 + (i / 5 | 0) * 74, a = back((lt - i * .035) / .3, 2.2); if (lt < i * .035) continue; const es = i === 8, fin = lt > T, p = Math.floor((lt - .3) * 13), scan = !fin && lt > .35 && (p * 3) % 10 === i, q = es && fin ? muelle((lt - T) / .7) : 0, cae = !es && fin ? ss(clamp((lt - T - i * .02) * 4, 0, 1)) : 0;
+      g.save(); g.translate(x, y - q * 5 - (scan ? 4 : 0) + cae * 5); g.rotate(cae * (hsh(i, 1, 1) - .5) * .22); const z = a * (1 + q * .2 - cae * .08); g.scale(z, z); R(-17, -26, 40, 60, 'rgba(24,20,37,.45)'); const b = es && fin ? '#63c74d' : cae > .5 ? '#5a6988' : scan ? '#fee761' : '#ead4aa'; RO(-20, -30, 40, 60, b); R(-20, -30, 40, 3, cae > .5 ? '#8b9bb4' : C.white); R(-20, -30, 9, 60, es && fin ? '#265c42' : cae > .5 ? '#3a4466' : '#3e8948'); TXT(String(i), 5, 2, es && fin ? C.white : cae > .5 ? '#262b44' : C.ink, 27, es && fin ? '#265c42' : b); g.restore(); }
+    if (lt > T) { aro(42 + 3 * 47, 247, 40, 1, t); confeti(lt - T, 26, 183, 240, 3); } CARTEL(lt > T ? '1 DE CADA 10' : '¿CUÁL SALE?', C.plum, lt > T ? (lt - T) * 5 : lt * 4); return [1.01 + .03 * qd(lt, dur), 135, 200]; },
+  dosultimas(lt, dur, t) { salaSorteo(t); const T0 = [1.75, 2.45, 3.1]; [['???28', '1.º'], ['???51', '2.º'], ['???06', '3.º']].forEach(([s, e], i) => { const k = (lt - T0[i]) / .6; if (k <= 0) return; const y = lerp(-40, 116, caeY(k)), q = Math.abs(k - .5) < .06 ? .22 : 0; g.save(); g.translate(48 + i * 87, y); g.scale(1 + q, 1 - q); g.rotate((1 - Math.min(1, k)) * (i - 1.2)); bola(0, 0, 34, s, lt > 3.7 && i === 0 ? [3, 4] : [], t); g.restore(); if (k > .8) TXT(e, 48 + i * 87, 162, C.yellow, 12); });
+    const e = lt > .1, y = 200, d = decimo(35, y, 200, NUM, { lit: e ? [3, 4] : [], verde: lt > 4 ? 1 : 0, t }); const [a0, cy] = caja5(d, 3), [a1] = caja5(d, 4); if (lt < 1.7) aro((a0 + a1) / 2, cy, 34, clamp(lt * 1.6, 0, 1), t); if (lt > 3.7) rayo(60, 142, (a0 + a1) / 2, d.cy, t, clamp((lt - 3.7) * 7, 0, 1)); if (lt > 4) fuente(lt - 4, 26, (a0 + a1) / 2, cy, 9); placa('+100 €', 205, 182, (lt - 4.3) / .8); TXT('EJEMPLO', 40, 178, '#e4a672', 8); CARTEL('DOS ÚLTIMAS', C.navy, lt * 4); return [1 + .05 * qd(lt, dur), 135, 205]; },
+});
 Object.assign(PIX, { decimo_px: DECIMO, sorteo_px: SORTEO, baile_px: BAILE, barca_px: BARCA });
 const ESHD = HAYNB ? new Set(['cocina_px', 'piel_px']) : new Set();
 export function pixRender(nombre, acc, t, RW, RH) {
