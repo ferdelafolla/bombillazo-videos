@@ -65,6 +65,11 @@ os.makedirs(f'{R}/rpg/out', exist_ok=True); o = f'{R}/rpg/out/{gid}'
 if '--png' in sys.argv:
     run('node', 'render.mjs', 'Short1', f'{o}_mudo.mp4', '--d', gid, '--v', '--png', sys.argv[sys.argv.index('--png') + 1], cwd=f'{R}/rpg'); sys.exit()
 DT = json.load(open(f'{R}/rpg/page/data/{gid}/Short1.json'))['dur']; NT = 4; cs = [round(DT * k / NT * 24) / 24 for k in range(NT + 1)]
+# 22/12: ningún trozo empieza a mitad de una transición (necesita el último fotograma de la escena anterior)
+_ini = [x['start'] for x in json.load(open(f'{R}/rpg/page/data/{gid}/Short1.json'))['segs'][1:]]
+for _k in range(1, NT):
+    for _x in _ini:
+        if _x - .1 < cs[_k] < _x + .75: cs[_k] = round((_x + .8) * 24) / 24
 ps = [subprocess.Popen(['node', 'render.mjs', 'Short1', f'{o}_p{k}.mp4', '--d', gid, '--v', '--desde', str(cs[k]), '--hasta', str(cs[k + 1])], cwd=f'{R}/rpg') for k in range(NT)]
 if any(p.wait() for p in ps): sys.exit('fallo en un trozo del render')
 open(f'{o}_lista.txt', 'w').write(''.join(f"file '{o}_p{k}.mp4'\n" for k in range(NT)))
