@@ -1,7 +1,8 @@
 """Sube a YouTube los vídeos pedidos en publicar/youtube/<nombre>.json (si aún no tienen publicar/youtube/<nombre>.hecho.json).
 JSON: {"video": "videos/x.mp4", "titulo": "...", "descripcion": "...", "tags": [...], "categoria": "27",
        "publicar": "2026-10-20T13:00:00+02:00" (opcional: se sube privado y YouTube lo publica a esa hora),
-       "miniatura": "miniaturas/x.jpg" (opcional), "ia": true}
+       "miniatura": "miniaturas/x.jpg" (opcional), "ia": true,
+       "privado": true (opcional: se queda en privado, sin fecha; manda sobre "publicar")}
 Credenciales en secretos del repo: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN."""
 import glob, json, os, sys, datetime
 from google.oauth2.credentials import Credentials
@@ -39,6 +40,8 @@ for f in sorted(glob.glob('publicar/youtube/*.json')):
         t = datetime.datetime.fromisoformat(p['publicar']).astimezone(datetime.timezone.utc)
         if t > datetime.datetime.now(datetime.timezone.utc):
             status = {**status, 'privacyStatus': 'private', 'publishAt': t.strftime('%Y-%m-%dT%H:%M:%SZ')}
+    if p.get('privado'):
+        status = {k: v for k, v in status.items() if k != 'publishAt'}; status['privacyStatus'] = 'private'
     body = {'snippet': {'title': p['titulo'][:100], 'description': p.get('descripcion', '')[:5000], 'tags': p.get('tags', []),
                         'categoryId': str(p.get('categoria', '27')), 'defaultLanguage': 'es', 'defaultAudioLanguage': 'es'},
             'status': status}
@@ -48,7 +51,8 @@ for f in sorted(glob.glob('publicar/youtube/*.json')):
         while resp is None:
             _, resp = req.next_chunk()
         vid = resp['id']
-        out = {'id': vid, 'url': f'https://www.youtube.com/watch?v={vid}', 'estado': status}
+        out = {'id': vid, 'url': f'https://www.youtube.com/watch?v={vid}', 'estado': status,
+               'canal': resp['snippet'].get('channelTitle'), 'canal_id': resp['snippet'].get('channelId'), 'visibilidad': resp['status'].get('privacyStatus')}
         if p.get('miniatura'):
             try:
                 yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(p['miniatura'])).execute(); out['miniatura'] = 'ok'

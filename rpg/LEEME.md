@@ -1,3 +1,5 @@
+> **ALTO (22/12/2026, 22:45, orden del usuario): NO PUBLICAR NADA en ninguna red (YouTube, TikTok, Instagram; ni vidIQ, ni GitHub, ni Metricool) hasta que lo confirme en el chat.** Vale también para la tarea diaria: se pueden hacer los vídeos y dejarlos en `videos/`, pero sin subirlos ni programarlos, ni crear `publicar/<red>/<id>.json`. Avisarle de que están listos para ver. Esta nota se quita cuando el usuario dé el visto bueno.
+
 # Chispazo · versión "16-bit Pixel RPG"
 
 Motor propio sobre el estilo **pixel-rpg** de lemo-opuscar (MIT, © 2026 LemoLab). Se reutilizan su framebuffer indexado, sus paletas, su fuente y sus ventanas (`page/px.js`, `page/font.js`, `page/ui.js`, licencia en `page/LICENSE-lemo-opuscar`).
