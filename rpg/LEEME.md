@@ -1,4 +1,6 @@
 > **ALTO (22/12/2026, 22:45, orden del usuario): NO PUBLICAR NADA en ninguna red (YouTube, TikTok, Instagram; ni vidIQ, ni GitHub, ni Metricool) hasta que lo confirme en el chat.** Vale también para la tarea diaria: se pueden hacer los vídeos y dejarlos en `videos/`, pero sin subirlos ni programarlos, ni crear `publicar/<red>/<id>.json`. Avisarle de que están listos para ver. Esta nota se quita cuando el usuario dé el visto bueno.
+>
+> **ANTES DEL 29/12/2026 (lo hace el usuario):** ese día caduca `YT_REFRESH_TOKEN` y las subidas a YouTube por GitHub dejarán de funcionar. Tiene que (1) publicar la app en Google Cloud (pasarla de «En prueba» a «En producción») y (2) crear un secreto de cliente y un refresh token nuevos y sustituir los de GitHub (los actuales quedaron en un chat). Claves puestas y comprobadas el 22/12: canal Chispazo, UCHblJ7n1totCi4uFbM3H1dw. No copiar nunca las claves en el repo ni en el chat. Quitar esta nota cuando el usuario diga que está hecho.
 
 # Chispazo · versión "16-bit Pixel RPG"
 
