@@ -617,21 +617,15 @@ salaSorteo = function (t) {
 // —— manos con volumen: se dibujan como unión de tramos gruesos (muñeca, palma, falanges) con un solo contorno ——
 const masa = (T, col) => { for (const [a, b, w] of T) LN([a, b], C.ink, w + 2.4); for (const [a, b, w] of T) LN([a, b], col, w); };
 function manga(a, b, w0, w1) { const an = Math.atan2(b[1] - a[1], b[0] - a[0]), n = [-Math.sin(an), Math.cos(an)], q = (p, w, k) => [p[0] + n[0] * w * k, p[1] + n[1] * w * k]; POLY([q(a, w0, -.5), q(b, w1, -.5), q(b, w1, .5), q(a, w0, .5)], '#124e89', C.ink); POLY([q(a, w0, .12), q(b, w1, .12), q(b, w1, .4), q(a, w0, .4)], '#0099db'); const c = [a[0] + Math.cos(an) * 9, a[1] + Math.sin(an) * 9]; POLY([q(a, w0 + 5, -.5), q(c, w0 + 6, -.5), q(c, w0 + 6, .5), q(a, w0 + 5, .5)], '#c0cbdc', C.ink); LN([q(a, w0, .1), q(a, w0, .42)], C.white, 2); }
-// agarra el papel por las esquinas de abajo: dedos por detrás (asoman los nudillos), base del pulgar y pulgar por delante
+// manos CARTOON (22/12, pedido del usuario: «dan miedo, más sencillas»): bola, pulgar regordete, un brillo y puño blanco. Sin uñas, arrugas ni nudillos.
+function punoB(x, y, rx, ry) { O(x, y, rx, ry, C.white, C.ink); O(x + 2, y + ry * .35, rx - 5, ry * .4, '#c0cbdc'); }
 sujeta = function (x, y, w, h) { for (const d of [-1, 1]) { g.save(); g.translate(d < 0 ? x : x + w, y + h); g.scale(d, 1);
-  g.save(); g.beginPath(); g.rect(1, -70, 60, 140); g.clip(); masa([[[17, 14], [15, -6], 23], [[15, -6], [6, -25], 18], [[6, -25], [-14, -36], 15]], C.skin); LN([[25, 10], [23, -7], [14, -26]], C.skin2, 3); LN([[13, -8], [6, -22]], '#ead4aa', 3); LN([[17, -17], [10, -14]], C.skin2, 1); g.restore();
-  manga([25, 43], [74, 230], 29, 46);
-  const T = [[[23, 42], [17, 22], 27], [[16, 20], [7, 9], 29], [[5, 8], [-9, -4], 21], [[-9, -4], [-17, -17], 17]];
-  g.globalAlpha = .28; for (const [a, b, t] of T.slice(2)) LN([[a[0] - 3, a[1] + 4], [b[0] - 3, b[1] + 4]], C.ink, t); g.globalAlpha = 1;
-  masa(T, C.skin); // sombra por fuera y luz por dentro
-  LN([[33, 40], [28, 22], [19, 6]], C.skin2, 4); LN([[14, 44], [6, 24], [-5, 11]], C.skin2, 2); LN([[-13, 1], [0, 13]], '#ead4aa', 0.1); LN([[0, -3], [9, 5]], '#ead4aa', 3); LN([[-10, -13], [-6, -6]], '#ead4aa', 2);
-  LN([[-14, 1], [-9, 4]], C.skin2, 1); LN([[-12, -3], [-8, 0]], C.skin2, 1); LN([[14, 19], [6, 21]], C.skin2, 1);
-  g.save(); g.translate(-18.5, -19); g.rotate(-.55); O(0, 0, 5.2, 6.8, C.skin2); O(0, 0, 4.2, 5.8, '#f6d0c0'); R(-2, -5, 3, 2, C.white); g.restore(); g.restore(); } };
-// mano que tira del cajón: dorso, cuatro dedos doblados sobre el tirador y pulgar encima. (x, y) = tirador
-function manoTira(x, y) { g.save(); g.translate(x, y); manga([68, -5], [300, 30], 28, 40); g.scale(1, -1);
-  masa([[[66, 7], [48, 2], 24], [[46, 1], [33, 0], 31]], C.skin); LN([[62, 14], [48, 11], [36, 10]], '#ead4aa', 3); LN([[60, -4], [46, -11]], C.skin2, 3);
-  for (let i = 3; i >= 0; i--) { const yy = -11 + i * 7.6, l = [2, 0, 0, 4][i]; masa([[[31, yy], [15 + l, yy - 2], 7.5], [[15 + l, yy - 2], [8 + l, yy + 4], 7]], i < 1 ? C.skin2 : C.skin); LN([[29, yy + 2], [16 + l, yy]], '#ead4aa', 1); O(32, yy, 2, 2.5, C.skin2); }
-  masa([[[44, -11], [31, -20], 11], [[31, -20], [19, -17], 9]], C.skin); LN([[42, -9], [31, -17]], '#ead4aa', 2); O(19, -17, 3, 2.4, '#f6d0c0'); g.restore(); }
+  g.save(); g.beginPath(); g.rect(1, -70, 60, 140); g.clip(); O(3, -12, 14, 13, C.skin, C.ink); g.restore();
+  POLY([[8, 34], [34, 26], [66, 230], [22, 230]], '#124e89', C.ink); POLY([[15, 34], [23, 32], [46, 230], [32, 230]], '#0099db');
+  masa([[[9, 9], [10, 10], 37], [[5, 3], [-9, -7], 17]], C.skin); O(15, 13, 11, 11, C.skin); LN([[25, 14], [18, 23], [8, 26]], C.skin2, 4); O(-9, -9, 4, 3, '#ead4aa'); O(4, 4, 4, 3, '#ead4aa');
+  punoB(20, 31, 20, 9); g.restore(); } };
+function manoTira(x, y) { g.save(); g.translate(x, y); POLY([[50, -14], [300, -2], [300, 40], [50, 14]], '#124e89', C.ink); POLY([[50, 1], [300, 18], [300, 32], [50, 9]], '#0099db');
+  masa([[[33, 13], [21, 21], 13]], C.skin); masa([[[34, 0], [35, 0], 36]], C.skin); for (const [fx, fy] of [[15, -11], [11, 0], [15, 11]]) masa([[[fx + 14, fy * .8], [fx, fy], 12]], C.skin); O(31, 0, 13, 14, C.skin); LN([[44, 10], [36, 15], [30, 15]], C.skin2, 3); O(32, -9, 5, 3, '#ead4aa'); punoB(54, 1, 9, 19); g.restore(); }
 Object.assign(PIX, { decimo_px: DECIMO, sorteo_px: SORTEO, baile_px: BAILE, barca_px: BARCA });
 const ESHD = HAYNB ? new Set(['cocina_px', 'piel_px']) : new Set();
 export function pixRender(nombre, acc, t, RW, RH) {
