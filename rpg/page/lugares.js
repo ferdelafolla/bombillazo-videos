@@ -503,3 +503,6 @@ Object.assign(NOMBRE, { decimo_px: 'EL DÉCIMO', sorteo_px: 'EL SORTEO' });
 // 22/12/2026: la epidemia de baile de 1518 (pixel art 2D)
 Object.assign(BASE, { baile_px: hoy });
 Object.assign(NOMBRE, { baile_px: 'ESTRASBURGO' });
+// 22/12/2026: el Barça, 17 de 18 (pixel art 2D)
+Object.assign(BASE, { barca_px: hoy });
+Object.assign(NOMBRE, { barca_px: 'EL ESTADIO' });
