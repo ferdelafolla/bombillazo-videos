@@ -1,9 +1,7 @@
-{
- "error": "faltan secretos",
- "faltan": [
-  "YT_CLIENT_ID",
-  "YT_CLIENT_SECRET",
-  "YT_REFRESH_TOKEN"
- ],
- "pendientes": []
-}
+[
+ {
+  "id": "UCHblJ7n1totCi4uFbM3H1dw",
+  "titulo": "Chispazo",
+  "subs": "24"
+ }
+]
