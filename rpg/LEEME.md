@@ -499,3 +499,5 @@ El usuario dijo: «recréalo con código, nada de imagen, con transiciones». **
 - Lo que más gracia tiene: darle cara a la parte del cuerpo (pie, cerebro) y exagerar la reacción.
 - **`herramientas/remezcla.py guion voz.mp3`**: sube los susurros y rehace solo el audio, sin volver a renderizar. Pasarlo siempre que la voz lleve `[whispers]` o `[softly]`.
 - Efecto nuevo `grrr` en `FX2`.
+- **Brazos (22/12, dos quejas del usuario: «qué mal rollo el brazo», «da miedo»)**: SIEMPRE con `brazoC()` (una curva suave que se afina, manga con puño y mano `manoC`) y unidos al hombro. Nunca un brazo suelto en primer plano, ni pelos, bultos o texturas repetidas sobre la piel. Si el tema es la piel, se cuenta con el gesto (temblor con rayitas) y un chiste (la gallina `gallinaP`), y el detalle solo en el corte por dentro.
+- Regla general: si una parte del cuerpo se ve grande, tiene que ser lisa, redondeada y con pocas líneas.
