@@ -14,6 +14,8 @@ Para pedir una subida, añade un archivo `publicar/youtube/<nombre>.json` y haz 
 - La Action deja `publicar/youtube/<nombre>.hecho.json` con el enlace del vídeo, o con el error.
 - Cuota de la API: unas 6 subidas al día (cada subida gasta 1.600 de 10.000 unidades).
 
+- Desde el 02/11/2026 YouTube ya no deja en privado lo que suben los proyectos de Google sin auditar (historial de cambios de la API: https://developers.google.com/youtube/v3/revision_history). Aun así, probar primero con un solo vídeo.
+
 ### Claves (una sola vez)
 1. https://console.cloud.google.com → crea un proyecto ("Chispazo").
 2. APIs y servicios → Biblioteca → **YouTube Data API v3** → Habilitar.
@@ -27,7 +29,7 @@ Para pedir una subida, añade un archivo `publicar/youtube/<nombre>.json` y haz 
    - Copia el ID de cliente y el secreto.
 5. Abre https://developers.google.com/oauthplayground:
    - ⚙️ (arriba a la derecha) → marca **Use your own OAuth credentials** → pega el ID y el secreto.
-   - En el paso 1 escribe `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl` → **Authorize APIs**.
+   - En el paso 1 escribe `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube` → **Authorize APIs**.
    - Entra con la cuenta del canal Chispazo y acepta.
    - Paso 2 → **Exchange authorization code for tokens** → copia el **Refresh token**.
 6. GitHub → repo bombillazo-videos → Settings → Secrets and variables → Actions → New repository secret. Crea tres secretos:
