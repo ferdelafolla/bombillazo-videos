@@ -45,6 +45,12 @@ for f in sorted(glob.glob('publicar/youtube/*.json')):
     body = {'snippet': {'title': p['titulo'][:100], 'description': p.get('descripcion', '')[:5000], 'tags': p.get('tags', []),
                         'categoryId': str(p.get('categoria', '27')), 'defaultLanguage': 'es', 'defaultAudioLanguage': 'es'},
             'status': status}
+    # vídeos de más de 95 MB: van en trozos (videos/x.mp4.parte1, parte2…) por el límite de GitHub y se juntan aquí
+    if not os.path.exists(p['video']):
+        partes = sorted(glob.glob(glob.escape(p['video']) + '.parte*'))
+        if partes:
+            with open(p['video'], 'wb') as o:
+                for x in partes: o.write(open(x, 'rb').read())
     try:
         req = yt.videos().insert(part='snippet,status', body=body, media_body=MediaFileUpload(p['video'], chunksize=8 * 1024 * 1024, resumable=True))
         resp = None
