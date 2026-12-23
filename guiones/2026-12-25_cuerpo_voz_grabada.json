@@ -1,0 +1,265 @@
+{
+ "id": "2026-12-25_cuerpo_voz_grabada",
+ "titulo": "¿Por qué odias tu voz grabada?",
+ "serie": "CUERPO",
+ "tendencia": "Tanda pedida por el usuario la noche del 22/12 («genera muchísimos vídeos esta noche y publícalos estos días»)",
+ "fuentes": [
+  "Scientific American (Why does my voice sound different on recordings?): al hablar te oyes por el aire y por los huesos de la cabeza, que refuerzan los graves; la grabación solo recoge el aire",
+  "Popular Science / The Conversation (N. Bhatt): los demás nos oyen más parecido a la grabación"
+ ],
+ "remate": "¿ESA ES MI VOZ?",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    1.4,
+    "golpe"
+   ],
+   [
+    2.71,
+    "zoom"
+   ],
+   [
+    4.18,
+    "brillo"
+   ],
+   [
+    5.28,
+    "zoom_out"
+   ],
+   [
+    7.7,
+    "pop"
+   ],
+   [
+    8.85,
+    "pop"
+   ],
+   [
+    10.8,
+    "zoom"
+   ],
+   [
+    11.82,
+    "tic"
+   ],
+   [
+    13.81,
+    "zoom_out"
+   ],
+   [
+    14.73,
+    "pop"
+   ],
+   [
+    15.33,
+    "no"
+   ],
+   [
+    16.03,
+    "tic"
+   ],
+   [
+    17.3,
+    "zoom"
+   ],
+   [
+    18.22,
+    "no"
+   ],
+   [
+    20.07,
+    "pop"
+   ],
+   [
+    20.27,
+    "pop"
+   ]
+  ],
+  "gancho_lugar": "voz_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "voz_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "voz_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "voz_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "voz_px",
+   "escenas": [
+    {
+     "texto": "¿Esa es mi voz? ¡Qué HORROR!",
+     "tipo": "titulo",
+     "destacar": [
+      "¿Esa"
+     ],
+     "accion": "horror",
+     "at": [
+      0.08,
+      0.36,
+      0.48,
+      0.76,
+      1.44,
+      1.64
+     ],
+     "texto_grande": "¿ESA ES MI VOZ?"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "voz_px",
+   "escenas": [
+    {
+     "texto": "Tranquilo, el móvil no está roto.",
+     "tipo": "icono",
+     "destacar": [
+      "Tranquilo,"
+     ],
+     "accion": "roto",
+     "at": [
+      0.12,
+      1.03,
+      1.19,
+      1.47,
+      1.59,
+      1.83
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "voz_px",
+   "escenas": [
+    {
+     "texto": "Cuando hablas, te oyes por dos caminos: por el aire, ¡y por tus propios HUESOS!",
+     "tipo": "icono",
+     "destacar": [
+      "Cuando"
+     ],
+     "accion": "caminos",
+     "at": [
+      0.12,
+      0.38,
+      0.86,
+      1.02,
+      1.34,
+      1.54,
+      1.79,
+      2.46,
+      2.62,
+      2.78,
+      3.31,
+      3.62,
+      3.82,
+      4.1,
+      4.54
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "voz_px",
+   "escenas": [
+    {
+     "texto": "Los huesos suben los graves, y te crees un locutor.",
+     "tipo": "icono",
+     "destacar": [
+      "Los"
+     ],
+     "accion": "locutor",
+     "at": [
+      0.12,
+      0.22,
+      0.66,
+      0.94,
+      1.1,
+      1.66,
+      1.74,
+      1.9,
+      2.14,
+      2.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "voz_px",
+   "escenas": [
+    {
+     "texto": "Pero la grabación solo coge el aire, ¡y suena más fina!",
+     "tipo": "icono",
+     "destacar": [
+      "Pero"
+     ],
+     "accion": "fina",
+     "at": [
+      0.12,
+      0.21,
+      0.37,
+      0.93,
+      1.17,
+      1.45,
+      1.61,
+      2.09,
+      2.21,
+      2.53,
+      2.81
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "voz_px",
+   "escenas": [
+    {
+     "texto": "Y ahora, la mala noticia. ¡Los demás te oyen siempre así!",
+     "tipo": "icono",
+     "destacar": [
+      "Y"
+     ],
+     "accion": "noticia",
+     "at": [
+      0.12,
+      0.2,
+      0.84,
+      1.0,
+      1.24,
+      2.81,
+      3.0,
+      3.44,
+      3.56,
+      4.04,
+      4.52
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación"
+}

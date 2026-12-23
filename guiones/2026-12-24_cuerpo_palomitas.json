@@ -1,0 +1,290 @@
+{
+ "id": "2026-12-24_cuerpo_palomitas",
+ "titulo": "¿Por qué explotan las palomitas?",
+ "serie": "CUERPO",
+ "tendencia": "Tanda pedida por el usuario la noche del 22/12 («genera muchísimos vídeos esta noche y publícalos estos días»)",
+ "fuentes": [
+  "Virot y Ponomarenko, Journal of the Royal Society Interface, 2015 (Popcorn: critical temperature, jump and sound): unos 20 mg de agua por grano; casi todas explotan a 180 °C; una pata de almidón se comprime contra el suelo y las hace saltar",
+  "Science News Explores (How popcorn got its pop)"
+ ],
+ "remate": "¡BOMBA DE AGUA!",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    0.1,
+    "chisporroteo"
+   ],
+   [
+    1.0,
+    "chisporroteo"
+   ],
+   [
+    2.74,
+    "zoom"
+   ],
+   [
+    3.86,
+    "pop"
+   ],
+   [
+    5.37,
+    "zoom_out"
+   ],
+   [
+    5.99,
+    "chisporroteo"
+   ],
+   [
+    7.34,
+    "no"
+   ],
+   [
+    8.69,
+    "zoom"
+   ],
+   [
+    9.11,
+    "latido"
+   ],
+   [
+    10.31,
+    "latido"
+   ],
+   [
+    11.51,
+    "latido"
+   ],
+   [
+    12.91,
+    "golpe"
+   ],
+   [
+    12.96,
+    "brillo"
+   ],
+   [
+    14.06,
+    "zoom_out"
+   ],
+   [
+    14.43,
+    "pop"
+   ],
+   [
+    16.78,
+    "pop"
+   ],
+   [
+    18.16,
+    "golpe"
+   ],
+   [
+    18.23,
+    "brillo"
+   ],
+   [
+    18.73,
+    "zoom"
+   ],
+   [
+    21.5,
+    "pop"
+   ],
+   [
+    21.75,
+    "pop"
+   ],
+   [
+    22.05,
+    "pop"
+   ]
+  ],
+  "gancho_lugar": "palom_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "palom_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "palom_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "palom_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "palom_px",
+   "escenas": [
+    {
+     "texto": "¡Una palomita es una BOMBA de agua!",
+     "tipo": "titulo",
+     "destacar": [
+      "¡Una"
+     ],
+     "accion": "bomba",
+     "at": [
+      0.07,
+      0.32,
+      0.88,
+      1.04,
+      1.36,
+      1.92,
+      2.08
+     ],
+     "texto_grande": "¡BOMBA DE AGUA!"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "palom_px",
+   "escenas": [
+    {
+     "texto": "Dentro de cada grano hay una gotita.",
+     "tipo": "icono",
+     "destacar": [
+      "Dentro"
+     ],
+     "accion": "gotita",
+     "at": [
+      0.12,
+      0.52,
+      0.68,
+      0.92,
+      1.4,
+      1.64,
+      1.92
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "palom_px",
+   "escenas": [
+    {
+     "texto": "Con el calor se vuelve vapor, ¡y no puede salir!",
+     "tipo": "icono",
+     "destacar": [
+      "Con"
+     ],
+     "accion": "vapor",
+     "at": [
+      0.12,
+      0.21,
+      0.37,
+      0.77,
+      1.01,
+      1.25,
+      1.84,
+      2.05,
+      2.21,
+      2.53
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "palom_px",
+   "escenas": [
+    {
+     "texto": "Aprieta, aprieta... y a ciento ochenta grados, ¡la cáscara REVIENTA!",
+     "tipo": "icono",
+     "destacar": [
+      "Aprieta,"
+     ],
+     "accion": "revienta",
+     "at": [
+      0.12,
+      0.77,
+      1.81,
+      1.93,
+      2.09,
+      2.41,
+      2.81,
+      3.6,
+      3.77,
+      4.25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "palom_px",
+   "escenas": [
+    {
+     "texto": "Sale una patita de almidón, empuja la sartén, ¡y pega un salto de gimnasta!",
+     "tipo": "icono",
+     "destacar": [
+      "Sale"
+     ],
+     "accion": "salto",
+     "at": [
+      0.12,
+      0.24,
+      0.4,
+      0.72,
+      0.8,
+      1.56,
+      1.88,
+      2.0,
+      2.68,
+      2.96,
+      3.28,
+      3.44,
+      3.68,
+      3.84
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "palom_px",
+   "escenas": [
+    {
+     "texto": "Y el grano duro ya es una nube. ¡Cuidado, que viene otra!",
+     "tipo": "icono",
+     "destacar": [
+      "Y"
+     ],
+     "accion": "nube",
+     "at": [
+      0.12,
+      0.21,
+      0.37,
+      0.69,
+      1.09,
+      1.33,
+      1.49,
+      1.73,
+      2.69,
+      3.33,
+      3.45,
+      3.73
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación"
+}

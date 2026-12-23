@@ -1,0 +1,287 @@
+{
+ "id": "2026-12-25_cuerpo_mareo_coche",
+ "titulo": "¿Por qué te mareas leyendo en el coche?",
+ "serie": "CUERPO",
+ "tendencia": "Tanda pedida por el usuario la noche del 22/12 («genera muchísimos vídeos esta noche y publícalos estos días»)",
+ "fuentes": [
+  "Cleveland Clinic (Motion sickness): pasa cuando los ojos, el oído interno y el cuerpo mandan mensajes contradictorios al cerebro; guarda el libro o el móvil y mira a lo lejos o al horizonte",
+  "Scientific American (Why does reading in a moving car cause motion sickness?)"
+ ],
+ "remate": "¿TE MAREAS LEYENDO?",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    0.6,
+    "latido"
+   ],
+   [
+    1.97,
+    "zoom"
+   ],
+   [
+    2.59,
+    "golpe"
+   ],
+   [
+    3.14,
+    "golpe"
+   ],
+   [
+    4.09,
+    "zoom_out"
+   ],
+   [
+    6.06,
+    "pop"
+   ],
+   [
+    7.49,
+    "zoom"
+   ],
+   [
+    9.91,
+    "pop"
+   ],
+   [
+    11.14,
+    "zoom_out"
+   ],
+   [
+    11.46,
+    "no"
+   ],
+   [
+    13.11,
+    "grrr"
+   ],
+   [
+    14.45,
+    "zoom"
+   ],
+   [
+    15.77,
+    "pop"
+   ],
+   [
+    17.47,
+    "brillo"
+   ],
+   [
+    18.5,
+    "zoom_out"
+   ],
+   [
+    20.22,
+    "golpe"
+   ],
+   [
+    20.27,
+    "pelar"
+   ]
+  ],
+  "gancho_lugar": "mareo_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "mareo_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "mareo_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "mareo_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "mareo_px",
+   "escenas": [
+    {
+     "texto": "¿Te mareas leyendo en el coche?",
+     "tipo": "titulo",
+     "destacar": [
+      "¿Te"
+     ],
+     "accion": "lee",
+     "at": [
+      0.06,
+      0.16,
+      0.68,
+      1,
+      1.08,
+      1.2
+     ],
+     "texto_grande": "¿TE MAREAS LEYENDO?"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "mareo_px",
+   "escenas": [
+    {
+     "texto": "¡Es que en tu cabeza hay una PELEA!",
+     "tipo": "icono",
+     "destacar": [
+      "¡Es"
+     ],
+     "accion": "pelea",
+     "at": [
+      0.12,
+      0.25,
+      0.33,
+      0.49,
+      0.65,
+      0.97,
+      1.13,
+      1.29
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "mareo_px",
+   "escenas": [
+    {
+     "texto": "Tus ojos miran el móvil, y dicen: ¡estamos quietos!",
+     "tipo": "icono",
+     "destacar": [
+      "Tus"
+     ],
+     "accion": "ojosq",
+     "at": [
+      0.12,
+      0.29,
+      0.61,
+      0.85,
+      1.01,
+      1.41,
+      1.61,
+      2.05,
+      2.69
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "mareo_px",
+   "escenas": [
+    {
+     "texto": "Pero tu oído nota las curvas, y grita: ¡nos MOVEMOS!",
+     "tipo": "icono",
+     "destacar": [
+      "Pero"
+     ],
+     "accion": "oidom",
+     "at": [
+      0.12,
+      0.21,
+      0.33,
+      0.73,
+      1.09,
+      1.33,
+      1.77,
+      1.85,
+      2.49,
+      2.81
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "mareo_px",
+   "escenas": [
+    {
+     "texto": "El cerebro no sabe a quién creer, ¡y te pone malo!",
+     "tipo": "icono",
+     "destacar": [
+      "El"
+     ],
+     "accion": "malo",
+     "at": [
+      0.12,
+      0.28,
+      0.68,
+      0.92,
+      1.2,
+      1.28,
+      1.56,
+      2.01,
+      2.12,
+      2.4,
+      2.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "mareo_px",
+   "escenas": [
+    {
+     "texto": "¿La solución? Guarda el móvil, y mira lejos, al horizonte.",
+     "tipo": "icono",
+     "destacar": [
+      "¿La"
+     ],
+     "accion": "horizonte",
+     "at": [
+      0.12,
+      0.25,
+      1.21,
+      1.53,
+      1.69,
+      2.14,
+      2.25,
+      2.49,
+      3.05,
+      3.17
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "mareo_px",
+   "escenas": [
+    {
+     "texto": "Y si no funciona... ¡Para el coche!",
+     "tipo": "icono",
+     "destacar": [
+      "Y"
+     ],
+     "accion": "paracoche",
+     "at": [
+      0.12,
+      0.28,
+      0.44,
+      0.6,
+      1.76,
+      1.88,
+      2.04
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación"
+}

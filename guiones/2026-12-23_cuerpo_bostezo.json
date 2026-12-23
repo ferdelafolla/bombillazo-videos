@@ -1,0 +1,244 @@
+{
+ "id": "2026-12-23_cuerpo_bostezo",
+ "titulo": "¿Por qué se pegan los bostezos?",
+ "serie": "CUERPO",
+ "tendencia": "Tanda pedida por el usuario la noche del 22/12 («genera muchísimos vídeos esta noche y publícalos estos días»)",
+ "fuentes": [
+  "Live Science (Why is yawning contagious?): entre el 40 % y el 60 % de los voluntarios bosteza al ver un vídeo de bostezos; los perros bostezan más con el bostezo de su dueño; la idea de que enfría el cerebro es de un estudio de 2007",
+  "Cleveland Clinic (Why do you yawn): no hay una respuesta definitiva de para qué sirve"
+ ],
+ "remate": "¿SE TE PEGA?",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    3.3,
+    "pop"
+   ],
+   [
+    4.09,
+    "zoom"
+   ],
+   [
+    4.61,
+    "pop"
+   ],
+   [
+    5.11,
+    "pop"
+   ],
+   [
+    5.61,
+    "pop"
+   ],
+   [
+    7.36,
+    "zoom_out"
+   ],
+   [
+    8.88,
+    "no"
+   ],
+   [
+    10.5,
+    "zoom"
+   ],
+   [
+    12.82,
+    "pelar"
+   ],
+   [
+    13.85,
+    "zoom_out"
+   ],
+   [
+    15.17,
+    "pop"
+   ],
+   [
+    16.5,
+    "zoom"
+   ],
+   [
+    18.62,
+    "pop"
+   ]
+  ],
+  "gancho_lugar": "bostezo_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "bostezo_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "bostezo_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "bostezo_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "bostezo_px",
+   "escenas": [
+    {
+     "texto": "¡Ojo! Si miras este bostezo, igual BOSTEZAS tú.",
+     "tipo": "titulo",
+     "destacar": [
+      "¡Ojo!"
+     ],
+     "accion": "abre",
+     "at": [
+      0.2,
+      0.88,
+      1.04,
+      1.48,
+      1.64,
+      2.56,
+      2.96,
+      3.6
+     ],
+     "texto_grande": "¿SE TE PEGA?"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "bostezo_px",
+   "escenas": [
+    {
+     "texto": "En los experimentos, pica casi la mitad de la gente.",
+     "tipo": "icono",
+     "destacar": [
+      "En"
+     ],
+     "accion": "mitad",
+     "at": [
+      0.12,
+      0.21,
+      0.37,
+      1.31,
+      1.65,
+      2.01,
+      2.13,
+      2.41,
+      2.53,
+      2.65
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "bostezo_px",
+   "escenas": [
+    {
+     "texto": "¿Y para qué sirve? Nadie lo sabe seguro.",
+     "tipo": "icono",
+     "destacar": [
+      "¿Y"
+     ],
+     "accion": "paraque",
+     "at": [
+      0.12,
+      0.38,
+      0.62,
+      0.78,
+      1.58,
+      1.98,
+      2.14,
+      2.46
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "bostezo_px",
+   "escenas": [
+    {
+     "texto": "Una idea: enfría el cerebro, ¡como un VENTILADOR!",
+     "tipo": "icono",
+     "destacar": [
+      "Una"
+     ],
+     "accion": "ventila",
+     "at": [
+      0.12,
+      0.6,
+      1.0,
+      1.4,
+      1.52,
+      2.16,
+      2.32,
+      2.44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "bostezo_px",
+   "escenas": [
+    {
+     "texto": "¡Y hasta los perros se contagian de su dueño!",
+     "tipo": "icono",
+     "destacar": [
+      "¡Y"
+     ],
+     "accion": "perros",
+     "at": [
+      0.12,
+      0.21,
+      0.53,
+      0.85,
+      1.17,
+      1.37,
+      1.77,
+      1.89,
+      2.09
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "bostezo_px",
+   "escenas": [
+    {
+     "texto": "¿Has bostezado ya? Pues mira otra vez...",
+     "tipo": "icono",
+     "destacar": [
+      "¿Has"
+     ],
+     "accion": "otravez",
+     "at": [
+      0.68,
+      0.84,
+      1.4,
+      2.0,
+      2.16,
+      2.36,
+      2.64
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación"
+}

@@ -1,0 +1,289 @@
+{
+ "id": "2026-12-24_cuerpo_cancion_pegada",
+ "titulo": "¿Por qué se te pega una canción?",
+ "serie": "CUERPO",
+ "tendencia": "Tanda pedida por el usuario la noche del 22/12 («genera muchísimos vídeos esta noche y publícalos estos días»)",
+ "fuentes": [
+  "Cleveland Clinic (Why do songs get stuck in your head?): casi el 90 % los tiene al menos una vez por semana; duran de 15 a 30 segundos; escuchar la canción entera puede despegarla",
+  "Universidad de Reading, 2015: masticar chicle redujo un tercio las veces que la «oían» (98 voluntarios)"
+ ],
+ "remate": "¿CANCIÓN PEGADA?",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    0.75,
+    "pelar"
+   ],
+   [
+    2.74,
+    "zoom"
+   ],
+   [
+    4.16,
+    "pop"
+   ],
+   [
+    4.56,
+    "pop"
+   ],
+   [
+    4.96,
+    "pop"
+   ],
+   [
+    6.26,
+    "brillo"
+   ],
+   [
+    7.54,
+    "zoom_out"
+   ],
+   [
+    8.06,
+    "pop"
+   ],
+   [
+    9.51,
+    "zoom"
+   ],
+   [
+    11.28,
+    "zoom"
+   ],
+   [
+    13.25,
+    "zoom_out"
+   ],
+   [
+    15.72,
+    "brillo"
+   ],
+   [
+    15.86,
+    "zoom"
+   ],
+   [
+    16.68,
+    "pop"
+   ],
+   [
+    18.58,
+    "tic"
+   ],
+   [
+    19.78,
+    "zoom_out"
+   ],
+   [
+    21.95,
+    "golpe"
+   ]
+  ],
+  "gancho_lugar": "cancion_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "cancion_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "cancion_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "cancion_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "cancion_px",
+   "escenas": [
+    {
+     "texto": "¿Tienes una canción PEGADA en la cabeza?",
+     "tipo": "titulo",
+     "destacar": [
+      "¿Tienes"
+     ],
+     "accion": "pegada",
+     "at": [
+      0.14,
+      0.48,
+      0.72,
+      1.28,
+      1.64,
+      1.76,
+      1.84
+     ],
+     "texto_grande": "¿CANCIÓN PEGADA?"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "cancion_px",
+   "escenas": [
+    {
+     "texto": "No eres solo tú: le pasa a casi nueve de cada diez, ¡cada semana!",
+     "tipo": "icono",
+     "destacar": [
+      "No"
+     ],
+     "accion": "nueve",
+     "at": [
+      0.12,
+      0.28,
+      0.52,
+      0.84,
+      1.4,
+      1.6,
+      1.84,
+      1.96,
+      2.36,
+      2.68,
+      2.84,
+      3.08,
+      3.56,
+      3.96
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "cancion_px",
+   "escenas": [
+    {
+     "texto": "Se llama gusano de oído.",
+     "tipo": "icono",
+     "destacar": [
+      "Se"
+     ],
+     "accion": "gusano",
+     "at": [
+      0.12,
+      0.28,
+      0.68,
+      1.2,
+      1.32
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "cancion_px",
+   "escenas": [
+    {
+     "texto": "Es un trocito de medio minuto, ¡que da vueltas y vueltas!",
+     "tipo": "icono",
+     "destacar": [
+      "Es"
+     ],
+     "accion": "vueltas",
+     "at": [
+      0.12,
+      0.23,
+      0.39,
+      0.87,
+      1.03,
+      1.27,
+      1.72,
+      1.95,
+      2.15,
+      2.79,
+      2.87
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "cancion_px",
+   "escenas": [
+    {
+     "texto": "¿Cómo lo echas? Escucha la canción entera.",
+     "tipo": "icono",
+     "destacar": [
+      "¿Cómo"
+     ],
+     "accion": "entera",
+     "at": [
+      0.12,
+      0.25,
+      0.41,
+      1.23,
+      1.53,
+      1.69,
+      2.09
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "cancion_px",
+   "escenas": [
+    {
+     "texto": "O mastica CHICLE: en un estudio, la oían un tercio menos.",
+     "tipo": "icono",
+     "destacar": [
+      "O"
+     ],
+     "accion": "chicle",
+     "at": [
+      0.12,
+      0.32,
+      0.68,
+      1.4,
+      1.52,
+      1.64,
+      2.2,
+      2.36,
+      2.76,
+      3.04,
+      3.44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "cancion_px",
+   "escenas": [
+    {
+     "texto": "Ya está. ¿Se ha ido? La, la, la...",
+     "tipo": "icono",
+     "destacar": [
+      "Ya"
+     ],
+     "accion": "lalala",
+     "at": [
+      0.68,
+      0.88,
+      1.45,
+      1.56,
+      1.64,
+      2.36,
+      2.68,
+      3.27
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación"
+}

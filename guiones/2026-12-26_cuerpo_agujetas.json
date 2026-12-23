@@ -1,0 +1,306 @@
+{
+ "id": "2026-12-26_cuerpo_agujetas",
+ "titulo": "¿Qué son las agujetas?",
+ "serie": "CUERPO",
+ "tendencia": "Tanda pedida por el usuario la noche del 22/12 («genera muchísimos vídeos esta noche y publícalos estos días»)",
+ "fuentes": [
+  "Cleveland Clinic (Delayed onset muscle soreness): duele de uno a tres días después; desgarros diminutos en las fibras; mover los músculos con suavidad ayuda; rara vez dura más de cinco días",
+  "Houston Methodist (Is lactic acid buildup what causes muscle soreness?): el ácido láctico se va en una hora; los microdesgarros provocan inflamación"
+ ],
+ "remate": "¡NO PUEDO SENTARME!",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    0.7,
+    "golpe"
+   ],
+   [
+    1.85,
+    "zoom"
+   ],
+   [
+    3.05,
+    "golpe"
+   ],
+   [
+    4.18,
+    "zoom"
+   ],
+   [
+    5.62,
+    "no"
+   ],
+   [
+    6.4,
+    "pop"
+   ],
+   [
+    7.78,
+    "zoom_out"
+   ],
+   [
+    8.3,
+    "pelar"
+   ],
+   [
+    10.58,
+    "zoom"
+   ],
+   [
+    11.2,
+    "golpe"
+   ],
+   [
+    11.8,
+    "golpe"
+   ],
+   [
+    12.4,
+    "golpe"
+   ],
+   [
+    13.3,
+    "latido"
+   ],
+   [
+    14.65,
+    "zoom_out"
+   ],
+   [
+    15.52,
+    "pop"
+   ],
+   [
+    16.02,
+    "pop"
+   ],
+   [
+    16.67,
+    "pop"
+   ],
+   [
+    17.84,
+    "zoom"
+   ],
+   [
+    18.86,
+    "brillo"
+   ],
+   [
+    20.65,
+    "zoom_out"
+   ],
+   [
+    22.67,
+    "golpe"
+   ],
+   [
+    23.22,
+    "golpe"
+   ]
+  ],
+  "gancho_lugar": "aguj_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "aguj_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "aguj_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "aguj_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "aguj_px",
+   "escenas": [
+    {
+     "texto": "Ayer, gimnasio. Hoy, ¡no puedes ni SENTARTE!",
+     "tipo": "titulo",
+     "destacar": [
+      "Ayer,"
+     ],
+     "accion": "sentarte",
+     "at": [
+      0.14,
+      0.72,
+      1.99,
+      2.4,
+      2.64,
+      3,
+      3.12
+     ],
+     "texto_grande": "¡NO PUEDO SENTARME!"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "aguj_px",
+   "escenas": [
+    {
+     "texto": "¿Es ácido láctico? ¡No! Ese se va en una hora.",
+     "tipo": "icono",
+     "destacar": [
+      "¿Es"
+     ],
+     "accion": "acido",
+     "at": [
+      0.12,
+      0.36,
+      0.68,
+      1.48,
+      2.2,
+      2.44,
+      2.56,
+      2.68,
+      2.84,
+      3.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "aguj_px",
+   "escenas": [
+    {
+     "texto": "Son roturas diminutas en las fibras del músculo.",
+     "tipo": "icono",
+     "destacar": [
+      "Son"
+     ],
+     "accion": "roturas",
+     "at": [
+      0.12,
+      0.4,
+      0.76,
+      1.32,
+      1.48,
+      1.64,
+      1.96,
+      2.12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "aguj_px",
+   "escenas": [
+    {
+     "texto": "Tu cuerpo manda a los obreros a repararlas, ¡y la zona se inflama!",
+     "tipo": "icono",
+     "destacar": [
+      "Tu"
+     ],
+     "accion": "obreros",
+     "at": [
+      0.12,
+      0.28,
+      0.72,
+      0.87,
+      0.92,
+      1.08,
+      1.48,
+      1.56,
+      2.28,
+      2.44,
+      2.68,
+      3.0,
+      3.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "aguj_px",
+   "escenas": [
+    {
+     "texto": "Por eso duele uno, dos, o tres días después.",
+     "tipo": "icono",
+     "destacar": [
+      "Por"
+     ],
+     "accion": "dias",
+     "at": [
+      0.12,
+      0.21,
+      0.45,
+      0.93,
+      1.41,
+      1.92,
+      2.09,
+      2.25,
+      2.53
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "aguj_px",
+   "escenas": [
+    {
+     "texto": "¿El truco? Moverte, pero suave.",
+     "tipo": "icono",
+     "destacar": [
+      "¿El"
+     ],
+     "accion": "suave",
+     "at": [
+      0.12,
+      0.3,
+      1.02,
+      1.74,
+      2.06
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "aguj_px",
+   "escenas": [
+    {
+     "texto": "Y cuando ya estás bien... ¡otra vez pierna!",
+     "tipo": "icono",
+     "destacar": [
+      "Y"
+     ],
+     "accion": "pierna",
+     "at": [
+      0.12,
+      0.21,
+      0.53,
+      0.69,
+      1.01,
+      2.0,
+      2.41,
+      2.61
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación"
+}

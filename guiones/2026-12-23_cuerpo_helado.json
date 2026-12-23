@@ -1,0 +1,264 @@
+{
+ "id": "2026-12-23_cuerpo_helado",
+ "titulo": "¿Por qué el helado te congela el cerebro?",
+ "serie": "CUERPO",
+ "tendencia": "Tanda pedida por el usuario la noche del 22/12 («genera muchísimos vídeos esta noche y publícalos estos días»)",
+ "fuentes": [
+  "Cleveland Clinic (Brain freeze): los vasos de la cabeza se ensanchan para llevar calor; dura de unos segundos a dos minutos; pega la lengua o el pulgar al paladar",
+  "Johns Hopkins Medicine (How to ease brain freeze): lo provoca el frío en el paladar; el nervio trigémino lleva la señal de dolor"
+ ],
+ "remate": "¿CEREBRO CONGELADO?",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    0.05,
+    "golpe"
+   ],
+   [
+    0.35,
+    "brillo"
+   ],
+   [
+    2.74,
+    "zoom"
+   ],
+   [
+    5.71,
+    "pop"
+   ],
+   [
+    6.65,
+    "zoom_out"
+   ],
+   [
+    8.77,
+    "pop"
+   ],
+   [
+    9.27,
+    "pop"
+   ],
+   [
+    10.8,
+    "zoom"
+   ],
+   [
+    11.32,
+    "chisporroteo"
+   ],
+   [
+    13.07,
+    "golpe"
+   ],
+   [
+    13.97,
+    "zoom_out"
+   ],
+   [
+    16.09,
+    "brillo"
+   ],
+   [
+    17.38,
+    "zoom"
+   ],
+   [
+    19.9,
+    "pop"
+   ],
+   [
+    20.7,
+    "tic"
+   ]
+  ],
+  "gancho_lugar": "helado_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "helado_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "helado_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "helado_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "helado_px",
+   "escenas": [
+    {
+     "texto": "¡AY! ¡Se te ha congelado el cerebro!",
+     "tipo": "titulo",
+     "destacar": [
+      "¡AY!"
+     ],
+     "accion": "ay2",
+     "at": [
+      0.07,
+      0.72,
+      0.96,
+      1.08,
+      1.24,
+      1.72,
+      1.84
+     ],
+     "texto_grande": "¿CEREBRO CONGELADO?"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "helado_px",
+   "escenas": [
+    {
+     "texto": "Bueno, el cerebro no: ¡el susto es del PALADAR!",
+     "tipo": "icono",
+     "destacar": [
+      "Bueno,"
+     ],
+     "accion": "paladar",
+     "at": [
+      0.12,
+      0.6,
+      0.76,
+      1.24,
+      1.85,
+      2.12,
+      2.68,
+      2.92,
+      3.08
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "helado_px",
+   "escenas": [
+    {
+     "texto": "El helado lo enfría de golpe, y los vasos de sangre se abren a lo loco.",
+     "tipo": "icono",
+     "destacar": [
+      "El"
+     ],
+     "accion": "vasos",
+     "at": [
+      0.12,
+      0.21,
+      0.49,
+      0.61,
+      1.05,
+      1.17,
+      1.69,
+      1.81,
+      1.97,
+      2.25,
+      2.37,
+      2.77,
+      3.01,
+      3.29,
+      3.37,
+      3.49
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "helado_px",
+   "escenas": [
+    {
+     "texto": "Un nervio grita, ¡y a ti te duele la FRENTE!",
+     "tipo": "icono",
+     "destacar": [
+      "Un"
+     ],
+     "accion": "frente",
+     "at": [
+      0.12,
+      0.22,
+      0.54,
+      1.1,
+      1.26,
+      1.42,
+      1.66,
+      1.9,
+      2.18,
+      2.38
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "helado_px",
+   "escenas": [
+    {
+     "texto": "¿El truco? Pega la lengua al paladar, y lo calientas.",
+     "tipo": "icono",
+     "destacar": [
+      "¿El"
+     ],
+     "accion": "lengua",
+     "at": [
+      0.12,
+      0.25,
+      0.97,
+      1.21,
+      1.33,
+      1.57,
+      1.69,
+      2.25,
+      2.37,
+      2.49
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "helado_px",
+   "escenas": [
+    {
+     "texto": "En dos minutos, como nuevo. ¿Y qué haces? ¡Otra cucharada!",
+     "tipo": "icono",
+     "destacar": [
+      "En"
+     ],
+     "accion": "cuchara",
+     "at": [
+      0.12,
+      0.24,
+      0.36,
+      1.0,
+      1.24,
+      1.88,
+      2.04,
+      2.2,
+      3.37,
+      3.72
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación"
+}
