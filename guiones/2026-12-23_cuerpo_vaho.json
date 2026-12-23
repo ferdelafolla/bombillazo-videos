@@ -13,7 +13,32 @@
  "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
  "rpg": {
   "reel": true,
-  "sfx": [],
+  "sfx": [
+   [
+    3.1,
+    "pop"
+   ],
+   [
+    4.45,
+    "zoom"
+   ],
+   [
+    8.9,
+    "zoom_out"
+   ],
+   [
+    13.7,
+    "brillo"
+   ],
+   [
+    18.4,
+    "pop"
+   ],
+   [
+    19.0,
+    "pop"
+   ]
+  ],
   "gancho_lugar": "vaho_px",
   "fin": [
    "",
