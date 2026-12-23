@@ -107,7 +107,13 @@
       0.936,
       1.096
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "boxing_px",
+   "escenas": [
     {
      "texto": "Pero es tradición: era el día libre de los criados, el Boxing Day.",
      "tipo": "icono",
@@ -130,7 +136,13 @@
       3.4,
       3.88
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "boxing_px",
+   "escenas": [
     {
      "texto": "Y se jugaba contra el vecino, para viajar poco.",
      "tipo": "icono",
@@ -149,7 +161,13 @@
       1.76,
       2.12
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "boxing_px",
+   "escenas": [
     {
      "texto": "En mil novecientos sesenta y tres: ¡sesenta y seis goles en diez partidos!",
      "tipo": "icono",
@@ -172,7 +190,13 @@
       3.75,
       3.99
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "boxing_px",
+   "escenas": [
     {
      "texto": "El Fulham ganó ¡diez a uno!",
      "tipo": "icono",
@@ -188,7 +212,13 @@
       1.4,
       1.68
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "boxing_px",
+   "escenas": [
     {
      "texto": "Por eso, después de Navidad, en Inglaterra ¡toca FÚTBOL!",
      "tipo": "icono",

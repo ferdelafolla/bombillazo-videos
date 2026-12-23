@@ -109,7 +109,13 @@
       0.376,
       0.616
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "vaho_px",
+   "escenas": [
     {
      "texto": "Pero dentro, tus pulmones calientan el aire y lo llenan de agua invisible.",
      "tipo": "icono",
@@ -132,7 +138,13 @@
       3.293,
       3.773
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "vaho_px",
+   "escenas": [
     {
      "texto": "Al salir, ese vapor choca con el frío,",
      "tipo": "icono",
@@ -150,7 +162,13 @@
       1.96,
       2.12
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "vaho_px",
+   "escenas": [
     {
      "texto": "y se junta en gotitas diminutas: ¡una NUBE!",
      "tipo": "icono",
@@ -168,7 +186,13 @@
       2.213,
       2.533
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "vaho_px",
+   "escenas": [
     {
      "texto": "Si el aire está muy seco, aunque haga frío, casi no se ve.",
      "tipo": "icono",
@@ -191,7 +215,13 @@
       2.891,
       3.011
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "vaho_px",
+   "escenas": [
     {
      "texto": "Así que no eres un dragón: eres una fábrica de nubes.",
      "tipo": "icono",

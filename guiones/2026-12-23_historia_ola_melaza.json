@@ -106,7 +106,13 @@
       1.293,
       1.453
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "melaza_px",
+   "escenas": [
     {
      "texto": "Pero revienta un depósito gigante: la ola va a cincuenta y seis por hora.",
      "tipo": "icono",
@@ -130,7 +136,13 @@
       4.2,
       4.36
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "melaza_px",
+   "escenas": [
     {
      "texto": "Atrapa a la gente: mueren veintiuna personas.",
      "tipo": "icono",
@@ -147,7 +159,13 @@
       1.787,
       2.387
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "melaza_px",
+   "escenas": [
     {
      "texto": "Y con el frío de enero, la melaza se espesa.",
      "tipo": "icono",
@@ -167,7 +185,13 @@
       2.12,
       2.28
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "melaza_px",
+   "escenas": [
     {
      "texto": "Diez grados menos: ¡diez veces más espesa!",
      "tipo": "icono",
@@ -184,7 +208,13 @@
       2.314,
       2.474
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "melaza_px",
+   "escenas": [
     {
      "texto": "Por eso costaba tanto salir de aquella ola de melaza.",
      "tipo": "icono",
