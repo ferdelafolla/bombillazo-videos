@@ -509,3 +509,6 @@ Object.assign(NOMBRE, { barca_px: 'EL ESTADIO' });
 // 22/12/2026: tanda del cuerpo (pixel art 2D)
 Object.assign(BASE, { hipo_px: hoy, gallina_px: hoy, tripa_px: hoy, pie_px: hoy });
 Object.assign(NOMBRE, { hipo_px: 'EL HIPO', gallina_px: 'LA PIEL', tripa_px: 'LA TRIPA', pie_px: 'EL PIE' });
+// 23/12/2026: el vaho y la ola de melaza (pixel art 2D)
+Object.assign(BASE, { vaho_px: hoy, melaza_px: hoy });
+Object.assign(NOMBRE, { vaho_px: 'LA CALLE', melaza_px: 'BOSTON · 1919' });

@@ -799,6 +799,157 @@ const PIEZZ = {
   encima(lt, dur, t) { salonS(t); const b = clamp((lt - .55) / .45, 0, 1), y = lerp(-20, 236, b * b), pum = lt > 1, q = lt - 1; O(135, 318, 40 + b * 46, 12 + b * 6, 'rgba(24,20,37,.5)'); pieC(135, 262 + (pum ? 34 : 0), { t, s: 1.02, sq: pum ? 1.15 : 0, ojos: 'gran', boca: pum ? 'mueca' : 'o', miraV: -1.6 }); trasero(135, y, pum ? .5 + Math.exp(-q * 5) * Math.cos(q * 20) : 0); if (pum) for (let i = 0; i < 10; i++) { const d = i % 2 ? 1 : -1; O(135 + d * (60 + q * 60 + i * 4), 320 - i % 3 * 5, 9 * Math.max(0, 1 - q * 1.2), 7 * Math.max(0, 1 - q * 1.2), '#c0cbdc'); } const sh = pum ? Math.exp(-q * 6) * 7 : 0; return [1.03 + .05 * qd(lt, dur), 135 + Math.sin(t * 90) * sh, 220 + Math.cos(t * 80) * sh]; },
 };
 Object.assign(PIX, { decimo_px: DECIMO, sorteo_px: SORTEO, baile_px: BAILE, barca_px: BARCA, hipo_px: HIPO, gallina_px: GALLINA, tripa_px: TRIPA, pie_px: PIEZZ });
+// ===================== 23/12/2026 · CUERPO: el vaho (¿por qué echas «humo» al respirar con frío?) =====================
+const NIEVE = (t, n = 60, v = 22, ymax = PH) => { for (let i = 0; i < n; i++) { const z = .5 + hsh(i, 5, 3), y = (t * v * z + hsh(i, 1, 3) * ymax) % ymax; R(hsh(i, 2, 3) * PW + Math.sin(t * z * 1.3 + i) * 7, y, 1 + z * 1.4, 1 + z * 1.4, z > 1.2 ? C.white : '#c0cbdc'); } };
+// calle de invierno de noche: edificios con ventanas, guirnalda, farola, acera en fuga y nieve
+function calleFria(t) {
+  GRAD(0, 300, ['#181425', '#262b44', '#3a4466']); for (let i = 0; i < 26; i++) R(hsh(i, 7, 1) * PW, hsh(i, 8, 1) * 90, 1, 1, Math.sin(t * 2 + i) > .3 ? C.white : '#8b9bb4');
+  O(214, 44, 13, 13, '#ead4aa'); O(209, 40, 4, 3, '#c0cbdc'); O(219, 49, 3, 3, '#c0cbdc'); brillo(214, 44, 48, '#ead4aa', .18);
+  // edificios del fondo (más oscuros) y del medio (con balcones)
+  for (const [x, w, h, c] of [[-10, 70, 190, '#262b44'], [58, 56, 160, '#2a2f4a'], [112, 64, 205, '#262b44'], [174, 50, 150, '#2a2f4a'], [222, 60, 185, '#262b44']]) { const y = 300 - h; RO(x, y, w, h, c, C.ink); R(x, y, w, 3, '#3a4466'); for (let r = 0; r < 7; r++) for (let k = 0; k < 3; k++) { const wx = x + 7 + k * (w - 14) / 3, wy = y + 14 + r * 24; if (wy > 280) continue; const on = hsh(x, r, k) > .45; RO(wx, wy, 9, 12, on ? '#feae34' : '#193c3e'); if (on) { R(wx, wy, 9, 3, '#fee761'); brillo(wx + 4, wy + 6, 14, '#feae34', .22); } } }
+  // guirnalda de luces de calle a calle
+  for (const [y0, amp, ph] of [[70, 18, 0], [112, 14, 1]]) { const pts = []; for (let x = -5; x <= PW + 5; x += 6) pts.push([x, y0 + Math.sin(x / PW * Math.PI) * amp]); LN(pts, C.ink, 2); for (let i = 0; i < 12; i++) { const x = 8 + i * 23, y = y0 + Math.sin(x / PW * Math.PI) * amp + 3, on = Math.sin(t * 3 + i * 1.7 + ph) > -.2, col = [C.yellow, C.red, C.cyan, C.lime][(i + ph) % 4]; O(x, y, 2.5, 3, on ? col : '#5a6988', C.ink); if (on) brillo(x, y, 9, col, .45); } }
+  // farola
+  R(238, 150, 5, 150, C.ink); R(239, 150, 3, 150, '#3a4466'); RO(230, 136, 21, 18, '#5a6988'); R(233, 139, 15, 12, '#fee761'); POLY([[228, 136], [253, 136], [240, 126]], '#3a4466', C.ink); brillo(240, 146, 60, '#fee761', .35);
+  // acera en fuga con bordillo nevado
+  R(0, 296, PW, 184, '#5a6988'); PISO(300, PH, 9, (i, a, b) => { R(0, a, PW, 1, '#3a4466'); for (let k = -6; k < 7; k++) { const x = FUGA(135 + k * 30 + (i % 2) * 15, a, 300, PH, 2.6); R(x, a, 1, b - a, '#3a4466'); } }); R(0, 294, PW, 6, C.white); R(0, 299, PW, 2, '#c0cbdc'); for (let i = 0; i < 14; i++) O(i * 21 + 6, 295, 9, 3, C.white);
+  brillo(240, 330, 90, '#fee761', .14);
+}
+// bufanda (va entre el cuello y la cabeza) y gorro de lana
+const bufanda = (x, y) => () => { masa([[[x - 26, y + 50], [x + 26, y + 50], 15]], '#e43b44'); LN([[x - 24, y + 46], [x + 22, y + 46]], '#f6757a', 2); for (let i = -2; i <= 2; i++) R(x + i * 10 - 1, y + 44, 3, 12, C.white); masa([[[x + 14, y + 54], [x + 20, y + 96], 12]], '#e43b44'); for (const yy of [64, 76, 88]) R(x + 10, y + yy, 16, 3, C.white); for (let i = 0; i < 4; i++) R(x + 12 + i * 3, y + 98, 2, 6, '#e43b44'); };
+function gorroLana(x, y, t) { g.beginPath(); g.arc(x, y - 12, 36, Math.PI, 0); g.closePath(); g.fillStyle = C.ink; g.fill(); g.beginPath(); g.arc(x, y - 12, 34, Math.PI, 0); g.closePath(); g.fillStyle = '#124e89'; g.fill(); for (let i = -2; i <= 2; i++) LN([[x + i * 12, y - 14], [x + i * 9, y - 40]], '#0099db', 2); RO(x - 37, y - 18, 74, 10, '#c0cbdc'); for (let i = 0; i < 9; i++) R(x - 34 + i * 8, y - 16, 3, 6, C.white); const b = Math.sin(t * 4) * 2; O(x + b, y - 50, 9, 9, C.white, C.ink); O(x - 3 + b, y - 53, 3, 3, '#ead4aa'); }
+// nube de vaho: soplos que salen de (x0, y0) hacia dir, crecen, suben y se desvanecen. on(edad) = cuánto sale en cada instante
+function vaho(x0, y0, lt, t, o = {}) {
+  const dir = o.dir || 1, s = o.s || 1, n = o.n || 18, ini = o.ini ?? .2, fin = o.fin ?? 99, cols = o.cols || ['#8b9bb4', '#c0cbdc', C.white], vida = o.vida || 1.7;
+  for (let i = n - 1; i >= 0; i--) { const nace = ini + i * (o.paso || .09); if (nace > lt || nace > fin) continue; const a = lt - nace; if (a > vida) continue; const k = a / vida, r = (4 + k * 22) * s * (.8 + hsh(i, 9, 1) * .4), x = x0 + dir * (a * 70 * s + Math.sin(a * 3 + i) * 4) * (1 - k * .3), y = y0 - a * 16 * s + Math.sin(i * 2.1 + t) * 3 * k;
+    g.globalAlpha = clamp((1 - k) * 1.6, 0, 1) * (o.alfa ?? 1); O(x, y + r * .15, r, r * .8, cols[0]); O(x - r * .1, y, r * .86, r * .7, cols[1]); O(x - r * .3, y - r * .2, r * .45, r * .35, cols[2]); g.globalAlpha = 1; }
+}
+// molécula de agua (vapor): O azul con dos H blancas
+const H2O = (x, y, a, s = 1) => { for (const d of [-1, 1]) O(x + Math.cos(a + d * .9) * 4.5 * s, y + Math.sin(a + d * .9) * 4.5 * s, 2.4 * s, 2.4 * s, C.white, C.ink); O(x, y, 3.6 * s, 3.6 * s, '#0099db', C.ink); R(x - 1.5 * s, y - 2 * s, 1.5, 1.5, '#2ce8f5'); };
+// gotita con brillo
+const GOTA = (x, y, r) => { O(x, y, r, r, '#0099db', C.ink); O(x - r * .1, y - r * .1, r * .7, r * .7, '#2ce8f5'); O(x - r * .35, y - r * .35, Math.max(1, r * .28), Math.max(1, r * .28), C.white); };
+// nube cartoon con cara
+function nubeCara(x, y, s, t, o = {}) { g.save(); g.translate(x, y); g.scale(s, s); const P = [[-30, 6, 18], [-12, -8, 22], [12, -10, 20], [30, 4, 17], [0, 10, 22]]; for (const [a, b, r] of P) O(a, b, r + 1.5, r + 1.5, C.ink); for (const [a, b, r] of P) O(a, b, r, r, '#c0cbdc'); for (const [a, b, r] of P) O(a - 2, b - 3, r - 3, r - 4, C.white); for (const d of [-1, 1]) { O(d * 10, 0, 4, 5, C.ink); R(d * 10 - 2, -3, 2, 2, C.white); O(d * 20, 8, 4, 2.5, C.pink); } if (o.boca === 'o') O(0, 10, 4, 5, '#733e39', C.ink); else LN([[-6, 8], [0, 13], [6, 8]], C.ink, 2); g.restore(); }
+// termómetro: k 0-1
+function termo(x, y, k, h = 60) { RO(x - 5, y - h, 10, h, C.white); O(x, y + 4, 9, 9, C.white, C.ink); const c = k > .5 ? C.red : '#0099db'; O(x, y + 4, 6, 6, c); R(x - 2, y - h * k + 2, 4, h * k, c); for (let i = 1; i < 5; i++) R(x + 5, y - h * i / 5, 4, 1, C.ink); }
+const VX = 108, VY = 240;   // cabeza del protagonista en la calle (la boca queda en VY + 21)
+const tioFrio = (t, o = {}) => { tio(VX, VY + (o.dy || 0), { t, ropa: '#3e8948', luz: '#63c74d', pelo: '#3e2731', antes: bufanda(VX, VY + (o.dy || 0)), brazos: o.brazos || [[62, 372], [154, 372]], ...o }); gorroLana(VX, VY + (o.dy || 0), t); };
+const VAHO = {
+  idle(t) { calleFria(t); tioFrio(t); NIEVE(t); },
+  sopla(lt, dur, t) { calleFria(t); const ins = lt < .35, sq = lt > .35 ? Math.exp(-(lt - .35) * 4) * .5 : 0; tioFrio(t, { ojos: lt > .5 && lt < 2.2 ? 'gran' : 'ab', boca: ins ? 'son' : 'o', abre: ins ? 0 : 2, sq: -sq, mira: lt > .9 ? 1.4 : 0, cejas: lt > .9 ? 2 : 0, hombros: ins ? 4 : 0 }); vaho(VX + 6, VY + 22, lt, t, { ini: .35, n: 30, paso: .08, s: 1.15 }); NIEVE(t); return [1.02 + .06 * qd(lt, dur), 135, 230]; },
+  dragon(lt, dur, t) { calleFria(t); const a = back(clamp(lt / .3, 0, 1), 2); // alas detrás
+    if (a > 0) for (const d of [-1, 1]) { g.save(); g.translate(VX + d * 44, VY + 92); g.scale(d * a, a); g.rotate(-.2 + Math.sin(t * 9) * .12); POLY([[0, 0], [70, -70], [62, -40], [84, -36], [66, -14], [80, 0], [52, 10]], '#265c42', C.ink); POLY([[6, -2], [62, -58], [56, -36], [74, -32], [58, -14]], '#3e8948'); LN([[0, 0], [70, -70]], '#63c74d', 2); g.restore(); }
+    tioFrio(t, { ojos: 'ab', boca: 'o', abre: 3, mira: 1.2, cejas: -2 });
+    if (a > 0) for (const d of [-1, 1]) { g.save(); g.translate(VX + d * 20, VY - 44); g.scale(a, a); POLY([[-6, 4], [6, 4], [d * 9, -20]], '#feae34', C.ink); POLY([[-2, 3], [4, 3], [d * 6, -14]], '#fee761'); g.restore(); }
+    const f = lt < 1.05; vaho(VX + 6, VY + 22, lt, t, { ini: .15, n: 16, paso: .05, s: 1.1, fin: 1.0, cols: f ? ['#be4a2f', '#f77622', '#fee761'] : ['#8b9bb4', '#c0cbdc', C.white] });
+    if (lt > .95) TXT('?', 214, 150 + Math.sin(t * 6) * 3, C.yellow, 40); CARTEL('¿DRAGÓN?', C.dgreen, (lt - .2) * 5); NIEVE(t); return [1.06, 135, 226]; },
+  pulmon(lt, dur, t) { const r = .5 - Math.cos(t * 2.2) * .5, cal = ss(clamp((lt - .7) / 1.2, 0, 1)), agua = clamp((lt - 2.3) / 1.2, 0, 1); torso(t, { resp: r });
+    // aire que entra frío (azul) y se calienta dentro (naranja)
+    for (let i = 0; i < 14; i++) { const k = (t * .5 + i / 14) % 1; const y = 40 + k * 90; O(135 + Math.sin(i * 2 + t * 5) * 3, y, 2.5, 2.5, k > .6 && cal > .3 ? '#f77622' : C.cyan, C.navy); }
+    for (const d of [-1, 1]) for (let i = 0; i < 9; i++) { const a = t * .9 + i * .7, x = 135 + d * (34 + Math.cos(a) * 16 + (i % 3) * 6), y = 172 + Math.sin(a * 1.3) * 22 + (i % 2) * 10; O(x, y, 3, 3, cal > .5 ? (i % 2 ? '#f77622' : '#feae34') : C.cyan, C.ink); }
+    if (agua > 0) for (const d of [-1, 1]) for (let i = 0; i < 6 * agua; i++) { const a = t * 1.4 + i * 1.1, x = 135 + d * (30 + Math.cos(a) * 20), y = 180 + Math.sin(a) * 26; H2O(x, y, t * 3 + i, .9); }
+    if (cal > 0) brillo(135, 180, 90, '#f77622', cal * .3); termo(222, 150, lerp(.15, .85, cal), 64); TXT(cal > .5 ? 'CALOR' : 'FRÍO', 222, 172, cal > .5 ? C.amber : C.cyan, 10);
+    etiqueta('PULMONES', 92, 190, 50, 236, (lt - .4) * 4); if (agua > 0) etiqueta('VAPOR DE AGUA', 158, 186, 196, 256, (lt - 2.6) * 4);
+    CARTEL(lt > 2.3 ? '+ AGUA INVISIBLE' : 'AIRE CALENTITO', lt > 2.3 ? C.navy : C.rust, lt > 2.3 ? (lt - 2.3) * 5 : (lt - .3) * 4); return [1.18 - .12 * qd(lt, dur), 135, 186]; },
+  choque(lt, dur, t) { // corte de lado: boca a la izquierda, frío a la derecha
+    GRAD(0, PH, ['#124e89', '#0099db', '#124e89']); g.save(); g.beginPath(); g.rect(0, 0, 118, PH); g.clip(); GRAD(0, PH, ['#a22633', '#be4a2f', '#a22633']); brillo(40, 240, 120, '#f77622', .5); g.restore(); for (let i = 0; i < 26; i++) { const y = i * 19; POLY([[112 + Math.sin(t * 3 + i) * 3, y], [126 + Math.sin(t * 3 + i + 1) * 3, y + 10], [112 + Math.sin(t * 3 + i + 2) * 3, y + 19]], '#f6757a'); }
+    NIEVE(t, 40, 16); // cara de perfil a la izquierda
+    O(-26, 236, 84, 96, C.skin, C.ink); O(-36, 216, 60, 64, '#f0c8a8'); POLY([[52, 196], [72, 220], [54, 226]], C.skin, C.ink); O(24, 196, 7, 8, C.white, C.ink); O(28, 197, 3.4, 4, C.ink); LN([[14, 182], [32, 184]], '#3e2731', 3); O(40, 240, 12, 13, '#733e39', C.ink); O(41, 246, 6, 4, C.pink); for (let i = 0; i < 3; i++) R(-30 + i * 20, 296 - i * 4, 22, 14, '#e43b44'); O(10, 214, 9, 5, C.pink);
+    // moléculas: rápidas en lo caliente, frenan en lo frío
+    for (let i = 0; i < 22; i++) { const ph = (lt * .55 + hsh(i, 1, 4)) % 1, xs = 54 + ph * 260, cold = xs > 120, x = cold ? 120 + (xs - 120) * .55 : xs, j = cold ? 1.5 : 7, y = 240 + (hsh(i, 2, 4) - .5) * 70 * (1 + ph) + Math.sin(t * (cold ? 5 : 22) + i) * j; if (x > PW) continue; H2O(x, y, t * (cold ? 2 : 14) + i, 1.15); if (!cold) LN([[x - 12, y], [x - 6, y]], C.yellow, 1); }
+    etiqueta('CALOR', 70, 170, 60, 132, (lt - .2) * 4); etiqueta('FRÍO', 200, 170, 210, 132, (lt - .6) * 4);
+    CARTEL('¡CHOCA CON EL FRÍO!', C.navy, lt * 4); return [1.02 + .05 * qd(lt, dur), 150, 226]; },
+  nube(lt, dur, t) { GRAD(0, PH, ['#124e89', '#0099db', '#124e89']); NIEVE(t, 40, 16); const j = ss(clamp((lt - .2) / 1.2, 0, 1)), cn = clamp((lt - 1.6) / .8, 0, 1), cara = lt > 2.45;
+    const G = [[70, 200], [150, 180], [210, 236], [100, 274], [176, 296]]; if (cn < 1) G.forEach(([gx, gy], gi) => { g.globalAlpha = 1 - cn; for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283 + t * .8 + gi, r = lerp(52, 6, j), x = gx + Math.cos(a) * r, y = gy + Math.sin(a) * r; H2O(x, y, t * 4 + i, 1); } if (j > .6) GOTA(gx, gy, lerp(3, 9, (j - .6) / .4)); g.globalAlpha = 1; });
+    if (j > .7 && lt < 1.9) etiqueta('GOTITA', 150, 170, 150, 120, (lt - 1) * 4);
+    if (cn > 0) { const s = cara ? .92 + muelle((lt - 2.45) / .6) * .28 : lerp(.3, .92, ss(cn)); nubeCara(140, 236 + Math.sin(t * 2) * 3, s * 1.7, t, { boca: cara ? 'o' : '' }); if (!cara) G.forEach(([gx, gy]) => GOTA(lerp(gx, 140, cn), lerp(gy, 236, cn), 9 * (1 - cn))); }
+    if (cara) aro(140, 236, 98, 1, t); CARTEL(cara ? '¡UNA NUBE!' : 'SE JUNTAN EN GOTITAS', cara ? C.dgreen : C.navy, cara ? (lt - 2.45) * 6 : lt * 4); return [1.02 + .05 * qd(lt, dur), 140, 226]; },
+  seco(lt, dur, t) { R(0, 0, PW, PH, C.ink); R(0, 296, PW, 184, '#5a6988'); R(0, 296, PW, 4, C.white); const sec = clamp((lt - .9) / .3, 0, 1);
+    for (const [x0, hum] of [[0, 1], [136, 0]]) { g.save(); g.beginPath(); g.rect(x0, 66, 134, 234); g.clip(); if (hum) { GRAD(66, 356, ['#3a4466', '#5a6988', '#8b9bb4']); for (let i = 0; i < 18; i++) { const k = (t * .3 + hsh(i, 4, 1)) % 1; g.globalAlpha = .35; O(x0 + hsh(i, 5, 1) * 134, 90 + k * 260, 10 + hsh(i, 6, 1) * 12, 5, C.white); g.globalAlpha = 1; } } else { GRAD(66, 356, ['#181425', '#262b44', '#3a4466']); for (let i = 0; i < 14; i++) R(x0 + hsh(i, 7, 2) * 134, 80 + hsh(i, 8, 2) * 80, 1, 1, C.white); }
+      R(x0, 262, 134, 40, '#5a6988'); R(x0, 260, 134, 4, C.white); g.translate(x0 + 60, 0); g.scale(.55, .55); g.translate(-VX, 96); tioFrio(t, { boca: 'o', abre: 1, ojos: hum ? 'ab' : 'media', mira: hum ? 1 : 0, brazos: [[60, 400], [156, 400]] }); g.restore(); g.save(); g.beginPath(); g.rect(x0, 66, 134, 234); g.clip();
+      vaho(x0 + 66, 197, (lt * 1.3) % 2.2 + .25, t, { ini: .2, n: 22, paso: .07, s: .75, alfa: hum ? 1 : lerp(1, .12, sec) }); g.restore(); RO(x0 + 4, 70, 126, 22, hum ? '#124e89' : '#b86f50'); TXT(hum ? 'AIRE HÚMEDO' : 'AIRE SECO', x0 + 67, 82, C.white, 12);
+      for (let i = 0; i < 5; i++) { const lleno = hum ? 1 : i < 1; O(x0 + 31 + i * 18, 112, 5, 6, lleno ? '#0099db' : '#3a4466', C.ink); POLY([[x0 + 27 + i * 18, 109], [x0 + 35 + i * 18, 109], [x0 + 31 + i * 18, 100]], lleno ? '#0099db' : '#3a4466'); } }
+    R(134, 66, 2, 234, C.white); if (lt > 1.4) { const a = muelle((lt - 1.4) / .6); g.save(); g.translate(236, 150); g.scale(a, a); TXT('¿?', 0, 0, C.yellow, 26); g.restore(); }
+    CARTEL(lt > 1.3 ? 'SECO: CASI NO SE VE' : 'MISMO FRÍO', lt > 1.3 ? C.rust : C.navy, lt > 1.3 ? (lt - 1.3) * 5 : lt * 4); return [1.02 + .04 * qd(lt, dur), 135, 210]; },
+  fabrica(lt, dur, t) { calleFria(t); const P = .62, c = lt % P, fase = Math.floor(lt / P);
+    // nubecitas con cara que suben y se quedan en el cielo
+    for (let i = 0; i <= fase; i++) { const a = lt - i * P - .25; if (a < 0) continue; const e = ss(clamp(a / 1.4, 0, 1)), x = lerp(VX + 40, 40 + (i * 53) % 200, e), y = lerp(VY + 18, 120 + (i % 2) * 34, e); nubeCara(x, y + Math.sin(t * 2 + i) * 2, lerp(.2, .52, e), t, { boca: i % 2 ? 'o' : '' }); }
+    const s = Math.exp(-c * 6); tioFrio(t, { boca: c < .3 ? 'o' : 'son', abre: c < .3 ? 2 : 0, ojos: 'ab', mira: -.6, miraV: -.8, sq: -s * .3, cejas: 1 });
+    vaho(VX + 6, VY + 22, c + .2, t, { ini: .2, n: 5, paso: .05, s: .8, vida: .5 }); TXT('PUF', VX + 70, VY - 6 - c * 20, c < .35 ? C.white : 'rgba(0,0,0,0)', 13);
+    CARTEL('FÁBRICA DE NUBES', C.dgreen, (lt - .9) * 5); NIEVE(t); return [1.06 - .04 * qd(lt, dur), 135, 226]; },
+};
+Object.assign(PIX, { vaho_px: VAHO });
+// ===================== 23/12/2026 · HISTORIA: la ola de melaza de Boston (15/01/1919). Sin sangre: se sugiere, no se muestra =====================
+const MZ = ['#3e2731', '#733e39', '#b86f50', '#feae34'];   // melaza: sombra, cuerpo, brillo, reflejo
+// Boston 1919: cielo de invierno, puerto con mástiles, tren elevado, casas de ladrillo, adoquines en fuga
+function boston(t, o = {}) {
+  const gris = o.gris || 0; GRAD(0, 250, gris ? ['#3a4466', '#5a6988', '#8b9bb4'] : ['#5a6988', '#8b9bb4', '#c0cbdc']); O(60, 60, 16, 16, '#ead4aa'); brillo(60, 60, 50, '#ead4aa', .25);
+  for (let i = 0; i < 3; i++) { const x = (t * 4 + i * 110) % 380 - 60; for (const [a, w] of [[0, 26], [16, 18], [-14, 16]]) O(x + a, 40 + i * 16, w, 6, '#c0cbdc'); }
+  // puerto: agua y mástiles
+  R(0, 196, PW, 20, '#124e89'); for (let i = 0; i < 8; i++) R(((i * 41 + t * 6) % 290) - 10, 202 + (i % 3) * 4, 12, 1, '#0099db'); for (const x of [176, 214, 246]) { R(x, 120, 2, 80, '#3e2731'); LN([[x, 124], [x + 22, 196]], '#3e2731', 1); RO(x - 18, 190, 36, 8, '#733e39'); }
+  // casas de ladrillo
+  for (const [x, w, h, c] of [[-6, 62, 120, '#a22633'], [54, 50, 96, '#be4a2f'], [102, 60, 110, '#a22633']]) { const y = 222 - h; RO(x, y, w, h, c); R(x, y, w, 5, '#733e39'); for (let r = 0; r < 12; r++) for (let k = 0; k < 6; k++) if ((r + k) % 3 === 0) R(x + k * 10 + (r % 2) * 5, y + 8 + r * 9, 6, 1, '#733e39'); for (let r = 0; r < 3; r++) for (let k = 0; k < 2; k++) { RO(x + 10 + k * (w - 28), y + 16 + r * 30, 10, 16, '#262b44'); R(x + 10 + k * (w - 28), y + 16 + r * 30, 10, 3, '#5a6988'); } }
+  // tren elevado: vigas de hierro de lado a lado
+  RO(-4, 150, PW + 8, 12, '#3a4466'); R(0, 150, PW, 3, '#5a6988'); for (let x = 6; x < PW; x += 44) { RO(x, 162, 6, 64, '#3a4466'); LN([[x + 3, 164], [x + 25, 190]], '#3a4466', 2); LN([[x + 41, 164], [x + 19, 190]], '#3a4466', 2); } for (let x = 0; x < PW; x += 8) R(x, 156, 4, 2, '#262b44');
+  if (!o.sinTren) { const tx = ((t * 40) % 520) - 200; RO(tx, 128, 96, 22, '#3e8948'); R(tx, 128, 96, 4, '#63c74d'); for (let i = 0; i < 6; i++) RO(tx + 6 + i * 15, 133, 9, 8, '#feae34'); }
+  // adoquines en fuga
+  R(0, 222, PW, 258, '#5a6988'); PISO(224, PH, 14, (i, a, b) => { for (let k = -9; k < 10; k++) { const x0 = 135 + (k + (i % 2) * .5) * 16, P = [[FUGA(x0, a, 224, PH), a], [FUGA(x0 + 15, a, 224, PH), a], [FUGA(x0 + 15, b, 224, PH), b - 1], [FUGA(x0, b, 224, PH), b - 1]]; POLY(P, hsh(k, i, 6) > .6 ? '#8b9bb4' : '#7484a0'); LN([P[0], P[1]], '#c0cbdc', 1); } });
+  if (gris) { g.globalAlpha = .35 * gris; R(0, 0, PW, PH, '#262b44'); g.globalAlpha = 1; }
+}
+// ola de melaza: frente en x = xf (avanza hacia la derecha), altura h, cresta que se riza
+function olaMelaza(xf, h, t, o = {}) { const base = o.base || 340, cr = base - h, P = [[-10, PH]]; for (let x = -10; x <= xf - 10; x += 6) { const u = (x + 10) / (xf + 10), y = base - h * (.45 + .55 * u * u) + Math.sin(x * .08 + t * 5) * 5 * (1 - u); P.push([x, y]); }
+  P.push([xf - 4, cr - 4], [xf + 14, cr - 8], [xf + 30, cr + 2], [xf + 36, cr + 20], [xf + 26, cr + 34], [xf + 18, cr + 30], [xf + 22, cr + 50], [xf + 34, base - h * .3], [xf + 44, base - 10], [xf + 60, base + 6], [xf + 70, PH]); POLY(P, MZ[1], C.ink);
+  O(xf + 20, cr + 20, 9, 8, MZ[0]); LN([[xf - 2, cr + 2], [xf + 14, cr - 2], [xf + 27, cr + 8]], MZ[3], 3);
+  LN(P.slice(1, -10).map(([x, y]) => [x, y + 8]), MZ[2], 5); LN(P.slice(1, -10).map(([x, y]) => [x, y + 3]), MZ[3], 2); for (let i = 0; i < 12; i++) { const k = (t * .5 + i / 12) % 1, x = lerp(0, xf - 10, (i * 37 % 100) / 100); LN([[x, base - h * .3 + k * 120], [x + 6, base - h * .3 + k * 120 + 14]], i % 2 ? MZ[0] : MZ[2], 3); }
+  for (let i = 0; i < 14; i++) { const k = (t * 1.6 + i / 14) % 1, x = xf + 30 + Math.cos(i * 1.3) * 14 + k * 40, y = cr + 10 - Math.sin(k * 3.14) * 46 + k * 50; O(x, y, 4.5 - k * 2.5, 4.5 - k * 2.5, MZ[1], C.ink); } }
+// depósito: cilindro de 15 m con remaches; k = presión (se hincha), roto 0-1
+function deposito(x, y, w, h, t, k = 0, roto = 0) { const hw = w / 2 * (1 + k * .06 + (k > .5 ? Math.sin(t * 40) * .01 : 0));
+  if (roto > 0) { // dos mitades que se abren
+    for (const d of [-1, 1]) { g.save(); g.translate(x + d * hw * .5, y + h); g.rotate(d * roto * .7); RO(-hw * .5 - (d < 0 ? 0 : 0), -h, hw, h, '#8b9bb4'); R(-hw * .5, -h, hw * .3, h, '#c0cbdc'); for (let r = 0; r < 8; r++) for (let c = 0; c < 3; c++) O(-hw * .4 + c * hw * .38, -h + 10 + r * h / 8, 1.6, 1.6, C.ink); g.restore(); } return; }
+  O(x, y + h, hw, 12, '#3a4466', C.ink); RO(x - hw, y, hw * 2, h, '#8b9bb4'); R(x - hw, y, hw * .5, h, '#c0cbdc'); R(x + hw * .6, y, hw * .4, h, '#5a6988'); O(x, y, hw, 12, '#c0cbdc', C.ink); O(x, y, hw - 6, 8, '#8b9bb4');
+  for (let r = 0; r < 9; r++) { LN([[x - hw, y + 14 + r * h / 9], [x + hw, y + 14 + r * h / 9]], '#5a6988', 1); for (let c = 0; c < 9; c++) { const px = x - hw + 6 + c * (hw * 2 - 12) / 8, pop = k > .6 && hsh(r, c, 3) > 1.15 - k * .4; if (!pop) O(px, y + 12 + r * h / 9, 1.6, 1.6, C.ink); } }
+  if (k > .3) for (let i = 0; i < 3; i++) { const yy = y + h * (.4 + i * .2), L = [[x - hw * .2, yy]]; for (let j = 1; j < 6; j++) L.push([x - hw * .2 + j * 6 * (i % 2 ? 1 : -1) * k, yy + (j % 2 ? 4 : -4)]); LN(L, C.ink, 2); if (k > .6) for (let j = 0; j < 2; j++) { const q = (t * 2 + j * .5 + i * .3) % 1; O(x - hw * .2 + (i % 2 ? 1 : -1) * 10, yy + q * 30, 2, 4, MZ[1], C.ink); } }
+  RO(x - 18, y + h * .42, 36, 14, '#ead4aa'); TXT('MELAZA', x, y + h * .42 + 7, MZ[1], 9, '#ead4aa'); }
+// vecino de 1919 que corre (gorra, abrigo)
+const vecino = (x, y, f, s, ropa, o = {}) => { sombra(x, y + 1, 13 * s, .35); g.save(); g.translate(x, y); g.scale(s * (o.lado || 1), s); figura(o.pose || corre(f), { ropa, pierna: '#3e2731', piel: C.skin, pelo: '#3e2731', manga: .9, mujer: o.mujer, chistera: o.sombrero }); g.restore(); };
+// medidor de velocidad
+function velocimetro(x, y, k, txt) { O(x, y, 34, 34, C.ink); O(x, y, 31, 31, '#ead4aa'); for (let i = 0; i <= 8; i++) { const a = Math.PI * (.8 + i / 8 * 1.4); LN([[x + Math.cos(a) * 22, y + Math.sin(a) * 22], [x + Math.cos(a) * 28, y + Math.sin(a) * 28]], i > 5 ? C.red : C.ink, 2); } const a = Math.PI * (.8 + k * 1.4); LN([[x, y], [x + Math.cos(a) * 24, y + Math.sin(a) * 24]], C.red, 3); O(x, y, 4, 4, C.ink); RO(x - 30, y + 14, 60, 16, C.ink); TXT(txt, x, y + 22, C.yellow, 12); }
+// tarro con cuchara y gota que cae; v = velocidad de la gota (1 normal, 0.1 lentísima)
+function tarro(x, y, s, t, v = 1, frio = 0) { g.save(); g.translate(x, y); g.scale(s, s); const ph = (t * v) % 1.6, L = 40 + ph * 40;
+  LN([[-40, -94], [6, -62]], C.ink, 8); LN([[-40, -94], [6, -62]], '#c0cbdc', 5); O(14, -58, 16, 9, '#c0cbdc', C.ink); O(14, -60, 12, 5, MZ[1]); LN([[14, -52], [14, -52 + L * .6]], C.ink, 8 - ph * 2); LN([[14, -52], [14, -52 + L * .6]], MZ[1], 6 - ph * 2); O(14, -52 + L * .6, 6, 7, MZ[1], C.ink); O(12, -54 + L * .6, 2, 2, MZ[3]);
+  POLY([[-30, -20], [30, -20], [26, 40], [-26, 40]], 'rgba(192,203,220,.5)', C.ink); POLY([[-27, 0], [27, 0], [24, 37], [-24, 37]], MZ[1]); R(-26, 0, 52, 3, MZ[2]); R(-22, -16, 5, 50, C.white); RO(-34, -28, 68, 10, '#be4a2f'); RO(-20, 12, 40, 18, '#ead4aa'); TXT('MELAZA', 0, 21, MZ[1], 8, '#ead4aa'); if (frio) for (let i = 0; i < 5; i++) R(-24 + i * 11, -2, 6, 2, C.white); g.restore(); }
+// bota atascada con hilos de melaza
+function botaPega(x, y, k, t) { const tir = Math.sin(t * 5) * .5 + .5, up = tir * 14 * (1 - k * .8); for (let i = 0; i < 5; i++) LN([[x - 16 + i * 8, y - up + 22], [x - 18 + i * 9, y + 30]], MZ[1], 3 + k * 3); masa([[[x, y - 120 - up], [x, y - 10 - up], 24]], '#3a4466'); RO(x - 18, y - 16 - up, 40, 30, '#3e2731'); R(x - 18, y - 16 - up, 40, 5, '#5a6988'); O(x + 22, y + 2 - up, 10, 12, '#3e2731', C.ink); }
+const MELAZA = {
+  idle(t) { boston(t); },
+  ola(lt, dur, t) { boston(t); const xf = lerp(-40, 150, ss(clamp(lt / 3.6, 0, 1))), h = 140 + Math.sin(t * 3) * 5;
+    // vecinos que huyen delante de la ola (siempre por delante)
+    for (const [d, r, sx, m] of [[0, '#124e89', 1, 0], [.4, '#3e8948', .9, 1], [.8, '#68386c', .85, 0]]) { const x = Math.min(250 - d * 40, Math.max(xf + 80 + d * 45, 110 + d * 50)); vecino(x, 296 + d * 14, lt * 9 + d * 3, 1.6 * sx, r, { mujer: m }); }
+    olaMelaza(xf, h, t); CARTEL('BOSTON · 1919', C.dbrown, lt * 4); const sh = Math.max(0, 1 - Math.abs(lt - 2) / 2) * 2.5; return [1.02 + .05 * qd(lt, dur), 135 + Math.sin(t * 60) * sh, 240]; },
+  jarabe(lt, dur, t) { GRAD(0, PH, ['#ead4aa', '#e4a672', '#b86f50']); for (let x = 0; x < PW; x += 30) R(x, 0, 14, 300, 'rgba(184,111,80,.25)'); R(0, 300, PW, 180, '#733e39'); R(0, 300, PW, 4, '#b86f50'); brillo(135, 220, 140, '#fee761', .3); tarro(140, 268, 1.7, t, .7); if (lt > .6) TXT('?', 214, 130 + Math.sin(t * 6) * 3, C.dbrown, 40, C.white); CARTEL('¿UN JARABE?', C.dbrown, lt * 4); return [1.02 + .06 * qd(lt, dur), 135, 230]; },
+  revienta(lt, dur, t) { boston(t, { sinTren: 1 }); const T0 = 1.5, q = lt - T0, k = clamp(lt / T0, 0, 1);
+    if (q < 0) deposito(150, 94, 104, 150, t, k); else { deposito(150, 94, 104, 150, t, 1, ss(clamp(q / .5, 0, 1))); const xf = lerp(150, 260, clamp(q / 1.4, 0, 1)); olaMelaza(xf, 120 + Math.sin(t * 4) * 4, t); GRITO('¡CRAC!', 135, 116, q / .5 + .1, C.yellow, q < 1 ? 1 : Math.max(0, 1 - (q - 1) * 3)); }
+    if (q < 0) { etiqueta('15 METROS', 98, 140, 52, 116, (lt - .2) * 4); } else if (q > 1) { const a = back(clamp((q - 1) / .4, 0, 1)); g.save(); g.translate(60, 200); g.scale(a, a); velocimetro(0, 0, .2 + .8 * ss(clamp((q - 1) / 1.2, 0, 1)), '56 KM/H'); g.restore(); }
+    CARTEL(q > 1 ? '¡56 KM/H!' : 'DEPÓSITO GIGANTE', q > 1 ? C.crimson : C.dbrown, q > 1 ? (q - 1) * 5 : lt * 4); const sh = q > 0 ? Math.exp(-q * 4) * 7 : (k > .7 ? 1 : 0); return [1.02 + .05 * qd(lt, dur), 135 + Math.sin(t * 90) * sh, 230 + Math.cos(t * 80) * sh]; },
+  atrapa(lt, dur, t) { boston(t, { gris: 1, sinTren: 1 }); // la calle cubierta: nada explícito
+    POLY([[0, PH], [0, 262], ...Array.from({ length: 28 }, (_, i) => [i * 10, 258 + Math.sin(i * .9 + t) * 3]), [PW, 262], [PW, PH]], MZ[1], C.ink); LN(Array.from({ length: 28 }, (_, i) => [i * 10, 262 + Math.sin(i * .9 + t) * 3]), MZ[2], 3);
+    // carro volcado, rueda y sombreros flotando
+    g.save(); g.translate(56, 268); g.rotate(-.3); RO(-30, -20, 60, 22, '#733e39'); g.restore(); O(204, 262, 20, 20, '#3e2731', C.ink); O(204, 262, 15, 15, MZ[1]); for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; LN([[204, 262], [204 + Math.cos(a) * 15, 262 + Math.sin(a) * 15]], '#3e2731', 2); } for (const [x, s] of [[130, 1], [168, .8], [92, .7]]) { const y = 270 + Math.sin(t * 1.5 + x) * 2; g.save(); g.translate(x, y); g.scale(s, s); O(0, 0, 14, 4, '#262b44', C.ink); O(0, -5, 8, 6, '#262b44', C.ink); g.restore(); }
+    const a = muelle(clamp((lt - 1.2) / .8, 0, 1)); if (a > 0) { g.save(); g.translate(135, 218); g.scale(a, a); RO(-60, -28, 120, 56, '#3a4466', C.ink); R(-60, -28, 120, 4, '#8b9bb4'); TXT('21', 0, -6, C.white, 26, C.ink); TXT('VÍCTIMAS', 0, 16, '#c0cbdc', 11, C.ink); g.restore(); }
+    for (let i = 0; i < 20; i++) { const y = (t * 10 + hsh(i, 3, 9) * 480) % 480; R(hsh(i, 4, 9) * PW, y, 1, 1, '#c0cbdc'); } return [1.06 - .04 * qd(lt, dur), 135, 260]; },
+  espesa(lt, dur, t) { const f = ss(clamp((lt - .3) / 1.6, 0, 1)); boston(t, { gris: .6, sinTren: 1 }); R(0, 250, PW, 230, MZ[1]); for (let i = 0; i < 14; i++) { const y = 260 + i * 16; LN(Array.from({ length: 19 }, (_, k) => [k * 15, y + Math.sin(k * .7 + t * (3 - f * 2.8) + i) * (4 - f * 3)]), i % 2 ? MZ[2] : MZ[0], 2); } R(0, 250, PW, 3, MZ[3]);
+    for (let i = 0; i < 30 * f; i++) { const x = hsh(i, 1, 2) * PW, y = 262 + hsh(i, 2, 2) * 200; R(x, y, 3, 1, '#c0cbdc'); }
+    { const lu = Math.sin(t * (6 - f * 4)) * (1 - f * .7); vecino(104, 300, 0, 2.3, '#124e89', { pose: mezcla(P_PIE, { c: [0, 2], l: lu * .25, h: .2, mi: [-17, -46 + lu * 6], md: [17, -46 - lu * 6], pi: [-5, 0], pd: [5, 0] }, .9) }); O(104, 302, 34, 9, MZ[1], C.ink); O(100, 299, 22, 4, MZ[2]); for (let i = 0; i < 4; i++) LN([[86 + i * 11, 296], [84 + i * 12, 280 + lu * 4]], MZ[1], 2 + f * 2); TXT('¡UF!', 160, 200 + Math.sin(t * 5) * 3, C.yellow, 16); } termo(220, 220, lerp(.6, .12, f), 70); NIEVE(t, 30, 14, 250);
+    CARTEL(f > .6 ? '¡ESPESA COMO CEMENTO!' : 'FRÍO DE ENERO', f > .6 ? C.dbrown : C.navy, f > .6 ? (lt - 1.3) * 5 : lt * 4); return [1.02 + .06 * qd(lt, dur), 135, 236]; },
+  diez(lt, dur, t) { GRAD(0, PH, ['#262b44', '#3a4466', '#262b44']); R(0, 290, PW, 190, '#733e39'); const c = ss(clamp((lt - .3) / 1, 0, 1));
+    R(0, 290, PW, 4, '#b86f50'); tarro(72, 262, 1.05, t, 1.3); tarro(200, 262, 1.05, t, lerp(1.3, .13, c), c > .5); RO(30, 96, 84, 22, '#be4a2f'); TXT('+ CALOR', 72, 107, C.white, 12); RO(158, 96, 84, 22, '#124e89'); TXT('−10 °C', 200, 107, C.white, 12);
+    if (lt > 1.4) { const a = muelle((lt - 1.4) / .7); g.save(); g.translate(135, 150); g.scale(a, a); g.rotate(-.08); RO(-46, -20, 92, 40, C.yellow); TXT('×10', 0, 1, C.dbrown, 28, C.yellow); g.restore(); TXT('MÁS ESPESA', 135, 180, C.yellow, 11); }
+    CARTEL('DIEZ GRADOS MENOS', C.navy, lt * 4); return [1.02 + .05 * qd(lt, dur), 135, 232]; },
+  salir(lt, dur, t) { boston(t); const xf = lerp(-90, 40, ss(clamp(lt / 3.2, 0, 1))); // vuelve el principio: la ola asoma de nuevo
+    { const lu = Math.sin(t * 7); vecino(196, 300, 0, 2, '#68386c', { pose: mezcla(P_PIE, { c: [0, 2], l: lu * .2, h: -.2, mi: [-16, -50 + lu * 5], md: [16, -50 - lu * 5], pi: [-5, 0], pd: [5, 0] }, .9), mujer: 1 }); O(196, 302, 30, 8, MZ[1], C.ink); } olaMelaza(xf, 130, t);
+    CARTEL('¡NO HAY QUIEN SALGA!', C.dbrown, (lt - .3) * 4); return [1.04 + .04 * qd(lt, dur), 135, 236]; },
+};
+Object.assign(PIX, { melaza_px: MELAZA });
 const ESHD = HAYNB ? new Set(['cocina_px', 'piel_px']) : new Set();
 export function pixRender(nombre, acc, t, RW, RH) {
   if (!out) { out = document.createElement('canvas'); out.width = RW; out.height = RH; go = out.getContext('2d'); }
@@ -857,3 +1008,5 @@ function transicion(tipo, k0, RW, RH) {
     fondo(); const th = k * 1.5, y0 = RH / 2; cara3d(A, [y0 - Math.cos(th) * RH, Math.sin(th) * RH], [y0, 0], 0, 1, RW, RH, u => k * (.95 - u * .4), true); const q = 1 - k, a = q * 1.45; if (k > .02) cara3d(B, [-y0 - 1, -q * RH * .1], [-y0 + Math.cos(a) * RH, -Math.sin(a) * RH * .62], 0, 1, RW, RH, u => q * u * .7, true);
   }
 }
+
+Object.assign(TRANS, { dragon: 'cubo', pulmon: 'puertas', choque: 'losas', nube: 'cuboV', seco: 'libro', fabrica: 'panel', jarabe: 'libro', revienta: 'cubo', atrapa: 'panel', espesa: 'cuboV', diez: 'losas', salir: 'puertas' });
