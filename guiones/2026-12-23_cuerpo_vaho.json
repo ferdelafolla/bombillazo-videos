@@ -1,0 +1,194 @@
+{
+ "id": "2026-12-23_cuerpo_vaho",
+ "titulo": "¿Por qué echas humo al respirar?",
+ "serie": "CUERPO",
+ "tendencia": "Proceso por dentro: algo que todo el mundo ve estos días de frío en España",
+ "fuentes": [
+  "Science Notes (Why Do You See Your Breath When It's Cold?): el aire que sale de los pulmones lleva agua; en aire frío se condensa en gotitas o cristales y forma una nube; si el aire es seco puede no verse",
+  "NSTA (Science and Children, enero 2020): el vapor de agua del aliento pasa a gotitas líquidas y forma niebla",
+  "Wonderopolis: no hay una temperatura exacta; influye la humedad relativa; por debajo de unos 7 °C suele verse"
+ ],
+ "remate": "¿POR QUÉ ECHAS HUMO?",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "sfx": [],
+  "gancho_lugar": "vaho_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "vaho_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "vaho_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "vaho_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "vaho_px",
+   "escenas": [
+    {
+     "texto": "Sales a la calle y ¡echas HUMO por la boca!",
+     "tipo": "titulo",
+     "destacar": [
+      "Sales"
+     ],
+     "accion": "sopla",
+     "texto_grande": "¿POR QUÉ ECHAS HUMO?",
+     "at": [
+      0.08,
+      0.4,
+      0.453,
+      0.56,
+      1.04,
+      1.28,
+      1.8,
+      2.16,
+      2.32,
+      2.44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "vaho_px",
+   "escenas": [
+    {
+     "texto": "¿Eres un dragón?",
+     "tipo": "icono",
+     "destacar": [
+      "¿Eres"
+     ],
+     "accion": "dragon",
+     "at": [
+      0.12,
+      0.376,
+      0.616
+     ]
+    },
+    {
+     "texto": "Pero dentro, tus pulmones calientan el aire y lo llenan de agua invisible.",
+     "tipo": "icono",
+     "destacar": [
+      "Pero"
+     ],
+     "accion": "pulmon",
+     "at": [
+      0.12,
+      0.333,
+      0.893,
+      1.133,
+      1.613,
+      2.173,
+      2.333,
+      2.573,
+      2.653,
+      2.813,
+      3.133,
+      3.293,
+      3.773
+     ]
+    },
+    {
+     "texto": "Al salir, ese vapor choca con el frío,",
+     "tipo": "icono",
+     "destacar": [
+      "Al"
+     ],
+     "accion": "choque",
+     "at": [
+      0.12,
+      0.4,
+      0.84,
+      1.107,
+      1.48,
+      1.8,
+      1.96,
+      2.12
+     ]
+    },
+    {
+     "texto": "y se junta en gotitas diminutas: ¡una NUBE!",
+     "tipo": "icono",
+     "destacar": [
+      "y"
+     ],
+     "accion": "nube",
+     "at": [
+      0.12,
+      0.213,
+      0.413,
+      0.733,
+      0.853,
+      1.333,
+      2.213,
+      2.533
+     ]
+    },
+    {
+     "texto": "Si el aire está muy seco, aunque haga frío, casi no se ve.",
+     "tipo": "icono",
+     "destacar": [
+      "Si"
+     ],
+     "accion": "seco",
+     "at": [
+      0.12,
+      0.211,
+      0.371,
+      0.531,
+      0.771,
+      1.051,
+      1.491,
+      1.811,
+      2.051,
+      2.451,
+      2.771,
+      2.891,
+      3.011
+     ]
+    },
+    {
+     "texto": "Así que no eres un dragón: eres una fábrica de nubes.",
+     "tipo": "icono",
+     "destacar": [
+      "Así"
+     ],
+     "accion": "fabrica",
+     "at": [
+      0.12,
+      0.44,
+      0.68,
+      0.84,
+      1.08,
+      1.28,
+      1.88,
+      2.28,
+      2.48,
+      3.0,
+      3.16
+     ]
+    }
+   ]
+  }
+ ]
+}
