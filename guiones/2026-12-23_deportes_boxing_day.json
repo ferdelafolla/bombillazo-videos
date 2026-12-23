@@ -1,0 +1,193 @@
+{
+ "id": "2026-12-23_deportes_boxing_day",
+ "titulo": "¿Fútbol el día después de Navidad?",
+ "serie": "DEPORTES",
+ "tendencia": "Deportes con dato curioso: el Boxing Day (26/12) de la liga inglesa; récord cerrado del 26/12/1963",
+ "fuentes": [
+  "FIFA Museum (Why the Brits play football on Boxing Day): día libre de los criados con su «caja» de Navidad; desde 1888 la Football League juega ese día y se emparejaba a rivales cercanos para viajar poco",
+  "National Football Museum (Twelve Games of Christmas: Boxing Day 1963): 66 goles en los diez partidos de Primera del 26/12/1963",
+  "ESPN (Rewind to Boxing Day 1963): 66 goles en 10 partidos; Fulham 10-1 Ipswich, Blackburn 8-2 en West Ham"
+ ],
+ "remate": "¿FÚTBOL EN NAVIDAD?",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "sfx": [],
+  "gancho_lugar": "boxing_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "boxing_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "boxing_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "boxing_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "boxing_px",
+   "escenas": [
+    {
+     "texto": "En Inglaterra, el día después de Navidad, ¡toca FÚTBOL!",
+     "tipo": "titulo",
+     "destacar": [
+      "En"
+     ],
+     "accion": "toca",
+     "texto_grande": "¿FÚTBOL EN NAVIDAD?",
+     "at": [
+      0.069,
+      0.16,
+      1.04,
+      1.24,
+      1.44,
+      1.72,
+      1.84,
+      2.48,
+      2.96
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "boxing_px",
+   "escenas": [
+    {
+     "texto": "¿Con la tripa llena de turrón?",
+     "tipo": "icono",
+     "destacar": [
+      "¿Con"
+     ],
+     "accion": "turron",
+     "at": [
+      0.12,
+      0.256,
+      0.376,
+      0.696,
+      0.936,
+      1.096
+     ]
+    },
+    {
+     "texto": "Pero es tradición: era el día libre de los criados, el Boxing Day.",
+     "tipo": "icono",
+     "destacar": [
+      "Pero"
+     ],
+     "accion": "criados",
+     "at": [
+      0.12,
+      0.36,
+      0.52,
+      1.56,
+      1.72,
+      1.88,
+      2.04,
+      2.28,
+      2.36,
+      2.52,
+      3.24,
+      3.4,
+      3.88
+     ]
+    },
+    {
+     "texto": "Y se jugaba contra el vecino, para viajar poco.",
+     "tipo": "icono",
+     "destacar": [
+      "Y"
+     ],
+     "accion": "vecino",
+     "at": [
+      0.12,
+      0.24,
+      0.4,
+      0.76,
+      0.92,
+      1.08,
+      1.6,
+      1.76,
+      2.12
+     ]
+    },
+    {
+     "texto": "En mil novecientos sesenta y tres: ¡sesenta y seis goles en diez partidos!",
+     "tipo": "icono",
+     "destacar": [
+      "En"
+     ],
+     "accion": "goles",
+     "at": [
+      0.12,
+      0.19,
+      0.31,
+      0.95,
+      1.323,
+      1.43,
+      2.11,
+      2.71,
+      2.87,
+      3.19,
+      3.59,
+      3.75,
+      3.99
+     ]
+    },
+    {
+     "texto": "El Fulham ganó ¡diez a uno!",
+     "tipo": "icono",
+     "destacar": [
+      "El"
+     ],
+     "accion": "diezuno",
+     "at": [
+      0.12,
+      0.24,
+      0.6,
+      1.08,
+      1.4,
+      1.68
+     ]
+    },
+    {
+     "texto": "Por eso, después de Navidad, en Inglaterra ¡toca FÚTBOL!",
+     "tipo": "icono",
+     "destacar": [
+      "Por"
+     ],
+     "accion": "vuelta",
+     "at": [
+      0.12,
+      0.303,
+      0.743,
+      1.023,
+      1.183,
+      1.743,
+      1.903,
+      2.623,
+      3.103
+     ]
+    }
+   ]
+  }
+ ]
+}

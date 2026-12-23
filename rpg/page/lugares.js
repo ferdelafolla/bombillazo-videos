@@ -512,3 +512,4 @@ Object.assign(NOMBRE, { hipo_px: 'EL HIPO', gallina_px: 'LA PIEL', tripa_px: 'LA
 // 23/12/2026: el vaho y la ola de melaza (pixel art 2D)
 Object.assign(BASE, { vaho_px: hoy, melaza_px: hoy });
 Object.assign(NOMBRE, { vaho_px: 'LA CALLE', melaza_px: 'BOSTON · 1919' });
+Object.assign(BASE, { boxing_px: hoy }); Object.assign(NOMBRE, { boxing_px: 'BOXING DAY' });

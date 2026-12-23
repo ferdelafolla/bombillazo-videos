@@ -950,6 +950,43 @@ const MELAZA = {
     CARTEL('¡NO HAY QUIEN SALGA!', C.dbrown, (lt - .3) * 4); return [1.04 + .04 * qd(lt, dur), 135, 236]; },
 };
 Object.assign(PIX, { melaza_px: MELAZA });
+// ===================== 23/12/2026 · DEPORTES: el Boxing Day (fútbol el 26 de diciembre en Inglaterra; 26/12/1963: 66 goles en 10 partidos) =====================
+// marcador antiguo de casillas: equipos y goles
+function marcador(x, y, w, a, b, na, nb, o = {}) { RO(x - w / 2, y - 26, w, 52, '#262b44'); R(x - w / 2, y - 26, w, 4, '#5a6988'); for (const [lx, nm, n, c] of [[-1, a, na, o.ca || C.red], [1, b, nb, o.cb || C.blue]]) { RO(x + lx * w * .25 - 24, y - 18, 48, 12, c); TXT(nm, x + lx * w * .25, y - 12, C.white, 9); RO(x + lx * w * .25 - 15, y - 3, 30, 24, C.ink); TXT(String(n), x + lx * w * .25, y + 9, C.yellow, 20); } TXT('-', x, y + 8, C.white, 16); }
+// caja de Navidad con lazo que se abre (k 0-1)
+function cajaN(x, y, s, k, t) { g.save(); g.translate(x, y); g.scale(s, s); RO(-30, -20, 60, 44, '#a22633'); R(-30, -20, 60, 6, '#e43b44'); R(-5, -20, 10, 44, C.yellow); const a = k * 1.2; g.save(); g.translate(-34, -20); g.rotate(-a); RO(0, -12, 68, 12, '#e43b44'); R(29, -12, 10, 12, C.yellow); if (k < .3) { O(34, -18, 9, 6, C.yellow, C.ink); O(26, -16, 6, 5, C.yellow, C.ink); O(42, -16, 6, 5, C.yellow, C.ink); } g.restore(); if (k > .3) for (let i = 0; i < 6; i++) { const q = (t * .8 + i / 6) % 1; R(-20 + i * 8, -24 - q * 40, 3, 3, [C.yellow, C.white, C.cyan][i % 3]); } g.restore(); }
+// turrón: barra con almendras
+function turron(x, y, s, mord = 0) { g.save(); g.translate(x, y); g.scale(s, s); RO(-30, -10, 60, 20, '#ead4aa'); R(-30, -10, 60, 4, C.white); for (let i = 0; i < 7; i++) O(-24 + i * 8, 2 + (i % 2) * 3, 3, 2, '#b86f50', '#733e39'); if (mord) for (let i = 0; i < 3; i++) O(30, -6 + i * 7, 5, 4, '#3e8948'); RO(-32, -12, 6, 24, '#feae34'); g.restore(); }
+// pueblo pequeño con su estadio
+function pueblo(x, y, s, col, t) { g.save(); g.translate(x, y); g.scale(s, s); for (const [dx, h, c] of [[-30, 22, '#be4a2f'], [-14, 30, '#a22633'], [18, 24, '#be4a2f'], [32, 18, '#733e39']]) { RO(dx - 7, -h, 14, h, c); POLY([[dx - 9, -h], [dx + 9, -h], [dx, -h - 9]], '#3e2731', C.ink); R(dx - 2, -h + 6, 4, 4, Math.sin(t * 3 + dx) > 0 ? '#feae34' : '#262b44'); } O(0, 8, 26, 12, col, C.ink); O(0, 7, 18, 7, '#3e8948'); R(-1, 1, 2, 12, C.white); for (const d of [-1, 1]) { R(d * 26, -20, 2, 24, '#3a4466'); brillo(d * 26, -20, 14, '#fee761', .5); } g.restore(); }
+const P_SANTA = { gorro: true };
+const BOXING = {
+  idle(t) { estadioN(t, 1); },
+  toca(lt, dur, t) { estadioN(t, 1); const f = lt * 3.1, bx = lerp(60, 200, (lt * .35) % 1), by = 292 - Math.abs(Math.sin(lt * 5)) * 26;
+    jugadorR(lerp(40, 150, (lt * .35) % 1), 318, f, 1.9, '7', { ropa: '#a22633', rayas: '', calzon: C.white, gorro: true, cara: 1 }); jugadorR(lerp(230, 170, (lt * .35) % 1), 304, f + 1.3, 1.7, '4', { ropa: '#124e89', rayas: '', calzon: C.white, gorro: true, lado: -1, cara: 1 }); balonP(bx, by, 6, lt * 9);
+    CARTEL('26 DE DICIEMBRE', C.crimson, lt * 4); return [1.02 + .05 * qd(lt, dur), 135, 262]; },
+  turron(lt, dur, t) { comedor(t); const m = Math.sin(t * 9) > 0; tio(126, 210, { t, ojos: lt > .8 ? 'media' : 'ab', boca: m && lt < .9 ? 'o' : 'son', sudor: lt > .9, ropa: '#a22633', luz: '#e43b44', hombros: 2, brazos: [[96, 306], [176, 250]], antes: () => {} }); turron(190, 240, 1.2, 1); mesaN(t, 312); { const p = Math.sin(t * 3) * .03 + 1.12; g.save(); g.translate(126, 320); g.scale(p, p); O(0, 0, 60, 26, '#a22633', C.ink); O(-14, -8, 24, 10, '#e43b44'); g.restore(); } for (let i = 0; i < 3; i++) TXT('?', 60 + i * 30, 120 - Math.abs(Math.sin(t * 3 + i)) * 8, i % 2 ? C.white : C.yellow, 22); return [1.04, 135, 226]; },
+  criados(lt, dur, t) { // casa victoriana: la criada recibe su caja y se va al fútbol
+    R(0, 0, PW, PH, '#3e2731'); GRAD(0, 300, ['#3e2731', '#733e39', '#733e39']); for (let x = 10; x < PW; x += 52) { RO(x, 40, 34, 70, '#5a6988'); R(x + 3, 43, 28, 64, '#124e89'); for (let i = 0; i < 9; i++) R(x + 4 + hsh(i, x, 1) * 26, 44 + hsh(i, x, 2) * 60, 1, 1, C.white); R(x + 16, 40, 2, 70, '#5a6988'); } R(0, 290, PW, 190, '#b86f50'); PISO(290, PH, 8, (i, a) => R(0, a, PW, 1, '#733e39'));
+    const k = clamp((lt - .5) / .6, 0, 1), sale = clamp((lt - 2.2) / 1.2, 0, 1); cajaN(150, 262, 1.6, k, t);
+    const x = lerp(96, -40, ss(sale)); bailarin(x, 300, lt * 3, 2.2, '#262b44', { mujer: 1, pose: sale > 0 ? corre(lt * 3) : P_PIE }); if (sale > 0) balonP(x + 30, 290 - Math.abs(Math.sin(lt * 7)) * 14, 5, lt * 8);
+    if (lt > .8) { const a = back(clamp((lt - .8) / .4, 0, 1)); g.save(); g.translate(150, 170); g.scale(a, a); RO(-70, -16, 140, 32, C.white); TXT('BOX = CAJA', 0, 0, C.crimson, 16, C.white); g.restore(); }
+    CARTEL('DÍA LIBRE DE LOS CRIADOS', C.dbrown, lt * 4); return [1.02 + .05 * qd(lt, dur), 135, 236]; },
+  vecino(lt, dur, t) { GRAD(0, PH, ['#265c42', '#3e8948', '#265c42']); for (let i = 0; i < 50; i++) LN([[hsh(i, 1, 4) * PW, hsh(i, 2, 4) * PH], [hsh(i, 1, 4) * PW + 2, hsh(i, 2, 4) * PH - 5]], '#63c74d', 2);
+    pueblo(70, 250, 1.3, '#a22633', t); pueblo(180, 226, 1.3, '#124e89', t); const k = ss(clamp((lt - .4) / 1.2, 0, 1)); { const P = Array.from({ length: 12 }, (_, i) => { const u = i / 11 * k; return [lerp(100, 156, u), lerp(240, 222, u) - Math.sin(u * 3.14) * 22]; }); LN(P, C.ink, 6); LN(P, C.yellow, 3); if (k > .9) FLECHA(P[11][0] - 4, P[11][1] - 14, 1, C.yellow, .55); }
+    pueblo(226, 118, .8, '#68386c', t); if (lt > 1.6) { const a = muelle((lt - 1.6) / .6); g.save(); g.translate(150, 150); g.scale(a, a); LN([[-50, 30], [60, -40]], C.ink, 7); LN([[-50, 30], [60, -40]], '#8b9bb4', 4); g.restore(); LN([[208, 100], [244, 136]], C.red, 5); LN([[244, 100], [208, 136]], C.red, 5); TXT('LEJOS', 226, 152, C.white, 11); }
+    TXT('CERCA', 128, 288, C.yellow, 14); CARTEL('CONTRA EL VECINO', C.dgreen, lt * 4); return [1.02 + .04 * qd(lt, dur), 135, 220]; },
+  goles(lt, dur, t) { GRAD(0, PH, ['#262b44', '#3a4466', '#262b44']); for (let i = 0; i < 50; i++) { const z = .5 + hsh(i, 5, 8), y = (t * 20 * z + hsh(i, 1, 8) * 480) % 480; R(hsh(i, 2, 8) * PW, y, 1 + z, 1 + z, C.white); }
+    const R10 = [['FUL', 'IPS', 10, 1], ['WHU', 'BLA', 2, 8], ['BUR', 'MUN', 6, 1], ['LIV', 'STK', 6, 1], ['BPL', 'CHE', 1, 5], ['WBA', 'TOT', 4, 4], ['NFO', 'SHU', 3, 3], ['WOL', 'AVL', 3, 3], ['SHW', 'BOL', 3, 0], ['LEI', 'EVE', 2, 0]];
+    const k = clamp((lt - .3) / 2.6, 0, 1); let tot = 0; R10.forEach(([a, b, na, nb], i) => { const q = clamp(k * 1.3 - i * .03, 0, 1), x = i % 2 ? 196 : 74, y = 104 + (i >> 1) * 34, ga = Math.round(na * q), gb = Math.round(nb * q); tot += ga + gb; const e = back(clamp((lt - i * .08) / .3, 0, 1)); g.save(); g.translate(x, y); g.scale(e, e); RO(-56, -13, 112, 26, '#193c3e'); TXT(a, -36, 0, C.white, 10); TXT(b, 36, 0, C.white, 10); RO(-17, -9, 34, 18, C.ink); TXT(ga + '-' + gb, 0, 1, C.yellow, 12); g.restore(); });
+    { const a = muelle(clamp((lt - .5) / .5, 0, 1)); g.save(); g.translate(135, 282); g.scale(a, a); RO(-62, -18, 124, 36, C.yellow); TXT(tot + ' GOLES', 0, 1, C.crimson, 20, C.yellow); g.restore(); }
+    CARTEL('26/12/1963', C.navy, lt * 4); return [1.02 + .03 * qd(lt, dur), 135, 200]; },
+  diezuno(lt, dur, t) { estadioN(t, 1); const n = Math.min(10, Math.floor(lt * 6) + 1), c = (lt * 6) % 1; porteria(82, 196, 106, 40, [135, 220, Math.exp(-c * 4)]); balonP(lerp(135, 130, c), lerp(320, 222, Math.min(1, c * 3)), 6 - Math.min(1, c * 3) * 2, lt * 20);
+    marcador(135, 118, 190, 'FULHAM', 'IPSWICH', n, 1, { ca: C.white, cb: C.blue }); if (n >= 10) GRITO('¡10-1!', 135, 300, (lt - 1.5) / .5, C.yellow, .9); return [1.03 + .05 * qd(lt, dur), 135, 230 + (c < .2 ? Math.sin(t * 90) * 2 : 0)]; },
+  vuelta(lt, dur, t) { estadioN(t, 1); jugadorR(110, 312, lt * 2, 1.9, '7', { ropa: '#a22633', rayas: '', calzon: C.white, gorro: true, cara: 1, brazos: lt > 1.8 }); jugadorR(200, 300, lt * 3.1, 1.7, '4', { ropa: '#124e89', rayas: '', calzon: C.white, gorro: true, lado: -1, cara: 1 }); balonP(150 + Math.sin(lt * 3) * 30, 300 - Math.abs(Math.sin(lt * 5)) * 24, 6, lt * 9); if (lt > 1.8) confeti(lt - 1.8, 40, 135, 200); turron(52, 268, .9);
+    CARTEL('¡TOCA FÚTBOL!', C.crimson, (lt - .4) * 4); return [1.05 - .03 * qd(lt, dur), 135, 262]; },
+};
+Object.assign(PIX, { boxing_px: BOXING });
 const ESHD = HAYNB ? new Set(['cocina_px', 'piel_px']) : new Set();
 export function pixRender(nombre, acc, t, RW, RH) {
   if (!out) { out = document.createElement('canvas'); out.width = RW; out.height = RH; go = out.getContext('2d'); }
@@ -1010,3 +1047,4 @@ function transicion(tipo, k0, RW, RH) {
 }
 
 Object.assign(TRANS, { dragon: 'cubo', pulmon: 'puertas', choque: 'losas', nube: 'cuboV', seco: 'libro', fabrica: 'panel', jarabe: 'libro', revienta: 'cubo', atrapa: 'panel', espesa: 'cuboV', diez: 'losas', salir: 'puertas' });
+Object.assign(TRANS, { turron: 'libro', criados: 'puertas', vecino: 'panel', goles: 'losas', diezuno: 'cubo', vuelta: 'cuboV' });
