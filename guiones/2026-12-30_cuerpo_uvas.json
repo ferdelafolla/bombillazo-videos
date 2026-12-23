@@ -1,0 +1,313 @@
+{
+ "id": "2026-12-30_cuerpo_uvas",
+ "titulo": "¿Por qué comemos 12 uvas en Nochevieja?",
+ "serie": "CUERPO",
+ "tendencia": "Tanda pedida por el usuario la noche del 22/12 («genera muchísimos vídeos esta noche y publícalos estos días»)",
+ "fuentes": [
+  "National Geographic: en la década de 1880 se cuenta que unos madrileños imitaron en la Puerta del Sol a la burguesía, que cenaba con champán y uvas; en 1909 hubo un excedente en Alicante y se vendieron como «uvas de la suerte»",
+  "Que.es, 3/12/2026: la versión de la burla no tiene una prueba firme; Wikipedia (Twelve Grapes)"
+ ],
+ "remate": "¿POR QUÉ 12 UVAS?",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    0.9,
+    "pop"
+   ],
+   [
+    1.2,
+    "pop"
+   ],
+   [
+    1.5,
+    "pop"
+   ],
+   [
+    3.04,
+    "zoom"
+   ],
+   [
+    4.66,
+    "golpe"
+   ],
+   [
+    5.51,
+    "zoom_out"
+   ],
+   [
+    6.83,
+    "brillo"
+   ],
+   [
+    8.28,
+    "zoom"
+   ],
+   [
+    10.18,
+    "pop"
+   ],
+   [
+    11.28,
+    "zoom"
+   ],
+   [
+    13.7,
+    "pop"
+   ],
+   [
+    14.2,
+    "pop"
+   ],
+   [
+    14.7,
+    "pop"
+   ],
+   [
+    16.0,
+    "zoom_out"
+   ],
+   [
+    18.02,
+    "brillo"
+   ],
+   [
+    19.22,
+    "zoom"
+   ],
+   [
+    19.44,
+    "tic"
+   ],
+   [
+    20.04,
+    "tic"
+   ],
+   [
+    20.64,
+    "tic"
+   ],
+   [
+    22.19,
+    "golpe"
+   ],
+   [
+    23.26,
+    "zoom_out"
+   ],
+   [
+    24.43,
+    "brillo"
+   ]
+  ],
+  "gancho_lugar": "uvas_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "uvas_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "uvas_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "uvas_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "uvas_px",
+   "escenas": [
+    {
+     "texto": "¿Por qué comemos DOCE uvas en Nochevieja?",
+     "tipo": "titulo",
+     "destacar": [
+      "¿Por"
+     ],
+     "accion": "doce",
+     "at": [
+      0.07,
+      0.32,
+      0.48,
+      1.04,
+      1.44,
+      1.76,
+      1.92
+     ],
+     "texto_grande": "¿POR QUÉ 12 UVAS?"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "uvas_px",
+   "escenas": [
+    {
+     "texto": "Se cuenta que empezó como una BROMA.",
+     "tipo": "icono",
+     "destacar": [
+      "Se"
+     ],
+     "accion": "broma",
+     "at": [
+      0.12,
+      0.22,
+      0.78,
+      0.86,
+      1.34,
+      1.58,
+      1.74
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "uvas_px",
+   "escenas": [
+    {
+     "texto": "Los ricos de Madrid cenaban con champán y uvas, y la gente se fue a la Puerta del Sol, ¡a imitarlos!",
+     "tipo": "icono",
+     "destacar": [
+      "Los"
+     ],
+     "accion": "ricos",
+     "at": [
+      0.12,
+      0.27,
+      0.51,
+      0.67,
+      1.03,
+      1.51,
+      1.63,
+      2.11,
+      2.23,
+      2.79,
+      2.87,
+      3.03,
+      3.35,
+      3.47,
+      3.59,
+      3.69,
+      3.79,
+      4.07,
+      4.43,
+      4.68,
+      4.79
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "uvas_px",
+   "escenas": [
+    {
+     "texto": "Y en mil novecientos nueve, en Alicante, sobraron uvas. ¡Muchísimas!",
+     "tipo": "icono",
+     "destacar": [
+      "Y"
+     ],
+     "accion": "sobraron",
+     "at": [
+      0.12,
+      0.14,
+      0.34,
+      0.46,
+      1.16,
+      1.5,
+      1.66,
+      2.44,
+      2.94,
+      3.48
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "uvas_px",
+   "escenas": [
+    {
+     "texto": "Las vendieron como uvas de la SUERTE, ¡y arrasaron!",
+     "tipo": "icono",
+     "destacar": [
+      "Las"
+     ],
+     "accion": "suerte",
+     "at": [
+      0.12,
+      0.18,
+      0.74,
+      0.94,
+      1.14,
+      1.26,
+      1.42,
+      2.03,
+      2.22
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "uvas_px",
+   "escenas": [
+    {
+     "texto": "Así que una por campanada. Y a los peques, ¡cortadas!",
+     "tipo": "icono",
+     "destacar": [
+      "Así"
+     ],
+     "accion": "peques",
+     "at": [
+      0.12,
+      0.44,
+      0.84,
+      1.08,
+      1.24,
+      2.08,
+      2.12,
+      2.2,
+      2.44,
+      2.97
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "uvas_px",
+   "escenas": [
+    {
+     "texto": "¿Listos? ¡Que empiezan!",
+     "tipo": "icono",
+     "destacar": [
+      "¿Listos?"
+     ],
+     "accion": "listos",
+     "at": [
+      0.56,
+      1.24,
+      1.4
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación"
+}

@@ -1,0 +1,264 @@
+{
+ "id": "2026-12-26_cuerpo_crujir_dedos",
+ "titulo": "¿Qué suena cuando te crujes los dedos?",
+ "serie": "CUERPO",
+ "tendencia": "Tanda pedida por el usuario la noche del 22/12 («genera muchísimos vídeos esta noche y publícalos estos días»)",
+ "fuentes": [
+  "Harvard Health (Does knuckle cracking cause arthritis?): el ruido son burbujas que estallan en el líquido sinovial al bajar la presión; probablemente no aumenta el riesgo de artritis",
+  "Cedars-Sinai (Is knuckle cracking bad?): las burbujas tardan unos 20 minutos en volver a formarse"
+ ],
+ "remate": "¿QUÉ HACE CRAC?",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    0.16,
+    "golpe"
+   ],
+   [
+    0.18,
+    "pelar"
+   ],
+   [
+    4.29,
+    "zoom"
+   ],
+   [
+    6.31,
+    "pop"
+   ],
+   [
+    7.91,
+    "zoom_out"
+   ],
+   [
+    8.23,
+    "pelar"
+   ],
+   [
+    11.85,
+    "golpe"
+   ],
+   [
+    11.87,
+    "pop"
+   ],
+   [
+    12.63,
+    "zoom"
+   ],
+   [
+    14.1,
+    "tic"
+   ],
+   [
+    16.25,
+    "zoom_out"
+   ],
+   [
+    17.97,
+    "tic"
+   ],
+   [
+    18.77,
+    "tic"
+   ],
+   [
+    19.57,
+    "tic"
+   ],
+   [
+    20.81,
+    "zoom"
+   ],
+   [
+    22.23,
+    "golpe"
+   ],
+   [
+    22.25,
+    "pelar"
+   ]
+  ],
+  "gancho_lugar": "crujir_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "crujir_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "crujir_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "crujir_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "crujir_px",
+   "escenas": [
+    {
+     "texto": "¡CRAC! ¿Te estás rompiendo los dedos? ¡Qué va!",
+     "tipo": "titulo",
+     "destacar": [
+      "¡CRAC!"
+     ],
+     "accion": "crac",
+     "at": [
+      0.19,
+      0.88,
+      1.04,
+      1.36,
+      1.84,
+      2,
+      3.2,
+      3.44
+     ],
+     "texto_grande": "¿QUÉ HACE CRAC?"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "crujir_px",
+   "escenas": [
+    {
+     "texto": "Entre los huesos hay un líquido, como el aceite de una bisagra.",
+     "tipo": "icono",
+     "destacar": [
+      "Entre"
+     ],
+     "accion": "liquido",
+     "at": [
+      0.12,
+      0.25,
+      0.41,
+      0.89,
+      1.13,
+      1.29,
+      1.93,
+      2.05,
+      2.17,
+      2.53,
+      2.65,
+      2.85
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "crujir_px",
+   "escenas": [
+    {
+     "texto": "Al estirar, la presión baja, ¡y las burbujas de gas hacen CRAC!",
+     "tipo": "icono",
+     "destacar": [
+      "Al"
+     ],
+     "accion": "burbuja",
+     "at": [
+      0.12,
+      0.27,
+      0.95,
+      1.11,
+      1.59,
+      2.36,
+      2.47,
+      2.63,
+      3.07,
+      3.19,
+      3.51,
+      3.99
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "crujir_px",
+   "escenas": [
+    {
+     "texto": "¿Y da artritis? Los estudios dicen que no lo parece.",
+     "tipo": "icono",
+     "destacar": [
+      "¿Y"
+     ],
+     "accion": "artritis",
+     "at": [
+      0.12,
+      0.23,
+      0.39,
+      1.43,
+      1.59,
+      2.11,
+      2.47,
+      2.63,
+      2.79,
+      2.99
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "crujir_px",
+   "escenas": [
+    {
+     "texto": "Y ahora, espera: las burbujas tardan veinte minutos en volver.",
+     "tipo": "icono",
+     "destacar": [
+      "Y"
+     ],
+     "accion": "veinte",
+     "at": [
+      0.12,
+      0.21,
+      0.69,
+      1.49,
+      1.69,
+      2.29,
+      2.77,
+      3.17,
+      3.65,
+      3.86
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "crujir_px",
+   "escenas": [
+    {
+     "texto": "Paciencia... ¡CRAC!",
+     "tipo": "icono",
+     "destacar": [
+      "Paciencia..."
+     ],
+     "accion": "paciencia",
+     "at": [
+      0.12,
+      1.46
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación"
+}

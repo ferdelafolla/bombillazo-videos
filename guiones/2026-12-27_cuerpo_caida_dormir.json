@@ -1,0 +1,273 @@
+{
+ "id": "2026-12-27_cuerpo_caida_dormir",
+ "titulo": "¿Por qué sientes que te caes al dormirte?",
+ "serie": "CUERPO",
+ "tendencia": "Tanda pedida por el usuario la noche del 22/12 («genera muchísimos vídeos esta noche y publícalos estos días»)",
+ "fuentes": [
+  "Sleep Foundation (Hypnic jerks): sacudidas musculares involuntarias al dormirse, a menudo con sensación de caída; hasta el 70 % de la gente las ha tenido; no se sabe la causa con seguridad; una teoría es un fallo de señales entre nervios del tronco del encéfalo"
+ ],
+ "remate": "¿TE CAES AL DORMIR?",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    2.3,
+    "golpe"
+   ],
+   [
+    2.35,
+    "zoom_out"
+   ],
+   [
+    3.36,
+    "zoom"
+   ],
+   [
+    3.48,
+    "pop"
+   ],
+   [
+    6.38,
+    "pop"
+   ],
+   [
+    6.83,
+    "pop"
+   ],
+   [
+    7.28,
+    "pop"
+   ],
+   [
+    8.98,
+    "zoom_out"
+   ],
+   [
+    9.2,
+    "no"
+   ],
+   [
+    10.74,
+    "zoom"
+   ],
+   [
+    11.76,
+    "tic"
+   ],
+   [
+    14.11,
+    "chisporroteo"
+   ],
+   [
+    14.13,
+    "golpe"
+   ],
+   [
+    15.66,
+    "zoom_out"
+   ],
+   [
+    16.23,
+    "pop"
+   ],
+   [
+    17.28,
+    "zoom_out"
+   ],
+   [
+    18.74,
+    "zoom"
+   ]
+  ],
+  "gancho_lugar": "caida_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "caida_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "caida_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "caida_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "caida_px",
+   "escenas": [
+    {
+     "texto": "Estás a punto de dormirte... ¡y te CAES!",
+     "tipo": "titulo",
+     "destacar": [
+      "Estás"
+     ],
+     "accion": "caes",
+     "at": [
+      0.08,
+      0.56,
+      0.68,
+      1.04,
+      1.16,
+      2.3,
+      2.4,
+      2.68
+     ],
+     "texto_grande": "¿TE CAES AL DORMIR?"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "caida_px",
+   "escenas": [
+    {
+     "texto": "¿Qué ha sido eso? Una sacudida del sueño. Le pasa hasta al setenta por ciento de la gente.",
+     "tipo": "icono",
+     "destacar": [
+      "¿Qué"
+     ],
+     "accion": "setenta2",
+     "at": [
+      0.12,
+      0.22,
+      0.38,
+      0.62,
+      1.46,
+      1.54,
+      2.14,
+      2.26,
+      3.02,
+      3.18,
+      3.42,
+      3.66,
+      3.86,
+      4.3,
+      4.54,
+      4.78,
+      4.86,
+      5.02
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "caida_px",
+   "escenas": [
+    {
+     "texto": "Nadie sabe seguro por qué.",
+     "tipo": "icono",
+     "destacar": [
+      "Nadie"
+     ],
+     "accion": "nadie",
+     "at": [
+      0.12,
+      0.48,
+      0.76,
+      1.08,
+      1.52
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "caida_px",
+   "escenas": [
+    {
+     "texto": "Una idea: al apagarse el cuerpo, un nervio se lía, ¡y suelta un CHISPAZO!",
+     "tipo": "icono",
+     "destacar": [
+      "Una"
+     ],
+     "accion": "chispazo",
+     "at": [
+      0.12,
+      0.6,
+      0.97,
+      1.08,
+      1.52,
+      1.64,
+      2.2,
+      2.36,
+      2.76,
+      2.88,
+      3.32,
+      3.48,
+      3.88,
+      4.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "caida_px",
+   "escenas": [
+    {
+     "texto": "Tus músculos pegan un salto, y tú crees que te caes.",
+     "tipo": "icono",
+     "destacar": [
+      "Tus"
+     ],
+     "accion": "saltan",
+     "at": [
+      0.12,
+      0.2,
+      0.72,
+      1.0,
+      1.12,
+      1.68,
+      1.84,
+      2.0,
+      2.24,
+      2.36,
+      2.48
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "caida_px",
+   "escenas": [
+    {
+     "texto": "Es normal. Así que cierra los ojos, y...",
+     "tipo": "icono",
+     "destacar": [
+      "Es"
+     ],
+     "accion": "normal",
+     "at": [
+      0.12,
+      0.72,
+      1.24,
+      1.48,
+      1.72,
+      2.04,
+      2.28,
+      3.13
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación"
+}

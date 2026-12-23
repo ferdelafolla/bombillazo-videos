@@ -1,0 +1,258 @@
+{
+ "id": "2026-12-27_cuerpo_dedos_pasa",
+ "titulo": "¿Por qué se te arrugan los dedos en el agua?",
+ "serie": "CUERPO",
+ "tendencia": "Tanda pedida por el usuario la noche del 22/12 («genera muchísimos vídeos esta noche y publícalos estos días»)",
+ "fuentes": [
+  "Nature / Scientific American, 9/1/2013: las arrugas salen porque los vasos de sangre se encogen bajo la piel; no aparecen si el nervio está dañado; mejoran el agarre de objetos mojados"
+ ],
+ "remate": "¿DEDOS DE PASA?",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    0.2,
+    "pop"
+   ],
+   [
+    1.2,
+    "pop"
+   ],
+   [
+    2.23,
+    "zoom"
+   ],
+   [
+    2.85,
+    "no"
+   ],
+   [
+    4.35,
+    "pop"
+   ],
+   [
+    5.92,
+    "zoom_out"
+   ],
+   [
+    7.54,
+    "pelar"
+   ],
+   [
+    9.34,
+    "pop"
+   ],
+   [
+    10.61,
+    "zoom"
+   ],
+   [
+    11.83,
+    "golpe"
+   ],
+   [
+    13.43,
+    "grifo"
+   ],
+   [
+    14.9,
+    "zoom_out"
+   ],
+   [
+    15.42,
+    "brillo"
+   ],
+   [
+    16.98,
+    "zoom"
+   ],
+   [
+    19.3,
+    "pop"
+   ]
+  ],
+  "gancho_lugar": "pasa_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "pasa_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "pasa_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "pasa_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "pasa_px",
+   "escenas": [
+    {
+     "texto": "¡Tus dedos parecen PASAS!",
+     "tipo": "titulo",
+     "destacar": [
+      "¡Tus"
+     ],
+     "accion": "pasas",
+     "at": [
+      0.07,
+      0.36,
+      0.72,
+      1.2
+     ],
+     "texto_grande": "¿DEDOS DE PASA?"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "pasa_px",
+   "escenas": [
+    {
+     "texto": "Y no es que se hinchen de agua: ¡lo ordena tu cuerpo!",
+     "tipo": "icono",
+     "destacar": [
+      "Y"
+     ],
+     "accion": "ordena",
+     "at": [
+      0.12,
+      0.23,
+      0.35,
+      0.47,
+      0.55,
+      0.71,
+      1.03,
+      1.19,
+      1.9,
+      2.11,
+      2.47,
+      2.63
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "pasa_px",
+   "escenas": [
+    {
+     "texto": "Un nervio da la orden, los vasos de sangre se encogen, y la piel se hunde.",
+     "tipo": "icono",
+     "destacar": [
+      "Un"
+     ],
+     "accion": "encogen",
+     "at": [
+      0.12,
+      0.18,
+      0.54,
+      0.66,
+      0.78,
+      1.34,
+      1.58,
+      1.82,
+      1.94,
+      2.26,
+      2.42,
+      3.02,
+      3.18,
+      3.46,
+      3.74,
+      4.01
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "pasa_px",
+   "escenas": [
+    {
+     "texto": "¿Y para qué? ¡Para AGARRAR mejor lo mojado! Como las ruedas de lluvia.",
+     "tipo": "icono",
+     "destacar": [
+      "¿Y"
+     ],
+     "accion": "agarrar",
+     "at": [
+      0.12,
+      0.25,
+      0.41,
+      1.17,
+      1.29,
+      1.69,
+      1.97,
+      2.09,
+      2.89,
+      3.13,
+      3.25,
+      3.53,
+      3.61
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "pasa_px",
+   "escenas": [
+    {
+     "texto": "Así que no salgas todavía.",
+     "tipo": "icono",
+     "destacar": [
+      "Así"
+     ],
+     "accion": "nosalgas",
+     "at": [
+      0.12,
+      0.52,
+      0.76,
+      0.92,
+      1.36
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "pasa_px",
+   "escenas": [
+    {
+     "texto": "Ya casi agarras el jabón... ¡Uy! ¡Casi!",
+     "tipo": "icono",
+     "destacar": [
+      "Ya"
+     ],
+     "accion": "jabon",
+     "at": [
+      0.12,
+      0.44,
+      0.84,
+      1.24,
+      1.4,
+      2.44,
+      2.96
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación"
+}
