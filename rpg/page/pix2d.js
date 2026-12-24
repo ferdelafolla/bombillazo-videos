@@ -1479,9 +1479,9 @@ function frente(t, dia = 0) {
   // suelo con escarcha
   R(0, 258, PW, 222, dia ? '#733e39' : '#3e2731'); R(0, 256, PW, 4, dia ? C.white : '#c0cbdc'); for (let i = 0; i < 30; i++) R(hsh(i, 3, 14) * PW, 262 + hsh(i, 4, 14) * 40, 3, 1, dia ? '#c0cbdc' : '#5a6988');
   // estacas con alambre y árbol pelado en tierra de nadie
-  for (const x of [108, 135, 162]) { R(x, 240, 3, 20, '#3e2731'); } for (const y of [245, 252]) LN([[108, y], [121, y + 3], [135, y], [148, y + 3], [164, y]], dia ? '#5a6988' : '#8b9bb4', 1);
+  for (const x of [114, 135, 156]) { R(x, 240, 3, 20, '#3e2731'); } for (const y of [245, 252]) LN([[114, y], [124, y + 3], [135, y], [146, y + 3], [157, y]], dia ? '#5a6988' : '#8b9bb4', 1);
   // parapetos de sacos terreros
-  for (const [x0, x1] of [[-40, 92], [178, 310]]) for (let r = 0; r < 2; r++) for (let x = x0 - (r ? 6 : 0); x < x1; x += 14) { RO(x, 248 - r * 9, 13, 8, dia ? '#d77643' : '#b86f50', C.ink); R(x + 1, 248 - r * 9, 11, 2, dia ? '#e4a672' : '#d77643'); }
+  for (const [x0, x1] of [[-40, 100], [170, 310]]) for (let r = 0; r < 2; r++) for (let x = x0 - (r ? 6 : 0); x < x1; x += 14) { RO(x, 248 - r * 9, 13, 8, dia ? '#d77643' : '#b86f50', C.ink); R(x + 1, 248 - r * 9, 11, 2, dia ? '#e4a672' : '#d77643'); }
 }
 // abeto pequeño con velas: k = encendido (0-1)
 function arbolito(x, y, s, t, k = 1) { g.save(); g.translate(x, y); g.scale(s, s); R(-2, -2, 4, 6, '#733e39'); for (const [yy, w] of [[-8, 12], [-18, 9], [-27, 6]]) POLY([[-w, yy + 6], [w, yy + 6], [0, yy - 8]], '#265c42', C.ink); POLY([[-6, -4], [1, -4], [0, -14]], '#3e8948');
@@ -1497,9 +1497,8 @@ const paqTabaco = (x, y, s = 1) => { g.save(); g.translate(x, y); g.scale(s, s);
 const pudin = (x, y, s = 1) => { g.save(); g.translate(x, y); g.scale(s, s); O(0, 0, 11, 9, '#733e39', C.ink); O(-3, -3, 4, 3, '#b86f50'); BLOB([[-10, -4], [10, -4], [7, -9], [-7, -9]], C.white); for (const d of [-1, 1]) O(d * 3, -11, 3, 2, '#3e8948', C.ink); O(0, -11, 2, 2, C.red); g.restore(); };
 const TREGUA = {
   idle(t) { frente(t); },
-  tg_canto(lt, dur, t) { g.save(); g.translate(135, 256); g.scale(1.3, 1.3); g.translate(-135, -256); frente(t); const luz = ss(paso(lt, .3, 1)); for (const [x, s] of [[190, .9], [208, 1], [226, .85]]) arbolito(x, 238, s, t, luz); brillo(208, 230, 60, '#feae34', .25 * luz);
-    if (lt > 3.2) notasVan(208, 214, 60, 214, t, 6, [C.yellow, C.cyan, C.pink]);
-    const p = ss(paso(lt, 3.1, .5)); if (p > 0) { g.save(); g.beginPath(); g.rect(0, 0, PW, 242); g.clip(); soldado(62, 262 - p * 26, .45, t, 0, { ojos: lt > 4 ? 'gran' : 'ab', mira: 1.4, cejas: 2, brazos: 0 }); g.restore(); } g.restore(); O(222, 92, 14, 14, '#ead4aa'); O(217, 88, 4, 3, '#c0cbdc'); brillo(222, 92, 50, '#ead4aa', .16);
+  tg_canto(lt, dur, t) { g.save(); g.translate(135, 262); g.scale(1.6, 1.6); g.translate(-135, -262); frente(t); const luz = ss(paso(lt, .3, 1)); for (const [x, s] of [[180, .9], [196, 1], [212, .85]]) arbolito(x, 238, s, t, luz); brillo(196, 230, 40, '#feae34', .25 * luz);
+    const p = ss(paso(lt, 3.1, .5)); if (p > 0) { g.save(); g.beginPath(); g.rect(0, 0, PW, 242); g.clip(); soldado(80, 266 - p * 30, .42, t, 0, { ojos: lt > 4 ? 'gran' : 'ab', mira: 1.4, cejas: 2, brazos: 0 }); g.restore(); } g.restore(); if (lt > 3.2) notasVan(232, 236, 60, 236, t, 6, [C.yellow, C.cyan, C.pink]);
     return [1.03 + .06 * qd(lt, dur), 135, 234]; },
   tg_quien(lt, dur, t) { frente(t); g.save(); g.beginPath(); g.rect(0, 0, PW, 286); g.clip(); soldado(104, 246, 1.05, t, 0, { ojos: 'gran', mira: 1.5, miraV: -.3, cejas: 3, boca: 'o', brazos: 0 }); g.restore();
     for (let x = -10; x < PW; x += 30) { RO(x, 286, 29, 16, '#b86f50', C.ink); R(x + 2, 286, 25, 3, '#d77643'); } for (let x = 5; x < PW; x += 30) RO(x, 270, 29, 16, '#b86f50', C.ink);
@@ -1514,9 +1513,9 @@ const TREGUA = {
     NOTAS(92, 200, t, 3, 90); NOTAS(186, 206, t + .5, 3, 90);
     etiqueta('VELAS', 140, 248, 102, 182, (lt - 1.7) * 4); etiqueta('ARBOLITOS', 236, 270, 222, 170, (lt - 2.2) * 4);
     CARTEL('SOLDADOS ALEMANES', C.dslate, (lt - .2) * 4); return [1.06 - .04 * qd(lt, dur), 135, 232]; },
-  tg_villa(lt, dur, t) { g.save(); g.translate(135, 256); g.scale(1.3, 1.3); g.translate(-135, -256); frente(t); for (const [x, s] of [[190, .9], [208, 1], [226, .85]]) arbolito(x, 238, s, t, 1);
-    g.save(); g.beginPath(); g.rect(0, 0, PW, 242); g.clip(); const c = Math.sin(t * 6) > 0; soldado(50, 232, .42, t, 0, { boca: c ? 'o' : 'son', ojos: 'cer', brazos: 0 }); soldado(78, 236, .4, t, 0, { boca: c ? 'son' : 'o', ojos: 'cer', brazos: 0 }); soldado(200, 230, .42, t, 1, { boca: 'o', ojos: 'cer', brazos: 0 }); g.restore(); g.restore();
-    notasVan(206, 205, 140, 180, t, 5, [C.yellow, C.pink]); if (lt > .5) notasVan(70, 205, 130, 180, t + .3, 5, [C.cyan, C.lime]);
+  tg_villa(lt, dur, t) { g.save(); g.translate(135, 262); g.scale(1.6, 1.6); g.translate(-135, -262); frente(t); for (const [x, s] of [[180, .9], [196, 1], [212, .85]]) arbolito(x, 238, s, t, 1);
+    g.save(); g.beginPath(); g.rect(0, 0, PW, 242); g.clip(); const c = Math.sin(t * 6) > 0; soldado(70, 236, .3, t, 0, { boca: c ? 'o' : 'son', ojos: 'cer', brazos: 0 }); soldado(90, 238, .28, t, 0, { boca: c ? 'son' : 'o', ojos: 'cer', brazos: 0 }); soldado(188, 236, .3, t, 1, { boca: 'o', ojos: 'cer', brazos: 0 }); g.restore(); g.restore();
+    notasVan(222, 196, 140, 176, t, 5, [C.yellow, C.pink]); if (lt > .5) notasVan(48, 196, 130, 176, t + .3, 5, [C.cyan, C.lime]);
     if (lt > 1.2) { const a = muelle(paso(lt, 1.2, .6)); g.save(); g.translate(136, 170); g.scale(a, a); RAYOS(0, 0, t, 10, 14, 24, C.yellow, 2, t); O(-5, -3, 6, 6, C.red, C.ink); O(5, -3, 6, 6, C.red, C.ink); POLY([[-10, -1], [10, -1], [0, 10]], C.red); O(-6, -5, 2, 2, C.white); g.restore(); }
     CARTEL('RESPONDEN CANTANDO', C.dgreen, (lt - .1) * 5); return [1.06 + .05 * qd(lt, dur), 136, 222]; },
   tg_regalos(lt, dur, t) { frente(t, 1); const a = ss(paso(lt, .1, 1.3)), xb = lerp(30, 106, a), xa = lerp(244, 166, a), anda = a < 1 ? Math.abs(Math.sin(lt * 9)) * 4 : 0, mano = paso(lt, 1.4, .4);
@@ -1532,7 +1531,7 @@ const TREGUA = {
     const x = lerp(P[i0][0], P[i1][0], f), y = 286 - Math.sin(f * Math.PI) * 120, sq = f < .06 || f > .94 ? .5 : 0; sombra(x, 292, 14 - Math.sin(f * Math.PI) * 6); balonP(x, y, 8, t * 9, sq);
     GRITO('¡FÚTBOL!', 136, 150, paso(lt, 1.3, .5), C.yellow, 1);
     CARTEL('¡HASTA HUBO FÚTBOL!', C.crimson, lt * 5); return [1.04, 136, 222]; },
-  tg_fin(lt, dur, t) { const n = ss(paso(lt, 2.0, 1.0)); g.save(); g.translate(135, 256); g.scale(1.3, 1.3); g.translate(-135, -256); frente(t, 0); if (n < 1) { g.globalAlpha = 1 - n; frente(t, 1); g.globalAlpha = 1; } for (const [x, s] of [[190, .9], [208, 1], [226, .85]]) arbolito(x, 238, s, t, n); g.restore();
+  tg_fin(lt, dur, t) { const n = ss(paso(lt, 2.0, 1.0)); g.save(); g.translate(135, 262); g.scale(1.6, 1.6); g.translate(-135, -262); frente(t, 0); if (n < 1) { g.globalAlpha = 1 - n; frente(t, 1); g.globalAlpha = 1; } for (const [x, s] of [[180, .9], [196, 1], [212, .85]]) arbolito(x, 238, s, t, n); g.restore();
     // la orden que lo prohíbe
     const e = back(paso(lt, .15, .35)), sale = ss(paso(lt, 1.9, .5)); if (sale < 1) { g.save(); g.translate(135, 206 - sale * 260); g.scale(e, e); g.rotate(-.05); RO(-62, -50, 124, 100, '#ead4aa'); R(-62, -50, 124, 4, C.white); TXT('ORDEN', 0, -34, C.ink, 13, '#ead4aa'); for (let i = 0; i < 4; i++) R(-46, -18 + i * 10, 92 - (i % 2) * 20, 2, '#b86f50');
       if (lt > .55) { const s = 1 + Math.exp(-(lt - .55) * 8) * .8; g.save(); g.scale(s, s); g.rotate(-.2); RO(-54, 10, 108, 26, C.crimson, C.red); TXT('PROHIBIDO', 0, 23, C.white, 15, C.crimson); g.restore(); } g.restore(); }
@@ -1580,8 +1579,8 @@ function salonNoel(t) { GRAD(0, 300, ['#3e2731', '#733e39', '#733e39']); for (le
 function marcoViejo(x, y, w, h, year, f) { RO(x - w / 2 - 6, y - h / 2 - 6, w + 12, h + 12, '#b86f50'); R(x - w / 2 - 6, y - h / 2 - 6, w + 12, 3, '#e4a672'); RO(x - w / 2, y - h / 2, w, h, '#ead4aa'); for (let i = 0; i < 18; i++) R(x - w / 2 + hsh(i, 1, 24) * w, y - h / 2 + hsh(i, 2, 24) * h, 2, 1, '#e4a672'); g.save(); g.beginPath(); g.rect(x - w / 2, y - h / 2, w, h); g.clip(); f(); g.restore(); if (year) { RO(x - 22, y + h / 2 - 4, 44, 16, C.ink); TXT(year, x, y + h / 2 + 4, C.yellow, 12); } }
 const NOEL = {
   idle(t) { salonNoel(t); santaG(92, 222, 1, t); botellaG(208, 252, .8, t); },
-  pn_ref(lt, dur, t) { salonNoel(t); const b = back(paso(lt, .3, .4)); santaG(92, 218, 1, t, { ojos: lt > 2.6 ? 'guino' : 'ab', brazo: ss(paso(lt, 2.4, .4)) }); if (b > 0) botellaG(212, 254, .8 * b, t, { r: Math.sin(t * 3) * .05 });
-    if (lt > 2.7) { const a = muelle(paso(lt, 2.7, .5)); g.save(); g.translate(212, 186); g.scale(a, a); TXT('?', 0, 0, C.yellow, 30); g.restore(); }
+  pn_ref(lt, dur, t) { salonNoel(t); const b = back(paso(lt, .3, .4)); santaG(92, 248, .95, t, { ojos: lt > 2.6 ? 'guino' : 'ab', brazo: ss(paso(lt, 2.4, .4)) }); if (b > 0) botellaG(212, 270, .8 * b, t, { r: Math.sin(t * 3) * .05 });
+    if (lt > 2.7) { const a = muelle(paso(lt, 2.7, .5)); g.save(); g.translate(244, 214); g.scale(a, a); TXT('?', 0, 0, C.yellow, 30); g.restore(); }
     return [1.03 + .06 * qd(lt, dur), 140, 232]; },
   pn_pinto(lt, dur, t) { FONDO(t, ['#124e89', '#0099db', '#124e89'], C.white); SOLB(120, 236, 240, t, C.white, .1); const k = ss(paso(lt, .1, 1.1)), yb = lerp(180, 330, k);
     santaG(120, 196, 1.05, t, { col: C.white, osc: '#c0cbdc', luz: C.white, trim: '#c0cbdc', ojos: 'gran' });
@@ -1615,8 +1614,8 @@ const NOEL = {
     const n = Math.min(8, Math.floor(lt * 4)); for (let i = 0; i < n; i++) { const a = i / 8 * 6.283 - 1.2, r = 102, k = back(paso(lt, i * .25, .3)); const x = 135 + Math.cos(a) * r, y = 232 + Math.sin(a) * r * .78; g.save(); g.translate(x, y); g.scale(k * .9, k * .9); RO(-17, -20, 34, 40, C.white); R(-17, -20, 34, 4, C.red); santaG(0, -3, .3, t, { sem: i }); g.restore(); }
     GRITO('¡FAMOSÍSIMO!', 135, 236, paso(lt, 1.55, .5), C.yellow, 1.15);
     CARTEL('NO LO INVENTÓ', C.navy, lt * 5); return [1.04 + .03 * qd(lt, dur), 135, 228]; },
-  pn_fin(lt, dur, t) { salonNoel(t); const b = ss(paso(lt, 1.2, .8)); santaG(92, 218, 1, t, { ojos: lt > 2.2 ? 'guino' : 'ab', brazo: ss(paso(lt, 2.0, .4)) }); botellaG(lerp(310, 212, b), 254, .8, t, { r: Math.sin(t * 3) * .05 });
-    RO(54, 120, 78, 18, C.dgreen); TXT('ANTES', 93, 129, C.white, 11, C.dgreen); if (b > .6) { RO(170, 160, 84, 18, C.slate); TXT('DESPUÉS', 212, 169, C.white, 11, C.slate); }
+  pn_fin(lt, dur, t) { salonNoel(t); const b = ss(paso(lt, 1.2, .8)); santaG(92, 248, .95, t, { ojos: lt > 2.2 ? 'guino' : 'ab', brazo: ss(paso(lt, 2.0, .4)) }); botellaG(lerp(310, 212, b), 270, .8, t, { r: Math.sin(t * 3) * .05 });
+    RO(54, 176, 78, 18, C.dgreen); TXT('ANTES', 93, 185, C.white, 11, C.dgreen); if (b > .6) { RO(170, 192, 84, 18, C.slate); TXT('DESPUÉS', 212, 201, C.white, 11, C.slate); }
     CARTEL('EL ROJO YA ESTABA', C.crimson, (lt - .2) * 5); return [1.03 + .03 * qd(lt, dur), 140, 232]; },
 };
 Object.assign(PIX, { noel_px: NOEL });
