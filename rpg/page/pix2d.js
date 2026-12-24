@@ -1389,7 +1389,7 @@ function narizG(cx, cy, s, t, o = {}) {
 // caja de pañuelos (para «no es un resfriado»)
 function panuelos(x, y, s = 1) { g.save(); g.translate(x, y); g.scale(s, s); RO(-24, -12, 48, 26, '#0099db'); R(-24, -12, 48, 4, '#2ce8f5'); for (let i = 0; i < 4; i++) O(-14 + i * 9, 3, 3, 3, C.white); RO(-10, -16, 20, 5, C.ink); BLOB([[-8, -16], [0, -34], [10, -26], [6, -14]], C.white, C.ink); g.restore(); }
 // cartel de turnos (como el de la charcutería): lado 0 = IZQ, 1 = DER; k = giro 0-1 al cambiar
-function turnoG(x, y, lado, k = 1) { RO(x - 46, y - 20, 92, 40, '#e43b44'); R(x - 46, y - 20, 92, 4, '#f6757a'); TXT('TURNO', x, y - 10, C.white, 9); const sy = Math.abs(Math.cos(k * Math.PI)); g.save(); g.translate(x, y + 6); g.scale(1, Math.max(.05, sy)); RO(-38, -9, 76, 18, C.ink, '#3e2731'); const s = (k < .5 ? 1 - lado : lado) ? '< IZQ' : 'DER >'; TXT(s, 0, 0, C.yellow, 13); g.restore(); }
+function turnoG(x, y, lado, k = 1) { RO(x - 46, y - 20, 92, 40, '#e43b44'); R(x - 46, y - 20, 92, 4, '#f6757a'); TXT('TURNO', x, y - 10, C.white, 9); const sy = Math.abs(Math.cos(k * Math.PI)); g.save(); g.translate(x, y + 6); g.scale(1, Math.max(.05, sy)); RO(-38, -9, 76, 18, C.ink, '#3e2731'); const s = (k < .5 ? 1 - lado : lado) ? 'DER >' : '< IZQ'; TXT(s, 0, 0, C.yellow, 13); g.restore(); }
 // corte frontal de la nariz: tabique en medio y tres cornetes a cada lado; ki, kd = cuánto se hinchan (0-1)
 function corteNz(t, ki, kd, o = {}) {
   FONDO(t, ['#124e89', '#193c3e', '#262b44']); brillo(135, 220, 170, '#0099db', .3);
