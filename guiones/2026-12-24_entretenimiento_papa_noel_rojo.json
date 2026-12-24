@@ -1,0 +1,262 @@
+{
+ "id": "2026-12-24_entretenimiento_papa_noel_rojo",
+ "titulo": "¿Papá Noel rojo, invento de Coca-Cola?",
+ "serie": "ENTRETENIMIENTO",
+ "tendencia": "Curiosidad de Navidad con datos cerrados: el Papá Noel rojo es anterior a los anuncios de 1931",
+ "fuentes": [
+  "The Coca-Cola Company (Did Coca-Cola create Santa Claus?): no creó la leyenda; antes de 1931 había muchas versiones (un hombre alto y flaco, un elfo, incluso uno que daba miedo); en 1931 encargó al ilustrador Haddon Sundblom pintar a Santa para sus anuncios de Navidad",
+  "Snopes (Cokelore: Santa Claus): ilustraciones de Santa con traje y gorro rojos eran comunes mucho antes del primer anuncio de Sundblom en 1931 (ejemplos de 1906, 1908 y 1925); Coca-Cola popularizó una imagen que ya existía"
+ ],
+ "remate": "¿QUIÉN VISTIÓ DE ROJO A PAPÁ NOEL?",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    3.82,
+    "zoom"
+   ],
+   [
+    5.6,
+    "golpe"
+   ],
+   [
+    8.0,
+    "pop"
+   ],
+   [
+    8.85,
+    "pop"
+   ],
+   [
+    10.88,
+    "zoom_out"
+   ],
+   [
+    18.65,
+    "pop"
+   ],
+   [
+    21.3,
+    "brillo"
+   ],
+   [
+    24.1,
+    "pop"
+   ]
+  ],
+  "gancho_lugar": "noel_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "noel_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "noel_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "noel_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "noel_px",
+   "escenas": [
+    {
+     "texto": "Dicen que Papá Noel viste de rojo… por un refresco.",
+     "tipo": "titulo",
+     "destacar": [
+      "rojo…"
+     ],
+     "accion": "pn_ref",
+     "texto_grande": "¿PAPÁ NOEL, INVENTO DE COCA-COLA?",
+     "at": [
+      0.224,
+      0.598,
+      0.748,
+      1.047,
+      1.346,
+      1.72,
+      1.907,
+      2.617,
+      2.841,
+      3.028
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "noel_px",
+   "escenas": [
+    {
+     "texto": "¿Coca-Cola lo pintó así?",
+     "tipo": "icono",
+     "destacar": [
+      "¿Coca-Cola"
+     ],
+     "accion": "pn_pinto",
+     "at": [
+      0.12,
+      0.669,
+      0.819,
+      1.118
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "noel_px",
+   "escenas": [
+    {
+     "texto": "Pues NO. Antes los había de todo: flacos, elfos… ¡hasta de miedo!",
+     "tipo": "icono",
+     "destacar": [
+      "NO."
+     ],
+     "accion": "pn_antes",
+     "at": [
+      0.12,
+      0.506,
+      1.178,
+      1.627,
+      1.777,
+      2.113,
+      2.375,
+      2.823,
+      3.646,
+      4.269,
+      4.618,
+      4.767
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "noel_px",
+   "escenas": [
+    {
+     "texto": "Pero muchos ya iban de rojo, con barba blanca, veinticinco años antes.",
+     "tipo": "icono",
+     "destacar": [
+      "rojo,"
+     ],
+     "accion": "pn_rojo",
+     "at": [
+      0.12,
+      0.344,
+      0.793,
+      0.979,
+      1.166,
+      1.353,
+      1.727,
+      1.839,
+      2.101,
+      2.624,
+      3.335,
+      3.821
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "noel_px",
+   "escenas": [
+    {
+     "texto": "En 1931, la marca encargó a un pintor su Papá Noel para anuncios.",
+     "tipo": "icono",
+     "destacar": [
+      "1931,"
+     ],
+     "accion": "pn_1931",
+     "at": [
+      0.12,
+      0.232,
+      1.615,
+      1.765,
+      2.064,
+      2.338,
+      2.4,
+      2.512,
+      2.886,
+      3.073,
+      3.335,
+      3.634,
+      3.783
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "noel_px",
+   "escenas": [
+    {
+     "texto": "No lo inventó: lo hizo FAMOSÍSIMO.",
+     "tipo": "icono",
+     "destacar": [
+      "FAMOSÍSIMO."
+     ],
+     "accion": "pn_famoso",
+     "at": [
+      0.12,
+      0.233,
+      0.345,
+      1.167,
+      1.279,
+      1.69
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "noel_px",
+   "escenas": [
+    {
+     "texto": "Así que el rojo ya estaba… mucho antes que el refresco.",
+     "tipo": "icono",
+     "destacar": [
+      "refresco."
+     ],
+     "accion": "pn_fin",
+     "at": [
+      0.12,
+      0.307,
+      0.382,
+      0.494,
+      0.868,
+      1.017,
+      1.728,
+      2.139,
+      2.326,
+      2.401,
+      2.513
+     ]
+    }
+   ]
+  }
+ ]
+}

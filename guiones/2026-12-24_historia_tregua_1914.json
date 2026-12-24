@@ -1,0 +1,242 @@
+{
+ "id": "2026-12-24_historia_tregua_1914",
+ "titulo": "La Nochebuena sin disparos de 1914",
+ "serie": "HISTORIA",
+ "tendencia": "Caso histórico (más de 50 años): la tregua de Navidad de 1914 en el frente occidental, hoy es Nochebuena",
+ "fuentes": [
+  "Imperial War Museums (The Real Story Of The Christmas Truce Of 1914): el 24/12/1914 por la noche los británicos oyeron a los alemanes cantar villancicos y vieron farolillos y pequeños abetos en sus trincheras; al día siguiente se vieron en tierra de nadie, intercambiaron regalos, hicieron fotos y algunos jugaron al fútbol; no ocurrió en todo el frente; después los altos mandos intentaron impedir treguas así",
+  "IWM, Voices of the First World War (testimonios: «shared fags and goodies», «champagne and cigarettes»; «nothing like it happened again to that scale»); NPR (2014) y Smithsonian como contraste"
+ ],
+ "remate": "¿QUIÉN CANTABA EN LA GUERRA?",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    3.3,
+    "brillo"
+   ],
+   [
+    7.25,
+    "zoom"
+   ],
+   [
+    17.2,
+    "pop"
+   ],
+   [
+    19.22,
+    "zoom"
+   ],
+   [
+    22.1,
+    "golpe"
+   ]
+  ],
+  "gancho_lugar": "tregua_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "tregua_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "tregua_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "tregua_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "tregua_px",
+   "escenas": [
+    {
+     "texto": "Nochebuena de 1914. Y de pronto… cantan.",
+     "tipo": "titulo",
+     "destacar": [
+      "Nochebuena"
+     ],
+     "accion": "tg_canto",
+     "texto_grande": "LA NOCHEBUENA SIN DISPAROS",
+     "at": [
+      0.08,
+      0.8,
+      0.96,
+      2.96,
+      3.08,
+      3.28,
+      4.32
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "tregua_px",
+   "escenas": [
+    {
+     "texto": "¿Quién canta en mitad de una guerra?",
+     "tipo": "icono",
+     "destacar": [
+      "canta"
+     ],
+     "accion": "tg_quien",
+     "at": [
+      0.12,
+      0.387,
+      0.707,
+      0.867,
+      1.067,
+      1.187,
+      1.347
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "tregua_px",
+   "escenas": [
+    {
+     "texto": "Eran soldados alemanes, con velas y arbolitos de Navidad en sus trincheras.",
+     "tipo": "icono",
+     "destacar": [
+      "velas"
+     ],
+     "accion": "tg_velas",
+     "at": [
+      0.12,
+      0.48,
+      0.84,
+      1.64,
+      1.8,
+      2.2,
+      2.307,
+      2.76,
+      2.84,
+      3.24,
+      3.4,
+      3.56
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "tregua_px",
+   "escenas": [
+    {
+     "texto": "Los británicos respondieron con más villancicos.",
+     "tipo": "icono",
+     "destacar": [
+      "villancicos."
+     ],
+     "accion": "tg_villa",
+     "at": [
+      0.12,
+      0.32,
+      1.04,
+      1.6,
+      1.76,
+      1.92
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "tregua_px",
+   "escenas": [
+    {
+     "texto": "Al día siguiente se vieron en tierra de nadie y se regalaron tabaco y dulces.",
+     "tipo": "icono",
+     "destacar": [
+      "regalaron"
+     ],
+     "accion": "tg_regalos",
+     "at": [
+      0.12,
+      0.28,
+      0.44,
+      0.92,
+      1.08,
+      1.32,
+      1.48,
+      1.72,
+      1.8,
+      2.24,
+      2.36,
+      2.52,
+      3.08,
+      3.48,
+      3.56
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "tregua_px",
+   "escenas": [
+    {
+     "texto": "¡Y algunos hasta jugaron al FÚTBOL!",
+     "tipo": "icono",
+     "destacar": [
+      "FÚTBOL!"
+     ],
+     "accion": "tg_futbol",
+     "at": [
+      0.12,
+      0.147,
+      0.627,
+      0.947,
+      1.267,
+      1.454
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "tregua_px",
+   "escenas": [
+    {
+     "texto": "Los mandos lo prohibieron. Nunca se repitió igual que aquella Nochebuena.",
+     "tipo": "icono",
+     "destacar": [
+      "prohibieron."
+     ],
+     "accion": "tg_fin",
+     "at": [
+      0.12,
+      0.223,
+      0.543,
+      0.703,
+      1.743,
+      2.143,
+      2.343,
+      2.703,
+      3.023,
+      3.103,
+      3.423
+     ]
+    }
+   ]
+  }
+ ]
+}

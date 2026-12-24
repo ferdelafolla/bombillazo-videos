@@ -1360,3 +1360,264 @@ export const todoLeo = v => { TODOLEO = v; };
 export function tr3d(ctx, A, tipo, k, RW, RH) { go = ctx; out = ctx.canvas; prev = A; transicion(tipo, k, RW, RH); }   // B ya está pintado en ctx
 export const PALETA = PRGB;
 export const KIT = { conExt(f) { const e = EXT; EXT = true; f(); EXT = e; }, enXY(x, y, s, f) { if (s <= 0) return; g.save(); g.translate(x, y); g.scale(s, s); f(); g.restore(); }, C, clamp, lerp, ss, hsh, R, RO, O, POLY, LN, GRAD, TXT, CHISPA, brillo, aro, tio, mini, GRITO, ONDAS, NOTAS, masa, BLOB, CURVA, FONDO, RAYOS, SOLB, GLOBO, RAYITO, zig, RELOJ, FLECHA, paso, back, muelle, sombra, etiqueta, confeti, habitacion, salonS, biblio, mesaB, cocinaN, comedor, mesaN, vaso, dormitorio, cama, gorroD, pasillo, puertaP, pelosPunta, cocheI, butaca, movilP, movilG, verde, ojoP, orejaP, cerebro, cerebeloG, corteC, torso, buche, pieC, ZETAS, trasero, piernaC, pielG, gatoG, gallinaP, perroG, cucurucho, heladeria, gusanoG, NOTA2, cebollaG, cuchillo, lloro, gasG, dedoG, patito, banera, agua2, motaG, gotasS, pluma, punios, obrero, nubeCara, ELE, cesped, RUGE, jointC, vinilo, granoG, palomaG, ANA, LEO, MAR, TOM, RIT, GENTE, H2O, GOTA };
+
+// ===================== 24/12/2026 · PARTICIPATIVO + CUERPO: la nariz respira por turnos (ciclo nasal) =====================
+// salón de noche: papel pintado a rayas, ventana con nieve, arbolito con luces y suelo de madera en fuga
+function nzSalon(t) {
+  GRAD(0, 300, ['#262b44', '#3a4466', '#3a4466']); for (let x = 0; x < PW; x += 18) R(x, 0, 6, 300, '#323a5c');
+  RO(18, 70, 70, 96, '#124e89'); GRAD(71, 165, ['#124e89', '#262b44', '#262b44']); g.save(); g.beginPath(); g.rect(18, 70, 70, 96); g.clip(); GRAD(70, 166, ['#181425', '#262b44', '#3a4466']); O(68, 92, 8, 8, '#ead4aa'); for (let i = 0; i < 14; i++) { const y = (t * 14 * (1 + hsh(i, 1, 6)) + hsh(i, 2, 6) * 96) % 96; R(20 + hsh(i, 3, 6) * 66, 70 + y, 2, 2, C.white); } g.restore(); R(52, 70, 3, 96, C.ink); R(18, 116, 70, 3, C.ink); RO(12, 164, 82, 6, '#c0cbdc');
+  // arbolito con luces a la derecha
+  R(226, 236, 8, 26, '#733e39'); for (const [y, w] of [[150, 18], [176, 28], [204, 38], [232, 46]]) POLY([[230 - w, y + 22], [230 + w, y + 22], [230, y - 14]], '#265c42', C.ink); for (const [y, w] of [[156, 10], [182, 18], [210, 26]]) POLY([[230 - w, y + 14], [230 + w * .2, y + 14], [230, y - 8]], '#3e8948');
+  POLY([[230, 124], [234, 134], [244, 134], [236, 140], [239, 150], [230, 144], [221, 150], [224, 140], [216, 134], [226, 134]], C.yellow, C.ink); brillo(230, 138, 26, C.yellow, .3);
+  for (let i = 0; i < 12; i++) { const k = i / 12, y = 160 + k * 92, x = 230 + Math.sin(i * 2.3) * (10 + k * 30), on = Math.sin(t * 3 + i * 1.9) > -.3, c = [C.red, C.yellow, C.cyan, C.pink][i % 4]; O(x, y, 2.5, 2.5, on ? c : '#5a6988', C.ink); if (on) brillo(x, y, 8, c, .4); }
+  RO(196, 262, 68, 22, '#a22633'); R(226, 262, 6, 22, C.yellow);
+  R(0, 290, PW, 190, '#733e39'); PISO(292, PH, 8, (i, a, b) => { R(0, a, PW, 1, '#3e2731'); for (let k = -7; k < 8; k++) { const x = FUGA(135 + k * 26 + (i % 2) * 13, a, 292, PH, 2.6); R(x, a, 1, b - a, '#3e2731'); } }); R(0, 288, PW, 4, '#3e2731');
+  brillo(135, 230, 150, '#feae34', .12);
+}
+// aire que entra por un orificio: puntitos que suben hacia (x, y) desde abajo; k = cuánto entra (0-1)
+function aireNz(x, y, t, k, o = {}) { const n = Math.round(5 * k + (k > 0 ? 1 : 0)), L = o.L || 70, dx = o.dx || 0, P = q => { const a = 1 - q; return [x + dx * a * a, y + L * a]; }; for (let i = 0; i < n; i++) { const q = (t * (.9 + k * .6) + i / n) % 1, q2 = Math.min(1, q + .16), A = P(q), B = P(q2), w = Math.sin(q * 3.1) * 2.2 + 1; g.globalAlpha = Math.min(1, q * 4, (1 - q) * 6) * (.5 + k * .5); LN([A, [ (A[0] + B[0]) / 2 + Math.sin(t * 9 + i) * 2, (A[1] + B[1]) / 2], B], C.navy, w + 2); LN([A, [(A[0] + B[0]) / 2 + Math.sin(t * 9 + i) * 2, (A[1] + B[1]) / 2], B], i % 2 ? C.cyan : C.white, w); g.globalAlpha = 1; } if (k > .5 && !o.sinFlecha) { const A = P(.72), B = P(.9), an = Math.atan2(B[1] - A[1], B[0] - A[0]); g.save(); g.translate(B[0], B[1]); g.rotate(an); POLY([[4, 0], [-5, -5], [-3, 0], [-5, 5]], C.white, C.navy); g.restore(); } }
+// nariz grande vista de frente y un poco desde abajo; flujo de aire en cada orificio (fi, fd 0-1)
+function narizG(cx, cy, s, t, o = {}) {
+  g.save(); g.translate(cx, cy); g.scale(s, s);
+  BLOB([[-10, -70], [10, -70], [16, -20], [30, 6], [44, 24], [40, 44], [16, 52], [0, 46], [-16, 52], [-40, 44], [-44, 24], [-30, 6], [-16, -20]], C.skin2, C.ink);
+  BLOB([[-8, -68], [8, -68], [13, -20], [26, 6], [38, 22], [34, 40], [14, 46], [0, 42], [-14, 46], [-34, 40], [-38, 22], [-26, 6], [-13, -20]], C.skin);
+  O(-4, -30, 5, 24, '#f0c8a8'); O(-6, 14, 12, 9, '#f0c8a8'); O(-30, 30, 7, 5, C.pink); O(30, 30, 7, 5, C.pink);
+  for (const d of [-1, 1]) { const f = d < 0 ? (o.fi ?? 1) : (o.fd ?? 1), w = lerp(4, 9, f); O(d * 15, 38, w + 1, lerp(3, 6, f) + 1, C.ink); O(d * 15, 38, w, lerp(3, 6, f), '#3e2731'); }
+  g.restore();
+  for (const d of [-1, 1]) { const f = d < 0 ? (o.fi ?? 1) : (o.fd ?? 1); aireNz(cx + d * 15 * s, cy + 36 * s, t, f, { L: 56, dx: d * 40 }); }
+}
+// caja de pañuelos (para «no es un resfriado»)
+function panuelos(x, y, s = 1) { g.save(); g.translate(x, y); g.scale(s, s); RO(-24, -12, 48, 26, '#0099db'); R(-24, -12, 48, 4, '#2ce8f5'); for (let i = 0; i < 4; i++) O(-14 + i * 9, 3, 3, 3, C.white); RO(-10, -16, 20, 5, C.ink); BLOB([[-8, -16], [0, -34], [10, -26], [6, -14]], C.white, C.ink); g.restore(); }
+// cartel de turnos (como el de la charcutería): lado 0 = IZQ, 1 = DER; k = giro 0-1 al cambiar
+function turnoG(x, y, lado, k = 1) { RO(x - 46, y - 20, 92, 40, '#e43b44'); R(x - 46, y - 20, 92, 4, '#f6757a'); TXT('TURNO', x, y - 10, C.white, 9); const sy = Math.abs(Math.cos(k * Math.PI)); g.save(); g.translate(x, y + 6); g.scale(1, Math.max(.05, sy)); RO(-38, -9, 76, 18, C.ink, '#3e2731'); const s = (k < .5 ? 1 - lado : lado) ? '< IZQ' : 'DER >'; TXT(s, 0, 0, C.yellow, 13); g.restore(); }
+// corte frontal de la nariz: tabique en medio y tres cornetes a cada lado; ki, kd = cuánto se hinchan (0-1)
+function corteNz(t, ki, kd, o = {}) {
+  FONDO(t, ['#124e89', '#193c3e', '#262b44']); brillo(135, 220, 170, '#0099db', .3);
+  // cara (cabeza enorme) con ojos cerrados arriba y boca abajo
+  O(135, 230, 132, 190, C.ink); O(135, 230, 130, 188, C.skin); O(112, 168, 70, 70, '#f0c8a8');
+  for (const d of [-1, 1]) { LN([[135 + d * 40 - 14, 112], [135 + d * 40, 118], [135 + d * 40 + 14, 112]], C.ink, 3); LN([[135 + d * 40 - 12, 96], [135 + d * 40 + 12, 94 - d * 0]], '#733e39', 4); O(135 + d * 72, 150, 12, 8, C.pink); }
+  // ventana de corte
+  const P = [[135, 132], [176, 150], [196, 204], [204, 262], [188, 300], [135, 312], [82, 300], [66, 262], [74, 204], [94, 150]];
+  BLOB(P, '#a22633', C.white); BLOB(P.map(([a, b]) => [135 + (a - 135) * .93, 222 + (b - 222) * .95]), '#3e2731');
+  // aire en los pasillos abiertos
+  for (const d of [-1, 1]) { const k = d < 0 ? ki : kd, ab = 1 - k; for (let i = 0; i < Math.round(12 * ab + 1); i++) { const q = (t * .9 + i / 12) % 1, y = lerp(306, 146, q), x = 135 + d * (12 + 6 * Math.sin(q * 8 + i) + (1 - ab) * 2); g.globalAlpha = Math.min(1, (1 - q) * 3) * (.3 + ab * .7); O(x, y, 2.5, 2.5, C.cyan, C.navy); g.globalAlpha = 1; } }
+  // tabique
+  BLOB([[131, 140], [139, 140], [141, 300], [129, 300]], '#f6757a', C.ink); R(133, 150, 2, 140, '#fbb');
+  // cornetes: lóbulos pegados a la pared de cada lado
+  for (const d of [-1, 1]) { const k = d < 0 ? ki : kd, late = 1 + Math.sin(t * 5) * .03 * k;
+    for (const [y, l0, h0] of [[178, 22, 13], [222, 32, 17], [266, 36, 16]]) { const L = (l0 + k * 18) * late, H = h0 + k * 6, xb = 135 + d * (y < 200 ? 50 : y < 240 ? 60 : 62), xe = xb - d * L, col = k > .55 ? '#e43b44' : '#f6757a', luz = k > .55 ? '#f6757a' : '#fbb4b4';
+      BLOB([[xb, y - H], [lerp(xb, xe, .6), y - H * 1.05], [xe, y - H * .5], [xe - d * 2, y + H * .3], [lerp(xb, xe, .5), y + H], [xb, y + H * .9]], col, C.ink);
+      O(lerp(xb, xe, .45), y - H * .4, L * .25, H * .3, luz);
+      // sangre que circula dentro
+      for (let i = 0; i < 3 + Math.round(k * 4); i++) { const q = (t * (.6 + k) + i / 6 + y) % 1; O(lerp(xb, xe + d * 6, q), y + Math.sin(q * 6 + i) * H * .4, 1.6 + k, 1.6 + k, '#a22633', C.ink); } } }
+  // nariz por fuera (punta) abajo y boca
+  O(135, 330, 26, 16, C.skin2, C.ink); O(135, 328, 22, 12, C.skin); for (const d of [-1, 1]) O(135 + d * 10, 336, 5, 3, '#3e2731'); LN([[110, 370], [125, 378], [145, 378], [160, 370]], C.ink, 3);
+}
+const NZX = 135, NZY = 238;   // cabeza del protagonista en el salón (la nariz queda en NZY + 9)
+// protagonista tapándose un orificio: lado 0 = tapa el izquierdo (de quien mira), 1 = el derecho; sube = 0-1 cuánto ha subido la mano
+function nzTio(t, lado, sube, o = {}) { const L = [NZX - 58, NZY + 168], top = lado ? [NZX + 13, NZY + 13] : [NZX - 13, NZY + 13], baja = lado ? [NZX + 58, NZY + 168] : L;
+  const mano = [lerp(baja[0], top[0], sube), lerp(baja[1], top[1], sube)], br = lado ? [L, mano] : [mano, [NZX + 58, NZY + 168]];
+  tio(NZX, NZY + (o.dy || 0), { t, ...ANA, fijo: 1, ojos: o.ojos || 'ab', boca: o.boca || 'son', mira: o.mira ?? (lado ? -.6 : .6), miraV: o.miraV ?? .6, cejas: o.cejas || 0, sq: o.sq || 0, brazos: br }); }
+const NARIZ = {
+  idle(t) { nzSalon(t); nzTio(t, 1, 0); },
+  nz_tapa(lt, dur, t) { nzSalon(t); const cambio = 2.0, lado = lt < cambio ? 1 : 0, s1 = ss(paso(lt, .15, .45)), s2 = ss(paso(lt, cambio + .05, .3)), baja = lt > cambio - .25 && lt < cambio ? ss(paso(lt, cambio - .25, .25)) : 0, sube = lado ? s1 * (1 - baja) : s2;
+    nzTio(t, lado, sube, { ojos: lt > .7 ? 'gran' : 'ab', cejas: lt > .7 ? 2 : 0 });
+    // aire por el orificio libre
+    if (sube > .8) aireNz(NZX + (lado ? -4 : 4), NZY + 11, t, 1, { L: 14, dx: lado ? -60 : 60 });
+    if (sube > .8) TXT('FSSS', NZX + (lado ? -66 : 66), NZY + 30 + Math.sin(t * 8) * 2, C.cyan, 12);
+    return [1.03 + .07 * qd(lt, dur), 135, 236]; },
+  nz_nota(lt, dur, t) { FONDO(t, ['#68386c', '#b55088', '#68386c'], '#f6757a'); SOLB(135, 230, 240, t, '#fee761', .12); narizG(135, 214, 1.55, t, { fi: 1, fd: .25 });
+    // medidores
+    const k = ss(paso(lt, .3, .6)); for (const [x, v, tx, c] of [[78, 1, 'MUCHO', C.lime], [192, .25, 'POCO', C.red]]) { RO(x - 28, 266, 56, 10, C.ink, '#3a4466'); R(x - 27, 267, 54 * v * k, 8, c); TXT(tx, x, 286, c, 11); }
+    if (lt > .9) { const a = back(paso(lt, .9, .3)); g.save(); g.translate(135, 150); g.scale(a, a); TXT('¿?', 0, 0, C.yellow, 30); g.restore(); }
+    CARTEL('¿MÁS POR UNO?', C.plum, lt * 5); return [1.02 + .04 * qd(lt, dur), 135, 222]; },
+  nz_turnos(lt, dur, t) { FONDO(t, ['#124e89', '#0099db', '#124e89'], C.white); SOLB(135, 236, 240, t, '#2ce8f5', .1);
+    const T1 = 2.45, lado = lt < T1 ? 0 : 1, k = lt < T1 ? 1 : ss(paso(lt, T1, .35)), fi = lt < T1 ? 1 : lerp(1, .2, k), fd = lt < T1 ? .2 : lerp(.2, 1, k);
+    narizG(135, 226, 1.35, t, { fi, fd });
+    if (lt < 1.5) { const a = back(paso(lt, .1, .3)); g.save(); g.translate(48, 250); g.scale(a, a); panuelos(0, 0, 1.1); const x = back(paso(lt, .55, .25)) * 22; LN([[-x, -x], [x, x]], C.ink, 9); LN([[-x, x], [x, -x]], C.ink, 9); LN([[-x, -x], [x, x]], C.red, 5); LN([[-x, x], [x, -x]], C.red, 5); g.restore(); }
+    turnoG(135, 136, lt < T1 ? 0 : 1, lt < T1 ? 1 : k);
+    if (lt > T1) for (let i = 0; i < 6; i++) { const q = paso(lt, T1, .5); const a = i / 6 * 6.283; R(135 + Math.cos(a) * (50 + q * 30), 136 + Math.sin(a) * (24 + q * 16), 3, 3, q < 1 ? C.yellow : 'rgba(0,0,0,0)'); }
+    CARTEL(lt < 1.5 ? 'NO ES UN RESFRIADO' : '¡VA POR TURNOS!', lt < 1.5 ? C.navy : C.crimson, lt < 1.5 ? lt * 5 : (lt - 1.5) * 5); return [1.02 + .05 * qd(lt, dur), 135, 222]; },
+  nz_cornetes(lt, dur, t) { const ki = lerp(.15, 1, ss(paso(lt, 1.1, 1.4))); corteNz(t, ki, .15);
+    etiqueta('CORNETES', 92, 222, 60, 186, (lt - .5) * 4); if (lt > 1.6) etiqueta('SANGRE', 100, 268, 70, 300 - 8, (lt - 1.7) * 4); etiqueta('TABIQUE', 135, 160, 190, 150, (lt - .9) * 4);
+    if (lt > 2.3) { const a = muelle(paso(lt, 2.3, .6)); g.save(); g.translate(206, 236); g.scale(a, a); TXT('¡PUF!', 0, 0, C.yellow, 15); g.restore(); }
+    CARTEL(lt < 2.3 ? 'SE LLENAN DE SANGRE' : '¡Y SE HINCHAN!', lt < 2.3 ? C.crimson : C.rust, lt < 2.3 ? (lt - .2) * 4 : (lt - 2.3) * 6); return [1.12 - .06 * qd(lt, dur), 135, 222]; },
+  nz_cambio(lt, dur, t) { // primero el izquierdo cerrado; a 1,3 s se abre y se cierra el otro; luego el reloj corre y alternan
+    const fase = lt < 1.3 ? 0 : lt < 2.9 ? ss(paso(lt, 1.3, .6)) : .5 - .5 * Math.cos((lt - 2.9) * 2.6 + Math.PI) , ki = lerp(1, .15, fase), kd = lerp(.15, 1, fase);
+    corteNz(t, ki, kd);
+    for (const d of [-1, 1]) { const k = d < 0 ? ki : kd, cer = k > .55; RO(135 + d * 100 - 30, 226, 60, 14, cer ? C.crimson : C.dgreen); TXT(cer ? 'CERRADO' : 'ABIERTO', 135 + d * 100, 233, C.white, 9); }
+    if (lt > 2.6) { const a = back(paso(lt, 2.6, .35)); g.save(); g.translate(226, 176); g.scale(a, a); RELOJ(0, 0, 22, (lt - 2.6) * .9); g.restore(); TXT('HORAS', 226, 210, C.white, 9); }
+    CARTEL(lt < 2.6 ? 'UNO SE CIERRA, OTRO SE ABRE' : 'CADA POCAS HORAS, CAMBIAN', lt < 2.6 ? C.navy : C.plum, lt < 2.6 ? lt * 4 : (lt - 2.6) * 5); return [1.06 - .04 * qd(lt, dur), 135, 222]; },
+  nz_lado(lt, dur, t) { GRAD(0, 320, ['#181425', '#262b44', '#124e89']); RO(180, 60, 66, 82, '#124e89'); O(222, 86, 14, 14, C.yellow); O(228, 82, 12, 12, '#124e89'); for (let i = 0; i < 9; i++) R(184 + hsh(i, 1, 2) * 56, 64 + hsh(i, 2, 2) * 72, 2, 2, C.white); R(212, 60, 3, 82, C.ink); R(180, 100, 66, 3, C.ink);
+    R(0, 300, PW, 180, '#3e2731'); masa([[[10, 228], [10, 330], 16], [[18, 290], [262, 290], 26]], '#733e39');
+    BLOB([[40, 236], [110, 226], [150, 244], [146, 282], [70, 286], [34, 274]], C.white, C.ink); O(86, 250, 34, 10, '#c0cbdc');
+    // persona tumbada de lado (la cabeza girada 90°; el cuerpo queda bajo la manta)
+    g.save(); g.translate(104, 244); g.rotate(-1.5708); tio(0, 0, { t, ...ANA, fijo: 1, ojos: 'cer', boca: 'son', brazos: 0 }); g.restore();
+    BLOB([[128, 222], [190, 206], [262, 214], [274, 300], [128, 300], [120, 260]], '#0099db', C.ink); for (let r = 0; r < 3; r++) for (let i = 0; i < 4; i++) O(150 + i * 32 + (r % 2) * 14, 230 + r * 24, 6, 6, r % 2 ? C.yellow : C.cyan); masa([[[128, 226], [196, 210], 14]], C.white);
+    ZETAS(150, 196, t, 3);
+    // orificios: el de arriba libre, el de abajo tapado (x ≈ 113, y ≈ 240 / 248)
+    const k = ss(paso(lt, .5, .5)); aireNz(113, 240, t, 1, { L: -30, dx: -50 });
+    if (k > 0) { etiqueta('LIBRE', 112, 240, 60, 196, k * 2); etiqueta('TAPADO', 112, 249, 60, 222 + 60, (lt - 1.3) * 4); }
+    if (lt > 1.3) { const a = muelle(paso(lt, 1.3, .5)); g.save(); g.translate(112, 249); g.scale(a, a); O(0, 0, 5, 5, C.red, C.ink); LN([[-3, -3], [3, 3]], C.white, 2); LN([[-3, 3], [3, -3]], C.white, 2); g.restore(); FLECHA(150, 256, 1, C.red, .55); }
+    CARTEL('DE LADO: EL DE ABAJO', C.navy, (lt - .2) * 5); return [1.02 + .04 * qd(lt, dur), 125, 236]; },
+  nz_fin(lt, dur, t) { nzSalon(t); const P = .9, lado = Math.floor(lt / P) % 2, c = (lt % P) / P, sube = c < .2 ? ss(c / .2) : c > .85 ? 1 - ss((c - .85) / .15) : 1;
+    nzTio(t, lado, sube, { ojos: 'gran', cejas: 1, boca: 'o' }); if (sube > .8) aireNz(NZX + (lado ? -4 : 4), NZY + 11, t, 1, { L: 14, dx: lado ? -60 : 60 });
+    turnoG(222, 176, lado, c < .2 ? c / .2 : 1); GLOBO('¿IZQ o DER?', 64, 184, 12, paso(lt, .4, .3), [14, 26]);
+    CARTEL('¿DE QUÉ TURNO VAS?', C.plum, (lt - .3) * 5); return [1.04, 135, 236]; },
+};
+Object.assign(PIX, { nariz_px: NARIZ });
+Object.assign(TRANS, { nz_nota: 'cubo', nz_turnos: 'puertas', nz_cornetes: 'cuboV', nz_cambio: 'losas', nz_lado: 'libro', nz_fin: 'panel' });
+
+// ===================== 24/12/2026 · HISTORIA: la tregua de Navidad de 1914 =====================
+// frente de noche (o de día): cielo, trinchera británica a la izquierda, alemana a la derecha y tierra de nadie con escarcha
+function frente(t, dia = 0) {
+  GRAD(0, 270, dia ? ['#8b9bb4', '#c0cbdc', '#c0cbdc'] : ['#181425', '#262b44', '#3a4466']);
+  if (!dia) { for (let i = 0; i < 40; i++) R(hsh(i, 1, 14) * PW, hsh(i, 2, 14) * 200, 1, 1, Math.sin(t * 2 + i) > .2 ? C.white : '#8b9bb4'); O(206, 70, 14, 14, '#ead4aa'); O(201, 66, 4, 3, '#c0cbdc'); brillo(206, 70, 50, '#ead4aa', .16); }
+  else { brillo(70, 60, 120, C.white, .3); for (let i = 0; i < 3; i++) { const x = (i * 110 + t * 4) % 330 - 30; O(x, 70 + i * 22, 30, 9, '#e8ecf4'); O(x + 18, 66 + i * 22, 20, 8, C.white); } }
+  // colinas lejanas
+  BLOB([[-20, 250], [40, 226], [110, 238], [170, 222], [240, 234], [300, 250], [300, 270], [-20, 270]], dia ? '#8b9bb4' : '#262b44');
+  // suelo con escarcha
+  R(0, 258, PW, 222, dia ? '#733e39' : '#3e2731'); R(0, 256, PW, 4, dia ? C.white : '#c0cbdc'); for (let i = 0; i < 30; i++) R(hsh(i, 3, 14) * PW, 262 + hsh(i, 4, 14) * 40, 3, 1, dia ? '#c0cbdc' : '#5a6988');
+  // estacas con alambre y árbol pelado en tierra de nadie
+  for (const x of [108, 135, 162]) { R(x, 240, 3, 20, '#3e2731'); } for (const y of [245, 252]) LN([[108, y], [121, y + 3], [135, y], [148, y + 3], [164, y]], dia ? '#5a6988' : '#8b9bb4', 1);
+  // parapetos de sacos terreros
+  for (const [x0, x1] of [[-40, 92], [178, 310]]) for (let r = 0; r < 2; r++) for (let x = x0 - (r ? 6 : 0); x < x1; x += 14) { RO(x, 248 - r * 9, 13, 8, dia ? '#d77643' : '#b86f50', C.ink); R(x + 1, 248 - r * 9, 11, 2, dia ? '#e4a672' : '#d77643'); }
+}
+// abeto pequeño con velas: k = encendido (0-1)
+function arbolito(x, y, s, t, k = 1) { g.save(); g.translate(x, y); g.scale(s, s); R(-2, -2, 4, 6, '#733e39'); for (const [yy, w] of [[-8, 12], [-18, 9], [-27, 6]]) POLY([[-w, yy + 6], [w, yy + 6], [0, yy - 8]], '#265c42', C.ink); POLY([[-6, -4], [1, -4], [0, -14]], '#3e8948');
+  if (k > 0) for (const [vx, vy] of [[-8, -4], [8, -5], [-5, -15], [5, -15], [0, -26]]) { R(vx - 1, vy - 3, 2, 4, C.white); const f = Math.sin(t * 15 + vx * 3) * .6; O(vx + f * .5, vy - 5, 1.4, 2.4, C.yellow); brillo(vx, vy - 5, 9, '#feae34', .5 * k); } g.restore(); }
+// gorros: gorra británica de 1914 y casco alemán de pincho con funda
+const gorraBr = () => { POLY([[-30, -16], [30, -16], [26, -30], [-26, -30]], '#b86f50', C.ink); O(0, -30, 27, 7, '#d77643', C.ink); BLOB([[-34, -14], [10, -16], [12, -10], [-30, -8]], '#733e39', C.ink); };
+const cascoAl = () => { g.beginPath(); g.arc(0, -12, 35, Math.PI, 0); g.closePath(); g.fillStyle = C.ink; g.fill(); g.beginPath(); g.arc(0, -12, 33, Math.PI, 0); g.closePath(); g.fillStyle = '#5a6988'; g.fill(); O(-10, -30, 12, 6, '#8b9bb4'); POLY([[-5, -44], [5, -44], [0, -62]], '#8b9bb4', C.ink); R(-36, -14, 72, 5, C.ink); };
+const BRIT = { pelo: '#733e39', ropa: '#b86f50', luz: '#d77643', pantalon: '#733e39', fijo: 1 }, ALEM = { pelo: '#3e2731', ropa: '#5a6988', luz: '#8b9bb4', pantalon: '#3a4466', fijo: 1 };
+function soldado(x, y, s, t, al, o = {}) { mini(x, y, s, { t, ...(al ? ALEM : BRIT), ...o, extra() { (al ? cascoAl : gorraBr)(); if (o.extra2) o.extra2(); } }); }
+// notas musicales que viajan de (x0, y0) a (x1, y1)
+function notasVan(x0, y0, x1, y1, t, n, cols) { for (let i = 0; i < n; i++) { const q = (t * .35 + i / n) % 1; g.save(); g.translate(lerp(x0, x1, q), lerp(y0, y1, q) - Math.sin(q * Math.PI) * 40 + Math.sin(t * 4 + i) * 4); g.scale(1.5, 1.5); g.globalAlpha = Math.min(1, Math.min(q, 1 - q) * 5); NOTA(0, 0, cols[i % cols.length]); g.restore(); g.globalAlpha = 1; } }
+const paqTabaco = (x, y, s = 1) => { g.save(); g.translate(x, y); g.scale(s, s); RO(-7, -9, 14, 18, C.white); R(-7, -3, 14, 5, C.red); R(-4, -12, 2, 3, '#ead4aa'); R(0, -12, 2, 3, '#ead4aa'); g.restore(); };
+const pudin = (x, y, s = 1) => { g.save(); g.translate(x, y); g.scale(s, s); O(0, 0, 11, 9, '#733e39', C.ink); O(-3, -3, 4, 3, '#b86f50'); BLOB([[-10, -4], [10, -4], [7, -9], [-7, -9]], C.white); for (const d of [-1, 1]) O(d * 3, -11, 3, 2, '#3e8948', C.ink); O(0, -11, 2, 2, C.red); g.restore(); };
+const TREGUA = {
+  idle(t) { frente(t); },
+  tg_canto(lt, dur, t) { g.save(); g.translate(135, 256); g.scale(1.3, 1.3); g.translate(-135, -256); frente(t); const luz = ss(paso(lt, .3, 1)); for (const [x, s] of [[190, .9], [208, 1], [226, .85]]) arbolito(x, 238, s, t, luz); brillo(208, 230, 60, '#feae34', .25 * luz);
+    if (lt > 3.2) notasVan(208, 214, 60, 214, t, 6, [C.yellow, C.cyan, C.pink]);
+    const p = ss(paso(lt, 3.1, .5)); if (p > 0) { g.save(); g.beginPath(); g.rect(0, 0, PW, 242); g.clip(); soldado(62, 262 - p * 26, .45, t, 0, { ojos: lt > 4 ? 'gran' : 'ab', mira: 1.4, cejas: 2, brazos: 0 }); g.restore(); } g.restore(); O(222, 92, 14, 14, '#ead4aa'); O(217, 88, 4, 3, '#c0cbdc'); brillo(222, 92, 50, '#ead4aa', .16);
+    return [1.03 + .06 * qd(lt, dur), 135, 234]; },
+  tg_quien(lt, dur, t) { frente(t); g.save(); g.beginPath(); g.rect(0, 0, PW, 286); g.clip(); soldado(104, 246, 1.05, t, 0, { ojos: 'gran', mira: 1.5, miraV: -.3, cejas: 3, boca: 'o', brazos: 0 }); g.restore();
+    for (let x = -10; x < PW; x += 30) { RO(x, 286, 29, 16, '#b86f50', C.ink); R(x + 2, 286, 25, 3, '#d77643'); } for (let x = 5; x < PW; x += 30) RO(x, 270, 29, 16, '#b86f50', C.ink);
+    NOTAS(232, 250, t * 1.4, 5, 110); GLOBO('¿QUIÉN CANTA?', 190, 168, 12, paso(lt, .2, .3), [-22, 26]);
+    CARTEL('NOCHEBUENA · 1914', C.navy, lt * 5); return [1.04 + .04 * qd(lt, dur), 135, 236]; },
+  tg_velas(lt, dur, t) { GRAD(0, 300, ['#181425', '#262b44', '#3a4466']); R(0, 296, PW, 184, '#3e2731'); for (let i = 0; i < 20; i++) R(hsh(i, 9, 14) * PW, 306 + hsh(i, 8, 14) * 160, 3, 1, '#5a6988'); for (let i = 0; i < 30; i++) R(hsh(i, 5, 14) * PW, hsh(i, 6, 14) * 150, 1, 1, C.white);
+    // dos soldados alemanes cantando tras el parapeto
+    g.save(); g.beginPath(); g.rect(0, 0, PW, 284); g.clip(); const c = Math.sin(t * 6) > 0;
+    soldado(92, 236, .8, t, 1, { boca: c ? 'o' : 'son', ojos: 'cer', cejas: -1, brazos: 0, sem: 1 }); soldado(186, 242, .8, t, 1, { boca: c ? 'son' : 'o', ojos: 'cer', cejas: -1, brazos: 0 }); g.restore();
+    for (let x = -10; x < PW; x += 26) { RO(x, 284, 25, 14, '#b86f50', C.ink); R(x + 2, 284, 21, 3, '#d77643'); }
+    const k = ss(paso(lt, 1.5, .6)); arbolito(40, 282, 1.5, t, k); arbolito(140, 282, 1.3, t, k); arbolito(236, 282, 1.5, t, k); if (k > 0) brillo(135, 260, 120, '#feae34', .2 * k);
+    NOTAS(92, 200, t, 3, 90); NOTAS(186, 206, t + .5, 3, 90);
+    etiqueta('VELAS', 140, 248, 102, 182, (lt - 1.7) * 4); etiqueta('ARBOLITOS', 236, 270, 222, 170, (lt - 2.2) * 4);
+    CARTEL('SOLDADOS ALEMANES', C.dslate, (lt - .2) * 4); return [1.06 - .04 * qd(lt, dur), 135, 232]; },
+  tg_villa(lt, dur, t) { g.save(); g.translate(135, 256); g.scale(1.3, 1.3); g.translate(-135, -256); frente(t); for (const [x, s] of [[190, .9], [208, 1], [226, .85]]) arbolito(x, 238, s, t, 1);
+    g.save(); g.beginPath(); g.rect(0, 0, PW, 242); g.clip(); const c = Math.sin(t * 6) > 0; soldado(50, 232, .42, t, 0, { boca: c ? 'o' : 'son', ojos: 'cer', brazos: 0 }); soldado(78, 236, .4, t, 0, { boca: c ? 'son' : 'o', ojos: 'cer', brazos: 0 }); soldado(200, 230, .42, t, 1, { boca: 'o', ojos: 'cer', brazos: 0 }); g.restore(); g.restore();
+    notasVan(206, 205, 140, 180, t, 5, [C.yellow, C.pink]); if (lt > .5) notasVan(70, 205, 130, 180, t + .3, 5, [C.cyan, C.lime]);
+    if (lt > 1.2) { const a = muelle(paso(lt, 1.2, .6)); g.save(); g.translate(136, 170); g.scale(a, a); RAYOS(0, 0, t, 10, 14, 24, C.yellow, 2, t); O(-5, -3, 6, 6, C.red, C.ink); O(5, -3, 6, 6, C.red, C.ink); POLY([[-10, -1], [10, -1], [0, 10]], C.red); O(-6, -5, 2, 2, C.white); g.restore(); }
+    CARTEL('RESPONDEN CANTANDO', C.dgreen, (lt - .1) * 5); return [1.06 + .05 * qd(lt, dur), 136, 222]; },
+  tg_regalos(lt, dur, t) { frente(t, 1); const a = ss(paso(lt, .1, 1.3)), xb = lerp(30, 106, a), xa = lerp(244, 166, a), anda = a < 1 ? Math.abs(Math.sin(lt * 9)) * 4 : 0, mano = paso(lt, 1.4, .4);
+    g.save(); g.beginPath(); g.rect(0, 0, PW, 300); g.clip();
+    soldado(xb, 178 - anda, .55, t, 0, { boca: 'gr', brazos: [[-58, 168], [lerp(58, 92, mano), lerp(168, 120, mano)]] });
+    soldado(xa, 178 - anda, .55, t, 1, { boca: 'gr', brazos: [[lerp(-58, -92, mano), lerp(168, 120, mano)], [58, 168]] }); g.restore();
+    // intercambio: el tabaco va de derecha a izquierda y el pudin al revés
+    const q = ss(paso(lt, 2.4, .9)); if (lt > 2.3) { paqTabaco(lerp(166, 110, q), 238 - Math.sin(q * Math.PI) * 30, 1.2); pudin(lerp(106, 164, q), 236 - Math.sin(q * Math.PI) * 36, 1.2); }
+    if (q >= 1) { etiqueta('TABACO', 110, 236, 60, 210, (lt - 3.3) * 4); etiqueta('DULCES', 164, 232, 214, 206, (lt - 3.4) * 4); }
+    CARTEL(lt < 2.3 ? '25 DE DICIEMBRE' : 'SE HACEN REGALOS', lt < 2.3 ? C.navy : C.dgreen, lt < 2.3 ? lt * 4 : (lt - 2.3) * 5); return [1.04 + .06 * qd(lt, dur), 136, 222]; },
+  tg_futbol(lt, dur, t) { frente(t, 1); const P = [[50, 0], [136, 1], [222, 0]], f = (lt * 1.25) % 1, i0 = Math.floor(lt * 1.25) % 3, i1 = (i0 + 1) % 3;
+    g.save(); g.beginPath(); g.rect(0, 0, PW, 300); g.clip(); P.forEach(([x, al], i) => { const salto = (i === i0 && f < .2) ? 6 : Math.abs(Math.sin(t * 3 + i)) * 3; soldado(x, 186 - salto, .5, t, al, { boca: 'gr', ojos: i === i1 ? 'gran' : 'ab', mira: (P[i1][0] - x) / 60, brazos: [[-70, 110 + i * 10], [70, 110]] }); }); g.restore();
+    const x = lerp(P[i0][0], P[i1][0], f), y = 286 - Math.sin(f * Math.PI) * 120, sq = f < .06 || f > .94 ? .5 : 0; sombra(x, 292, 14 - Math.sin(f * Math.PI) * 6); balonP(x, y, 8, t * 9, sq);
+    GRITO('¡FÚTBOL!', 136, 150, paso(lt, 1.3, .5), C.yellow, 1);
+    CARTEL('¡HASTA HUBO FÚTBOL!', C.crimson, lt * 5); return [1.04, 136, 222]; },
+  tg_fin(lt, dur, t) { const n = ss(paso(lt, 2.0, 1.0)); g.save(); g.translate(135, 256); g.scale(1.3, 1.3); g.translate(-135, -256); frente(t, 0); if (n < 1) { g.globalAlpha = 1 - n; frente(t, 1); g.globalAlpha = 1; } for (const [x, s] of [[190, .9], [208, 1], [226, .85]]) arbolito(x, 238, s, t, n); g.restore();
+    // la orden que lo prohíbe
+    const e = back(paso(lt, .15, .35)), sale = ss(paso(lt, 1.9, .5)); if (sale < 1) { g.save(); g.translate(135, 206 - sale * 260); g.scale(e, e); g.rotate(-.05); RO(-62, -50, 124, 100, '#ead4aa'); R(-62, -50, 124, 4, C.white); TXT('ORDEN', 0, -34, C.ink, 13, '#ead4aa'); for (let i = 0; i < 4; i++) R(-46, -18 + i * 10, 92 - (i % 2) * 20, 2, '#b86f50');
+      if (lt > .55) { const s = 1 + Math.exp(-(lt - .55) * 8) * .8; g.save(); g.scale(s, s); g.rotate(-.2); RO(-54, 10, 108, 26, C.crimson, C.red); TXT('PROHIBIDO', 0, 23, C.white, 15, C.crimson); g.restore(); } g.restore(); }
+    CARTEL(lt < 2 ? 'LOS MANDOS LO PROHÍBEN' : 'NUNCA SE REPITIÓ IGUAL', lt < 2 ? C.crimson : C.navy, lt < 2 ? lt * 5 : (lt - 2) * 5); const s = tiembla(lt, .6, 4, 6); return [1.04 + .04 * qd(lt, dur), 136 + Math.sin(t * 80) * s, 226]; },
+};
+Object.assign(PIX, { tregua_px: TREGUA });
+Object.assign(TRANS, { tg_quien: 'cuboI', tg_velas: 'libro', tg_villa: 'puertas', tg_regalos: 'panel', tg_futbol: 'cubo', tg_fin: 'losas' });
+
+// ===================== 24/12/2026 · ENTRETENIMIENTO: ¿Papá Noel vestido de rojo por un refresco? =====================
+// Papá Noel cartoon: (x, y) = centro de la cara. o: col (traje), piel, w (ancho), h (alto), ojos 'ab'|'cer'|'guino'|'miedo', barba, gorro, elfo, sq
+function santaG(x, y, s, t, o = {}) {
+  const col = o.col || '#e43b44', osc = o.osc || '#a22633', w = o.w || 1, h = o.h || 1, piel = o.piel || C.skin, tr = o.trim || C.white;
+  g.save(); g.translate(x, y); g.scale(s, s); g.scale(1 + (o.sq || 0) * .1, 1 - (o.sq || 0) * .1);
+  // botas y cuerpo
+  for (const d of [-1, 1]) { RO(d * 14 * w - 9, 128 * h, 18, 14, C.ink, C.ink); R(d * 14 * w - 8, 129 * h, 7, 3, '#3a4466'); }
+  BLOB([[-38 * w, 40 * h], [38 * w, 40 * h], [48 * w, 90 * h], [40 * w, 130 * h], [-40 * w, 130 * h], [-48 * w, 90 * h]], col, C.ink); BLOB([[-30 * w, 48 * h], [6 * w, 46 * h], [-6 * w, 120 * h], [-38 * w, 118 * h], [-42 * w, 88 * h]], osc);
+  O(-18 * w, 64 * h, 8 * w, 10 * h, o.luz || '#f6757a'); R(-4, 40 * h, 8, 88 * h, tr); R(-46 * w, 122 * h, 92 * w, 8, tr);
+  if (!o.sinCinto) { R(-44 * w, 94 * h, 88 * w, 9, C.ink); RO(-8, 93 * h, 16, 11, C.yellow, C.ink); R(-4, 96 * h, 8, 5, C.ink); }
+  // brazos
+  for (const d of [-1, 1]) { const ab = d > 0 ? (o.brazo || 0) : 0; const hx = d * (52 * w + ab * 10), hy = lerp(96, 36, ab) * h; LN([[d * 34 * w, 50 * h], [hx, hy]], C.ink, 16); LN([[d * 34 * w, 50 * h], [hx, hy]], col, 13); O(hx, hy, 6, 5, tr, C.ink); O(hx + d * 2, hy + 4 * (ab ? -1 : 1), 7, 7, o.guante || '#3a4466', C.ink); }
+  // cara y barba
+  O(0, 0, 24, 24, piel, C.ink); O(-6, -6, 12, 10, '#f0c8a8');
+  if (o.barba !== 0) { const L = o.barbaL || 1; BLOB([[-26, 2], [26, 2], [24, 28 * L], [10, 46 * L], [0, 52 * L], [-10, 46 * L], [-24, 28 * L]], o.barbaC || C.white, C.ink); O(-8, 22 * L, 6, 10 * L, '#c0cbdc'); BLOB([[-14, 10], [0, 7], [14, 10], [10, 15], [0, 12], [-10, 15]], o.barbaC || C.white, C.ink); }
+  O(0, 6, 6, 5, '#f6757a', C.ink); for (const d of [-1, 1]) O(d * 14, 8, 5, 4, C.pink);
+  const oj = o.ojos || 'ab';
+  for (const d of [-1, 1]) { const ex = d * 9; if (oj === 'cer' || (oj === 'guino' && d > 0) || ((t * .7 + (o.sem || 0)) % 3 < .1 && oj === 'ab')) LN([[ex - 4, -4], [ex, -2], [ex + 4, -4]], C.ink, 2); else if (oj === 'miedo') { O(ex, -4, 4, 4, C.yellow); O(ex, -4, 1.5, 3, C.ink); brillo(ex, -4, 10, C.yellow, .5); } else { O(ex, -4, 3.4, 4, C.ink); R(ex - 1, -7, 2, 2, C.white); } LN([[ex - 6, -12 + (oj === 'miedo' ? -d * 3 : 0)], [ex + 5, -13 + (oj === 'miedo' ? d * 3 : 0)]], o.barbaC || C.white, 3); }
+  // gorro
+  if (o.elfo) { POLY([[-24, -12], [24, -12], [30, -60], [6, -30]], col, C.ink); O(31, -61, 5, 5, C.yellow, C.ink); R(-26, -16, 52, 7, tr); }
+  else if (o.capucha) { BLOB([[-30, 4], [-26, -26], [0, -38], [26, -26], [30, 4], [22, -8], [-22, -8]], col, C.ink); }
+  else { const b = Math.sin(t * 3) * 3; POLY([[-24, -14], [24, -14], [16, -34], [36 + b, -24], [40 + b, -18], [0, -42]], col, C.ink); POLY([[-16, -18], [8, -36], [0, -18]], osc); O(41 + b, -17, 6, 6, tr, C.ink); RO(-27, -20, 54, 9, tr); }
+  g.restore();
+}
+// botella genérica de refresco (sin marca): líquido oscuro, etiqueta roja con una ola blanca y burbujas
+function botellaG(x, y, s, t, o = {}) { g.save(); g.translate(x, y); g.scale(s, s); g.rotate(o.r || 0);
+  BLOB([[-8, -66], [8, -66], [9, -46], [20, -26], [20, 40], [14, 48], [-14, 48], [-20, 40], [-20, -26], [-9, -46]], '#3e2731', C.ink); O(-10, -6, 4, 30, '#733e39'); R(-8, -72, 16, 7, C.silver); R(-8, -72, 16, 2, C.white);
+  RO(-21, -8, 42, 24, C.red); LN([[-18, 6], [-8, 0], [4, 8], [16, 0]], C.white, 3); TXT(o.txt || 'SODA', 0, -1, C.white, 8, C.crimson);
+  for (let i = 0; i < 5; i++) { const q = (t * .8 + i / 5) % 1; O(-8 + (i * 5) % 16, 40 - q * 90, 1.5, 1.5, '#b86f50'); }
+  g.restore(); }
+// salón con chimenea para el gancho y el final
+function salonNoel(t) { GRAD(0, 300, ['#3e2731', '#733e39', '#733e39']); for (let x = 0; x < PW; x += 20) R(x, 0, 8, 300, '#6a3834');
+  for (const [x, y, w, h] of [[150, 132, 112, 160]]) { RO(x, y, w, h, '#c0cbdc'); R(x, y, w, 12, C.white); for (let r = 0; r < 6; r++) for (let k = 0; k < 4; k++) R(x + 4 + k * 27 + (r % 2) * 13, y + 18 + r * 22, 24, 20, '#8b9bb4'); RO(x + 22, y + 66, 68, 94, C.ink); llama(x + 56, y + 156, 40 + Math.sin(t * 6) * 4, t, 1.3); brillo(x + 56, y + 130, 80, '#f77622', .35); }
+  for (let i = 0; i < 4; i++) { const x = 162 + i * 26; RO(x, 146, 14, 22, [C.red, C.lime, C.white, C.red][i]); R(x, 146, 14, 5, C.white); }
+  R(0, 292, PW, 188, '#a22633'); PISO(294, PH, 8, (i, a, b) => { R(0, a, PW, 1, '#68386c'); }); R(0, 290, PW, 4, '#3e2731'); brillo(206, 260, 140, '#feae34', .12); }
+// marco antiguo de cartel (sepia) con año
+function marcoViejo(x, y, w, h, year, f) { RO(x - w / 2 - 6, y - h / 2 - 6, w + 12, h + 12, '#b86f50'); R(x - w / 2 - 6, y - h / 2 - 6, w + 12, 3, '#e4a672'); RO(x - w / 2, y - h / 2, w, h, '#ead4aa'); for (let i = 0; i < 18; i++) R(x - w / 2 + hsh(i, 1, 24) * w, y - h / 2 + hsh(i, 2, 24) * h, 2, 1, '#e4a672'); g.save(); g.beginPath(); g.rect(x - w / 2, y - h / 2, w, h); g.clip(); f(); g.restore(); if (year) { RO(x - 22, y + h / 2 - 4, 44, 16, C.ink); TXT(year, x, y + h / 2 + 4, C.yellow, 12); } }
+const NOEL = {
+  idle(t) { salonNoel(t); santaG(92, 222, 1, t); botellaG(208, 252, .8, t); },
+  pn_ref(lt, dur, t) { salonNoel(t); const b = back(paso(lt, .3, .4)); santaG(92, 218, 1, t, { ojos: lt > 2.6 ? 'guino' : 'ab', brazo: ss(paso(lt, 2.4, .4)) }); if (b > 0) botellaG(212, 254, .8 * b, t, { r: Math.sin(t * 3) * .05 });
+    if (lt > 2.7) { const a = muelle(paso(lt, 2.7, .5)); g.save(); g.translate(212, 186); g.scale(a, a); TXT('?', 0, 0, C.yellow, 30); g.restore(); }
+    return [1.03 + .06 * qd(lt, dur), 140, 232]; },
+  pn_pinto(lt, dur, t) { FONDO(t, ['#124e89', '#0099db', '#124e89'], C.white); SOLB(120, 236, 240, t, C.white, .1); const k = ss(paso(lt, .1, 1.1)), yb = lerp(180, 330, k);
+    santaG(120, 196, 1.05, t, { col: C.white, osc: '#c0cbdc', luz: C.white, trim: '#c0cbdc', ojos: 'gran' });
+    g.save(); g.beginPath(); g.rect(0, 0, PW, yb); g.clip(); santaG(120, 196, 1.05, t, { ojos: 'ab' }); g.restore();
+    // brocha gorda que baja pintando
+    g.save(); g.translate(184, yb - 8); g.rotate(.5); RO(-6, -60, 12, 46, '#b86f50'); RO(-9, -16, 18, 8, C.silver); BLOB([[-10, -8], [10, -8], [12, 14], [0, 20], [-12, 14]], C.red, C.ink); g.restore(); for (let i = 0; i < 3; i++) O(172 + i * 8, yb + 8 + ((t * 40 + i * 9) % 20), 2, 3, C.red);
+    botellaG(230, 268, .6, t, { r: -.3 }); if (lt > .8) TXT('?', 230, 214, C.yellow, 24);
+    CARTEL('¿LO PINTÓ UN REFRESCO?', C.crimson, lt * 5); return [1.03, 135, 230]; },
+  pn_antes(lt, dur, t) { GRAD(0, 300, ['#3e2731', '#68386c', '#3e2731']); R(0, 292, PW, 188, '#3e2731'); R(0, 290, PW, 4, C.ink); SOLB(135, 230, 240, t, '#b55088', .12);
+    const N = paso(lt, .25, .3), Nout = paso(lt, 1.0, .3); if (N > 0 && Nout < 1) GRITO('¡NO!', 135, 222, N * (1 - Nout), C.yellow, 1.4);
+    const T = [[2.7, 52, 1, { col: '#733e39', osc: '#3e2731', luz: '#b86f50', w: .62, h: 1.25, capucha: 1, barbaL: 1.5, sinCinto: 1, trim: '#b86f50' }, 'FLACO'], [3.55, 135, .7, { col: '#3e8948', osc: '#265c42', luz: '#63c74d', elfo: 1, trim: C.yellow, w: .9, h: .8 }, 'ELFO'], [4.65, 218, .95, { col: '#262b44', osc: '#181425', luz: '#3a4466', ojos: 'miedo', barbaC: '#8b9bb4', capucha: 1, sinCinto: 1, trim: '#5a6988', guante: C.ink }, 'DE MIEDO']];
+    for (const [a, x, s, o, tx] of T) { const k = back(paso(lt, a, .35)); if (k <= 0) continue; const y = 170 + (1 - s) * 60; g.save(); g.translate(x, y + 60); g.scale(k, k); g.translate(-x, -y - 60); santaG(x, y, s, t, { ...o, sem: x }); g.restore(); if (o.ojos === 'miedo' && k > .9) for (let i = 0; i < 3; i++) TXT('~', x - 30 + i * 30, 120 + Math.sin(t * 4 + i) * 4, '#b55088', 14); RO(x - 30, 278, 60, 14, C.ink); TXT(tx, x, 285, C.white, 10); }
+    CARTEL('ANTES: DE TODO', C.plum, (lt - 1.4) * 5); return [1.03 + .03 * qd(lt, dur), 135, 222]; },
+  pn_rojo(lt, dur, t) { GRAD(0, PH, ['#3e2731', '#733e39', '#3e2731']); for (let x = 0; x < PW; x += 20) R(x, 0, 8, 300, '#6a3834'); R(0, 300, PW, 180, '#3e2731');
+    const a = back(paso(lt, .1, .4)); g.save(); g.translate(135, 196); g.scale(a, a); g.translate(-135, -196); marcoViejo(135, 196, 120, 140, '1906', () => { santaG(135, 170, .82, t, { ojos: 'ab' }); for (let i = 0; i < 20; i++) R(76 + hsh(i, 3, 25) * 118, 130 + hsh(i, 4, 25) * 130, 1, 1, '#b86f50'); }); g.restore();
+    if (lt > .9) { etiqueta('ROJO', 118, 212, 44, 170, (lt - .9) * 4); etiqueta('BARBA BLANCA', 135, 196, 214, 128, (lt - 1.6) * 4); }
+    // línea de tiempo 1906 → 1931
+    const k = ss(paso(lt, 2.5, .8)); if (lt > 2.4) { RO(40, 288, 190, 6, '#5a6988'); R(41, 289, 188 * k, 4, C.yellow); for (const [x, s] of [[40, '1906'], [230, '1931']]) { O(x, 291, 6, 6, C.yellow, C.ink); TXT(s, x, 306, C.white, 10); } if (k > .5) { RO(98, 262, 74, 18, C.crimson); TXT('25 AÑOS', 135, 271, C.white, 11, C.crimson); } }
+    CARTEL('YA IBAN DE ROJO', C.crimson, (lt - .4) * 5); return [1.04 + .03 * qd(lt, dur), 135, 222]; },
+  pn_1931(lt, dur, t) { FONDO(t, ['#124e89', '#193c3e', '#124e89'], '#2ce8f5'); R(0, 296, PW, 184, '#3e2731'); R(0, 294, PW, 4, C.ink);
+    // caballete con el lienzo y el pintor
+    LN([[176, 296], [196, 150]], '#733e39', 5); LN([[236, 296], [212, 150]], '#733e39', 5); RO(150, 150, 110, 118, C.white); R(150, 150, 110, 4, '#c0cbdc'); const k = ss(paso(lt, .4, 2.4)); g.save(); g.beginPath(); g.rect(150, 150, 110 * k, 118); g.clip(); santaG(205, 186, .62, t, { ojos: 'ab' }); g.restore();
+    const pin = Math.sin(t * 9) * 6; mini(80, 210, .78, { t, ...TOM, fijo: 1, boca: 'son', ojos: 'ab', mira: 1.4, brazos: [[-60, 170], [128 + pin, 30 + pin]], extra() { O(0, -32, 34, 9, '#a22633', C.ink); O(0, -38, 22, 7, '#a22633'); R(-2, -48, 4, 6, '#a22633'); } });
+    // el año en grande y el anuncio que aparece al final
+    const y = back(paso(lt, .05, .4)); g.save(); g.translate(64, 128); g.scale(y, y); RO(-40, -16, 80, 32, C.yellow); TXT('1931', 0, 1, C.ink, 22, C.yellow); g.restore();
+    if (lt > 3.4) { const a = back(paso(lt, 3.4, .4)); g.save(); g.translate(205, 210); g.scale(a, a); RO(-62, -52, 124, 92, C.red); R(-62, -52, 124, 4, '#f6757a'); TXT('¡ANUNCIO!', 0, -40, C.white, 12, C.crimson); santaG(-26, -12, .55, t, { brazo: 1, ojos: 'guino' }); botellaG(34, 6, .42, t); g.restore(); }
+    CARTEL(lt < 3.4 ? '1931: UN PINTOR' : 'PARA SUS ANUNCIOS', lt < 3.4 ? C.navy : C.crimson, lt < 3.4 ? lt * 4 : (lt - 3.4) * 5); return [1.03 + .04 * qd(lt, dur), 140, 222]; },
+  pn_famoso(lt, dur, t) { FONDO(t, ['#262b44', '#124e89', '#262b44'], '#0099db'); SOLB(135, 230, 260, t, C.yellow, .14);
+    // planeta que gira con carteles de Papá Noel que van saliendo
+    O(135, 236, 66, 66, '#0099db', C.ink); g.save(); g.beginPath(); g.arc(135, 236, 64, 0, 6.283); g.clip(); for (let i = 0; i < 5; i++) { const x = ((t * 30 + i * 60) % 300) - 15 + 0; BLOB([[x, 200 + i * 9], [x + 30, 190 + i * 11], [x + 46, 214 + i * 7], [x + 20, 236 + i * 5], [x - 6, 226 + i * 8]], '#63c74d', C.ink); } g.restore(); O(116, 212, 18, 12, 'rgba(255,255,255,.25)');
+    const n = Math.min(8, Math.floor(lt * 4)); for (let i = 0; i < n; i++) { const a = i / 8 * 6.283 - 1.2, r = 102, k = back(paso(lt, i * .25, .3)); const x = 135 + Math.cos(a) * r, y = 232 + Math.sin(a) * r * .78; g.save(); g.translate(x, y); g.scale(k * .9, k * .9); RO(-17, -20, 34, 40, C.white); R(-17, -20, 34, 4, C.red); santaG(0, -3, .3, t, { sem: i }); g.restore(); }
+    GRITO('¡FAMOSÍSIMO!', 135, 236, paso(lt, 1.55, .5), C.yellow, 1.15);
+    CARTEL('NO LO INVENTÓ', C.navy, lt * 5); return [1.04 + .03 * qd(lt, dur), 135, 228]; },
+  pn_fin(lt, dur, t) { salonNoel(t); const b = ss(paso(lt, 1.2, .8)); santaG(92, 218, 1, t, { ojos: lt > 2.2 ? 'guino' : 'ab', brazo: ss(paso(lt, 2.0, .4)) }); botellaG(lerp(310, 212, b), 254, .8, t, { r: Math.sin(t * 3) * .05 });
+    RO(54, 120, 78, 18, C.dgreen); TXT('ANTES', 93, 129, C.white, 11, C.dgreen); if (b > .6) { RO(170, 160, 84, 18, C.slate); TXT('DESPUÉS', 212, 169, C.white, 11, C.slate); }
+    CARTEL('EL ROJO YA ESTABA', C.crimson, (lt - .2) * 5); return [1.03 + .03 * qd(lt, dur), 140, 232]; },
+};
+Object.assign(PIX, { noel_px: NOEL });
+Object.assign(TRANS, { pn_pinto: 'cuboV', pn_antes: 'puertas', pn_rojo: 'libro', pn_1931: 'losas', pn_famoso: 'cubo', pn_fin: 'panel' });

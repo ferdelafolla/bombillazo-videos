@@ -1,0 +1,250 @@
+{
+ "id": "2026-12-24_participa_nariz_turnos",
+ "titulo": "Tu nariz respira por turnos",
+ "serie": "CUERPO",
+ "tendencia": "Participativo + proceso por dentro: el espectador se tapa un orificio y comprueba que por uno entra más aire (ciclo nasal)",
+ "fuentes": [
+  "Cleveland Clinic (Why Do I Sometimes Get Stuffy in One Nostril?, 2023): cada 4-6 h un lado se congestiona y el otro se descongestiona; los cornetes se hinchan y deshinchan por turnos con más flujo de sangre; si funciona bien no se nota; al dormir de lado es común que se tape el orificio que queda hacia la almohada",
+  "Mayo Clinic Proceedings 1977;52:28-34 (The human nasal cycle, PubMed 609283): ciclo nasal claro en el 72 % de 50 personas; normalmente no se nota"
+ ],
+ "remate": "¿DE QUÉ TURNO VA TU NARIZ?",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    2.05,
+    "pop"
+   ],
+   [
+    4.75,
+    "zoom"
+   ],
+   [
+    7.7,
+    "brillo"
+   ],
+   [
+    8.05,
+    "zoom"
+   ],
+   [
+    11.3,
+    "latido"
+   ],
+   [
+    16.15,
+    "zoom_out"
+   ],
+   [
+    18.7,
+    "brillo"
+   ]
+  ],
+  "gancho_lugar": "nariz_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "nariz_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "nariz_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "nariz_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "nariz_px",
+   "escenas": [
+    {
+     "texto": "Tápate un agujero de la nariz… ¡y luego el OTRO!",
+     "tipo": "titulo",
+     "destacar": [
+      "Tápate"
+     ],
+     "accion": "nz_tapa",
+     "texto_grande": "TU NARIZ VA POR TURNOS",
+     "at": [
+      0.069,
+      0.44,
+      0.56,
+      1.0,
+      1.08,
+      1.2,
+      1.76,
+      1.92,
+      2.2,
+      2.32
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "nariz_px",
+   "escenas": [
+    {
+     "texto": "¿Por uno entra MÁS aire?",
+     "tipo": "icono",
+     "destacar": [
+      "MÁS"
+     ],
+     "accion": "nz_nota",
+     "at": [
+      0.12,
+      0.253,
+      0.493,
+      0.773,
+      0.973
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "nariz_px",
+   "escenas": [
+    {
+     "texto": "No es un resfriado: tu nariz va por TURNOS.",
+     "tipo": "icono",
+     "destacar": [
+      "TURNOS."
+     ],
+     "accion": "nz_turnos",
+     "at": [
+      0.12,
+      0.28,
+      0.4,
+      0.52,
+      1.56,
+      1.72,
+      2.12,
+      2.28,
+      2.52
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "nariz_px",
+   "escenas": [
+    {
+     "texto": "Dentro, los cornetes se llenan de sangre y se hinchan.",
+     "tipo": "icono",
+     "destacar": [
+      "cornetes"
+     ],
+     "accion": "nz_cornetes",
+     "at": [
+      0.12,
+      0.68,
+      0.84,
+      1.28,
+      1.4,
+      1.68,
+      1.8,
+      2.16,
+      2.28,
+      2.44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "nariz_px",
+   "escenas": [
+    {
+     "texto": "Un lado se cierra, el otro se abre… y cada pocas horas, cambian.",
+     "tipo": "icono",
+     "destacar": [
+      "cambian."
+     ],
+     "accion": "nz_cambio",
+     "at": [
+      0.12,
+      0.2,
+      0.48,
+      0.64,
+      1.24,
+      1.36,
+      1.6,
+      1.84,
+      2.44,
+      2.56,
+      2.8,
+      3.12,
+      3.68
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "nariz_px",
+   "escenas": [
+    {
+     "texto": "Y durmiendo de lado, se tapa el de ABAJO.",
+     "tipo": "icono",
+     "destacar": [
+      "ABAJO."
+     ],
+     "accion": "nz_lado",
+     "at": [
+      0.12,
+      0.24,
+      0.72,
+      0.84,
+      1.24,
+      1.36,
+      1.64,
+      1.72,
+      1.88
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "nariz_px",
+   "escenas": [
+    {
+     "texto": "Tápate uno: ¿de qué turno va tu nariz?",
+     "tipo": "icono",
+     "destacar": [
+      "turno"
+     ],
+     "accion": "nz_fin",
+     "at": [
+      0.12,
+      0.533,
+      1.12,
+      1.253,
+      1.413,
+      1.693,
+      1.813,
+      1.973
+     ]
+    }
+   ]
+  }
+ ]
+}

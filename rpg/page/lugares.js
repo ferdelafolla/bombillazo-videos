@@ -516,3 +516,6 @@ Object.assign(BASE, { boxing_px: hoy }); Object.assign(NOMBRE, { boxing_px: 'BOX
 // 22/12/2026: tanda de Navidad (pixel art 2D)
 Object.assign(BASE, { bostezo_px: hoy, helado_px: hoy, cosqui_px: hoy, oido_px: hoy, palom_px: hoy, cancion_px: hoy, calambre_px: hoy, mareo_px: hoy, voz_px: hoy, aguj_px: hoy, crujir_px: hoy, achis_px: hoy, caida_px: hoy, cebolla_px: hoy, pasa_px: hoy, uvas_px: hoy });
 Object.assign(NOMBRE, { bostezo_px: 'EL BOSTEZO', helado_px: 'EL HELADO', cosqui_px: 'LAS COSQUILLAS', oido_px: 'EL OÍDO', palom_px: 'LAS PALOMITAS', cancion_px: 'LA CANCIÓN', calambre_px: 'EL CALAMBRE', mareo_px: 'EL MAREO', voz_px: 'LA VOZ', aguj_px: 'LAS AGUJETAS', crujir_px: 'LOS DEDOS', achis_px: 'EL ESTORNUDO', caida_px: 'EL SUEÑO', cebolla_px: 'LA CEBOLLA', pasa_px: 'EL AGUA', uvas_px: 'LAS UVAS' });
+// 24/12/2026: la nariz por turnos, la tregua de Navidad de 1914 y el Papá Noel rojo
+Object.assign(BASE, { nariz_px: hoy, tregua_px: hoy, noel_px: hoy });
+Object.assign(NOMBRE, { nariz_px: 'LA NARIZ', tregua_px: 'EL FRENTE · 1914', noel_px: 'PAPÁ NOEL' });
