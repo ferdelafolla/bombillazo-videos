@@ -1,0 +1,279 @@
+{
+ "id": "2026-12-25_entretenimiento_que_bello_es_vivir",
+ "titulo": "¡Qué bello es vivir! fue un fracaso",
+ "serie": "ENTRETENIMIENTO",
+ "tendencia": "Entretenimiento con dato curioso cerrado: el clásico de Navidad de 1946 que fracasó en taquilla y triunfó por la tele cuando no se renovaron sus derechos en 1974",
+ "fuentes": [
+  "Library of Congress, Copyright Creativity (It’s a Wonderful Life, 2017): pérdida de 525.000 $ para RKO; en 1974, por un error administrativo, Republic Pictures no presentó a tiempo la renovación del copyright; se emitió una y otra vez en la tele en Navidad y en 20 años se hizo un clásico; luego Republic usó los derechos del relato y de la música (Stewart v. Abend) para cobrar a las televisiones",
+  "National Endowment for the Arts (Seven things you might not know about It’s a Wonderful Life, 2022): en 1946 fue un fracaso de taquilla para RKO; cinco candidaturas al Óscar y solo ganó el premio de Logros Técnicos (Russell Shearman y su equipo); no se hizo un clásico hasta que caducó su copyright y las televisiones pudieron emitirla sin pagar",
+  "Mental Floss (J. Serafino): solo ganó un premio técnico, por su nieve falsa; en 1974 pasó al dominio público porque el titular no renovó; las teles podían ponerla todo el día sin pagar"
+ ],
+ "remate": "¿LA HAS VISTO?",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    2.6,
+    "golpe"
+   ],
+   [
+    3.7,
+    "zoom"
+   ],
+   [
+    4.9,
+    "zoom"
+   ],
+   [
+    7.6,
+    "no"
+   ],
+   [
+    9.4,
+    "zoom"
+   ],
+   [
+    12.4,
+    "brillo"
+   ],
+   [
+    14.6,
+    "zoom"
+   ],
+   [
+    17.0,
+    "golpe"
+   ],
+   [
+    18.35,
+    "zoom"
+   ],
+   [
+    19.2,
+    "tic"
+   ],
+   [
+    22.0,
+    "zoom"
+   ]
+  ],
+  "gancho_lugar": "clasico_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "clasico_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "clasico_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "clasico_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "clasico_px",
+   "escenas": [
+    {
+     "texto": "¡El mayor clásico de Navidad… fue un FRACASO!",
+     "tipo": "titulo",
+     "destacar": [
+      "FRACASO!"
+     ],
+     "accion": "qb_fracaso",
+     "texto_grande": "¡UN CLÁSICO FRACASADO!",
+     "at": [
+      0.069,
+      0.4,
+      0.8,
+      1.28,
+      1.36,
+      2.24,
+      2.4,
+      2.56
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "clasico_px",
+   "escenas": [
+    {
+     "texto": "¿Cómo se salvó?",
+     "tipo": "icono",
+     "destacar": [
+      "salvó?"
+     ],
+     "accion": "qb_salvo",
+     "at": [
+      0.12,
+      0.253,
+      0.413
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "clasico_px",
+   "escenas": [
+    {
+     "texto": "En 1946, «¡Qué bello es vivir!» perdió dinero en taquilla.",
+     "tipo": "icono",
+     "destacar": [
+      "taquilla."
+     ],
+     "accion": "qb_taquilla",
+     "at": [
+      0.12,
+      0.24,
+      1.96,
+      2.12,
+      2.36,
+      2.48,
+      2.92,
+      3.36,
+      3.64,
+      3.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "clasico_px",
+   "escenas": [
+    {
+     "texto": "Cinco nominaciones al Óscar… y solo un premio técnico: ¡por su nieve falsa!",
+     "tipo": "icono",
+     "destacar": [
+      "nieve"
+     ],
+     "accion": "qb_oscar",
+     "at": [
+      0.12,
+      0.453,
+      1.093,
+      1.253,
+      1.893,
+      2.133,
+      2.373,
+      2.533,
+      2.853,
+      3.693,
+      3.893,
+      4.093,
+      4.453
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "clasico_px",
+   "escenas": [
+    {
+     "texto": "Pero en 1974, no renovaron sus derechos.",
+     "tipo": "icono",
+     "destacar": [
+      "derechos."
+     ],
+     "accion": "qb_derechos",
+     "at": [
+      0.12,
+      0.291,
+      0.411,
+      2.051,
+      2.211,
+      2.691,
+      2.851
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "clasico_px",
+   "escenas": [
+    {
+     "texto": "Y las teles la ponían gratis… cada Navidad, sin parar.",
+     "tipo": "icono",
+     "destacar": [
+      "gratis…"
+     ],
+     "accion": "qb_teles",
+     "at": [
+      0.12,
+      0.2,
+      0.44,
+      0.76,
+      0.92,
+      1.44,
+      1.8,
+      2.16,
+      2.76,
+      3.12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "clasico_px",
+   "escenas": [
+    {
+     "texto": "Y de tanto verla en la tele, así nació…",
+     "tipo": "icono",
+     "destacar": [
+      "nació…"
+     ],
+     "accion": "qb_fin",
+     "at": [
+      0.12,
+      0.208,
+      0.408,
+      0.768,
+      1.008,
+      1.168,
+      1.528,
+      1.888,
+      2.208
+     ]
+    }
+   ]
+  }
+ ],
+ "publicacion": {
+  "yt_title": "«¡Qué bello es vivir!» fue un fracaso #Shorts",
+  "cat": 24,
+  "tags": [
+   "chispazo",
+   "qué bello es vivir",
+   "película de navidad",
+   "cine clásico",
+   "curiosidades",
+   "navidad",
+   "1946",
+   "cine"
+  ],
+  "text": "«¡Qué bello es vivir!» (1946) hoy es uno de los grandes clásicos de Navidad, pero en su estreno fue un fracaso de taquilla y perdió dinero. Tuvo cinco candidaturas al Óscar y solo se llevó un premio técnico: el de su nieve falsa. En 1974 no se renovaron sus derechos de autor a tiempo, y las televisiones pudieron emitirla sin pagar, Navidad tras Navidad. De tanto verla, se convirtió en un clásico.\n\nCuriosidad: años después, los dueños de los derechos del relato y de la música volvieron a cobrar por emitirla.\n\nFuentes: Library of Congress (Copyright Creativity, «It’s a Wonderful Life»); National Endowment for the Arts (2022); Mental Floss.\n\n¿Cuál es tu película de Navidad de cada año?\n\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#cine #navidad #curiosidades #peliculas #shorts",
+  "tiktok": "El gran clásico de Navidad fue un fracaso… y lo salvó la tele 📺 ¿Cuál es tu peli de Navidad? 👇 #chispazo #cine #navidad #curiosidades"
+ }
+}

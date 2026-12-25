@@ -519,3 +519,6 @@ Object.assign(NOMBRE, { bostezo_px: 'EL BOSTEZO', helado_px: 'EL HELADO', cosqui
 // 24/12/2026: la nariz por turnos, la tregua de Navidad de 1914 y el Papá Noel rojo
 Object.assign(BASE, { nariz_px: hoy, tregua_px: hoy, noel_px: hoy });
 Object.assign(NOMBRE, { nariz_px: 'LA NARIZ', tregua_px: 'EL FRENTE · 1914', noel_px: 'PAPÁ NOEL' });
+// 25/12/2026: el sueño de la comida de Navidad, la Navidad prohibida (Boston, 1659) y el clásico que fue un fracaso
+Object.assign(BASE, { siesta_px: hoy, navpro_px: hoy, clasico_px: hoy });
+Object.assign(NOMBRE, { siesta_px: 'LA SIESTA', navpro_px: 'BOSTON · 1659', clasico_px: 'EL CLÁSICO' });

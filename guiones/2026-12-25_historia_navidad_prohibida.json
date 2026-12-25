@@ -1,0 +1,297 @@
+{
+ "id": "2026-12-25_historia_navidad_prohibida",
+ "titulo": "Celebrar la Navidad era delito (Boston, 1659)",
+ "serie": "HISTORIA",
+ "tendencia": "Caso histórico (más de 50 años): la prohibición de celebrar la Navidad en la colonia de la bahía de Massachusetts (1659-1681)",
+ "fuentes": [
+  "History.com (When Massachusetts banned Christmas, C. Klein): en 1659 el Tribunal General de la colonia de la bahía de Massachusetts hizo delito celebrar en público la Navidad, con multa de 5 chelines; se derogó en 1681; Nissenbaum no encontró registros de ningún proceso; los puritanos alegaban que la Biblia no menciona celebrar la Natividad y rechazaban los excesos (beber, juego)",
+  "Harvard Divinity School (When Boston banned Christmas, 2021): de 1659 a 1681 en Boston, multa de 5 chelines; la ausencia de la Navidad en las Escrituras era el motivo principal; rechazo a la borrachera",
+  "TIME (J. Latson, 2014): prohibida en las colonias en 1659 y legal de nuevo en 1681; multa de cinco chelines"
+ ],
+ "remate": "¿LO SABÍAS?",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    1.5,
+    "golpe"
+   ],
+   [
+    2.5,
+    "zoom"
+   ],
+   [
+    4.1,
+    "zoom"
+   ],
+   [
+    5.12,
+    "pop"
+   ],
+   [
+    7.1,
+    "golpe"
+   ],
+   [
+    8.6,
+    "zoom"
+   ],
+   [
+    11.3,
+    "no"
+   ],
+   [
+    13.0,
+    "zoom"
+   ],
+   [
+    14.5,
+    "tic"
+   ],
+   [
+    14.75,
+    "tic"
+   ],
+   [
+    14.97,
+    "tic"
+   ],
+   [
+    15.2,
+    "tic"
+   ],
+   [
+    15.4,
+    "tic"
+   ],
+   [
+    16.45,
+    "zoom"
+   ],
+   [
+    19.6,
+    "pop"
+   ],
+   [
+    19.95,
+    "zoom"
+   ]
+  ],
+  "gancho_lugar": "navpro_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "navpro_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "navpro_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "navpro_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "navpro_px",
+   "escenas": [
+    {
+     "texto": "¡Celebrar la Navidad era DELITO!",
+     "tipo": "titulo",
+     "destacar": [
+      "DELITO!"
+     ],
+     "accion": "np_delito",
+     "texto_grande": "¡NAVIDAD PROHIBIDA!",
+     "at": [
+      0.069,
+      0.6,
+      0.72,
+      1.28,
+      1.52
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "navpro_px",
+   "escenas": [
+    {
+     "texto": "¿Dónde? ¿Y por qué?",
+     "tipo": "icono",
+     "destacar": [
+      "¿Dónde?"
+     ],
+     "accion": "np_donde",
+     "at": [
+      0.12,
+      0.76,
+      0.92,
+      1.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "navpro_px",
+   "escenas": [
+    {
+     "texto": "En Boston, en 1659, la prohibieron los puritanos.",
+     "tipo": "icono",
+     "destacar": [
+      "Boston,"
+     ],
+     "accion": "np_boston",
+     "at": [
+      0.12,
+      0.28,
+      0.92,
+      1.08,
+      2.68,
+      2.84,
+      3.32,
+      3.56
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "navpro_px",
+   "escenas": [
+    {
+     "texto": "Decían que la Biblia no habla de celebrarla… y odiaban las borracheras.",
+     "tipo": "icono",
+     "destacar": [
+      "Biblia"
+     ],
+     "accion": "np_biblia",
+     "at": [
+      0.12,
+      0.35,
+      0.43,
+      0.55,
+      1.03,
+      1.27,
+      1.55,
+      1.67,
+      2.55,
+      2.71,
+      3.19,
+      3.39
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "navpro_px",
+   "escenas": [
+    {
+     "texto": "Si te pillaban de fiesta: ¡multa de 5 chelines!",
+     "tipo": "icono",
+     "destacar": [
+      "chelines!"
+     ],
+     "accion": "np_multa",
+     "at": [
+      0.12,
+      0.2,
+      0.36,
+      0.76,
+      0.88,
+      1.533,
+      2.0,
+      2.24,
+      2.52
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "navpro_px",
+   "escenas": [
+    {
+     "texto": "Duró 22 años… y no consta que multaran a NADIE.",
+     "tipo": "icono",
+     "destacar": [
+      "NADIE."
+     ],
+     "accion": "np_nadie",
+     "at": [
+      0.12,
+      0.227,
+      0.867,
+      1.587,
+      1.747,
+      1.987,
+      2.227,
+      2.427,
+      2.787,
+      2.867
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "navpro_px",
+   "escenas": [
+    {
+     "texto": "Así que brinda tranquilo… que hubo un tiempo en que…",
+     "tipo": "icono",
+     "destacar": [
+      "tranquilo…"
+     ],
+     "accion": "np_fin",
+     "at": [
+      0.12,
+      0.44,
+      0.56,
+      0.96,
+      1.693,
+      1.8,
+      1.96,
+      2.12,
+      2.52,
+      2.84
+     ]
+    }
+   ]
+  }
+ ],
+ "publicacion": {
+  "yt_title": "Celebrar la Navidad era delito (Boston, 1659) #Shorts",
+  "cat": 27,
+  "tags": [
+   "chispazo",
+   "historia",
+   "navidad prohibida",
+   "puritanos",
+   "boston",
+   "1659",
+   "curiosidades",
+   "navidad"
+  ],
+  "text": "En 1659, la colonia de la bahía de Massachusetts (donde está Boston) convirtió en delito celebrar la Navidad en público: quien lo hiciera se arriesgaba a una multa de cinco chelines. Los puritanos alegaban que la Biblia no habla de celebrar la Navidad y rechazaban las borracheras y los excesos de esas fiestas. La ley se derogó en 1681, 22 años después.\n\nCuriosidad: el historiador Stephen Nissenbaum no encontró registros de que se procesara a nadie por esa ley.\n\nFuentes: History.com (When Massachusetts Banned Christmas); Harvard Divinity School (When Boston Banned Christmas); TIME (2014).\n\n¿Qué es lo primero que harías si te prohibieran la Navidad?\n\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#historia #navidad #curiosidades #boston #shorts",
+  "tiktok": "En 1659 celebrar la Navidad en Boston era delito: ¡5 chelines de multa! ¿Lo sabías? 👇 #chispazo #historia #navidad #curiosidades"
+ }
+}

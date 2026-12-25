@@ -1,0 +1,283 @@
+{
+ "id": "2026-12-25_cuerpo_sueno_comida",
+ "titulo": "Sueño después de comer: no es culpa del pavo",
+ "serie": "CUERPO",
+ "tendencia": "Proceso por dentro: el sueño tras la comida de Navidad (no es el triptófano del pavo: es la comilona)",
+ "fuentes": [
+  "Harvard Health (The turkey coma: fact or fiction?, R. H. Shmerling): una ración de pavo (85 g) tiene unos 250 mg de triptófano, parecido al pollo o la ternera; no basta para dar sueño; el «coma del pavo» es un mito; más bien es digerir una comida grande o el alcohol",
+  "Cleveland Clinic (Does Thanksgiving dinner make you tired?, 2023, J. Zumpano RD): se come de más; los hidratos suben el azúcar y luego baja y deja aletargado; los intestinos necesitan más sangre para digerir una comida grande, lo que puede dejar menos al cerebro y sentirse menos alerta; el alcohol suma"
+ ],
+ "remate": "¿TE DA SUEÑO A TI?",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    2.7,
+    "pop"
+   ],
+   [
+    3.66,
+    "zoom"
+   ],
+   [
+    5.0,
+    "zoom"
+   ],
+   [
+    6.0,
+    "pop"
+   ],
+   [
+    8.38,
+    "zoom"
+   ],
+   [
+    11.2,
+    "latido"
+   ],
+   [
+    13.3,
+    "zoom"
+   ],
+   [
+    15.6,
+    "no"
+   ],
+   [
+    17.05,
+    "zoom_out"
+   ],
+   [
+    19.9,
+    "brillo"
+   ],
+   [
+    20.2,
+    "zoom"
+   ]
+  ],
+  "gancho_lugar": "siesta_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "siesta_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "siesta_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "siesta_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "siesta_px",
+   "escenas": [
+    {
+     "texto": "¡Comida de Navidad… y de repente, SUEÑO!",
+     "tipo": "titulo",
+     "destacar": [
+      "SUEÑO!"
+     ],
+     "accion": "sc_sueno",
+     "texto_grande": "¿SUEÑO TRAS COMER?",
+     "at": [
+      0.18,
+      0.48,
+      0.56,
+      1.6,
+      1.72,
+      1.84,
+      2.72
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "siesta_px",
+   "escenas": [
+    {
+     "texto": "¿Es culpa del pavo?",
+     "tipo": "icono",
+     "destacar": [
+      "pavo?"
+     ],
+     "accion": "sc_pavo",
+     "at": [
+      0.12,
+      0.28,
+      0.6,
+      0.76
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "siesta_px",
+   "escenas": [
+    {
+     "texto": "Pues no: la culpa es del TAMAÑO del plato.",
+     "tipo": "icono",
+     "destacar": [
+      "TAMAÑO"
+     ],
+     "accion": "sc_plato",
+     "at": [
+      0.12,
+      0.373,
+      1.013,
+      1.173,
+      1.653,
+      1.893,
+      2.053,
+      2.533,
+      2.693
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "siesta_px",
+   "escenas": [
+    {
+     "texto": "Para digerir tanto, la tripa pide más sangre… y te sientes menos despierto.",
+     "tipo": "icono",
+     "destacar": [
+      "sangre…"
+     ],
+     "accion": "sc_sangre",
+     "at": [
+      0.12,
+      0.36,
+      0.76,
+      1.32,
+      1.48,
+      1.76,
+      2.0,
+      2.2,
+      2.88,
+      3.0,
+      3.16,
+      3.64,
+      4.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "siesta_px",
+   "escenas": [
+    {
+     "texto": "Los dulces te suben el azúcar… y luego cae en picado.",
+     "tipo": "icono",
+     "destacar": [
+      "azúcar…"
+     ],
+     "accion": "sc_azucar",
+     "at": [
+      0.12,
+      0.36,
+      0.76,
+      0.92,
+      1.16,
+      1.36,
+      2.16,
+      2.28,
+      2.6,
+      2.84,
+      3.04
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "siesta_px",
+   "escenas": [
+    {
+     "texto": "¿Y el pavo? Tiene el mismo triptófano que el pollo.",
+     "tipo": "icono",
+     "destacar": [
+      "triptófano"
+     ],
+     "accion": "sc_tripto",
+     "at": [
+      0.12,
+      0.21,
+      0.37,
+      1.01,
+      1.25,
+      1.41,
+      1.69,
+      2.33,
+      2.41,
+      2.53
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "siesta_px",
+   "escenas": [
+    {
+     "texto": "Así que la culpa no es del pavo… es de la…",
+     "tipo": "icono",
+     "destacar": [
+      "pavo…"
+     ],
+     "accion": "sc_fin",
+     "at": [
+      0.12,
+      0.36,
+      0.48,
+      0.6,
+      1.08,
+      1.28,
+      1.4,
+      1.56,
+      2.28,
+      2.44,
+      2.68
+     ]
+    }
+   ]
+  }
+ ],
+ "publicacion": {
+  "yt_title": "Sueño después de comer: no es culpa del pavo #Shorts",
+  "cat": 28,
+  "tags": [
+   "chispazo",
+   "sueño después de comer",
+   "pavo",
+   "triptófano",
+   "comida de navidad",
+   "cuerpo humano",
+   "curiosidades",
+   "digestión"
+  ],
+  "text": "¿Te entra sueño después de la comida de Navidad? No es culpa del pavo: una ración de pavo tiene un triptófano parecido al del pollo o la ternera, y no basta para dar sueño. Lo que más pesa es el tamaño de la comida: para digerir tanto, el intestino necesita más sangre y te sientes menos alerta; los hidratos y los dulces suben el azúcar en sangre y luego baja, y eso deja aletargado. Y si hay alcohol, más.\n\nCuriosidad: el famoso «coma del pavo» es un mito.\n\nFuentes: Harvard Health (The turkey coma: fact or fiction?); Cleveland Clinic (Does Thanksgiving dinner make you tired?).\n\n¿Tú eres de siesta después de comer o de sobremesa?\n\nVídeo divulgativo: no sustituye la consulta médica.\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#navidad #curiosidades #cuerpohumano #ciencia #shorts",
+  "tiktok": "¿Sueño después de la comida de Navidad? No es el pavo 🦃 ¿Siesta o sobremesa? 👇 #chispazo #navidad #curiosidades #cuerpohumano"
+ }
+}

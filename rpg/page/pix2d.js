@@ -1345,6 +1345,10 @@ function transicion(tipo, k0, RW, RH) {
   } else if (tipo === 'losas') { // mosaico de losas que se voltean en diagonal: por detrás llevan la escena nueva
     fondo(); const nx = 4, ny = 7, w = RW / nx, T = []; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const q = suave(clamp(k0 * 1.9 - (i / nx + j / ny) * .45, 0, 1)); T.push([i, j, q]); } T.sort((a, b) => Math.abs(b[2] - .5) - Math.abs(a[2] - .5));
     for (const [i, j, q] of T) { const th = q * Math.PI, cx = (i + .5) * w - RW / 2, z = -Math.sin(th) * w * .55, c = Math.cos(th) * w / 2, s = Math.sin(th) * w / 2 * .9, u0 = i / nx, u1 = (i + 1) / nx; if (q < .5) cara3d(A, [cx - c, z + s], [cx + c, z - s], u0, u1, RW, RH, () => q * 1.1, false, j / ny, (j + 1) / ny); else cara3d(B, [cx + c, z - s], [cx - c, z + s], u0, u1, RW, RH, () => (1 - q) * 1.1, false, j / ny, (j + 1) / ny); }
+  } else if (tipo === 'zoomT') { // 25/12: zoom de cámara: la vieja se acerca hasta fundirse en un destello y la nueva llega desde lejos
+    fondo(); const za = 1 + k * 1.7, zb = .5 + .5 * k, aA = 1 - clamp(k0 * 1.7 - .35, 0, 1), aB = clamp(k0 * 1.7 - .45, 0, 1);
+    go.globalAlpha = aA; go.drawImage(A, RW / 2 - RW * za / 2, RH * .45 - RH * za * .45, RW * za, RH * za); go.globalAlpha = aB; go.drawImage(B, RW / 2 - RW * zb / 2, RH * .45 - RH * zb * .45, RW * zb, RH * zb); go.globalAlpha = 1;
+    const fl = Math.max(0, 1 - Math.abs(k0 - .5) * 4); if (fl > 0) { go.fillStyle = `rgba(254,231,97,${fl * .4})`; go.fillRect(0, 0, RW, RH); }
   } else { // panel: la escena vieja cae de espaldas sobre su base y la nueva baja desde el techo
     fondo(); const th = k * 1.5, y0 = RH / 2; cara3d(A, [y0 - Math.cos(th) * RH, Math.sin(th) * RH], [y0, 0], 0, 1, RW, RH, u => k * (.95 - u * .4), true); const q = 1 - k, a = q * 1.45; if (k > .02) cara3d(B, [-y0 - 1, -q * RH * .1], [-y0 + Math.cos(a) * RH, -Math.sin(a) * RH * .62], 0, 1, RW, RH, u => q * u * .7, true);
   }
@@ -1620,3 +1624,282 @@ const NOEL = {
 };
 Object.assign(PIX, { noel_px: NOEL });
 Object.assign(TRANS, { pn_pinto: 'cuboV', pn_antes: 'puertas', pn_rojo: 'libro', pn_1931: 'losas', pn_famoso: 'cubo', pn_fin: 'panel' });
+
+// ===================== 25/12/2026 · CUERPO: ¿por qué da sueño la comida de Navidad? (no es el pavo) =====================
+// comedor de noche: papel pintado, ventana con nieve, lámpara cálida y guirnalda
+function cenaNav(t, o = {}) {
+  GRAD(0, 300, ['#262b44', '#3e2731', '#68386c']); for (let x = 6; x < PW; x += 26) { R(x, 0, 10, 300, '#3e2731'); for (let y = 14; y < 296; y += 30) O(x + 5, y + (x % 52 ? 15 : 0), 2, 2, '#b55088'); }
+  // ventana
+  RO(18, 74, 80, 106, '#124e89'); GRAD(75, 180, ['#262b44', '#124e89']); g.save(); g.beginPath(); g.rect(18, 74, 80, 106); g.clip(); GRAD(74, 180, ['#181425', '#262b44', '#124e89']); O(78, 94, 9, 9, C.sand); O(82, 91, 8, 8, '#262b44'); for (let i = 0; i < 26; i++) { const y = 74 + ((t * 14 * (1 + hsh(i, 1, 4)) + hsh(i, 2, 4) * 106) % 106); R(18 + hsh(i, 3, 4) * 80 + Math.sin(t + i) * 3, y, 2, 2, C.white); } R(18, 166, 80, 14, C.white); R(18, 164, 80, 3, '#c0cbdc'); g.restore();
+  R(56, 74, 4, 106, '#733e39'); R(18, 124, 80, 4, '#733e39'); RO(12, 178, 92, 7, '#b86f50'); R(12, 178, 92, 2, '#e4a672');
+  // guirnalda
+  const pts = []; for (let x = -5; x <= PW + 5; x += 6) pts.push([x, 22 + Math.abs(Math.sin(x * .03)) * 18]); LN(pts, C.ink, 7); LN(pts, '#3e8948', 5); LN(pts.map(([a, b]) => [a, b - 1]), '#63c74d', 2);
+  for (let i = 0; i < 10; i++) { const x = 14 + i * 27, y = 22 + Math.abs(Math.sin(x * .03)) * 18 + 6, on = Math.sin(t * 3.5 + i * 1.7) > -.2, c = [C.red, C.yellow, C.cyan][i % 3]; O(x, y, 3.5, 4, c, C.ink); if (on) brillo(x, y, 12, c, .55); }
+  // lámpara
+  LN([[176, 0], [176, 44]], C.ink, 2); POLY([[156, 62], [196, 62], [186, 44], [166, 44]], '#feae34', C.ink); R(160, 58, 32, 4, '#fee761'); brillo(176, 120, 150, '#feae34', .22 + Math.sin(t * 2) * .02);
+  if (o.mesa !== 0) mesaCena(t, o.my || 300);
+}
+function mesaCena(t, y) { RO(-4, y, PW + 8, PH - y, C.white); R(0, y, PW, 4, '#c0cbdc'); R(0, y + 8, PW, 18, '#a22633'); R(0, y + 8, PW, 3, '#e43b44'); for (let x = 0; x < PW; x += 16) { R(x, y + 26, 8, 2, '#c0cbdc'); } for (let k = 0; k < 6; k++) R(0, y + 50 + k * 24, PW, 1, '#c0cbdc'); }
+function platoN(x, y, s = 1) { O(x, y, 34 * s, 10 * s, '#8b9bb4', C.ink); O(x, y - 1, 30 * s, 8 * s, C.white); O(x, y - 1, 20 * s, 5 * s, '#c0cbdc'); }
+// pavo asado cartoon. o: cara, mira, sudor, ojos 'ab'|'gran'|'feliz', pollo (más pequeño y claro), fuente
+function pavoG(x, y, s, t, o = {}) {
+  g.save(); g.translate(x, y); g.scale(s, s); const c1 = o.pollo ? '#d77643' : '#be4a2f', c2 = o.pollo ? '#e4a672' : '#d77643';
+  if (o.fuente !== 0) { O(0, 20, 60, 14, '#8b9bb4', C.ink); O(0, 18, 54, 10, C.silver); for (let i = 0; i < 6; i++) O(-40 + i * 16, 14 + (i % 2) * 3, 5, 4, i % 2 ? '#63c74d' : '#feae34', C.ink); }
+  for (const d of [-1, 1]) { masa([[[d * 20, -4], [d * 40, -26], 17]], c1); LN([[d * 22, -10], [d * 36, -26]], c2, 4); O(d * 46, -33, 5, 5, C.white, C.ink); O(d * 50, -36, 4, 4, C.white, C.ink); }
+  BLOB([[-44, 12], [-40, -20], [-14, -36], [14, -36], [40, -20], [44, 12], [0, 20]], c1, C.ink); BLOB([[-32, -14], [-10, -28], [16, -27], [26, -16], [2, -16]], c2); O(-14, -24, 9, 4, '#feae34'); R(-18, -26, 4, 2, C.white);
+  for (let i = 0; i < 3; i++) LN([[-24 + i * 18, 4], [-18 + i * 18, -4]], '#733e39', 2);
+  if (o.cara) { const m = o.mira || 0, oj = o.ojos || 'ab';
+    for (const d of [-1, 1]) { const ex = d * 12; if (oj === 'feliz') LN([[ex - 6, -6], [ex, -11], [ex + 6, -6]], C.ink, 3); else { const r = oj === 'gran' ? 8 : 6.5; O(ex, -8, r, r + 1, C.white, C.ink); O(ex + m * 2.5, -7, 3, 3.5, C.ink); R(ex + m * 2.5 - 1.5, -9, 2, 2, C.white); } LN([[ex - 5, -18 - (o.cejas || 0) * d], [ex + 5, -18 + (o.cejas || 0) * d]], '#733e39', 3); }
+    if (oj === 'feliz') LN([[-8, 2], [0, 7], [8, 2]], C.ink, 2); else O(0, 4, 4, 3 + (o.boca || 0), '#733e39', C.ink);
+    for (const d of [-1, 1]) O(d * 22, 0, 4, 3, C.pink);
+    if (o.sudor) for (let i = 0; i < 2; i++) O(34 + i * 6, -30 + ((t * 30 + i * 13) % 30), 2.5, 4, C.cyan, C.ink); }
+  g.restore();
+}
+// comida que cae al plato
+function comidaG(k, x, y, s = 1) { g.save(); g.translate(x, y); g.scale(s, s);
+  if (k === 0) { O(0, 0, 12, 8, '#e4a672', C.ink); O(-4, -3, 4, 2, '#ead4aa'); R(3, 1, 2, 2, '#b86f50'); }           // patata
+  else if (k === 1) { RO(-12, -6, 24, 12, '#b86f50'); R(-11, -6, 22, 3, '#e4a672'); for (let i = 0; i < 4; i++) R(-9 + i * 6, -1, 2, 2, '#733e39'); }  // croqueta
+  else if (k === 2) { RO(-13, -6, 26, 12, '#ead4aa'); R(-13, -6, 26, 3, C.white); for (let i = 0; i < 4; i++) O(-8 + i * 5, 1, 2, 1.5, '#b86f50'); }     // turrón
+  else if (k === 3) { O(0, 0, 12, 6, '#ead4aa', C.ink); O(-3, -2, 5, 2, C.white); for (let i = 0; i < 5; i++) R(-8 + i * 4, 1, 1, 1, '#e4a672'); }        // polvorón
+  else if (k === 4) { O(0, 0, 11, 7, '#be4a2f', C.ink); O(-3, -3, 4, 2, '#d77643'); }                                                                    // filete
+  else { for (let i = 0; i < 5; i++) O(-6 + (i % 3) * 6, -2 + Math.floor(i / 3) * 5, 4, 4, '#63c74d', C.ink); }                                          // uvas
+  g.restore(); }
+const SIESTA = {
+  idle(t) { cenaNav(t, { mesa: 0 }); tio(135, 226, { t, ...LEO, fijo: 1, brazos: [[90, 316], [180, 316]] }); mesaCena(t, 318); pavoG(212, 318, .7, t); },
+  sc_sueno(lt, dur, t) { cenaNav(t, { mesa: 0 }); const D = 2.55, dorm = ss(paso(lt, D, .5)), cab = dorm * (.22 + Math.sin(t * 2.2) * .06), mast = lt < D && Math.sin(t * 11) > 0;
+    const sube = lt < D ? Math.max(0, Math.sin(t * 5.5)) : 0, fx = 172, fy = 314 - sube * 40;
+    tio(128, 226 + dorm * 6, { t, ...LEO, fijo: 1, gira: cab, ojos: lt < 1.6 ? 'ab' : lt < D ? 'media' : 'cer', boca: lt < D ? (mast ? 'o' : 'son') : 'bost', abre: lt > D ? .35 + Math.sin(t * 2.2) * .15 : 0, hombros: dorm * -4, brazos: [[84, 316], lt < D ? [fx, fy] : [178, 316]] });
+    if (lt < D) { LN([[fx, fy], [fx - 8, fy - 24]], C.ink, 4); LN([[fx, fy], [fx - 8, fy - 24]], C.silver, 2); O(fx - 9, fy - 26, 3, 3, '#be4a2f', C.ink); }
+    mesaCena(t, 318); platoN(122, 324, 1.1); comidaG(4, 118, 318, .8); comidaG(0, 134, 320, .7); pavoG(218, 318, .62, t); vaso(46, 334, t, .6, .6);
+    if (lt > D + .1) ZETAS(166, 190, t, 3);
+    if (lt > 2.7 && lt < 3.4) GRITO('¡ZZZ!', 206, 214, paso(lt, 2.7, .4) * (1 - paso(lt, 3.2, .2)), C.cyan, .7);
+    return [1.02 + .07 * qd(lt, dur), 135, 240]; },
+  sc_pavo(lt, dur, t) { GRAD(0, PH, ['#181425', '#262b44', '#3e2731']); const sw = Math.sin(t * 2.4) * .25;
+    // foco de interrogatorio que se balancea
+    const lx = 135 + Math.sin(sw) * 60, ly = 70; LN([[135, 0], [lx, ly]], C.ink, 2); g.globalAlpha = .28; POLY([[lx - 12, ly + 6], [lx + 12, ly + 6], [lx + 90, 330], [lx - 90, 330]], '#fee761'); g.globalAlpha = 1; POLY([[lx - 16, ly + 8], [lx + 16, ly + 8], [lx + 8, ly - 8], [lx - 8, ly - 8]], '#5a6988', C.ink); O(lx, ly + 8, 10, 3, '#fee761');
+    R(0, 300, PW, 180, '#3e2731'); O(lx * .5 + 67, 310, 100, 16, '#5a6988'); RO(60, 300, 150, 8, '#733e39');
+    pavoG(135, 268, 1.25, t, { cara: 1, mira: Math.sin(t * 4) * 1.2, sudor: lt > .5, ojos: 'gran', cejas: 2, boca: 1 });
+    if (lt > .4) { const a = muelle(paso(lt, .4, .5)); g.save(); g.translate(214, 186); g.scale(a, a); TXT('?', 0, 0, C.yellow, 34); g.restore(); g.save(); g.translate(58, 200); g.scale(a * .8, a * .8); TXT('?', 0, 0, C.yellow, 30); g.restore(); }
+    CARTEL('¿CULPA DEL PAVO?', C.crimson, lt * 5); return [1.04 + .05 * qd(lt, dur), 135, 236]; },
+  sc_plato(lt, dur, t) { cenaNav(t, { mesa: 0 }); const alto0 = Math.floor(clamp((lt - .7) / .2, 0, 11));
+    mini(232, 250, .42, { t, ...LEO, fijo: 1, ojos: alto0 > 6 ? 'gran' : 'ab', boca: alto0 > 6 ? 'o' : 'son', mira: -1.2, miraV: -1, cejas: 2 });
+    mesaCena(t, 300); const N = 11; let alto = 0; platoN(135, 296, 1.6);
+    for (let i = 0; i < N; i++) { const a = .25 + i * .2, k = caeY(paso(lt, a, .45)); if (lt < a) break; const x = 135 + (hsh(i, 3, 7) - .5) * (34 - i * 2.4), yy = 286 - i * 13; const Y = lerp(-30, yy, k); comidaG(i % 6, x, Y, 1.7 - i * .04); if (k >= 1) alto = i + 1; }
+    // el comensal, pequeño, mira la montaña
+    if (alto > 8) { const a = muelle(paso(lt, 2.2, .5)); g.save(); g.translate(64, 160); g.scale(a, a); RO(-34, -14, 68, 28, C.yellow); TXT('¡XXL!', 0, 1, C.crimson, 16, C.yellow); g.restore(); }
+    CARTEL(lt < 1.9 ? 'PUES NO...' : '¡EL TAMAÑO DEL PLATO!', lt < 1.9 ? C.navy : C.crimson, lt < 1.9 ? lt * 5 : (lt - 1.9) * 5); return [1.02 + .06 * qd(lt, dur), 135, 222 + 10 * (1 - qd(lt, dur))]; },
+  sc_sangre(lt, dur, t) { const L = ss(paso(lt, .1, .8)); const { X } = torso(t, { resp: .5 - Math.cos(t * 2) * .5, lleno: L, cuerdas: 0 });
+    // corriente de sangre que baja hacia la tripa
+    const P = CURVA([[X - 40, 110], [X - 58, 170], [X - 44, 240], [X - 8, 286]], 30), Q = CURVA([[X + 40, 110], [X + 62, 180], [X + 58, 250], [X + 30, 290]], 30); const fuerza = ss(paso(lt, .8, 1));
+    for (const C2 of [P, Q]) { LN(C2, C.ink, 9); LN(C2, '#a22633', 6); for (let i = 0; i < 9; i++) { const q = ((t * (.5 + fuerza * .9) + i / 9) % 1), p = C2[Math.floor(q * (C2.length - 1))]; O(p[0], p[1], 3.2, 2.6, '#e43b44', C.ink); R(p[0] - 1, p[1] - 2, 2, 1, '#f6757a'); } }
+    if (fuerza > .3) { g.globalAlpha = .3 + Math.sin(t * 6) * .15; O(X + 14, 296, 58, 40, '#e43b44'); g.globalAlpha = 1; }
+    etiqueta('TRIPA LLENA', X + 30, 296, 216, 270, (lt - .5) * 4); if (lt > 1.3) etiqueta('MÁS SANGRE', X - 50, 200, 52, 250, (lt - 1.3) * 4);
+    // medidor de «despierto»
+    const k = lt > 2.6 ? ss(paso(lt, 2.6, 1.2)) : 0, v = 1 - k * .7; RO(196, 142, 58, 60, '#262b44', C.white); TXT('ALERTA', 225, 150, C.white, 8); RO(204, 160, 42, 12, C.ink, C.white); R(205, 161, 40 * v, 10, v > .5 ? C.lime : C.orange);
+    if (k > 0) { g.save(); g.translate(225, 186); const nod = Math.sin(t * 3) * .2 * k; g.rotate(nod); O(0, 0, 9, 9, C.skin, C.ink); LN([[-6, -1], [-2, 1]], C.ink, 2); LN([[2, 1], [6, -1]], C.ink, 2); g.restore(); if (k > .5) TXT('z', 244, 176 - (t * 20 % 12), C.cyan, 10); }
+    CARTEL(lt < 2.5 ? 'LA TRIPA PIDE SANGRE' : '¡MENOS DESPIERTO!', lt < 2.5 ? C.crimson : C.navy, lt < 2.5 ? lt * 4 : (lt - 2.5) * 5); return [1.1 - .05 * qd(lt, dur), 135, 222]; },
+  sc_azucar(lt, dur, t) { FONDO(t, ['#262b44', '#124e89', '#262b44'], '#0099db'); SOLB(135, 230, 240, t, C.yellow, .07);
+    // gráfica del azúcar en sangre: sube con los dulces y luego cae en picado
+    const x0 = 34, x1 = 240, yb = 292, F = u => u < .42 ? yb - 120 * Math.sin(u / .42 * 1.5708) ** 1.4 : u < .62 ? yb - 120 + (u - .42) * 40 : yb - 112 + 150 * ((u - .62) / .38) ** .7 * .7;
+    RO(x0 - 2, 128, 4, yb - 126, C.white, C.ink); RO(x0, yb - 2, x1 - x0 + 6, 4, C.white, C.ink); TXT('AZÚCAR', x0 + 30, 122, C.yellow, 10); TXT('TIEMPO', x1 - 20, yb + 12, C.white, 9);
+    const k = clamp((lt - .2) / 2.8, 0, 1), pts = []; for (let i = 0; i <= 60 * k; i++) { const u = i / 60; pts.push([lerp(x0, x1, u), F(u)]); }
+    if (pts.length > 1) { LN(pts, C.ink, 8); LN(pts, k * 60 > 40 ? C.red : C.lime, 5); LN(pts.map(([a, b]) => [a, b - 2]), C.white, 1); }
+    // dulces que caen en la curva al principio
+    for (let i = 0; i < 4; i++) { const a = .05 + i * .25, q = paso(lt, a, .35); if (q > 0 && q < 1) comidaG([2, 3, 2, 3][i], lerp(x0 + 10, x0 + 40 + i * 12, q), lerp(140, F(.05 + i * .06), q), 1.1); }
+    // vagoneta con el comensal en mini
+    if (pts.length > 1) { const p = pts[pts.length - 1], pp = pts[Math.max(0, pts.length - 4)], an = Math.atan2(p[1] - pp[1], p[0] - pp[0]); g.save(); g.translate(p[0], p[1] - 6); g.rotate(an); const oj = k > .62 ? (k > .9 ? 'cer' : 'gran') : 'ab'; O(0, -20, 13, 13, C.skin, C.ink); POLY([[-13, -24], [-10, -34], [0, -36], [10, -34], [13, -24], [6, -29], [-6, -29]], '#733e39', C.ink); for (const d of [-1, 1]) { if (oj === 'cer') LN([[d * 5 - 3, -21], [d * 5 + 3, -21]], C.ink, 2); else { O(d * 5, -21, oj === 'gran' ? 3.5 : 2.8, oj === 'gran' ? 3.5 : 3, C.white, C.ink); O(d * 5, -21, 1.3, 1.3, C.ink); } } if (k > .62) O(0, -13, 3, 3, '#733e39', C.ink); else LN([[-4, -14], [0, -12], [4, -14]], C.ink, 2); RO(-16, -12, 32, 14, C.amber); R(-16, -12, 32, 3, C.yellow); O(-9, 3, 4, 4, C.ink); O(9, 3, 4, 4, C.ink); g.restore(); }
+    if (k > .45 && k < .66) GRITO('¡ARRIBA!', 150, 140, paso(lt, 1.4, .4), C.yellow, .55);
+    if (lt > 2.95) { const a = muelle(paso(lt, 2.95, .5)); g.save(); g.translate(206, 214); g.scale(a, a); RO(-38, -12, 76, 24, C.crimson); TXT('¡BAJÓN!', 0, 1, C.white, 13, C.crimson); g.restore(); }
+    CARTEL(lt < 2.2 ? 'LOS DULCES LO SUBEN...' : '...Y CAE EN PICADO', lt < 2.2 ? C.dgreen : C.crimson, lt < 2.2 ? lt * 5 : (lt - 2.2) * 5); return [1.03 + .04 * qd(lt, dur), 135, 222]; },
+  sc_tripto(lt, dur, t) { FONDO(t, ['#68386c', '#b55088', '#68386c'], '#f6757a'); SOLB(135, 214, 240, t, '#fee761', .1);
+    // balanza: el pavo y el pollo pesan igual en triptófano
+    const osc = Math.sin(lt * 7) * Math.exp(-lt * 1.6) * .22, a = osc; RO(131, 150, 8, 136, '#c0cbdc'); RO(96, 284, 78, 10, '#8b9bb4'); O(135, 150, 7, 7, C.yellow, C.ink);
+    const ex = Math.cos(a) * 88, ey = Math.sin(a) * 88; LN([[135 - ex, 150 - ey], [135 + ex, 150 + ey]], C.ink, 8); LN([[135 - ex, 150 - ey], [135 + ex, 150 + ey]], C.yellow, 5);
+    for (const [d, f] of [[-1, () => pavoG(0, -14, .62, t, { cara: 1, fuente: 0, ojos: lt > 2 ? 'feliz' : 'ab', mira: 1 })], [1, () => pavoG(0, -10, .46, t, { pollo: 1, cara: 1, fuente: 0, ojos: lt > 2 ? 'feliz' : 'ab', mira: -1 })]]) { const px = 135 + d * ex, py = 150 + d * ey; LN([[px, py], [px - 26, py + 56]], C.ink, 1); LN([[px, py], [px + 26, py + 56]], C.ink, 1); O(px, py + 58, 32, 6, '#8b9bb4', C.ink); g.save(); g.translate(px, py + 52); f(); g.restore(); RO(px - 30, py + 70, 60, 14, C.ink); TXT(d < 0 ? 'PAVO' : 'POLLO', px, py + 77, C.white, 10); }
+    if (lt > .9) { const b = back(paso(lt, .9, .4)); g.save(); g.translate(135, 262); g.scale(b, b); RO(-58, -11, 116, 22, C.white); TXT('= TRIPTÓFANO', 0, 1, C.plum, 12, C.white); g.restore(); }
+    CARTEL(lt < 1 ? '¿Y EL PAVO?' : 'MISMO TRIPTÓFANO', C.plum, lt < 1 ? lt * 5 : (lt - 1) * 5); return [1.03 + .04 * qd(lt, dur), 135, 222]; },
+  sc_fin(lt, dur, t) { cenaNav(t, { mesa: 0 }); const cab = .2 + Math.sin(t * 2.2) * .07;
+    tio(128, 232, { t, ...LEO, fijo: 1, gira: cab, ojos: 'cer', boca: 'bost', abre: .35 + Math.sin(t * 2.2) * .15, hombros: -4, brazos: [[84, 316], [178, 316]] });
+    mesaCena(t, 318); platoN(122, 324, 1.1); pavoG(218, 318, .62, t, { cara: 1, ojos: 'feliz' }); for (let i = 0; i < 4; i++) comidaG(i, 40 + i * 14, 334 - (i % 2) * 6, .8);
+    // aureola de inocente sobre el pavo
+    if (lt > .6) { const k = ss(paso(lt, .6, .4)); g.globalAlpha = k; g.strokeStyle = C.ink; g.lineWidth = 5; g.beginPath(); g.ellipse(218, 278 + Math.sin(t * 3) * 2, 18, 5, 0, 0, 6.283); g.stroke(); g.strokeStyle = C.yellow; g.lineWidth = 3; g.stroke(); g.globalAlpha = 1; brillo(218, 278, 30, C.yellow, .4 * k); }
+    ZETAS(166, 196, t, 3); if (lt > 1.7) { const a = back(paso(lt, 1.7, .4)); g.save(); g.translate(68, 206); g.scale(a, a); RO(-46, -14, 92, 28, C.crimson); TXT('LA COMIDA', 0, 1, C.white, 13, C.crimson); g.restore(); FLECHA(68, 222, 1, C.yellow, .7 * a); }
+    CARTEL('LA CULPA ES DE LA...', C.crimson, (lt - .2) * 5); return [1.03 + .05 * qd(lt, dur), 135, 240]; },
+};
+Object.assign(PIX, { siesta_px: SIESTA });
+Object.assign(TRANS, { sc_pavo: 'zoomT', sc_plato: 'cuboV', sc_sangre: 'puertas', sc_azucar: 'losas', sc_tripto: 'libro', sc_fin: 'zoomT' });
+
+// ===================== 25/12/2026 · HISTORIA: cuando celebrar la Navidad era delito (Boston, 1659-1681) =====================
+// pueblo colonial de madera en invierno, con la casa de reuniones (campanario sencillo) y nieve
+function bostonV(t, o = {}) {
+  GRAD(0, 300, o.noche ? ['#181425', '#262b44', '#3a4466'] : ['#3a4466', '#5a6988', '#8b9bb4']); brillo(200, 120, 120, o.noche ? '#124e89' : '#c0cbdc', .35);
+  // casas al fondo
+  for (const [x, w, h, c] of [[-6, 56, 60, '#733e39'], [44, 46, 74, '#3e2731'], [176, 50, 66, '#3e2731'], [222, 56, 56, '#733e39']]) { const y = 270 - h; POLY([[x - 4, y], [x + w / 2, y - 34], [x + w + 4, y]], '#262b44', C.ink); POLY([[x + 2, y - 2], [x + w / 2, y - 30], [x + w / 2, y - 24], [x + 8, y - 2]], C.white); RO(x, y, w, h, c); for (let k = 0; k < h; k += 8) R(x, y + k, w, 1, '#3e2731'); RO(x + w / 2 - 6, y + 14, 12, 14, o.noche ? '#feae34' : '#262b44'); if (o.noche) brillo(x + w / 2, y + 20, 24, '#feae34', .4); R(x + w - 14, y - 26, 6, 16, '#3e2731'); O(x + w - 11, y - 34 - ((t * 10) % 14), 4 + ((t * 10) % 14) * .3, 3, '#c0cbdc'); }
+  // casa de reuniones con campanario
+  RO(94, 168, 82, 102, '#ead4aa'); for (let k = 0; k < 100; k += 8) R(94, 170 + k, 82, 1, '#e4a672'); POLY([[88, 170], [135, 136], [182, 170]], '#3a4466', C.ink); POLY([[94, 168], [135, 140], [135, 146], [102, 168]], C.white); RO(124, 104, 22, 40, '#ead4aa'); POLY([[120, 106], [135, 76], [150, 106]], '#3a4466', C.ink); RO(130, 112, 10, 14, C.ink); O(135, 124, 3, 3, '#feae34');
+  RO(124, 230, 22, 40, '#733e39'); R(124, 230, 22, 3, '#b86f50'); for (const x of [104, 156]) RO(x, 190, 12, 18, o.noche ? '#feae34' : '#5a6988');
+  if (o.cartel) { const a = o.cartel; g.save(); g.translate(135, 214); g.rotate(-.04); g.scale(a, a); RO(-34, -22, 68, 40, '#ead4aa'); R(-34, -22, 68, 3, C.white); TXT('NAVIDAD', 0, -10, C.ink, 9, '#ead4aa'); TXT('PROHIBIDA', 0, 4, C.crimson, 10, '#ead4aa'); O(-28, -16, 2, 2, C.ink); O(28, -16, 2, 2, C.ink); g.restore(); }
+  // suelo de nieve en fuga
+  R(0, 268, PW, PH - 268, C.white); PISO(268, PH, 7, (i, a, b) => { R(0, a, PW, 1, '#c0cbdc'); }); for (let i = 0; i < 14; i++) O(hsh(i, 1, 6) * PW, 290 + hsh(i, 2, 6) * 180, 10 + hsh(i, 3, 6) * 12, 2, '#c0cbdc');
+  NIEVE(t, 50, 20, 300);
+}
+// puritano: tio con sombrero alto de copa recta y hebilla, cuello blanco y ropa negra
+const PURI = (o = {}) => ({ pelo: '#3e2731', brilloP: '#733e39', ropa: '#262b44', luz: '#3a4466', fijo: 1, ...o, extra() { RO(-24, -66, 48, 34, '#181425', C.ink); R(-24, -40, 48, 6, '#3a4466'); RO(-6, -42, 12, 9, C.yellow, C.ink); R(-3, -40, 6, 5, '#181425'); RO(-40, -34, 80, 7, '#181425', C.ink); if (o.extra2) o.extra2(); }, antes() { POLY([[-26, 64], [26, 64], [34, 84], [0, 78], [-34, 84]], C.white, C.ink); } });
+const putP = (x, y, s, t, o = {}) => { g.save(); g.translate(x, y); g.scale(s, s); tio(0, 0, { t, ...PURI(o) }); g.restore(); };
+const copaS = (x, y, t, a, s) => { g.save(); g.translate(x, y); g.scale(s, s); copa(0, 0, t, a); g.restore(); };
+const aspa = (x, y, r, w = 6) => { LN([[x - r, y - r], [x + r, y + r]], C.ink, w + 4); LN([[x - r, y + r], [x + r, y - r]], C.ink, w + 4); LN([[x - r, y - r], [x + r, y + r]], C.red, w); LN([[x - r, y + r], [x + r, y - r]], C.red, w); };
+// montón de nieve en primer plano: tapa las piernas de los que están detrás
+function nieveDelante(t, y = 304) { const P = [[-4, PH]]; for (let x = -4; x <= PW + 4; x += 6) P.push([x, y + Math.sin(x * .045 + 1) * 6 + Math.sin(x * .11) * 3]); P.push([PW + 4, PH]); POLY(P, C.white, C.ink); LN(P.slice(1, -1).map(([a, b]) => [a, b + 5]), '#c0cbdc', 2); for (let i = 0; i < 8; i++) O(hsh(i, 4, 6) * PW, y + 30 + hsh(i, 5, 6) * 120, 12 + hsh(i, 6, 6) * 14, 2, '#c0cbdc'); }
+// juerguista con jarra
+function juerga(x, y, s, t, o = {}) { const b = Math.abs(Math.sin(t * 6)) * 6 * (o.baila ?? 1); g.save(); g.translate(x, y - b); g.scale(s, s); tio(0, 0, { t, ...TOM, fijo: 1, ojos: o.ojos || 'ab', boca: o.boca || 'gr', gira: Math.sin(t * 6) * .12 * (o.baila ?? 1), cejas: o.cejas || 0, brazos: [[-70, 60 + Math.sin(t * 6) * 20], [72, 40]], extra: o.gorro ? () => { POLY([[-22, -30], [22, -30], [0, -76]], C.red, C.ink); O(0, -78, 5, 5, C.yellow, C.ink); } : undefined }); g.restore();
+  g.save(); g.translate(x + 72 * s, y - b + 40 * s); g.scale(s, s); RO(-14, -34, 28, 36, '#b86f50'); R(-14, -34, 28, 4, '#e4a672'); RO(12, -26, 10, 18, '#733e39'); O(0, -36, 16, 7, C.white, C.ink); O(-6, -40, 5, 4, C.white); g.restore(); }
+// sello grande
+function selloG(s, x, y, k, col = C.red) { if (k <= 0) return; const a = 2.4 - 1.4 * ss(clamp(k, 0, 1)); g.save(); g.translate(x, y); g.rotate(-.14); g.scale(a, a); g.globalAlpha = clamp(k * 3, 0, 1); g.strokeStyle = C.ink; g.lineWidth = 9; g.strokeRect(-70, -24, 140, 48); g.strokeStyle = col; g.lineWidth = 5; g.strokeRect(-70, -24, 140, 48); R(-64, -18, 128, 36, 'rgba(255,255,255,.82)'); TXT(s, 0, 2, col, 24); g.globalAlpha = 1; g.restore(); }
+// libro abierto
+function libroG(x, y, s, t, o = {}) { g.save(); g.translate(x, y); g.scale(s, s); POLY([[-76, -46], [0, -40], [0, 46], [-76, 40]], '#733e39', C.ink); POLY([[76, -46], [0, -40], [0, 46], [76, 40]], '#733e39', C.ink); POLY([[-70, -42], [0, -36], [0, 40], [-70, 34]], '#ead4aa'); POLY([[70, -42], [0, -36], [0, 40], [70, 34]], C.sand); LN([[0, -38], [0, 42]], '#b86f50', 2);
+  for (let i = 0; i < 8; i++) for (const d of [-1, 1]) R(d > 0 ? 8 : -64, -28 + i * 8, 56 - (i % 3) * 8, 2, o.vacio ? '#ead4aa' : '#b86f50');
+  if (o.titulo) { RO(-60, -34, 50, 12, '#a22633'); TXT(o.titulo, -35, -28, C.white, 7, '#a22633'); }
+  if (o.pasa > 0 && o.pasa < 1) { const k = o.pasa, w = 70 * Math.cos(k * Math.PI); POLY([[0, -38], [w, -44 + Math.sin(k * Math.PI) * -10], [w, 38 + Math.sin(k * Math.PI) * -10], [0, 42]], k < .5 ? C.sand : '#ead4aa', C.ink); }
+  g.restore(); }
+const chelin = (x, y, a, s = 1) => { const w = Math.abs(Math.cos(a)); O(x, y, 9 * s * Math.max(.2, w), 9 * s, '#8b9bb4', C.ink); if (w > .35) { O(x, y, 6.5 * s * w, 6.5 * s, '#c0cbdc'); TXT('S', x, y + 1, '#5a6988', 9 * s * w + 1, '#c0cbdc'); } };
+const NAVPRO = {
+  idle(t) { bostonV(t, { noche: 1 }); juerga(135, 236, .55, t); },
+  np_delito(lt, dur, t) { bostonV(t, { noche: 1 }); const S = 1.45, para = lt > S;
+    juerga(122, 240, .55, t, { baila: para ? 0 : 1, ojos: para ? 'gran' : 'ab', boca: para ? 'o' : 'gr', cejas: para ? 3 : 0, gorro: 1 });
+    if (!para) NOTAS(70, 250, t, 3, 60);
+    if (para) for (let i = 0; i < 3; i++) TXT('!', 196 + i * 12, 222 - i * 5, C.yellow, 16);
+    nieveDelante(t); selloG('¡DELITO!', 135, 262, paso(lt, S, .22));
+    return [1.02 + .06 * qd(lt, dur), 135, 248 + tiembla(lt, S + .2, 4)]; },
+  np_donde(lt, dur, t) { bostonV(t); const a = back(paso(lt, .05, .35)), b = back(paso(lt, .75, .35));
+    RO(131, 196, 8, 84, '#733e39'); g.save(); g.translate(135, 206); g.scale(a, a); POLY([[-6, -14], [70, -14], [86, 0], [70, 14], [-6, 14]], '#ead4aa', C.ink); TXT('¿DÓNDE?', 38, 1, C.dbrown, 13, '#ead4aa'); g.restore();
+    g.save(); g.translate(135, 244); g.scale(b, b); POLY([[6, -14], [-74, -14], [-90, 0], [-74, 14], [6, 14]], '#ead4aa', C.ink); TXT('¿POR QUÉ?', -40, 1, C.dbrown, 13, '#ead4aa'); g.restore();
+    CARTEL('¿DÓNDE? ¿POR QUÉ?', C.navy, lt * 5); return [1.04, 135, 232]; },
+  np_boston(lt, dur, t) { const cart = back(paso(lt, 2.9, .4)); bostonV(t, { cartel: cart });
+    // el año
+    const y = back(paso(lt, 1, .4)); if (y > 0) { g.save(); g.translate(64, 128); g.scale(y, y); RO(-38, -16, 76, 32, C.yellow); TXT('1659', 0, 1, C.ink, 20, C.yellow); g.restore(); }
+    // tres puritanos llegan andando; el del centro clava el cartel
+    for (let i = 0; i < 3; i++) { const k = ss(paso(lt, 1.6 + i * .25, 1)), x = lerp(-40 - i * 30, [92, 178, 216][i], k), an = k < 1 ? Math.sin(t * 9 + i) * 3 : 0; putP(x, 250 - an, .36, t, { sem: i, ojos: 'ab', boca: 'plana', cejas: -2 }); }
+    nieveDelante(t); if (lt > 2.9 && lt < 3.4) TXT('¡TOC!', 186, 186, C.white, 10);
+    CARTEL(lt < 2.6 ? 'BOSTON, 1659' : 'LOS PURITANOS', lt < 2.6 ? C.navy : C.umber, lt < 2.6 ? (lt - .3) * 5 : (lt - 2.6) * 5); return [1.03 + .04 * qd(lt, dur), 135, 230]; },
+  np_biblia(lt, dur, t) { FONDO(t, ['#3e2731', '#733e39', '#3e2731'], '#feae34'); SOLB(135, 230, 240, t, '#feae34', .1); const B2 = 2.6;
+    if (lt < B2) { const pg = (lt * 1.6) % 1; libroG(135, 236, 1.2, t, { titulo: 'BIBLIA', pasa: pg });
+      // lupa que busca la Navidad
+      const lx = 135 + Math.sin(t * 2.6) * 50, ly = 232 + Math.cos(t * 1.9) * 18; O(lx, ly, 20, 20, 'rgba(44,232,245,.25)', C.ink); g.strokeStyle = C.silver; g.lineWidth = 3; g.beginPath(); g.arc(lx, ly, 18, 0, 6.283); g.stroke(); LN([[lx + 14, ly + 14], [lx + 32, ly + 34]], C.ink, 8); LN([[lx + 14, ly + 14], [lx + 32, ly + 34]], '#b86f50', 5);
+      if (lt > 1.2) { const a = muelle(paso(lt, 1.2, .5)); g.save(); g.translate(206, 170); g.scale(a, a); RO(-44, -13, 88, 26, C.white); TXT('¿NAVIDAD?', 0, 1, C.crimson, 12, C.white); g.restore(); aspa(206, 198, 8, 4); } }
+    else { const k = back(paso(lt, B2, .4)); juerga(120, 214, .5, t, { ojos: 'media', boca: 'gr' }); for (let i = 0; i < 3; i++) TXT('~', 190 + i * 9, 176 + Math.sin(t * 5 + i) * 4, C.amber, 14);
+      if (k > 0) { g.save(); g.translate(150, 250); g.scale(k, k); g.strokeStyle = C.ink; g.lineWidth = 12; g.beginPath(); g.arc(0, 0, 66, 0, 6.283); g.stroke(); LN([[-46, -46], [46, 46]], C.ink, 12); g.strokeStyle = C.red; g.lineWidth = 8; g.beginPath(); g.arc(0, 0, 66, 0, 6.283); g.stroke(); LN([[-46, -46], [46, 46]], C.red, 8); g.restore(); } }
+    CARTEL(lt < B2 ? 'NO ESTÁ EN LA BIBLIA' : 'NI LAS BORRACHERAS', lt < B2 ? C.dbrown : C.crimson, lt < B2 ? lt * 5 : (lt - B2) * 5); return [1.03 + .04 * qd(lt, dur), 135, 228]; },
+  np_multa(lt, dur, t) { bostonV(t, { noche: 1 }); const pill = ss(paso(lt, .2, .5));
+    juerga(lerp(150, 172, pill), 240, .5, t, { baila: 1 - pill, ojos: pill > .5 ? 'gran' : 'ab', boca: pill > .5 ? 'o' : 'gr', cejas: pill * 3, gorro: 1 });
+    putP(lerp(-30, 76, pill), 236, .42, t, { ojos: 'ab', boca: 'plana', cejas: -3, brazos: [[-62, 120], [70, 70]] });
+    // papel de la multa
+    if (pill > .6) { g.save(); g.translate(108, 230); g.rotate(-.1); RO(-14, -18, 28, 34, C.white); for (let i = 0; i < 4; i++) R(-10, -12 + i * 7, 20, 2, C.slate); TXT('MULTA', 0, -12, C.crimson, 6, C.white); g.restore(); }
+    // cinco chelines que caen y se cuentan
+    const n = Math.min(5, Math.floor(Math.max(0, lt - 1.5) / .22)); for (let i = 0; i < 5; i++) { const q = caeY(paso(lt, 1.5 + i * .22, .4)); if (q <= 0) continue; chelin(60 + i * 38, lerp(140, 282 - (i % 2) * 4, q), t * 6 * (1 - q) + i, 1.3); }
+    nieveDelante(t, 300);
+    if (lt > 1.5) { RO(176, 150, 74, 28, C.yellow); TXT(n + ' CHELINES', 213, 164, C.ink, 9, C.yellow); }
+    CARTEL(lt < 1.4 ? '¡TE PILLAN DE FIESTA!' : 'MULTA: 5 CHELINES', C.crimson, lt < 1.4 ? lt * 5 : (lt - 1.4) * 5); return [1.03 + .04 * qd(lt, dur), 135, 234]; },
+  np_nadie(lt, dur, t) { FONDO(t, ['#262b44', '#3a4466', '#262b44'], '#8b9bb4'); const T1 = 1.55;
+    if (lt < T1) { const k = ss(paso(lt, .1, 1.2)), yr = Math.round(lerp(1659, 1681, k)); RO(70, 160, 130, 110, C.white); R(70, 160, 130, 24, C.red); for (const x of [90, 180]) RO(x - 3, 152, 6, 16, C.silver); TXT('AÑO', 135, 172, C.white, 12, C.crimson); TXT(String(yr), 135, 222, C.ink, 30, C.white);
+      for (let i = 0; i < 3; i++) { const q = ((lt * 3 + i / 3) % 1); g.globalAlpha = 1 - q; RO(196 + q * 30, 200 - q * 50, 18, 14, C.white); g.globalAlpha = 1; }
+      if (k > .95) { const a = muelle(paso(lt, 1.25, .4)); g.save(); g.translate(135, 292); g.scale(a, a); RO(-44, -12, 88, 24, C.yellow); TXT('22 AÑOS', 0, 1, C.ink, 14, C.yellow); g.restore(); } }
+    else { libroG(135, 236, 1.2, t, { titulo: 'MULTADOS', vacio: 1 }); // telaraña y lista vacía
+      g.strokeStyle = C.silver; g.lineWidth = 1; for (let i = 0; i < 6; i++) { const a = i / 6 * 1.57; g.beginPath(); g.moveTo(222, 168); g.lineTo(222 - Math.cos(a) * 50, 168 + Math.sin(a) * 50); g.stroke(); } for (let r = 14; r < 50; r += 12) { g.beginPath(); g.arc(222, 168, r, 1.57, 3.14); g.stroke(); } O(206 + Math.sin(t * 2) * 3, 196 + Math.sin(t * 3) * 6, 4, 4, C.ink);
+      const a = muelle(paso(lt, T1 + 1.1, .5)); g.save(); g.translate(96, 236); g.scale(a, a); TXT('0', 0, 0, C.crimson, 38, C.white); g.restore(); }
+    CARTEL(lt < T1 ? 'DURÓ 22 AÑOS' : 'MULTADOS: ¡NADIE!', lt < T1 ? C.navy : C.crimson, lt < T1 ? lt * 5 : (lt - T1) * 5); return [1.03 + .04 * qd(lt, dur), 135, 228]; },
+  np_fin(lt, dur, t) { cenaNav(t, { mesa: 0 });
+    // un puritano se asoma por la ventana
+    const as = ss(paso(lt, 1.2, .6)); g.save(); g.beginPath(); g.rect(18, 74, 80, 92); g.clip(); putP(58, 210 - as * 70, .34, t, { ojos: 'ab', mira: 1, cejas: -3, boca: 'plana' }); g.restore();
+    const br = Math.sin(t * 3) * 6; for (const [x, c, d] of [[86, ANA, 1], [184, TOM, -1]]) mini(x, 230, .5, { t, ...c, fijo: 1, ojos: as > .8 && d < 0 ? 'gran' : 'ab', boca: 'gr', mira: as > .8 ? -1 : d * .5, brazos: d > 0 ? [[-56, 150], [60, 20 - br]] : [[-60, 20 - br], [56, 150]] });
+    mesaCena(t, 300); copaS(116, 236 - br * .5, t, .2, .5); copaS(154, 236 - br * .5, t, -.2, .5); if (Math.sin(t * 3) > .8) TXT('¡CHIN!', 135, 206, C.yellow, 12);
+    CARTEL('BRINDA TRANQUILO...', C.dgreen, (lt - .2) * 5); return [1.03 + .04 * qd(lt, dur), 135, 236]; },
+};
+Object.assign(PIX, { navpro_px: NAVPRO });
+Object.assign(TRANS, { np_donde: 'cuboI', np_boston: 'zoomT', np_biblia: 'libro', np_multa: 'puertas', np_nadie: 'losas', np_fin: 'panel' });
+
+// ===================== 25/12/2026 · ENTRETENIMIENTO: el clásico de Navidad que fue un fracaso («¡Qué bello es vivir!», 1946) =====================
+// Nada de la película: ni personajes ni escenas; solo un rollo de película con cara, un cine, teles y nieve falsa.
+// rollo de película con cara. o: ojos 'ab'|'gran'|'cer'|'triste'|'feliz', boca, gira, brillo, salva (flotador)
+function rolloG(x, y, s, t, o = {}) {
+  g.save(); g.translate(x, y); g.scale(s, s); g.rotate(o.gira || 0); const c = o.col || '#8b9bb4';
+  if (o.cinta !== 0) { const P = []; for (let i = 0; i <= 10; i++) P.push([30 + i * 9, 30 + Math.sin(i * .8 + t * 3) * 6]); LN(P, C.ink, 14); LN(P, '#3a4466', 10); for (let i = 0; i < 10; i++) R(P[i][0] - 2, P[i][1] - 3, 4, 3, '#c0cbdc'); }
+  O(0, 0, 44, 44, c, C.ink); O(0, 0, 40, 40, '#c0cbdc'); O(-8, -10, 22, 18, C.white); for (let i = 0; i < 5; i++) { const a = i / 5 * 6.283 + (o.vuelta || 0); O(Math.cos(a) * 24, Math.sin(a) * 24, 8, 8, '#5a6988', C.ink); } O(0, 0, 8, 8, '#5a6988', C.ink);
+  const oj = o.ojos || 'ab';
+  for (const d of [-1, 1]) { const ex = d * 13, ey = -2; if (oj === 'cer') LN([[ex - 6, ey], [ex, ey + 3], [ex + 6, ey]], C.ink, 3); else if (oj === 'feliz') LN([[ex - 6, ey + 2], [ex, ey - 4], [ex + 6, ey + 2]], C.ink, 3); else { const r = oj === 'gran' ? 9 : 7; O(ex, ey, r, r + 1, C.white, C.ink); O(ex + (o.mira || 0) * 2.5, ey + 1, 3.4, 3.8, C.ink); R(ex - 1, ey - 2, 2, 2, C.white); if (oj === 'triste') LN([[ex - 7, ey - 9 - d * 3], [ex + 7, ey - 9 + d * 3]], C.ink, 3); } }
+  const b = o.boca || 'son'; if (b === 'son') LN([[-9, 14], [0, 19], [9, 14]], C.ink, 3); else if (b === 'triste') LN([[-9, 19], [0, 14], [9, 19]], C.ink, 3); else O(0, 16, 6, 7, '#733e39', C.ink);
+  for (const d of [-1, 1]) O(d * 26, 10, 5, 3, C.pink);
+  if (o.salva) { g.strokeStyle = C.ink; g.lineWidth = 16; g.beginPath(); g.ellipse(0, 34, 56, 16, 0, 0, 6.283); g.stroke(); for (let i = 0; i < 8; i++) { g.strokeStyle = i % 2 ? C.white : C.red; g.lineWidth = 12; g.beginPath(); g.ellipse(0, 34, 56, 16, 0, i / 8 * 6.283, (i + 1) / 8 * 6.283); g.stroke(); } }
+  g.restore();
+}
+// peana con laurel y placa
+function peanaG(x, y, txt, t, k = 1) { RO(x - 50, y, 100, 18, '#5a6988'); R(x - 50, y, 100, 3, '#8b9bb4'); RO(x - 40, y + 18, 80, 70, '#3a4466'); R(x - 40, y + 18, 80, 3, '#5a6988'); if (txt) { RO(x - 34, y + 32, 68, 22, C.amber); TXT(txt, x, y + 43, C.ink, 9, C.amber); } }
+// trofeo genérico (estrella dorada sobre columna), nada que imite la estatuilla real
+function trofeoG(x, y, s, t, o = {}) { g.save(); g.translate(x, y); g.scale(s, s); RO(-14, 20, 28, 10, '#3a4466'); RO(-5, -6, 10, 28, o.gris ? '#8b9bb4' : '#feae34'); const P = []; for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283 - 1.57, r = i % 2 ? 7 : 16; P.push([Math.cos(a) * r, -20 + Math.sin(a) * r]); } POLY(P, o.gris ? '#8b9bb4' : C.yellow, C.ink); if (!o.gris) brillo(0, -20, 24, C.yellow, .4 + Math.sin(t * 4) * .1); g.restore(); }
+// tele antigua con la peli: pueblo nevado genérico en blanco y negro
+function teleVieja(x, y, s, t, o = {}) { g.save(); g.translate(x, y); g.scale(s, s); RO(-34, -26, 68, 52, o.col || '#733e39'); R(-34, -26, 68, 4, '#b86f50'); RO(-28, -21, 46, 40, '#3a4466'); g.save(); g.beginPath(); g.rect(-28, -21, 46, 40); g.clip(); GRAD(-21, 19, ['#5a6988', '#8b9bb4']); for (const [a, w, h] of [[-26, 12, 14], [-12, 10, 20], [0, 12, 12], [10, 10, 16]]) { POLY([[a - 1, 19 - h], [a + w / 2, 13 - h], [a + w + 1, 19 - h]], C.white); R(a, 19 - h, w, h, '#3a4466'); R(a + 3, 23 - h, 3, 3, '#c0cbdc'); } R(-28, 14, 46, 5, C.white); for (let i = 0; i < 10; i++) R(-28 + hsh(i, 1, 3) * 46, -21 + ((t * 16 + hsh(i, 2, 3) * 40) % 40), 1, 1, C.white); g.restore(); for (const yy of [-12, 0]) O(26, yy, 3, 3, '#3e2731', C.ink); LN([[-14, -26], [-24, -40]], C.ink, 2); LN([[-14, -26], [-4, -42]], C.ink, 2); R(-28, 26, 6, 6, C.ink); R(22, 26, 6, 6, C.ink); if (o.gratis) { RO(-22, 30, 44, 12, C.lime); TXT('GRATIS', 0, 36, C.ink, 7, C.lime); } g.restore(); }
+// cine de 1946 con marquesina de bombillas
+function cine46(t, o = {}) { GRAD(0, 300, ['#181425', '#262b44', '#3e2731']); for (let i = 0; i < 30; i++) R(hsh(i, 1, 8) * PW, hsh(i, 2, 8) * 100, 1, 1, C.white);
+  RO(30, 110, 210, 190, '#a22633'); for (let x = 36; x < 236; x += 16) R(x, 116, 6, 184, '#be4a2f'); RO(44, 120, 182, 50, '#181425'); for (let i = 0; i < 22; i++) { const on = (Math.floor(t * 6) + i) % 3; O(48 + (i % 11) * 17, i < 11 ? 124 : 166, 3, 3, on ? C.yellow : '#feae34', C.ink); if (on) brillo(48 + (i % 11) * 17, i < 11 ? 124 : 166, 8, C.yellow, .5); }
+  TXT(o.marq || 'ESTRENO', 135, 140, C.white, 13); TXT('1946', 135, 156, C.amber, 11);
+  RO(100, 210, 70, 90, '#733e39'); RO(108, 220, 54, 36, '#124e89'); TXT('TAQUILLA', 135, 214, C.yellow, 7, '#733e39'); R(108, 256, 54, 4, '#b86f50');
+  R(0, 300, PW, 180, '#3a4466'); PISO(300, PH, 7, (i, a, b) => R(0, a, PW, 1, '#262b44')); }
+const CLASICO = {
+  idle(t) { FONDO(t, ['#262b44', '#124e89', '#262b44'], '#0099db'); peanaG(135, 262, 'CLÁSICO', t); rolloG(135, 214, .9, t, { cinta: 0 }); },
+  qb_fracaso(lt, dur, t) { FONDO(t, ['#262b44', '#124e89', '#262b44'], '#0099db'); NIEVE(t, 40, 18, 480); const F = 2.5, cae = lt > F, k = ss(paso(lt, F, .5));
+    if (!cae) { SOLB(135, 226, 260, t, C.yellow, .14); for (let i = 0; i < 5; i++) { const a = i / 5 * 6.283 + t; R(135 + Math.cos(a) * 66, 224 + Math.sin(a) * 40, 3, 3, C.yellow); } }
+    g.save(); g.translate(0, 34); peanaG(135, 266, '', t);
+    rolloG(135 + k * 30, 222 + k * 50, .9, t, { cinta: 0, ojos: cae ? 'triste' : 'feliz', boca: cae ? 'triste' : 'son', gira: k * 1.2, vuelta: k * 3 });
+    // corona que sale volando
+    if (!cae) { POLY([[110, 172], [114, 158], [124, 168], [135, 152], [146, 168], [156, 158], [160, 172]], C.yellow, C.ink); } else { const q = lt - F; g.save(); g.translate(160 + q * 90, 172 - q * 60 + q * q * 120); g.rotate(q * 6); POLY([[-25, 10], [-21, -4], [-11, 6], [0, -10], [11, 6], [21, -4], [25, 10]], C.yellow, C.ink); g.restore(); }
+    g.restore(); if (cae) selloF('¡FRACASO!', 135, 270, paso(lt, F, .25));
+    return [1.02 + .05 * qd(lt, dur), 135, 242 + tiembla(lt, F + .25, 4)]; },
+  qb_salvo(lt, dur, t) { GRAD(0, PH, ['#124e89', '#0099db', '#124e89']); SOLB(135, 220, 240, t, C.white, .08);
+    // mar con olas; el rollo flota con un salvavidas
+    const yb = 262 + Math.sin(t * 3) * 5; rolloG(135, yb - 30, .8, t, { cinta: 0, salva: 1, ojos: 'gran', boca: 'o', mira: Math.sin(t * 2) });
+    for (let k = 0; k < 3; k++) { const P = [[0, 480]]; for (let x = 0; x <= PW; x += 10) P.push([x, 270 + k * 18 + Math.sin(x * .05 + t * 3 + k) * 6]); P.push([PW, 480]); POLY(P, ['#2ce8f5', '#0099db', '#124e89'][k]); LN(P.slice(1, -1), C.white, k ? 1 : 2); }
+    const a = muelle(paso(lt, .3, .5)); g.save(); g.translate(218, 168); g.scale(a, a); TXT('?', 0, 0, C.yellow, 34); g.restore();
+    CARTEL('¿CÓMO SE SALVÓ?', C.navy, lt * 5); return [1.03 + .04 * qd(lt, dur), 135, 230]; },
+  qb_taquilla(lt, dur, t) { cine46(t, { marq: lt < 1.9 ? 'ESTRENO' : '¡QUÉ BELLO...!' });
+    // poca gente: una sola persona en la cola
+    mini(62, 264, .32, { t, ...MAR, fijo: 1, ojos: 'ab', mira: 1 });
+    // saco de dinero que se deshincha y monedas que se van volando
+    const k = ss(paso(lt, 2.8, 1.2)), sx = 206, sy = 266; g.save(); g.translate(sx, sy); g.scale(1 - k * .45, 1 - k * .45); BLOB([[-22, 26], [-26, -2], [-10, -22], [10, -22], [26, -2], [22, 26]], '#b86f50', C.ink); R(-10, -26, 20, 6, '#733e39'); TXT('$', 0, 6, C.yellow, 18, '#733e39'); g.restore();
+    if (lt > 2.8) { for (let i = 0; i < 6; i++) { const q = (lt - 2.8 - i * .12); if (q > 0 && q < 1.2) monedaG(sx + q * 60 + i * 4, sy - 20 - q * 90 + q * q * 40, q * 8 + i, .7); } FLECHA(244, 214, 1, C.red, .8); }
+    const y = back(paso(lt, .05, .4)); if (y > 0) { g.save(); g.translate(64, 200); g.scale(y, y); RO(-30, -13, 60, 26, C.yellow); TXT('1946', 0, 1, C.ink, 16, C.yellow); g.restore(); }
+    CARTEL(lt < 2.7 ? '1946: SE ESTRENA' : 'PIERDE DINERO', lt < 2.7 ? C.navy : C.crimson, lt < 2.7 ? lt * 5 : (lt - 2.7) * 5); return [1.03 + .04 * qd(lt, dur), 135, 232]; },
+  qb_oscar(lt, dur, t) { FONDO(t, ['#3e2731', '#68386c', '#3e2731'], '#b55088'); const S = 3.0;
+    // cinco candidaturas; cuatro se apagan
+    for (let i = 0; i < 5; i++) { const a = back(paso(lt, .1 + i * .14, .3)), x = 39 + i * 48, gana = i === 2, off = lt > 1.9 + i * .05 && !gana; if (a <= 0) continue; g.save(); g.translate(x, 214); g.scale(a, a); trofeoG(0, 0, .9, t, { gris: off }); g.restore(); if (off) aspaE(x, 206, 10); }
+    if (lt > .9 && lt < 1.9) { RO(66, 260, 138, 20, C.white); TXT('5 NOMINACIONES', 135, 270, C.plum, 11, C.white); }
+    // la ganadora: la nieve falsa
+    if (lt > S) { const k = back(paso(lt, S, .4)); g.save(); g.translate(135, 214); g.scale(1 + k * .4, 1 + k * .4); trofeoG(0, 0, .9, t); g.restore(); // máquina de nieve que suelta copos
+      RO(180, 254, 56, 34, '#5a6988'); R(180, 254, 56, 4, '#8b9bb4'); RO(170, 262, 14, 12, '#3a4466'); TXT('NIEVE', 208, 274, C.white, 8, '#5a6988'); const gi = t * 6; LN([[236, 270], [236 + Math.cos(gi) * 10, 270 + Math.sin(gi) * 10]], C.ink, 3);
+      for (let i = 0; i < 30; i++) { const q = ((t * .8 + i / 30) % 1); const x = 170 - q * 150 + Math.sin(q * 8 + i) * 10, y = 266 - Math.sin(q * 3.1) * 90 + q * 40; R(x, y, 2 + (i % 2), 2 + (i % 2), C.white); }
+      if (lt > S + .6) { RO(62, 288 - 12, 146, 22, C.yellow); TXT('¡LA NIEVE FALSA!', 135, 287, C.ink, 11, C.yellow); } }
+    CARTEL(lt < S ? 'CINCO CANDIDATURAS...' : 'SOLO UN PREMIO TÉCNICO', lt < S ? C.plum : C.crimson, lt < S ? lt * 5 : (lt - S) * 5); return [1.03 + .04 * qd(lt, dur), 135, 228]; },
+  qb_derechos(lt, dur, t) { FONDO(t, ['#262b44', '#3a4466', '#262b44'], '#8b9bb4');
+    // documento de derechos y calendario de 1974; nadie firma y llega el sello CADUCADO
+    g.save(); g.translate(110, 232); g.rotate(-.05); RO(-58, -66, 116, 132, C.white); R(-58, -66, 116, 18, C.navy); TXT('DERECHOS', 0, -57, C.white, 11, C.navy); for (let i = 0; i < 7; i++) R(-46, -38 + i * 10, 92 - (i % 3) * 14, 2, C.slate); TXT('RENOVAR:', -10, 42, C.ink, 9, C.white); RO(-50, 50, 70, 1, C.ink); g.restore();
+    const y = back(paso(lt, .2, .4)); g.save(); g.translate(214, 176); g.scale(y, y); RO(-30, -24, 60, 48, C.white); R(-30, -24, 60, 14, C.red); TXT('1974', 0, 6, C.ink, 14, C.white); g.restore();
+    // reloj que corre
+    if (lt > .6) RELOJ(214, 250, 18, (lt - .6) * 1.5);
+    // el bolígrafo que se queda quieto
+    g.save(); g.translate(150, 280); g.rotate(.7 + Math.sin(t * 2) * .05); RO(-3, -30, 6, 40, C.blue); R(-3, 8, 6, 4, C.silver); g.restore(); if (lt > 1.4) for (let i = 0; i < 2; i++) TXT('Z', 166 + i * 10, 260 - i * 10 - (t * 12 % 8), C.cyan, 10 + i * 3);
+    selloF('CADUCADO', 110, 236, paso(lt, 2.5, .22));
+    CARTEL(lt < 2.4 ? '1974: HAY QUE RENOVAR' : '¡NO LO RENOVARON!', lt < 2.4 ? C.navy : C.crimson, lt < 2.4 ? lt * 5 : (lt - 2.4) * 5); return [1.03 + .04 * qd(lt, dur), 135, 228 + tiembla(lt, 2.7, 3)]; },
+  qb_teles(lt, dur, t) { GRAD(0, PH, ['#181425', '#262b44', '#3e2731']); brillo(135, 230, 160, '#0099db', .3);
+    const cols = ['#733e39', '#be4a2f', '#5a6988', '#3e8948', '#b86f50', '#68386c']; let n = 0;
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { const i = r * 3 + c, a = back(paso(lt, .05 + i * .1, .3)); if (a <= 0) continue; n++; g.save(); g.translate(56 + c * 79, 168 + r * 54); g.scale(a, a); teleVieja(0, 0, 1, t + i, { col: cols[i % 6], gratis: lt > 1.2 && (i + Math.floor(t * 2)) % 3 === 0 }); g.restore(); }
+    if (lt > 1.9) { const nn = 1 + Math.floor((lt - 1.9) * 5); RO(80, 296 - 10, 110, 20, C.red); TXT('NAVIDAD Nº ' + nn, 135, 296, C.white, 11, C.crimson); }
+    CARTEL(lt < 1.6 ? 'GRATIS EN LA TELE' : 'CADA NAVIDAD, SIN PARAR', lt < 1.6 ? C.dgreen : C.navy, lt < 1.6 ? lt * 5 : (lt - 1.6) * 5); return [1.03 + .04 * qd(lt, dur), 135, 226]; },
+  qb_fin(lt, dur, t) { GRAD(0, PH, ['#262b44', '#124e89', '#262b44']); SOLB(135, 214, 260, t, C.yellow, .13); NIEVE(t, 40, 18, 480);
+    peanaG(135, 262, 'CLÁSICO', t); const a = back(paso(lt, .3, .5)); rolloG(135, 214 - (1 - a) * 40, .9, t, { cinta: 0, ojos: 'feliz', boca: 'son' });
+    if (a > .5) POLY([[110, 172], [114, 158], [124, 168], [135, 152], [146, 168], [156, 158], [160, 172]], C.yellow, C.ink);
+    for (let i = 0; i < 6; i++) { const q = i / 6 * 6.283 + t * .8; R(135 + Math.cos(q) * 70, 220 + Math.sin(q) * 44, 3, 3, C.yellow); }
+    teleVieja(48, 282, .7, t); teleVieja(222, 282, .7, t + 1);
+    CARTEL('Y ASÍ NACIÓ...', C.crimson, (lt - .2) * 5); return [1.03 + .04 * qd(lt, dur), 135, 236]; },
+};
+function selloF(s, x, y, k) { if (k <= 0) return; const a = 2.3 - 1.3 * ss(clamp(k, 0, 1)); g.save(); g.translate(x, y); g.rotate(-.16); g.scale(a, a); g.globalAlpha = clamp(k * 3, 0, 1); g.font = 'bold 22px monospace'; const w = g.measureText(s).width + 26; g.strokeStyle = C.ink; g.lineWidth = 9; g.strokeRect(-w / 2, -22, w, 44); g.strokeStyle = C.red; g.lineWidth = 5; g.strokeRect(-w / 2, -22, w, 44); R(-w / 2 + 5, -17, w - 10, 34, 'rgba(255,255,255,.85)'); TXT(s, 0, 2, C.red, 22); g.globalAlpha = 1; g.restore(); }
+const aspaE = (x, y, r) => { LN([[x - r, y - r], [x + r, y + r]], C.ink, 8); LN([[x - r, y + r], [x + r, y - r]], C.ink, 8); LN([[x - r, y - r], [x + r, y + r]], C.red, 4); LN([[x - r, y + r], [x + r, y - r]], C.red, 4); };
+Object.assign(PIX, { clasico_px: CLASICO });
+Object.assign(TRANS, { qb_salvo: 'cuboV', qb_taquilla: 'zoomT', qb_oscar: 'puertas', qb_derechos: 'losas', qb_teles: 'cubo', qb_fin: 'libro' });
