@@ -2062,7 +2062,7 @@ const HEDOR = {
     const yc = 262, fl = ss(paso(lt, .2, .6)); for (const [x, , w] of cas) { const px = x + w / 2; tubo([[px, 150], [px, yc]], '#8b9bb4', C.silver, '#5a6988', 7); } tubo([[0, yc], [230, yc], [246, yc + 10]], '#8b9bb4', C.silver, '#5a6988', 12);
     for (let i = 0; i < 18; i++) { const q = (t * .5 + i / 18) % 1, x = q * 240; if (fl > 0) O(x, yc + (q > .95 ? (q - .95) * 200 : 0), 3, 2.5, '#b86f50', '#733e39'); }
     for (const [x, , w] of cas) for (let i = 0; i < 2; i++) { const q = (t * .9 + i / 2 + x * .01) % 1; O(x + w / 2, 152 + q * (yc - 152), 2.5, 2.5, '#b86f50', '#733e39'); }
-    etiqueta('CLOACAS', 112, yc, 76, 296, (lt - .5) * 4); etiqueta('AL RÍO', 246, yc + 12, 214, 300, (lt - 1.1) * 4);
+    etiqueta('CLOACAS', 116, yc - 6, 70, 222, (lt - .5) * 4); etiqueta('AL RÍO', 238, yc + 4, 200, 226, (lt - 1.1) * 4);
     // el calor lo cuece todo
     g.restore(); const cal = ss(paso(lt, 2.6, .8)); if (cal > 0) { g.save(); g.translate(0, 20); brillo(246, 230, 70, '#f77622', .5 * cal); peste(226, 270, 210, t, cal, 3); RO(236, 40, 22, 70, C.white); R(243, 46, 8, 54, '#c0cbdc'); R(243, 100 - cal * 50, 8, cal * 50, C.red); O(247, 106, 9, 9, C.red, C.ink); const b = back(paso(lt, 2.8, .4)); g.save(); g.translate(206, 132); g.scale(b, b); RO(-30, -10, 60, 20, C.crimson); TXT('+30 °C', 0, 1, C.white, 11, C.crimson); g.restore(); g.restore(); }
     CARTEL(lt < 2.6 ? 'TODO IBA AL RÍO...' : '...¡Y EL CALOR LO COCÍA!', lt < 2.6 ? C.dgreen : C.crimson, lt < 2.6 ? lt * 5 : (lt - 2.6) * 5); return [1.02 + .04 * qd(lt, dur), 135, 220]; },
