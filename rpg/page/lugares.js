@@ -522,3 +522,6 @@ Object.assign(NOMBRE, { nariz_px: 'LA NARIZ', tregua_px: 'EL FRENTE · 1914', no
 // 25/12/2026: el sueño de la comida de Navidad, la Navidad prohibida (Boston, 1659) y el clásico que fue un fracaso
 Object.assign(BASE, { siesta_px: hoy, navpro_px: hoy, clasico_px: hoy });
 Object.assign(NOMBRE, { siesta_px: 'LA SIESTA', navpro_px: 'BOSTON · 1659', clasico_px: 'EL CLÁSICO' });
+// 26/12/2026: la nariz que no ves y el Gran Hedor de Londres (1858)
+Object.assign(BASE, { narizv_px: hoy, hedor_px: hoy });
+Object.assign(NOMBRE, { narizv_px: 'TU NARIZ', hedor_px: 'LONDRES · 1858' });

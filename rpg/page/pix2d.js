@@ -1903,3 +1903,201 @@ function selloF(s, x, y, k) { if (k <= 0) return; const a = 2.3 - 1.3 * ss(clamp
 const aspaE = (x, y, r) => { LN([[x - r, y - r], [x + r, y + r]], C.ink, 8); LN([[x - r, y + r], [x + r, y - r]], C.ink, 8); LN([[x - r, y - r], [x + r, y + r]], C.red, 4); LN([[x - r, y + r], [x + r, y - r]], C.red, 4); };
 Object.assign(PIX, { clasico_px: CLASICO });
 Object.assign(TRANS, { qb_salvo: 'cuboV', qb_taquilla: 'zoomT', qb_oscar: 'puertas', qb_derechos: 'losas', qb_teles: 'cubo', qb_fin: 'libro' });
+
+// ===================== 26/12/2026 · PARTICIPA: tu nariz está siempre delante y no la ves =====================
+// lo que ves por la ventana (vista de tus ojos): calle de noche con casas, farolas, luces y un gato en el muro
+function vistaPOV(t, o = {}) {
+  GRAD(0, PH, ['#262b44', '#3a4466', '#68386c']); O(206, 96, 16, 16, '#ead4aa', C.ink); O(200, 92, 5, 4, C.white); brillo(206, 96, 60, '#ead4aa', .25);
+  for (let i = 0; i < 30; i++) R(hsh(i, 1, 3) * PW, hsh(i, 2, 3) * 150, 1, 1, Math.sin(t * 3 + i) > .3 ? C.white : '#8b9bb4');
+  const casas = [[0, 150, 70, '#733e39'], [64, 128, 62, '#3e2731'], [120, 160, 58, '#124e89'], [172, 138, 56, '#68386c'], [222, 154, 60, '#265c42']];
+  for (const [x, y, w, c] of casas) { RO(x, y, w, 300 - y, c); R(x, y, w, 3, 'rgba(255,255,255,.18)'); POLY([[x - 4, y], [x + w / 2, y - 26], [x + w + 4, y]], '#3a4466', C.ink); for (let r = 0; r < 4; r++) for (let q = 0; q < 2; q++) { const wx = x + 10 + q * (w - 28), wy = y + 14 + r * 32, on = hsh(x, r, q) > .35; RO(wx, wy, 14, 18, on ? '#feae34' : '#262b44'); if (on) { R(wx, wy, 14, 3, C.yellow); brillo(wx + 7, wy + 9, 16, '#feae34', .3); } R(wx + 6, wy, 2, 18, C.ink); } }
+  // guirnalda entre casas
+  const pts = []; for (let x = 0; x <= PW; x += 6) pts.push([x, 120 + Math.abs(Math.sin(x * .025)) * 22]); LN(pts, C.ink, 2); for (let i = 0; i < 16; i++) { const p = pts[Math.floor(i * pts.length / 16)], c = [C.red, C.yellow, C.cyan, C.lime][i % 4]; O(p[0], p[1] + 3, 2.5, 3, c, C.ink); if (Math.sin(t * 4 + i * 2) > 0) brillo(p[0], p[1] + 3, 10, c, .6); }
+  // acera, muro y farola
+  R(0, 300, PW, 180, '#5a6988'); R(0, 300, PW, 4, '#8b9bb4'); PISO(304, PH, 7, (i, a) => R(0, a, PW, 1, '#3a4466')); RO(0, 262, PW, 38, '#8b9bb4'); for (let x = 0; x < PW; x += 30) for (let r = 0; r < 3; r++) R(x + (r % 2) * 15, 262 + r * 13, 1, 13, '#5a6988'); for (let r = 1; r < 3; r++) R(0, 262 + r * 13, PW, 1, '#5a6988'); R(0, 262, PW, 2, C.silver);
+  RO(40, 170, 5, 92, '#3a4466'); RO(30, 160, 25, 12, '#3a4466'); O(42, 174, 8, 4, C.yellow); brillo(42, 190, 50, '#fee761', .35);
+  // gato que mueve la cola
+  const gx = 190, gy = 262; O(gx, gy - 12, 14, 11, C.ink); O(gx + 12, gy - 24, 8, 8, C.ink); POLY([[gx + 6, gy - 30], [gx + 8, gy - 38], [gx + 12, gy - 31]], C.ink); POLY([[gx + 14, gy - 31], [gx + 18, gy - 38], [gx + 19, gy - 29]], C.ink); const ca = Math.sin(t * 3) * .5; LN([[gx - 12, gy - 6], [gx - 20 + Math.sin(ca) * 4, gy - 18], [gx - 22 + Math.sin(ca) * 10, gy - 28]], C.ink, 3); const pe = (t % 3.2) < .12; for (const d of [9, 15]) if (!pe) R(gx + d, gy - 26, 2, 2, C.yellow);
+  // copos
+  for (let i = 0; i < 26; i++) { const y = (t * 18 * (1 + hsh(i, 4, 3)) + hsh(i, 5, 3) * PH) % PH; R(hsh(i, 6, 3) * PW + Math.sin(t + i) * 4, y, 2, 2, C.white); }
+}
+// la nariz borrosa que asoma en la vista. lado 1 = asoma por la derecha (ojo izquierdo), -1 = por la izquierda (ojo derecho)
+function narizPOV(lado, a, cx = 135, by = PH) { if (a <= 0) return; g.save();
+  const P = e => [[cx - lado * (14 + e), by + 10], [cx - lado * (6 + e * .5), by - 100 - e], [cx + lado * 26, by - 138 - e], [cx + lado * (74 + e * .4), by - 92 - e * .6], [cx + lado * (124 + e), by - 14], [cx + lado * (130 + e), by + 10]];
+  for (let i = 4; i >= 1; i--) { g.globalAlpha = a * .2; BLOB(P(i * 5), '#f0c8a8'); }
+  g.globalAlpha = a; BLOB(P(0), C.skin2); BLOB(P(-5), C.skin); g.globalAlpha = a * .8; O(cx + lado * 20, by - 96, 10, 26, '#f0c8a8'); O(cx + lado * 64, by - 20, 16, 8, C.pink); g.restore(); }
+// máscara de los ojos: oscurece todo lo de fuera de una o dos elipses
+function mascaraOjo(el, a = .92) { g.save(); g.globalAlpha = a; g.beginPath(); g.rect(-60, -60, PW + 120, PH + 120); for (const [x, y, rx, ry] of el) g.ellipse(x, y, rx, ry, 0, 0, 6.2832); g.fillStyle = C.ink; g.fill('evenodd'); g.restore(); }
+// anillo que late alrededor de la nariz (en coordenadas de la cara)
+function anilloNz(t, k = 1, col = C.yellow) { if (k <= 0) return; const p = 1 + Math.sin(t * 8) * .08; g.globalAlpha = k; g.strokeStyle = C.ink; g.lineWidth = 5; g.beginPath(); g.ellipse(0, 9, 11 * p, 9 * p, 0, 0, 6.2832); g.stroke(); g.strokeStyle = col; g.lineWidth = 3; g.stroke(); g.globalAlpha = 1; brillo(0, 9, 26, col, .35 * k); }
+// ojos bizcos (mirando a la nariz)
+function bizco() { for (const d of [-1, 1]) { const ex = d * 12.5; O(ex, 0, 9, 10, C.white, C.ink); O(ex - d * 4, 4, 3.5, 4, C.ink); R(ex - d * 4 - 2, 2, 2, 2, C.white); } }
+// cabeza vista desde arriba con los dos ojos y la nariz delante
+function cabezaArriba(x, y, t) { O(x, y + 6, 42, 40, C.skin2, C.ink); O(x, y + 2, 38, 36, C.skin); for (const d of [-1, 1]) O(x + d * 40, y + 8, 7, 11, C.skin, C.ink);
+  BLOB([[x - 38, y + 14], [x - 36, y - 14], [x - 18, y - 24], [x + 18, y - 24], [x + 36, y - 14], [x + 38, y + 14], [x + 20, y + 44], [x - 20, y + 44]], '#733e39', C.ink); LN([[x - 20, y], [x - 4, y - 14]], '#b86f50', 3); LN([[x + 8, y + 10], [x + 22, y - 6]], '#b86f50', 3);
+  for (const d of [-1, 1]) { O(x + d * 17, y - 30, 8, 5, C.white, C.ink); O(x + d * 17, y - 32, 3, 3, C.ink); }
+  POLY([[x - 7, y - 30], [x, y - 52], [x + 7, y - 30]], C.skin2, C.ink); POLY([[x - 5, y - 31], [x - 1, y - 48], [x + 2, y - 31]], C.skin); }
+// cono de visión desde (ex, ey) hacia arriba, con la sombra que deja la nariz
+function conoVision(ex, ey, col, a, nzA, nzB, sombra) { g.globalAlpha = a; POLY([[ex, ey], [ex - 110, ey - 150], [ex + 110, ey - 150]], col); g.globalAlpha = 1;
+  if (sombra > 0) { const P = [nzA, nzB].map(([x, y]) => { const dx = x - ex, dy = y - ey, k = (ey - 150 - y) / dy; return [x + dx * k, ey - 150]; }); g.globalAlpha = sombra; POLY([nzA, nzB, P[1], P[0]], C.ink); g.globalAlpha = 1; } }
+// borrador de goma
+function goma(x, y, a) { g.save(); g.translate(x, y); g.rotate(a); RO(-16, -9, 32, 18, C.pink); R(-16, -9, 32, 4, '#ffb3b8'); RO(-16, -9, 12, 18, C.blue); R(-16, -9, 12, 4, C.cyan); g.restore(); }
+// sofá y lámpara para el salón del «mueble»
+function sofaG(x, y, s = 1) { g.save(); g.translate(x, y); g.scale(s, s); RO(-58, -38, 116, 40, '#a22633'); R(-58, -38, 116, 6, '#e43b44'); RO(-66, -22, 16, 40, '#a22633'); RO(50, -22, 16, 40, '#a22633'); RO(-50, -4, 100, 22, '#e43b44'); R(-50, -4, 100, 4, '#f6757a'); R(0, -4, 1, 22, '#a22633'); for (const d of [-1, 1]) RO(d * 52 - 3, 18, 6, 8, C.dbrown); g.restore(); }
+function lamparaG(x, y) { RO(x - 2, y - 90, 4, 90, '#3a4466'); RO(x - 14, y, 28, 5, '#3a4466'); POLY([[x - 20, y - 88], [x + 20, y - 88], [x + 13, y - 116], [x - 13, y - 116]], '#feae34', C.ink); R(x - 16, y - 92, 32, 3, C.yellow); }
+function etiquetaVisto(x, y, k) { if (k <= 0) return; const a = back(k); g.save(); g.translate(x, y); g.scale(a, a); g.rotate(-.08); RO(-26, -9, 52, 18, C.white); TXT('VISTO ✓', 0, 1, C.green, 9, C.white); g.restore(); }
+const NARIZV = {
+  idle(t) { nzSalon(t); tio(135, 250, { t, ...LEO, fijo: 1 }); },
+  nv_todo(lt, dur, t) { nzSalon(t); const k = paso(lt, .5, .5);
+    tio(135, 250, { t, ...LEO, fijo: 1, ojos: 'ab', boca: lt > 1.2 ? 'o' : 'son', extra: () => anilloNz(t, k) });
+    if (lt > 1.1) { FLECHA(196, 258, -1, C.yellow, .8); GRITO('¡AQUÍ!', 214, 290, paso(lt, 1.1, .4), C.yellow, .55); }
+    return [1.0 + .05 * qd(lt, dur), 135, 250]; },
+  nv_porque(lt, dur, t) { const sx = Math.sin(t * 1.6) * 14; g.save(); g.translate(sx, 0); vistaPOV(t); g.restore(); mascaraOjo([[135, 232, 128, 138]], .9);
+    for (const [x, y, d] of [[46, 214, 0], [226, 236, .6]]) { const a = muelle(paso(lt, .3 + d, .5)); g.save(); g.translate(x, y); g.scale(a, a); TXT('?', 0, 0, C.yellow, 40); g.restore(); }
+    CARTEL('¿Y LA NARIZ?', C.navy, lt * 5); return [1.02 + .04 * qd(lt, dur), 135, 230]; },
+  nv_cierra(lt, dur, t) { const T1 = 1.25;
+    if (lt < T1 + .5) { nzSalon(t); const h = ss(paso(lt, .15, .6)); tio(135, 250, { t, ...LEO, fijo: 1, boca: 'son', brazos: [[lerp(77, 121, h), lerp(418, 252, h)], [193, 418]], extra: () => { if (h > .6) { LN([[1, -2], [8, 1]], C.ink, 2); } } }); if (lt > .7) GRITO('¡CIERRA UNO!', 196, 300, paso(lt, .7, .4), C.cyan, .5); }
+    if (lt > T1) { const r = ss(paso(lt, T1, .5)) * 420; g.save(); g.beginPath(); g.ellipse(148, 250, r, r, 0, 0, 6.2832); g.clip(); vistaPOV(t); const a = ss(paso(lt, T1 + .5, .6)); narizPOV(1, a, 150, 400); mascaraOjo([[120, 236, 118, 150]], .9 * ss(paso(lt, T1, .5)));
+      if (lt > 2.35) { const b = muelle(paso(lt, 2.35, .45)); g.save(); g.translate(192, 186); g.scale(b, b); RO(-46, -13, 92, 26, C.yellow); TXT('¡TU NARIZ!', 0, 1, C.crimson, 13, C.yellow); g.restore(); FLECHA(192, 204, 1, C.yellow, .8); } g.restore(); }
+    CARTEL(lt < T1 ? 'CIERRA UN OJO...' : '¡AHÍ ESTÁ!', lt < T1 ? C.navy : C.crimson, lt < T1 ? lt * 5 : (lt - T1) * 5); return lt < T1 ? [1.02 + .04 * ss(paso(lt, 0, T1)), 128, 236] : [1.03, 135, 236]; },
+  nv_ojos(lt, dur, t) { FONDO(t, ['#124e89', '#193c3e', '#262b44']); brillo(135, 150, 160, '#0099db', .25);
+    const X = 135, Y = 150, EL = [X - 17, Y - 30], ER = [X + 17, Y - 30], k1 = ss(paso(lt, .2, .5)), k2 = ss(paso(lt, 1.3, .5)), k3 = ss(paso(lt, 2.4, .5));
+    // sombra de la nariz de cada ojo: se aclara cuando el otro ojo la cubre
+    conoVision(EL[0], EL[1], C.yellow, .22 * k1, [X - 1, Y - 52], [X + 7, Y - 30], .75 * k1 * (1 - k3 * .85));
+    conoVision(ER[0], ER[1], C.cyan, .22 * k2, [X + 1, Y - 52], [X - 7, Y - 30], .75 * k2 * (1 - k3 * .85));
+    cabezaArriba(X, Y, t);
+    if (k1 > 0 && k3 < 1) etiqueta('OJO IZQ.', EL[0] - 8, EL[1] - 20, 40, 92, k1);
+    if (k2 > 0 && k3 < 1) etiqueta('OJO DER.', ER[0] + 8, ER[1] - 20, 230, 92, k2); if (k1 > .5) etiqueta('HUECO', X + 14, Y - 78, 206, 140, k1 * (1 - k3));
+    // abajo: lo que ve cada ojo y cómo se juntan
+    const jun = k3, w = 108, h = 72, y0 = 208;
+    for (const [d, kk] of [[-1, k1], [1, k2]]) { if (kk <= 0) continue; const cx = lerp(X + d * 56, X, jun); g.save(); g.globalAlpha = kk * (jun > 0 ? 1 - jun * .5 : 1); g.beginPath(); g.rect(cx - w / 2, y0, w, h); g.clip(); g.translate(cx - w / 2, y0); g.scale(w / PW, w / PW); g.translate(0, -150); vistaPOV(t); narizPOV(-d, 1 - jun, 135, 352); g.restore(); g.globalAlpha = 1; g.strokeStyle = d < 0 ? C.yellow : C.cyan; g.lineWidth = 2; g.strokeRect(cx - w / 2, y0, w, h); }
+    if (jun > .6) { const b = back(paso(lt, 2.9, .4)); g.save(); g.translate(X, y0 + h + 4); g.scale(b, b); RO(-50, -9, 100, 18, C.white); TXT('¡SIN NARIZ!', 0, 1, C.navy, 10, C.white); g.restore(); }
+    CARTEL(lt < 2.4 ? 'CADA OJO, UN HUECO' : 'EL OTRO OJO LO VE', C.navy, lt < 2.4 ? lt * 5 : (lt - 2.4) * 5); return [1.02 + .03 * qd(lt, dur), 135, 200]; },
+  nv_borra(lt, dur, t) { FONDO(t, ['#68386c', '#3e2731', '#262b44'], '#b55088'); SOLB(190, 246, 200, t, '#f6757a', .08);
+    // pantalla con la vista y la nariz que se va borrando
+    const mx = 120, my = 196, mw = 136, mh = 100; RO(mx - 6, my - 6, mw + 12, mh + 12, '#3a4466'); R(mx - 6, my - 6, mw + 12, 3, '#5a6988'); g.save(); g.beginPath(); g.rect(mx, my, mw, mh); g.clip(); g.translate(mx, my); g.scale(mw / PW, mw / PW); g.translate(0, -170); vistaPOV(t); const bor = ss(paso(lt, .6, 1.7)); narizPOV(1, 1 - bor, 110, 372); narizPOV(-1, 1 - bor, 160, 372); g.restore();
+    RO(mx + mw / 2 - 8, my + mh + 6, 16, 10, '#3a4466'); RO(mx + mw / 2 - 26, my + mh + 16, 52, 5, '#3a4466');
+    // el cerebro con el brazo y la goma
+    const ex = mx + 70 + Math.sin(lt * 14) * 26 * (lt > .5 && lt < 2.4 ? 1 : 0), ey = my + 80 + Math.cos(lt * 14) * 6;
+    LN([[78, 246], [100, 236], [ex - 8, ey + 4]], C.ink, 7); LN([[78, 246], [100, 236], [ex - 8, ey + 4]], C.pink, 4); goma(ex, ey, -.4 + Math.sin(lt * 14) * .15);
+    cerebro(58, 252, 1.1, t, { mira: 1, boca: lt > 2.5 ? 'o' : 's' });
+    if (lt > .6 && lt < 2.4) for (let i = 0; i < 8; i++) { const q = ((lt * 2 + i / 8) % 1); R(ex + (hsh(i, 1, 7) - .5) * 30 * q, ey + 10 + q * 40, 3, 2, '#ffb3b8'); }
+    if (lt > 1.9) { const b = back(paso(lt, 1.9, .4)); g.save(); g.translate(188, 182); g.scale(b, b); RO(-54, -11, 108, 22, C.crimson); TXT('NUNCA CAMBIA', 0, 1, C.white, 11, C.crimson); g.restore(); }
+    CARTEL(lt < 1.6 ? 'TU CEREBRO LA BORRA' : '¡FUERA DE LA VISTA!', C.plum, lt < 1.6 ? lt * 5 : (lt - 1.6) * 5); return [1.02 + .05 * qd(lt, dur), 150, 240]; },
+  nv_mueble(lt, dur, t) { salonS(t); lamparaG(36, 296); brillo(36, 186, 70, '#feae34', .3); sofaG(100, 292, .9);
+    // la nariz gigante en su peana, como una escultura más
+    RO(186, 262, 52, 38, '#c0cbdc'); R(186, 262, 52, 4, C.white); g.save(); g.translate(212, 224); g.scale(.62, .62); BLOB([[-10, -70], [10, -70], [16, -20], [30, 6], [44, 24], [40, 44], [16, 52], [0, 46], [-16, 52], [-40, 44], [-44, 24], [-30, 6], [-16, -20]], C.skin2, C.ink); BLOB([[-8, -68], [8, -68], [13, -20], [26, 6], [38, 22], [34, 40], [14, 46], [0, 42], [-14, 46], [-34, 40], [-38, 22], [-26, 6], [-13, -20]], C.skin); O(-4, -30, 5, 24, '#f0c8a8'); for (const d of [-1, 1]) O(d * 15, 38, 7, 5, '#3e2731', C.ink); g.restore();
+    // el cerebro pasa silbando sin mirar
+    const cx = lerp(300, 128, ss(paso(lt, 0, 1.4))), bote = Math.abs(Math.sin(lt * 9)) * 5; cerebro(cx, 236 - bote, .8, t, { mira: -1 }); if (lt > .3) NOTA(cx - 30, 206 - (lt * 20 % 16), C.yellow);
+    etiquetaVisto(100, 240, paso(lt, .5, .3)); etiquetaVisto(52, 172, paso(lt, .8, .3)); etiquetaVisto(212, 166, paso(lt, 1.2, .3));
+    CARTEL('UN MUEBLE MÁS', C.dgreen, lt * 5); return [1.02 + .05 * qd(lt, dur), 150, 236]; },
+  nv_fin(lt, dur, t) { nzSalon(t); const biz = lt > 1.0;
+    tio(135, 250, { t, ...LEO, fijo: 1, ojos: biz ? 'cer' : 'ab', boca: biz ? 'o' : 'son', cejas: biz ? 2 : 0, extra: () => { if (biz) bizco(); anilloNz(t, paso(lt, 1.2, .4)); } });
+    if (lt > 1.6) GRITO('¡AHÍ ESTÁ!', 192, 296, paso(lt, 1.6, .4), C.yellow, .55);
+    CARTEL(lt < 1.6 ? '¿LA ESTÁS VIENDO?' : 'YA NO PARAS DE VERLA', C.crimson, lt < 1.6 ? lt * 5 : (lt - 1.6) * 5); return [1.0 + .05 * ss(paso(lt, 1.0, 1.2)) * (1 - ss(paso(lt, dur - .9, .9))), 135, 250]; },
+};
+Object.assign(PIX, { narizv_px: NARIZV });
+Object.assign(TRANS, { nv_porque: 'zoomT', nv_cierra: 'puertas', nv_ojos: 'cuboV', nv_borra: 'losas', nv_mueble: 'libro', nv_fin: 'panel' });
+
+// ===================== 26/12/2026 · HISTORIA: el Gran Hedor de Londres (verano de 1858) =====================
+// el Támesis en verano: cielo de calor, palacio gótico genérico con torre del reloj, puente, río sucio y peste verde
+function peste(x0, x1, y, t, k, n = 9) { if (k <= 0) return; for (let i = 0; i < n; i++) { const x = x0 + (i + .5) * (x1 - x0) / n, ph = (t * .45 + hsh(i, 2, 8)) % 1, pts = []; for (let q = 0; q < 10; q++) pts.push([x + Math.sin(q * .9 + t * 3 + i) * 6, y - ph * 70 - q * 7]); g.globalAlpha = k * (1 - ph) * .85; LN(pts, C.ink, 5); LN(pts, i % 2 ? C.lime : '#3e8948', 3); } g.globalAlpha = 1; }
+function moscas(x, y, t, n = 5, r = 18) { for (let i = 0; i < n; i++) { const a = t * (5 + i) + i * 2, fx = x + Math.cos(a) * r * (1 + hsh(i, 1, 2)), fy = y + Math.sin(a * 1.3) * r * .6; R(fx, fy, 2, 2, C.ink); if (Math.sin(t * 40 + i) > 0) { R(fx - 2, fy - 1, 2, 1, C.silver); R(fx + 2, fy - 1, 2, 1, C.silver); } } }
+function palacio(x, y, t) { // fachada gótica genérica larga, con pináculos y una torre de reloj
+  RO(x, y, 170, 64, '#d77643'); R(x, y, 170, 4, '#e4a672'); R(x, y + 56, 170, 8, '#be4a2f');
+  for (let i = 0; i < 12; i++) { const wx = x + 6 + i * 14; RO(wx, y + 14, 7, 30, '#3e2731'); POLY([[wx, y + 14], [wx + 3.5, y + 8], [wx + 7, y + 14]], '#3e2731'); R(wx + 1, y + 16, 2, 26, '#5a2430'); }
+  for (let i = 0; i <= 12; i++) { const px = x + 2 + i * 14; RO(px, y - 10, 4, 12, '#e4a672'); POLY([[px - 1, y - 10], [px + 2, y - 20], [px + 5, y - 10]], '#be4a2f', C.ink); }
+  const tx = x + 118; RO(tx, y - 118, 30, 118, '#e4a672'); R(tx + 22, y - 118, 8, 118, '#d77643'); for (let k = 0; k < 6; k++) R(tx + 4, y - 108 + k * 16, 22, 2, '#be4a2f');
+  RO(tx - 3, y - 96, 36, 34, '#d77643'); O(tx + 15, y - 79, 12, 12, C.sand, C.ink); const h = t * .4; LN([[tx + 15, y - 79], [tx + 15 + Math.sin(h) * 8, y - 79 - Math.cos(h) * 8]], C.ink, 2); LN([[tx + 15, y - 79], [tx + 15 + Math.sin(h * 12) * 5, y - 79 - Math.cos(h * 12) * 5]], C.ink, 1);
+  POLY([[tx - 4, y - 118], [tx + 15, y - 160], [tx + 34, y - 118]], '#3a4466', C.ink); R(tx + 14, y - 170, 2, 12, C.ink); }
+function londres58(t, o = {}) { const pk = o.peste ?? 1;
+  GRAD(0, 216, ['#be4a2f', '#f77622', '#feae34', '#ead4aa']); SOLB(54, 92, 260, t, C.yellow, .12); O(54, 92, 24, 24, C.yellow, '#f77622'); O(54, 92, 18, 18, '#fff3b0'); brillo(54, 92, 90, '#fee761', .4);
+  // calima: ondas de calor
+  g.globalAlpha = .25; for (let i = 0; i < 6; i++) { const y = 120 + i * 14, pts = []; for (let x = 0; x <= PW; x += 10) pts.push([x, y + Math.sin(x * .06 + t * 3 + i) * 2]); LN(pts, C.white, 1); } g.globalAlpha = 1;
+  palacio(96, 152, t);
+  // puente de arcos a la izquierda
+  RO(-4, 188, 104, 12, '#8b9bb4'); R(-4, 188, 104, 3, C.silver); for (let i = 0; i < 4; i++) { RO(4 + i * 26, 200, 8, 18, '#5a6988'); } for (let i = 0; i < 4; i++) { g.fillStyle = '#3a4466'; g.beginPath(); g.ellipse(21 + i * 26, 214, 9, 12, 0, Math.PI, 0); g.fill(); }
+  // río: marrón verdoso, con manchas y burbujas
+  GRAD(214, 300, ['#265c42', '#3e2731', '#3e2731']); for (let i = 0; i < 14; i++) { const x = ((hsh(i, 1, 5) * PW + t * 8 * (i % 2 ? 1 : -.6)) % (PW + 40)) - 20, y = 224 + hsh(i, 2, 5) * 70; O(x, y, 10 + hsh(i, 3, 5) * 14, 2.5, i % 3 ? '#733e39' : '#5a6b3a'); }
+  for (let i = 0; i < 6; i++) { const ph = (t * .8 + hsh(i, 4, 5)) % 1, x = 20 + hsh(i, 5, 5) * 230, y = 240 + hsh(i, 6, 5) * 50; if (ph < .7) O(x, y, 1 + ph * 4, 1 + ph * 3, '#5a6b3a', C.ink); else if (ph < .8) { R(x - 5, y - 3, 2, 2, C.lime); R(x + 4, y - 3, 2, 2, C.lime); } }
+  // cosas que flotan: un barril y una bota
+  const bx = 60 + Math.sin(t * .5) * 30, by = 262 + Math.sin(t * 2) * 2; RO(bx - 9, by - 6, 18, 12, '#b86f50'); R(bx - 9, by - 2, 18, 2, '#733e39'); const sx = 214 - Math.sin(t * .4) * 26, sy = 246 + Math.sin(t * 2.4) * 2; POLY([[sx - 6, sy - 10], [sx, sy - 10], [sx + 1, sy], [sx + 10, sy + 2], [sx + 10, sy + 5], [sx - 6, sy + 5]], C.ink);
+  peste(0, PW, 236, t, pk, 11); moscas(140, 222, t, 6, 30);
+  // muro de piedra del primer plano
+  R(0, 298, PW, 182, '#5a6988'); R(0, 298, PW, 5, '#8b9bb4'); for (let r = 0; r < 8; r++) for (let x = (r % 2) * 18 - 18; x < PW; x += 36) R(x, 303 + r * 22, 1, 22, '#3a4466'); for (let r = 1; r < 9; r++) R(0, 303 + r * 22, PW, 1, '#3a4466');
+}
+// caballero de 1858 (tio en miniatura con chistera, levita y la nariz tapada)
+function caballero(x, y, s, t, o = {}) { mini(x, y, s, { t, fijo: 1, pelo: '#3e2731', brilloP: '#733e39', ropa: '#262b44', luz: '#5a6988', pantalon: '#3e2731', ojos: o.ojos || 'cer', boca: o.boca || 'mueca', cejas: 2, mira: o.mira || 0, gira: o.gira || 0, brazos: o.brazos, sudor: o.sudor,
+  extra: () => { g.globalAlpha = .28; O(0, 4, 32, 32, C.lime); g.globalAlpha = 1; RO(-22, -78, 44, 40, '#181425'); R(-22, -48, 44, 6, '#a22633'); RO(-32, -40, 64, 6, '#181425'); if (o.tapa !== 0) { O(0, 11, 9, 7, C.skin, C.ink); for (let i = 0; i < 3; i++) R(-6 + i * 4, 5, 3, 3, '#f0c8a8'); } if (o.extra) o.extra(); } }); }
+function pezG(x, y, s, t) { g.save(); g.translate(x, y); g.scale(s, s); const c = Math.sin(t * 6) * .3; POLY([[34, 0], [52, -14 + c * 10], [52, 14 + c * 10]], '#8b9bb4', C.ink); BLOB([[-40, 0], [-20, -22], [20, -20], [38, 0], [20, 20], [-20, 22]], '#8b9bb4', C.ink); BLOB([[-34, -2], [-18, -18], [16, -16], [30, -4]], C.silver); for (let i = 0; i < 3; i++) LN([[-4 + i * 10, -12], [0 + i * 10, 12]], '#5a6988', 1);
+  LN([[-20, 0], [-14, -5]], C.ink, 2); LN([[-26, -1], [-20, -6]], C.ink, 2); O(-40, 6, 4, 3, '#733e39', C.ink);
+  // aleta que le tapa la nariz
+  BLOB([[-8, 10], [-30, 2], [-44, -4], [-36, 8], [-14, 16]], '#5a6988', C.ink); g.restore(); }
+function casaVic(x, y, w, h, c) { RO(x, y, w, h, c); R(x, y, w, 3, 'rgba(255,255,255,.2)'); POLY([[x - 3, y], [x + w / 2, y - 18], [x + w + 3, y]], '#3a4466', C.ink); RO(x + w - 12, y - 28, 8, 16, '#5a6988'); for (let r = 0; r < 2; r++) for (let q = 0; q < 2; q++) { RO(x + 6 + q * (w - 22), y + 8 + r * 22, 10, 14, '#feae34'); R(x + 10 + q * (w - 22), y + 8 + r * 22, 2, 14, C.ink); } }
+function cubo(x, y, txt) { POLY([[x - 18, y - 22], [x + 18, y - 22], [x + 14, y + 8], [x - 14, y + 8]], '#8b9bb4', C.ink); R(x - 17, y - 22, 34, 4, C.silver); O(x, y - 22, 18, 4, '#c0cbdc', C.ink); O(x, y - 22, 15, 2.5, '#e9f5ff'); TXT(txt, x, y - 6, C.ink, 8, '#8b9bb4'); }
+function nubeMiasma(x, y, s, t, k = 1) { g.save(); g.translate(x, y); g.scale(s, s); const w = Math.sin(t * 2) * 3; for (const [a, b, r] of [[-34, 4, 22], [-12, -12, 26], [16, -10, 24], [36, 6, 20], [0, 10, 26]]) O(a, b + w * (a > 0 ? 1 : -1) * .3, r + 2, r + 2, C.ink); for (const [a, b, r] of [[-34, 4, 22], [-12, -12, 26], [16, -10, 24], [36, 6, 20], [0, 10, 26]]) O(a, b + w * (a > 0 ? 1 : -1) * .3, r, r, '#63c74d'); O(-16, -16, 12, 6, '#a8e06a');
+  for (const d of [-1, 1]) { O(d * 12, 0, 6, 6, C.white, C.ink); O(d * 12 - d * 1, 1, 2.5, 3, C.ink); LN([[d * 20, -10], [d * 5, -5]], C.ink, 3); } POLY([[-10, 14], [10, 14], [6, 20], [-6, 20]], '#265c42', C.ink); g.restore(); }
+function calendarioG(x, y, n, k) { RO(x - 30, y - 30, 60, 62, C.white); R(x - 30, y - 30, 60, 16, C.red); TXT('JULIO', x, y - 22, C.white, 9, C.red); for (const d of [-14, 14]) O(x + d, y - 31, 3, 4, '#3a4466', C.ink); TXT(String(n), x, y + 10, C.ink, 24, C.white); if (k > 0) { g.save(); g.translate(x, y - 14); g.scale(1, 1 - k); RO(-30, 0, 60, 46, C.white); TXT(String(n - 1), 0, 22, C.ink, 24, C.white); g.restore(); } }
+function busRojo(x, y, t) { RO(x - 34, y - 40, 68, 40, '#e43b44'); R(x - 34, y - 40, 68, 4, '#f6757a'); R(x - 34, y - 20, 68, 2, '#a22633'); for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) RO(x - 30 + i * 16, y - 36 + r * 18, 12, 10, '#c0f4ff'); for (const d of [-20, 20]) { O(x + d, y + 1, 7, 7, C.ink); O(x + d, y + 1, 3, 3, '#8b9bb4'); } }
+const HEDOR = {
+  idle(t) { londres58(t); },
+  gh_rio(lt, dur, t) { londres58(t, { peste: .4 + ss(paso(lt, .3, 2)) * .6 });
+    // tres diputados huyen por el muelle tapándose la nariz
+    for (let i = 0; i < 3; i++) { const a = 2.2 + i * .35, k = paso(lt, a, 3.4); if (lt < a) continue; const x = lerp(300, -60, k) + i * 0, bote = Math.abs(Math.sin(lt * 10 + i)) * 6; caballero(x, 262 - bote, .3, t, { gira: -.12, sudor: 1, brazos: [[x - 50, 300], [x + 12, 270]] }); }
+    if (lt > 4.2) GRITO('¡PUAJ!', 206, 252, paso(lt, 4.2, .4), C.lime, .6);
+    CARTEL(lt < 3 ? 'LONDRES · VERANO DE 1858' : '¡EL GRAN HEDOR!', lt < 3 ? C.navy : C.dgreen, lt < 3 ? lt * 5 : (lt - 3) * 5); return [1.0 + .04 * qd(lt, dur), 135, 236]; },
+  gh_olor(lt, dur, t) { GRAD(0, PH, ['#3e8948', '#265c42', '#3e2731', '#181425']);
+    for (let i = 0; i < 16; i++) { const y = PH - ((t * 30 + hsh(i, 1, 4) * PH) % PH), x = hsh(i, 2, 4) * PW + Math.sin(t * 2 + i) * 6; O(x, y, 2 + hsh(i, 3, 4) * 4, 2 + hsh(i, 3, 4) * 4, '#5a6b3a', C.ink); }
+    for (let i = 0; i < 8; i++) O(((hsh(i, 5, 4) * PW + t * 10) % (PW + 30)) - 15, 120 + hsh(i, 6, 4) * 220, 14, 3, '#733e39');
+    pezG(135, 248 + Math.sin(t * 2) * 4, 1.5, t); moscas(150, 190, t, 5, 26);
+    if (lt > .4) GRITO('¡BLUP!', 210, 196, paso(lt, .4, .4), C.lime, .5);
+    CARTEL('¿A QUÉ OLÍA?', C.dgreen, lt * 5); return [1.04 + .05 * qd(lt, dur), 135, 240]; },
+  gh_cloaca(lt, dur, t) { GRAD(0, 200, ['#f77622', '#feae34', '#ead4aa']); O(40, 110, 14, 14, C.yellow, '#f77622'); brillo(40, 110, 50, '#fee761', .4); g.save(); g.translate(0, 20);
+    const cas = [[4, 92, 44, '#733e39'], [50, 100, 40, '#68386c'], [92, 88, 44, '#124e89'], [138, 98, 42, '#3e2731'], [182, 92, 40, '#265c42']];
+    for (const [x, y, w, c] of cas) casaVic(x, y, w, 150 - y, c);
+    R(0, 150, 224, 330, '#733e39'); for (let i = 0; i < 60; i++) R(hsh(i, 1, 6) * 224, 156 + hsh(i, 2, 6) * 160, 2, 2, '#3e2731'); R(0, 150, 224, 3, '#b86f50');
+    // río en corte a la derecha
+    R(224, 150, 46, 330, '#3e2731'); R(224, 150, 46, 50, '#feae34'); R(224, 200, 46, 30, '#265c42'); for (let i = 0; i < 4; i++) R(226 + ((t * 12 + i * 11) % 40), 204 + i * 6, 8, 2, '#3e8948'); R(222, 150, 4, 200, '#5a6988');
+    // tubos de cada casa al colector, y el colector al río
+    const yc = 262, fl = ss(paso(lt, .2, .6)); for (const [x, , w] of cas) { const px = x + w / 2; tubo([[px, 150], [px, yc]], '#8b9bb4', C.silver, '#5a6988', 7); } tubo([[0, yc], [230, yc], [246, yc + 10]], '#8b9bb4', C.silver, '#5a6988', 12);
+    for (let i = 0; i < 18; i++) { const q = (t * .5 + i / 18) % 1, x = q * 240; if (fl > 0) O(x, yc + (q > .95 ? (q - .95) * 200 : 0), 3, 2.5, '#b86f50', '#733e39'); }
+    for (const [x, , w] of cas) for (let i = 0; i < 2; i++) { const q = (t * .9 + i / 2 + x * .01) % 1; O(x + w / 2, 152 + q * (yc - 152), 2.5, 2.5, '#b86f50', '#733e39'); }
+    etiqueta('CLOACAS', 112, yc, 76, 296, (lt - .5) * 4); etiqueta('AL RÍO', 246, yc + 12, 214, 300, (lt - 1.1) * 4);
+    // el calor lo cuece todo
+    g.restore(); const cal = ss(paso(lt, 2.6, .8)); if (cal > 0) { g.save(); g.translate(0, 20); brillo(246, 230, 70, '#f77622', .5 * cal); peste(226, 270, 210, t, cal, 3); RO(236, 40, 22, 70, C.white); R(243, 46, 8, 54, '#c0cbdc'); R(243, 100 - cal * 50, 8, cal * 50, C.red); O(247, 106, 9, 9, C.red, C.ink); const b = back(paso(lt, 2.8, .4)); g.save(); g.translate(206, 132); g.scale(b, b); RO(-30, -10, 60, 20, C.crimson); TXT('+30 °C', 0, 1, C.white, 11, C.crimson); g.restore(); g.restore(); }
+    CARTEL(lt < 2.6 ? 'TODO IBA AL RÍO...' : '...¡Y EL CALOR LO COCÍA!', lt < 2.6 ? C.dgreen : C.crimson, lt < 2.6 ? lt * 5 : (lt - 2.6) * 5); return [1.02 + .04 * qd(lt, dur), 135, 220]; },
+  gh_cortinas(lt, dur, t) { GRAD(0, 300, ['#3e2731', '#5a2430', '#3e2731']); for (let x = 0; x < PW; x += 30) R(x, 0, 4, 300, '#2a1a24');
+    // tres ventanales góticos con luz de calor y peste verde que quiere entrar
+    for (let i = 0; i < 3; i++) { const wx = 22 + i * 84, wy = 80; g.save(); g.beginPath(); g.moveTo(wx, wy + 150); g.lineTo(wx, wy + 30); g.quadraticCurveTo(wx + 32, wy - 20, wx + 64, wy + 30); g.lineTo(wx + 64, wy + 150); g.closePath(); g.fillStyle = C.ink; g.fill(); g.clip(); GRAD(wy - 20, wy + 150, ['#f77622', '#feae34', '#ead4aa']); peste(wx, wx + 64, wy + 150, t, .9, 3); g.restore(); R(wx + 31, wy, 3, 150, C.ink);
+      // cortina: se va empapando de abajo arriba
+      const moj = ss(paso(lt, .5 + i * .35, 1.2)), cl = i === 1 ? .75 : .55; for (let k = 0; k < 2; k++) { const cx = wx + (k ? 50 : -8), ph = Math.sin(t * 2 + i + k) * 3; POLY([[cx, wy - 6], [cx + 22, wy - 6], [cx + 20 + ph, wy + 160], [cx + 2 + ph, wy + 160]], '#a22633', C.ink); for (let f = 0; f < 2; f++) LN([[cx + 7 + f * 8, wy - 4], [cx + 7 + f * 8 + ph * .6, wy + 158]], '#e43b44', 2); if (moj > 0) { g.globalAlpha = cl * .5; POLY([[cx + 2, wy + 160 - moj * 166], [cx + 20, wy + 160 - moj * 166], [cx + 20 + ph, wy + 160], [cx + 2 + ph, wy + 160]], '#c0f4ff'); g.globalAlpha = 1; for (let d = 0; d < 2; d++) { const q = (t * 1.4 + d * .5 + k) % 1; O(cx + 10 + d * 10, wy + 160 + q * 40, 1.5, 3, '#c0f4ff', C.ink); } } } }
+    R(0, 300, PW, 180, '#733e39'); PISO(300, PH, 7, (i, a) => R(0, a, PW, 1, '#3e2731')); RO(-4, 246, PW + 8, 8, '#b86f50');
+    cubo(196, 300, 'CAL'); const ch = Math.sin(t * 9); for (let i = 0; i < 4; i++) { const q = (lt * 2.5 + i / 4) % 1; O(196 + (i - 1.5) * 8 + q * 10 * ch, 276 - Math.sin(q * 3.14) * 26, 2, 2, '#e9f5ff', C.ink); }
+    caballero(124, 216, .4, t, { ojos: 'ab', boca: 'mueca', tapa: 0, mira: 1, brazos: [[96, 300], [lerp(150, 160, Math.sin(t * 9) * .5 + .5), 292]] });
+    CARTEL('CORTINAS EN CLORURO DE CAL', C.crimson, lt * 5); return [1.02 + .05 * qd(lt, dur), 135, 220]; },
+  gh_miasma(lt, dur, t) { londres58(t, { peste: .6 }); g.globalAlpha = .35; R(0, 0, PW, PH, '#265c42'); g.globalAlpha = 1;
+    const nx = 135 + Math.sin(t * 1.3) * 20, ny = 212 + Math.sin(t * 2) * 6, a = back(paso(lt, .1, .5)); nubeMiasma(nx, ny, 1.1 * a, t);
+    if (lt > .6) { const b = back(paso(lt, .6, .4)); g.save(); g.translate(nx, ny - 54); g.scale(b, b); RO(-38, -10, 76, 20, C.white); TXT('«MIASMA»', 0, 1, C.dgreen, 11, C.white); g.restore(); }
+    for (let i = 0; i < 2; i++) { const x = i ? 228 : 42; caballero(x, 266, .28, t, { ojos: 'gran', boca: 'o', tapa: 1, sudor: 1, brazos: [[x - 40, 300], [x + 10, 274]] }); }
+    if (lt > 1.9) { const b = back(paso(lt, 1.9, .4)); g.save(); g.translate(135, 282); g.scale(b, b); RO(-70, -12, 140, 24, C.navy); TXT('EN REALIDAD: EL AGUA', 0, 1, C.white, 10, C.navy); g.restore(); }
+    CARTEL(lt < 1.9 ? '¿EL OLOR TRAE EL CÓLERA?' : '(NO: ERA EL AGUA)', lt < 1.9 ? C.dgreen : C.navy, lt < 1.9 ? lt * 5 : (lt - 1.9) * 5); return [1.03 + .05 * qd(lt, dur), 135, 230]; },
+  gh_ley(lt, dur, t) { FONDO(t, ['#3e2731', '#733e39', '#3e2731'], '#feae34'); SOLB(150, 244, 240, t, '#feae34', .08);
+    // pergamino de la ley
+    const py = 250; RO(84, 186, 132, 112, C.sand); R(84, 186, 132, 4, '#fff3d6'); O(84, 242, 6, 58, '#e4a672', C.ink); O(216, 242, 6, 58, '#e4a672', C.ink); TXT('LEY', 150, 204, C.dbrown, 16, C.sand); for (let i = 0; i < 6; i++) R(98, 222 + i * 10, 104 - (i % 3) * 14, 3, '#b86f50');
+    const n = Math.min(18, 1 + Math.floor(clamp(lt / 2.2, 0, 1) * 17)), fl = (lt * 17 / 2.2) % 1; calendarioG(50, 158, n, n < 18 ? fl : 0);
+    if (lt > 2.5) { const k = paso(lt, 2.5, .25), s = lerp(2.2, 1, ss(k)); g.save(); g.translate(176, 274); g.rotate(-.2); g.scale(s, s); g.globalAlpha = k; RO(-44, -12, 88, 24, C.red, C.crimson); TXT('APROBADA', 0, 1, C.white, 12, C.red); g.restore(); g.globalAlpha = 1; }
+    CARTEL(lt < 2.5 ? '¡EN SOLO 18 DÍAS!' : 'CLOACAS NUEVAS', C.crimson, lt < 2.5 ? lt * 5 : (lt - 2.5) * 5); return [1.02 + .05 * qd(lt, dur) + (lt > 2.5 && lt < 2.7 ? .02 * Math.sin(lt * 90) : 0), 135, 230]; },
+  gh_tuneles(lt, dur, t) { GRAD(0, 150, ['#124e89', '#0099db', '#c0f4ff']); for (let i = 0; i < 5; i++) RO(i * 58 - 4, 70 + (i % 2) * 18, 50, 80, ['#5a6988', '#3a4466', '#8b9bb4'][i % 3]);
+    R(0, 140, PW, 10, '#3a4466'); for (let x = 0; x < PW; x += 26) R(x + ((t * 30) % 26), 144, 12, 2, C.yellow); busRojo(((t * 40) % (PW + 120)) - 60, 140, t);
+    R(0, 150, PW, 330, '#733e39'); for (let i = 0; i < 50; i++) R(hsh(i, 1, 7) * PW, 156 + hsh(i, 2, 7) * 200, 2, 2, '#3e2731');
+    // túnel de ladrillo en forma de huevo, con el agua corriendo
+    const cx = 135, cy = 238, rx = 78, ry = 64; O(cx, cy, rx + 14, ry + 14, '#be4a2f', C.ink); for (let r = 0; r < 2; r++) for (let i = 0; i < 40; i++) { const a = i / 40 * 6.283 + (r ? .08 : 0), rr = r ? 6 : 13; LN([[cx + Math.cos(a) * (rx + rr - 6), cy + Math.sin(a) * (ry + rr - 6)], [cx + Math.cos(a) * (rx + rr), cy + Math.sin(a) * (ry + rr)]], '#733e39', 1); }
+    O(cx, cy, rx + 1, ry + 1, C.ink); O(cx, cy, rx, ry, '#3e2731'); O(cx, cy - 8, rx - 10, ry - 14, '#4a2a2a'); for (let i = 0; i < 3; i++) { const lx = cx - 40 + i * 40; O(lx, cy - 34, 4, 4, C.yellow, C.ink); }
+    g.save(); g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 6.283); g.clip(); R(cx - rx, cy + 22, rx * 2, 60, '#265c42'); for (let i = 0; i < 10; i++) { const x = cx - rx + ((t * 40 + i * 19) % (rx * 2)); R(x, cy + 26 + (i % 3) * 6, 10, 2, '#3e8948'); } g.restore();
+    const k = ss(paso(lt, .3, .5)); etiqueta('LADRILLO DEL XIX', cx - 50, cy - 30, 66, 182, k); if (lt > 1.2) { const b = back(paso(lt, 1.2, .4)); g.save(); g.translate(206, 186); g.scale(b, b); RO(-38, -11, 76, 22, C.lime); TXT('¡AÚN VA!', 0, 1, C.ink, 11, C.lime); g.restore(); }
+    // al final vuelve el calor de 1858 (bucle)
+    const v = ss(paso(lt, dur - 1, .9)); if (v > 0) { g.save(); g.beginPath(); g.rect(-60, -10, PW + 120, v * (PH + 20)); g.clip(); londres58(t); g.restore(); LN([[-10, v * (PH + 20) - 10], [PW + 10, v * (PH + 20) - 10]], C.yellow, 3); }
+    CARTEL(lt < dur - 1 ? 'HOY SIGUEN FUNCIONANDO' : 'LONDRES · 1858', C.dgreen, lt * 5); return [1.02 + .05 * qd(lt, dur), 135, 230]; },
+};
+Object.assign(PIX, { hedor_px: HEDOR });
+Object.assign(TRANS, { gh_olor: 'zoomT', gh_cloaca: 'cuboV', gh_cortinas: 'puertas', gh_miasma: 'losas', gh_ley: 'libro', gh_tuneles: 'cubo' });
