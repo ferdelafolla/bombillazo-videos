@@ -525,3 +525,4 @@ Object.assign(NOMBRE, { siesta_px: 'LA SIESTA', navpro_px: 'BOSTON · 1659', cla
 // 26/12/2026: la nariz que no ves y el Gran Hedor de Londres (1858)
 Object.assign(BASE, { narizv_px: hoy, hedor_px: hoy });
 Object.assign(NOMBRE, { narizv_px: 'TU NARIZ', hedor_px: 'LONDRES · 1858' });
+Object.assign(BASE, { tenis_px: hoy }); Object.assign(NOMBRE, { tenis_px: 'LA PISTA' });

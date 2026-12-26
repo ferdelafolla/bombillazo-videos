@@ -1,0 +1,270 @@
+{
+ "id": "2026-12-26_deportes_partido_once_horas",
+ "titulo": "El partido de tenis de 11 horas",
+ "serie": "DEPORTES",
+ "tendencia": "Dato curioso de deporte (resultado cerrado): Isner-Mahut, Wimbledon 2010, 11 h 5 min en tres días, 70-68 en el quinto set; el marcador se paró en 47-47",
+ "fuentes": [
+  "Guinness World Records (Longest professional tennis match): John Isner y Nicolas Mahut, primera ronda de Wimbledon 2010; empezó el 22/06 a las 18:00, siguió el 23/06 y acabó el 24/06 tras 11 horas y 5 minutos",
+  "Olympics.com (Longest tennis match in history): 6-4, 3-6, 6-7, 7-6, 70-68; 11 h 5 min en tres días; el marcador electrónico dejó de funcionar en 47-47 del quinto set porque no estaba programado para más; el quinto set solo duró 8 h 11 min; entonces el último set no tenía desempate y ahora sí (en Wimbledon, desempate en el set final)"
+ ],
+ "remate": "¿AGUANTARÍAS 11 HORAS?",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    0.6,
+    "tic"
+   ],
+   [
+    1.7,
+    "tic"
+   ],
+   [
+    3.07,
+    "zoom"
+   ],
+   [
+    5.19,
+    "zoom"
+   ],
+   [
+    6.82,
+    "golpe"
+   ],
+   [
+    10.16,
+    "zoom"
+   ],
+   [
+    12.99,
+    "zoom"
+   ],
+   [
+    14.55,
+    "chisporroteo"
+   ],
+   [
+    16.2,
+    "zoom"
+   ],
+   [
+    17.0,
+    "brillo"
+   ],
+   [
+    19.54,
+    "zoom_out"
+   ]
+  ],
+  "gancho_lugar": "tenis_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "tenis_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "tenis_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "tenis_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "tenis_px",
+   "escenas": [
+    {
+     "texto": "¡Un partido de tenis que duró ONCE horas!",
+     "tipo": "titulo",
+     "destacar": [
+      "ONCE"
+     ],
+     "accion": "tn_once",
+     "texto_grande": "¡11 HORAS DE TENIS!",
+     "at": [
+      0.069,
+      0.24,
+      0.68,
+      0.8,
+      1.2,
+      1.36,
+      1.84,
+      2.32
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "tenis_px",
+   "escenas": [
+    {
+     "texto": "¿Once horas? ¿Cómo?",
+     "tipo": "icono",
+     "destacar": [
+      "¿Cómo?"
+     ],
+     "accion": "tn_como",
+     "at": [
+      0.12,
+      0.611,
+      1.251
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "tenis_px",
+   "escenas": [
+    {
+     "texto": "Pero en Wimbledon, el último set no tenía desempate… y nadie fallaba.",
+     "tipo": "icono",
+     "destacar": [
+      "desempate…"
+     ],
+     "accion": "tn_regla",
+     "at": [
+      0.12,
+      0.246,
+      0.366,
+      1.126,
+      1.286,
+      1.686,
+      1.926,
+      2.086,
+      2.326,
+      3.286,
+      3.526,
+      4.006
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "tenis_px",
+   "escenas": [
+    {
+     "texto": "Isner y Mahut jugaron TRES días seguidos.",
+     "tipo": "icono",
+     "destacar": [
+      "TRES"
+     ],
+     "accion": "tn_dias",
+     "at": [
+      0.12,
+      0.32,
+      0.4,
+      0.907,
+      1.4,
+      1.76,
+      2.08
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "tenis_px",
+   "escenas": [
+    {
+     "texto": "¡El marcador se colgó en 47 iguales!",
+     "tipo": "icono",
+     "destacar": [
+      "47"
+     ],
+     "accion": "tn_marcador",
+     "at": [
+      0.12,
+      0.291,
+      0.851,
+      1.011,
+      1.251,
+      1.371,
+      2.291
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "tenis_px",
+   "escenas": [
+    {
+     "texto": "Al final ganó Isner: 70 a 68.",
+     "tipo": "icono",
+     "destacar": [
+      "70"
+     ],
+     "accion": "tn_gana",
+     "at": [
+      0.12,
+      0.28,
+      0.6,
+      0.92,
+      1.48,
+      2.12,
+      2.28
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "tenis_px",
+   "escenas": [
+    {
+     "texto": "Por eso ahora hay desempate… nadie quiere otro…",
+     "tipo": "icono",
+     "destacar": [
+      "desempate…"
+     ],
+     "accion": "tn_fin",
+     "at": [
+      0.12,
+      0.216,
+      0.456,
+      0.656,
+      0.776,
+      1.816,
+      2.216,
+      2.536
+     ]
+    }
+   ]
+  }
+ ],
+ "publicacion": {
+  "yt_title": "El partido de tenis de 11 horas (70-68) #Shorts",
+  "cat": 17,
+  "tags": [
+   "chispazo",
+   "tenis",
+   "wimbledon",
+   "isner mahut",
+   "partido más largo",
+   "70-68",
+   "curiosidades",
+   "deportes"
+  ],
+  "text": "El partido de tenis más largo de la historia: John Isner contra Nicolas Mahut, primera ronda de Wimbledon 2010. Duró 11 horas y 5 minutos repartidas en tres días (del 22 al 24 de junio), porque entonces el último set no tenía desempate y había que ganar por dos juegos. El quinto set acabó 70-68 para Isner y solo él duró más de 8 horas. El marcador electrónico se paró en 47-47: no estaba programado para tantos juegos.\n\nHoy el set final tiene desempate.\n\nFuentes: Guinness World Records (Longest professional tennis match); Olympics.com (Longest tennis match in history).\n\n¿Cuánto aguantarías tú: un set o las 11 horas? 🎾\n\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#tenis #wimbledon #deportes #curiosidades #shorts",
+  "tiktok": "11 horas de tenis y el marcador se colgó en 47-47 🎾😵 ¿Aguantarías? 👇 #chispazo #tenis #wimbledon #curiosidades"
+ }
+}

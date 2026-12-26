@@ -2101,3 +2101,69 @@ const HEDOR = {
 };
 Object.assign(PIX, { hedor_px: HEDOR });
 Object.assign(TRANS, { gh_olor: 'zoomT', gh_cloaca: 'cuboV', gh_cortinas: 'puertas', gh_miasma: 'losas', gh_ley: 'libro', gh_tuneles: 'cubo' });
+
+// ===================== 26/12/2026 · DEPORTES: el partido de tenis de 11 horas (Wimbledon 2010, 70-68) =====================
+const P_LISTO = { c: [0, 5], l: .12, h: 0, mi: [-10, -24], md: [9, -25], pi: [-9, 0], pd: [9, 0] };
+const P_DRIVE = { c: [3, 2], l: -.2, h: .12, mi: [-16, -32], md: [19, -36], pi: [-8, 0], pd: [10, 0] };
+const P_REVES = { c: [-3, 2], l: .25, h: -.1, mi: [-17, -34], md: [-12, -36], pi: [-9, 0], pd: [8, 0] };
+// tenista genérico de blanco con raqueta; f = fase del peloteo
+function tenista(x, y, s, f, o = {}) { const p = o.pose || mezcla(P_LISTO, Math.sin(f) > 0 ? P_DRIVE : P_REVES, ss(Math.abs(Math.sin(f)))); sombra(x, y + 1, 14 * s, .35);
+  g.save(); g.translate(x, y); g.scale(s * (o.lado || 1), s); figura(p, { atras: o.atras, ropa: C.white, calzon: '#e9f5ff', pierna: C.skin, media: C.white, manga: .3, pelo: o.pelo || C.dbrown, bota: C.white, can: o.can });
+  const h = [p.md[0], p.md[1] - 9], a = Math.atan2(p.md[1] + 30, p.md[0]) + (o.raq || 0); g.save(); g.translate(h[0], h[1]); g.rotate(a - 1.2); LN([[0, 0], [0, -9]], C.ink, 3); LN([[0, 0], [0, -9]], C.dbrown, 1.5); O(0, -15, 4.5, 6.5, C.ink); O(0, -15, 3.2, 5.2, '#c0f4ff'); LN([[-2, -15], [2, -15]], C.white, .5); LN([[0, -19], [0, -11]], C.white, .5); g.restore();
+  if (o.cinta) { const hb = [p.c[0] + Math.sin(p.l) * 17, -27 + p.c[1] - Math.cos(p.l) * 17]; R(hb[0] - 5, hb[1] - 12, 10, 2, C.red); } g.restore(); }
+function pelotaT(x, y, r = 3) { O(x, y, r + 1, r + 1, C.ink); O(x, y, r, r, '#c8e64a'); R(x - r * .5, y - r * .5, 1, 1, C.white); }
+// pista de hierba en perspectiva con grada y público genérico
+function pistaHierba(t, o = {}) { const cie = o.cielo || ['#0099db', '#2ce8f5', '#c0f4ff'];
+  GRAD(0, 120, cie); if (o.sol !== 0) { O(220, 60, 14, 14, C.yellow, C.ink); brillo(220, 60, 50, '#fee761', .35); }
+  // grada con público que se mueve
+  R(0, 110, PW, 86, '#265c42'); for (let r = 0; r < 5; r++) for (let i = 0; i < 24; i++) { const x = i * 11.5 + (r % 2) * 5, y = 118 + r * 14 + (Math.sin(t * 3 + i + r) > .8 ? -2 : 0), c = ['#e43b44', '#feae34', '#0099db', '#ead4aa', '#b55088', '#ffffff'][(i * 7 + r * 3) % 6]; O(x, y, 4, 4, C.skin); R(x - 4, y + 3, 8, 6, c); } R(0, 184, PW, 12, '#193c3e'); R(0, 184, PW, 2, '#3e8948');
+  // césped con franjas y líneas
+  POLY([[-60, PH], [330, PH], [214, 196], [56, 196]], '#3e8948'); for (let k = 0; k < 9; k++) { const a = 196 + (k / 9) ** 1.6 * 284, b = 196 + ((k + .5) / 9) ** 1.6 * 284; if (k % 2) R(0, a, PW, b - a, '#63c74d'); } R(0, 196, PW, 3, '#265c42');
+  const L = (u, y) => { const k = (y - 196) / 284; return lerp(lerp(70, 200, u), lerp(-30, 300, u), k); };
+  for (const u of [0, 1]) LN([[L(u, 200), 200], [L(u, 470), 470]], C.white, 2); for (const u of [.12, .88]) LN([[L(u, 200), 200], [L(u, 470), 470]], C.white, 1); LN([[L(0, 200), 200], [L(1, 200), 200]], C.white, 2); LN([[L(.12, 228), 228], [L(.88, 228), 228]], C.white, 1); LN([[L(.5, 228), 228], [L(.5, 330), 330]], C.white, 1); LN([[L(.12, 330), 330], [L(.88, 330), 330]], C.white, 1);
+  // red
+  const ny = 250; RO(L(0, ny) - 6, ny - 24, 3, 26, '#3a4466'); RO(L(1, ny) + 3, ny - 24, 3, 26, '#3a4466'); for (let x = L(0, ny) - 4; x < L(1, ny) + 4; x += 4) LN([[x, ny - 22], [x, ny]], 'rgba(24,20,37,.55)', 1); for (let y = ny - 22; y < ny; y += 4) LN([[L(0, ny) - 4, y], [L(1, ny) + 4, y]], 'rgba(24,20,37,.55)', 1); R(L(0, ny) - 4, ny - 24, L(1, ny) - L(0, ny) + 8, 3, C.white); }
+// peloteo: jugador del fondo y del primer plano y la bola que va y viene
+function peloteo(t, v = 1, o = {}) { const T = 1.1 / v, u = (t % (2 * T)) / T, ida = u < 1, k = ida ? u : u - 1, A = [118, 218], B = [176, 300], P = ida ? [A, B] : [B, A];
+  const fx = 118 + Math.sin(t * 1.3) * 10, nx = 172 + Math.sin(t * 1.1 + 1) * 14;
+  tenista(fx, 222, .72, t * Math.PI / T + Math.PI, { atras: 0, pelo: '#3e2731', can: o.can, cinta: 1 });
+  const bx = lerp(P[0][0], P[1][0], k), by = lerp(P[0][1] - 34, P[1][1] - 40, k) - Math.sin(k * Math.PI) * 50; sombra(bx, lerp(P[0][1], P[1][1], k), 3, .3); pelotaT(bx, by, 2.5 + (by - 180) / 60);
+  tenista(nx, 304, 1.35, t * Math.PI / T, { atras: 1, pelo: '#b86f50', can: o.can }); }
+function tablero(x, y, w, filas, o = {}) { RO(x - w / 2, y, w, 18 + filas.length * 20, '#193c3e'); R(x - w / 2, y, w, 3, '#3e8948'); filas.forEach(([n, v, c], i) => { const yy = y + 16 + i * 20; TXT(n, x - w / 2 + 40, yy, C.white, 10, '#193c3e'); RO(x + w / 2 - 50, yy - 8, 42, 16, C.ink); TXT(String(v), x + w / 2 - 29, yy, c || C.yellow, 12, C.ink); }); }
+const TENIS = {
+  idle(t) { pistaHierba(t); peloteo(t); },
+  tn_once(lt, dur, t) { pistaHierba(t); peloteo(t, 1.2); const k = lt / dur; RELOJ(44, 232, 20, t * 1.6, C.green);
+    const h = Math.min(11, Math.floor(k * 13)); RO(20, 258, 48, 16, C.ink); TXT(h + ' h', 44, 266, C.yellow, 11); return [1.02 + .03 * qd(lt, dur), 135, 240]; },
+  tn_como(lt, dur, t) { pistaHierba(t, { sol: 0 }); g.globalAlpha = .5; R(0, 0, PW, PH, '#193c3e'); g.globalAlpha = 1;
+    tio(135, 242, { t, fijo: 1, ropa: C.white, luz: '#c0cbdc', pelo: '#3e2731', ojos: 'media', boca: 'o', sudor: 1, gira: Math.sin(t * 2) * .06, hombros: -4, extra: () => { RO(-33, -24, 66, 7, C.red); R(-33, -24, 66, 2, C.pink); } });
+    for (const [x, y, d] of [[60, 210, 0], [214, 222, .3]]) { const a = muelle(paso(lt, .2 + d, .5)); g.save(); g.translate(x, y); g.scale(a, a); TXT('?', 0, 0, C.yellow, 36); g.restore(); }
+    CARTEL('¿11 HORAS? ¿CÓMO?', C.green, lt * 5); return [1.02 + .04 * qd(lt, dur), 135, 240]; },
+  tn_regla(lt, dur, t) { pistaHierba(t); peloteo(t, 1.5);
+    // cartel de la regla
+    RO(40, 76, 190, 62, C.white); R(40, 76, 190, 14, C.green); TXT('SET FINAL', 135, 83, C.white, 10, C.green); TXT('GANAR POR 2 JUEGOS', 135, 102, C.ink, 11, C.white); TXT('DESEMPATE', 135, 124, '#8b9bb4', 13, C.white);
+    if (lt > 1.6) { const k = paso(lt, 1.6, .25), s = lerp(2, 1, ss(k)); g.globalAlpha = k; g.save(); g.translate(135, 124); g.scale(s, s); LN([[-46, -8], [46, 8]], C.red, 4); LN([[-46, 8], [46, -8]], C.red, 4); g.restore(); g.globalAlpha = 1; }
+    // contador de juegos: iguales todo el rato
+    const n = 6 + Math.floor(clamp((lt - 2.6) / .3, 0, 40)), m = n + (Math.floor((lt - 2.6) / .15) % 2 && lt > 2.6 ? 0 : 0); RO(84, 148, 102, 28, C.ink); TXT(n + ' - ' + m, 135, 162, C.yellow, 16);
+    if (lt > 2.8 && (lt * 3.3 % 1) < .5) GRITO('¡JUEGO!', lt * 3.3 % 2 < 1 ? 70 : 204, 196, .9, C.yellow, .45);
+    CARTEL(lt < 3.2 ? 'SIN DESEMPATE' : '...Y NADIE FALLABA', C.green, lt < 3.2 ? lt * 5 : (lt - 3.2) * 5); return [1.02 + .03 * qd(lt, dur), 135, 230]; },
+  tn_dias(lt, dur, t) { FONDO(t, ['#193c3e', '#265c42', '#193c3e'], '#63c74d');
+    const dias = [['22 JUN', 0], ['23 JUN', 1], ['24 JUN', 0]]; dias.forEach(([d, noche], i) => { const k = back(paso(lt, .15 + i * .55, .4)); if (k <= 0) return; const x = 47 + i * 88, y = 150, w = 80, h = 136;
+      g.save(); g.translate(x, y + h / 2); g.scale(k, k); g.translate(-x, -y - h / 2); RO(x - w / 2, y, w, h, C.ink); g.save(); g.beginPath(); g.rect(x - w / 2, y, w, h); g.clip(); g.translate(x - w / 2, y - 60); g.scale(w / PW, w / PW);
+      pistaHierba(t, { cielo: noche ? ['#181425', '#262b44', '#3a4466'] : ['#0099db', '#2ce8f5', '#c0f4ff'], sol: noche ? 0 : 1 }); peloteo(t + i, 1, { can: i * .35 }); if (noche) { g.globalAlpha = .45; R(0, 0, PW, PH, '#181425'); g.globalAlpha = 1; O(220, 60, 14, 14, '#ead4aa', C.ink); } g.restore();
+      RO(x - 30, y + h - 24, 60, 18, noche ? C.navy : C.yellow); TXT(d, x, y + h - 15, noche ? C.white : C.ink, 10, noche ? C.navy : C.yellow); RO(x - 22, y - 22, 44, 18, C.white); TXT('DÍA ' + (i + 1), x, y - 13, C.green, 10, C.white); g.restore(); });
+    CARTEL('¡TRES DÍAS SEGUIDOS!', C.green, lt * 5); return [1.02 + .03 * qd(lt, dur), 135, 220]; },
+  tn_marcador(lt, dur, t) { pistaHierba(t, { sol: 0 }); g.globalAlpha = .55; R(0, 0, PW, PH, '#181425'); g.globalAlpha = 1;
+    const n = Math.min(47, 40 + Math.floor(lt / .16)), roto = lt > 1.4, flk = roto && Math.sin(t * 47) > .2;
+    RO(28, 156, 214, 120, '#3a4466'); R(28, 156, 214, 4, '#5a6988'); RO(38, 168, 194, 98, C.ink); for (const [i, nm] of [[0, 'ISNER'], [1, 'MAHUT']]) { const y = 192 + i * 46; TXT(nm, 86, y, C.white, 13, C.ink); RO(156, y - 16, 64, 32, '#181425', '#3a4466'); if (!roto || flk) TXT(String(n), 188, y, roto ? '#e43b44' : C.yellow, 22, '#181425'); else for (let q = 0; q < 14; q++) R(158 + hsh(q, Math.floor(t * 20), i) * 58, y - 14 + hsh(q, 3, Math.floor(t * 20)) * 28, 6, 2, '#5a6988'); }
+    if (roto) { for (let i = 0; i < 10; i++) { const q = ((lt - 1.4) * 1.6 + i / 10) % 1; R(214 + Math.cos(i * 2.4) * q * 40, 160 - q * 30 + q * q * 60, 2, 2, i % 2 ? C.yellow : C.orange); } if (Math.sin(t * 9) > -.3) { RO(70, 276, 130, 20, C.red); TXT('ERROR', 135, 286, C.white, 12, C.red); } }
+    CARTEL(roto ? '¡SE COLGÓ EN 47-47!' : 'EL MARCADOR...', roto ? C.crimson : C.green, roto ? (lt - 1.4) * 5 : lt * 5); return [1.03 + (roto && lt < 1.6 ? .02 * Math.sin(lt * 80) : 0), 135, 226]; },
+  tn_gana(lt, dur, t) { pistaHierba(t); const fest = festeja(lt * 1.4);
+    tenista(110, 300, 1.4, 0, { pose: fest, atras: 0, pelo: '#3e2731' }); tenista(214, 252, .8, 0, { pose: P_CANSA, atras: 0, pelo: '#b86f50', can: 1 });
+    const a = muelle(paso(lt, .9, .6)); g.save(); g.translate(135, 168); g.scale(a, a); RO(-70, -24, 140, 48, C.ink); TXT('70 - 68', 0, 1, C.yellow, 26); g.restore(); confeti(lt - 1.2, 40, 135, 170, 3);
+    CARTEL('¡GANÓ EN EL QUINTO SET!', C.green, lt * 5); return [1.02 + .04 * qd(lt, dur), 135, 236]; },
+  tn_fin(lt, dur, t) { pistaHierba(t); peloteo(t, 1.2);
+    RO(40, 76, 190, 62, C.white); R(40, 76, 190, 14, C.green); TXT('SET FINAL, HOY', 135, 83, C.white, 10, C.green); TXT('DESEMPATE', 135, 112, C.green, 15, C.white); if (lt > .7) { const b = back(paso(lt, .7, .3)); g.save(); g.translate(206, 112); g.scale(b, b); LN([[-8, 0], [-2, 6], [9, -7]], C.ink, 6); LN([[-8, 0], [-2, 6], [9, -7]], C.lime, 3); g.restore(); }
+    RELOJ(44, 232, 20, -t * 1.6, C.green); CARTEL('¡NADIE QUIERE OTRO!', C.crimson, (lt - 1.2) * 5); return [1.02 + .03 * qd(lt, dur), 135, 240]; },
+};
+Object.assign(PIX, { tenis_px: TENIS });
+Object.assign(TRANS, { tn_como: 'zoomT', tn_regla: 'puertas', tn_dias: 'cuboV', tn_marcador: 'losas', tn_gana: 'libro', tn_fin: 'panel' });

@@ -1,0 +1,295 @@
+{
+ "id": "2026-12-26_historia_gran_hedor",
+ "titulo": "El Gran Hedor de Londres: el río que paró el Parlamento",
+ "serie": "HISTORIA",
+ "tendencia": "Caso histórico: el Gran Hedor de Londres (verano de 1858) y las cloacas de Bazalgette",
+ "fuentes": [
+  "London Museum (A very smelly summer in the city: the Great Stink of 1858): verano caluroso de 1858, la suciedad «se cocía» con el calor; cortinas y persianas empapadas en cloruro de cal; la gente culpaba al olor («miasma»); el cólera y el tifus se extendían; la ley propuesta por Disraeli se aprobó en solo 18 días; los túneles de ladrillo de Bazalgette siguen siendo la base de las cloacas de Londres",
+  "History.co.uk (The Great Stink: London's unbearable summer of 1858): más de 30 °C; el Támesis bajo y lleno de residuos; las persianas del Parlamento empapadas en cloruro de cal; el diputado John Brady pidió trasladar las sesiones fuera de Londres (se habló de Oxford, Edimburgo o Dublín); Disraeli presentó la ley el 15/07/1858 y el 2/08 ya era ley; 85 millas de colectores y 1.100 de cloacas; obras de 1859 a 1875"
+ ],
+ "remate": "¿TE IMAGINAS EL OLOR?",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    4.25,
+    "pop"
+   ],
+   [
+    6.1,
+    "zoom"
+   ],
+   [
+    6.5,
+    "pop"
+   ],
+   [
+    7.74,
+    "zoom"
+   ],
+   [
+    10.4,
+    "chisporroteo"
+   ],
+   [
+    12.3,
+    "zoom"
+   ],
+   [
+    13.0,
+    "grifo"
+   ],
+   [
+    15.24,
+    "zoom"
+   ],
+   [
+    18.09,
+    "zoom"
+   ],
+   [
+    20.6,
+    "golpe"
+   ],
+   [
+    21.82,
+    "zoom"
+   ],
+   [
+    25.0,
+    "zoom_out"
+   ]
+  ],
+  "gancho_lugar": "hedor_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "hedor_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "hedor_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "hedor_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "hedor_px",
+   "escenas": [
+    {
+     "texto": "Londres, 1858: ¡el río apestaba TANTO… que el Parlamento quiso huir!",
+     "tipo": "titulo",
+     "destacar": [
+      "TANTO…"
+     ],
+     "accion": "gh_rio",
+     "texto_grande": "EL RÍO QUE APESTABA",
+     "at": [
+      0.14,
+      0.912,
+      2.783,
+      2.947,
+      3.158,
+      3.789,
+      4.526,
+      4.596,
+      4.702,
+      5.193,
+      5.474
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "hedor_px",
+   "escenas": [
+    {
+     "texto": "¿A qué olía así el Támesis?",
+     "tipo": "icono",
+     "destacar": [
+      "Támesis?"
+     ],
+     "accion": "gh_olor",
+     "at": [
+      0.12,
+      0.214,
+      0.354,
+      0.635,
+      0.775,
+      0.916
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "hedor_px",
+   "escenas": [
+    {
+     "texto": "A cloaca: todo iba a parar al río… y el calor lo cocía.",
+     "tipo": "icono",
+     "destacar": [
+      "cloaca:"
+     ],
+     "accion": "gh_cloaca",
+     "at": [
+      0.12,
+      0.26,
+      1.172,
+      1.383,
+      1.488,
+      1.593,
+      1.804,
+      1.944,
+      2.471,
+      2.541,
+      2.646,
+      3.067,
+      3.348
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "hedor_px",
+   "escenas": [
+    {
+     "texto": "Los diputados empaparon las cortinas en cloruro de cal.",
+     "tipo": "icono",
+     "destacar": [
+      "cortinas"
+     ],
+     "accion": "gh_cortinas",
+     "at": [
+      0.12,
+      0.307,
+      0.822,
+      1.313,
+      1.418,
+      1.874,
+      2.015,
+      2.401,
+      2.506
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "hedor_px",
+   "escenas": [
+    {
+     "texto": "Y creían que el mismísimo OLOR traía el cólera.",
+     "tipo": "icono",
+     "destacar": [
+      "OLOR"
+     ],
+     "accion": "gh_miasma",
+     "at": [
+      0.12,
+      0.2,
+      0.586,
+      0.691,
+      0.796,
+      1.463,
+      1.673,
+      1.989,
+      2.094
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "hedor_px",
+   "escenas": [
+    {
+     "texto": "En solo 18 días aprobaron una ley para hacer cloacas nuevas.",
+     "tipo": "icono",
+     "destacar": [
+      "18"
+     ],
+     "accion": "gh_ley",
+     "at": [
+      0.12,
+      0.19,
+      0.435,
+      0.997,
+      1.348,
+      1.909,
+      2.12,
+      2.33,
+      2.435,
+      2.681,
+      3.102
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "hedor_px",
+   "escenas": [
+    {
+     "texto": "Sus túneles de ladrillo siguen funcionando hoy… y todo, por un verano en…",
+     "tipo": "icono",
+     "destacar": [
+      "hoy…"
+     ],
+     "accion": "gh_tuneles",
+     "at": [
+      0.12,
+      0.214,
+      0.53,
+      0.6,
+      1.056,
+      1.337,
+      1.828,
+      2.39,
+      2.53,
+      3.021,
+      3.126,
+      3.232,
+      3.653
+     ]
+    }
+   ]
+  }
+ ],
+ "publicacion": {
+  "yt_title": "El Gran Hedor de Londres: el río que paró el Parlamento #Shorts",
+  "cat": 27,
+  "tags": [
+   "chispazo",
+   "gran hedor",
+   "great stink",
+   "londres 1858",
+   "támesis",
+   "historia",
+   "bazalgette",
+   "cloacas",
+   "curiosidades"
+  ],
+  "text": "En el verano de 1858, con más de 30 grados, el Támesis apestaba tanto que en el Parlamento empaparon cortinas y persianas en cloruro de cal y hubo quien pidió llevarse las sesiones fuera de Londres. Las cloacas vertían al río y el calor «cocía» la suciedad. Mucha gente creía que el propio olor (el «miasma») traía enfermedades como el cólera. La ley para construir una red nueva de cloacas se aprobó en solo 18 días, y el ingeniero Joseph Bazalgette levantó colectores de ladrillo que aún hoy son la base de las cloacas de Londres.\n\nFuentes: London Museum (The Great Stink of 1858); History.co.uk (The Great Stink: London's unbearable summer of 1858).\n\n¿Cuál es el peor olor que has sufrido en verano?\n\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#historia #londres #curiosidades #shorts",
+  "tiktok": "Londres, 1858: el río olía tan mal que el Parlamento quiso huir 🤢 ¿El peor olor que has sufrido? 👇 #chispazo #historia #londres #curiosidades"
+ }
+}

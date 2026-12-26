@@ -1,0 +1,282 @@
+{
+ "id": "2026-12-26_participa_nariz_invisible",
+ "titulo": "¿Ves tu nariz? Cierra un ojo y mira",
+ "serie": "PARTICIPA",
+ "tendencia": "Participativo: tu nariz está siempre delante y no la ves (cierra un ojo y aparece; el cerebro la borra)",
+ "fuentes": [
+  "Live Science (Why don't you usually see your nose?): cierra un ojo y mira al frente: verás una mancha borrosa en la visión periférica, tu nariz; el cerebro construye un modelo y descarta lo que ya conoce (M. Webster, Univ. de Nevada, Reno: «no eres consciente de tu nariz porque ya la conoces»; si intentas verla, la ves)",
+  "IFLScience (Why don't we see our own noses all the time?, 2026): la nariz tapa en torno al 15 % del campo de cada ojo; con los dos ojos, lo que tapa a uno lo ve el otro («transparencia binocular») y el cerebro la edita; está demasiado cerca para enfocarla"
+ ],
+ "remate": "¿LA ESTÁS VIENDO?",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "sfx": [
+   [
+    0.45,
+    "brillo"
+   ],
+   [
+    2.52,
+    "zoom"
+   ],
+   [
+    6.2,
+    "zoom"
+   ],
+   [
+    8.35,
+    "zoom"
+   ],
+   [
+    12.75,
+    "pelar"
+   ],
+   [
+    14.9,
+    "pop"
+   ],
+   [
+    15.68,
+    "zoom"
+   ],
+   [
+    16.25,
+    "tic"
+   ],
+   [
+    17.95,
+    "zoom_out"
+   ],
+   [
+    19.2,
+    "brillo"
+   ]
+  ],
+  "gancho_lugar": "narizv_px",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "narizv_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "narizv_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "narizv_px",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "narizv_px",
+   "escenas": [
+    {
+     "texto": "¡Tu nariz está en TODO lo que miras!",
+     "tipo": "titulo",
+     "destacar": [
+      "TODO"
+     ],
+     "accion": "nv_todo",
+     "texto_grande": "¿VES TU NARIZ?",
+     "at": [
+      0.06,
+      0.16,
+      0.6,
+      0.8,
+      1.24,
+      1.44,
+      1.6,
+      1.76
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "narizv_px",
+   "escenas": [
+    {
+     "texto": "Entonces… ¿por qué no la ves?",
+     "tipo": "icono",
+     "destacar": [
+      "ves?"
+     ],
+     "accion": "nv_porque",
+     "at": [
+      0.12,
+      1.24,
+      1.44,
+      1.56,
+      1.72,
+      1.96
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "narizv_px",
+   "escenas": [
+    {
+     "texto": "Pero sí la ves: cierra un ojo… ¡AHÍ está!",
+     "tipo": "icono",
+     "destacar": [
+      "¡AHÍ"
+     ],
+     "accion": "nv_cierra",
+     "at": [
+      0.12,
+      0.45,
+      0.61,
+      0.77,
+      1.41,
+      1.65,
+      1.81,
+      2.37,
+      2.69
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "narizv_px",
+   "escenas": [
+    {
+     "texto": "Con los dos abiertos, cada ojo ve lo que la nariz le tapa al otro.",
+     "tipo": "icono",
+     "destacar": [
+      "tapa"
+     ],
+     "accion": "nv_ojos",
+     "at": [
+      0.12,
+      0.213,
+      0.373,
+      0.533,
+      1.253,
+      1.573,
+      1.893,
+      2.053,
+      2.173,
+      2.293,
+      2.373,
+      2.773,
+      2.853,
+      3.133,
+      3.253
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "narizv_px",
+   "escenas": [
+    {
+     "texto": "Y tu cerebro la BORRA, porque nunca cambia.",
+     "tipo": "icono",
+     "destacar": [
+      "BORRA,"
+     ],
+     "accion": "nv_borra",
+     "at": [
+      0.12,
+      0.28,
+      0.4,
+      0.84,
+      1.0,
+      1.587,
+      1.8,
+      2.08
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "narizv_px",
+   "escenas": [
+    {
+     "texto": "Para él, es un mueble más de la casa.",
+     "tipo": "icono",
+     "destacar": [
+      "mueble"
+     ],
+     "accion": "nv_mueble",
+     "at": [
+      0.12,
+      0.32,
+      0.64,
+      0.8,
+      0.96,
+      1.28,
+      1.44,
+      1.52,
+      1.68
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "narizv_px",
+   "escenas": [
+    {
+     "texto": "Y ahora que lo sabes… ya no dejas de verla, porque tu nariz…",
+     "tipo": "icono",
+     "destacar": [
+      "verla,"
+     ],
+     "accion": "nv_fin",
+     "at": [
+      0.12,
+      0.208,
+      0.528,
+      0.688,
+      0.848,
+      1.648,
+      1.808,
+      1.968,
+      2.248,
+      2.368,
+      3.008,
+      3.288,
+      3.408
+     ]
+    }
+   ]
+  }
+ ],
+ "publicacion": {
+  "yt_title": "¿Ves tu nariz? Cierra un ojo y mira #Shorts",
+  "cat": 28,
+  "tags": [
+   "chispazo",
+   "nariz",
+   "por qué no veo mi nariz",
+   "cerebro",
+   "visión",
+   "ilusión",
+   "curiosidades",
+   "pruébalo"
+  ],
+  "text": "Tu nariz está en todo lo que miras, pero casi nunca la ves. Cierra un ojo y mira al frente: aparece una mancha borrosa a un lado. Es tu nariz. Con los dos ojos abiertos, lo que la nariz le tapa a un ojo lo ve el otro, y el cerebro, que ya la conoce y no cambia, la deja fuera de lo que notas.\n\nCuriosidad: en cuanto intentas verla, la ves… y cuesta dejar de verla.\n\nFuentes: Live Science (Why don't you usually see your nose?); IFLScience (Why don't we see our own noses all the time?).\n\n¿La estás viendo ahora? 👃\n\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#curiosidades #cerebro #pruebalo #ciencia #shorts",
+  "tiktok": "Cierra un ojo… ¿ves tu nariz? 👃 Ahora ya no podrás dejar de verla 😅 #chispazo #curiosidades #cerebro #pruebalo"
+ }
+}
