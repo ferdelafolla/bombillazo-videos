@@ -2178,3 +2178,5 @@ Object.assign(TRANS, { tn_como: 'zoomT', tn_regla: 'puertas', tn_dias: 'cuboV', 
 Object.assign(PIX, HDE);
 Object.assign(TRANS, { esconde: 'latigo', cierra: 'punch', mancha: 'punch', borra: 'latigo', agujero: 'cuboV', bizco: 'punch', masm: 'latigo' });
 Object.assign(TRANS, { gira: 'punch', seis: 'latigo', vuelta: 'punch', engancha: 'cuboV', misma: 'latigo', izquierda: 'punch', fin: 'latigo', juicio: 'latigo', delito: 'puertas', abogado: 'punch', ropa: 'latigo', ratas: 'cuboV', gatos: 'punch', propia: 'punch', arbitro: 'latigo', penalti: 'libro', cada36: 'punch', publico: 'latigo', sancion: 'cuboV' });
+Object.assign(TRANS, { pared: 'punch', fuerte: 'latigo', ya: 'punch', sube: 'punch', orden: 'latigo', ano: 'cuboV', musculo: 'punch', nombre: 'latigo', cafe: 'punch', pasa: 'cuboV', luz: 'latigo', medico: 'punch', lengua: 'punch', bacterias: 'latigo', saliva: 'cuboV', festin: 'punch', gases: 'latigo', abierta: 'punch' });
+SIN_TR.add('sigue'); SIN_TR.add('suelta');

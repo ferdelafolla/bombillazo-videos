@@ -1,0 +1,319 @@
+{
+ "id": "2026-12-27_cuerpo_parpado_tiembla",
+ "titulo": "¿Te tiembla el ojo solo? Esto es lo que pasa",
+ "serie": "CUERPO",
+ "tendencia": "27/12/2026: formato viral comprobado (investigación de outliers en español)",
+ "fuentes": [
+  "Cleveland Clinic, Eye Twitching: la mioquimia es el tipo más común, tirones pequeños sobre todo en los párpados, en especial los de abajo; suele ser inofensiva; desencadenantes: estrés, poco sueño, cafeína, nicotina, luz intensa, vista cansada, fatiga; ir al oculista si es constante o afecta a la vista",
+  "Mayo Clinic, Eye twitching: la mioquimia suele irse sola en días o semanas; desencadenantes: alcohol, luz intensa, exceso de cafeína, vista cansada, fatiga, estrés; pedir cita si no se va en unas semanas o si el párpado se cierra del todo con cada tirón"
+ ],
+ "remate": "",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "viral": true,
+  "sfx": [
+   [
+    0.2,
+    "golpe"
+   ],
+   [
+    1.8,
+    "zoom"
+   ],
+   [
+    6.1,
+    "zoom"
+   ],
+   [
+    6.9,
+    "pop"
+   ],
+   [
+    9.6,
+    "zoom"
+   ],
+   [
+    13.8,
+    "pop"
+   ],
+   [
+    14.6,
+    "zoom"
+   ],
+   [
+    18.0,
+    "zoom"
+   ],
+   [
+    22.0,
+    "zoom"
+   ],
+   [
+    24.2,
+    "brillo"
+   ],
+   [
+    25.6,
+    "zoom_out"
+   ]
+  ],
+  "gancho_lugar": "ojo_hd",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "ojo_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "ojo_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "ojo_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "publicacion": {
+  "yt_title": "¿Te tiembla el ojo SOLO? Esto es lo que pasa 👁️ #Shorts",
+  "cat": 28,
+  "tags": [
+   "chispazo",
+   "párpado",
+   "ojo",
+   "tic",
+   "mioquimia",
+   "cuerpo humano",
+   "curiosidades",
+   "salud"
+  ],
+  "text": "Ese temblor del párpado casi siempre es mioquimia: pequeños tirones de un músculo del párpado, sobre todo en el de abajo. Lo disparan el estrés, dormir poco, la cafeína, la luz fuerte o cansar la vista, y suele irse solo en unos días. Si dura semanas, si el párpado se cierra del todo o notas cambios en la vista, consulta a un médico.\n\nFuentes: Cleveland Clinic (Eye Twitching); Mayo Clinic (Eye twitching).\nVídeo divulgativo: no sustituye la consulta médica.\n\n¿Cuántos cafés llevas hoy? 👇\n\n📤 Mándaselo a quien le tiemble el ojo.\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#ojo #cuerpohumano #curiosidades #chispazo",
+  "tiktok": "¿A ti también te tiembla el ojo? 👁️ ¿Cuántos cafés llevas? #ojo #cuerpohumano #curiosidades #chispazo",
+  "instagram": "Ese tic del párpado tiene nombre 👁️ Mándaselo a quien le tiemble el ojo. Voz sintética y animación hechas con herramientas digitales. #ojo #cuerpohumano #curiosidades #chispazo"
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "ojo_hd",
+   "escenas": [
+    {
+     "texto": "¿Te tiembla el ojo SOLO?",
+     "tipo": "titulo",
+     "destacar": [
+      "SOLO?"
+     ],
+     "accion": "tiembla",
+     "texto_grande": "¿TE TIEMBLA EL OJO?",
+     "lineas": [
+      "¿TE TIEMBLA",
+      "EL OJO?"
+     ],
+     "at": [
+      0.124,
+      0.2,
+      0.52,
+      0.64,
+      0.96
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "ojo_hd",
+   "escenas": [
+    {
+     "texto": "Tranquilo: casi siempre es un músculo del párpado que da tironcitos.",
+     "tipo": "icono",
+     "destacar": [
+      "músculo"
+     ],
+     "accion": "musculo",
+     "at": [
+      0.12,
+      1.32,
+      1.6,
+      1.88,
+      2.0,
+      2.12,
+      2.56,
+      2.707,
+      3.12,
+      3.24,
+      3.36
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "ojo_hd",
+   "escenas": [
+    {
+     "texto": "Se llama mioquimia, y suele dar en el párpado de abajo.",
+     "tipo": "icono",
+     "destacar": [
+      "mioquimia,",
+      "abajo."
+     ],
+     "accion": "nombre",
+     "at": [
+      0.12,
+      0.24,
+      0.68,
+      1.613,
+      1.72,
+      1.96,
+      2.12,
+      2.28,
+      2.387,
+      2.72,
+      2.84
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "ojo_hd",
+   "escenas": [
+    {
+     "texto": "Pero ¿qué lo dispara? El estrés, dormir poco… y el CAFÉ.",
+     "tipo": "icono",
+     "destacar": [
+      "CAFÉ."
+     ],
+     "accion": "cafe",
+     "at": [
+      0.12,
+      0.64,
+      0.8,
+      0.92,
+      1.88,
+      2.16,
+      2.76,
+      3.2,
+      3.933,
+      4.04,
+      4.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "ojo_hd",
+   "escenas": [
+    {
+     "texto": "Son tirones pequeños, y suelen irse solos en unos días.",
+     "tipo": "icono",
+     "destacar": [
+      "solos"
+     ],
+     "accion": "pasa",
+     "at": [
+      0.12,
+      0.28,
+      0.76,
+      1.32,
+      1.44,
+      1.84,
+      2.04,
+      2.32,
+      2.44,
+      2.72
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "ojo_hd",
+   "escenas": [
+    {
+     "texto": "Y hay más: también lo empeoran la luz fuerte y cansar la VISTA.",
+     "tipo": "icono",
+     "destacar": [
+      "VISTA."
+     ],
+     "accion": "luz",
+     "at": [
+      0.12,
+      0.21,
+      0.37,
+      1.01,
+      1.29,
+      1.41,
+      1.89,
+      1.97,
+      2.25,
+      2.69,
+      2.85,
+      3.17,
+      3.29
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "ojo_hd",
+   "escenas": [
+    {
+     "texto": "Si dura semanas o te cierra el ojo del todo, ve al médico.",
+     "tipo": "icono",
+     "destacar": [
+      "médico."
+     ],
+     "accion": "medico",
+     "at": [
+      0.12,
+      0.24,
+      0.56,
+      1.04,
+      1.12,
+      1.32,
+      1.56,
+      1.68,
+      1.92,
+      2.08,
+      2.56,
+      2.72,
+      2.88
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "lugar": "ojo_hd",
+   "escenas": [
+    {
+     "texto": "¿Cuántos cafés llevas hoy?",
+     "tipo": "icono",
+     "destacar": [
+      "cafés"
+     ],
+     "accion": "fin",
+     "at": [
+      0.12,
+      0.56,
+      0.8,
+      1.16
+     ]
+    }
+   ]
+  }
+ ]
+}

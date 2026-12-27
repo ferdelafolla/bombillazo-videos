@@ -1,0 +1,313 @@
+{
+ "id": "2026-12-27_cuerpo_aliento_manana",
+ "titulo": "¿Por qué apesta tu boca al despertar?",
+ "serie": "CUERPO",
+ "tendencia": "27/12/2026: formato viral comprobado (investigación de outliers en español)",
+ "fuentes": [
+  "Cleveland Clinic (2026), «How To Stop Morning Breath»: es completamente normal; de noche la producción de saliva baja y las bacterias se multiplican; de día la saliva arrastra restos de comida y bacterias; al descomponer los restos sueltan compuestos malolientes, a veces parecidos al azufre; la superficie rugosa de la lengua es su casa",
+  "Harvard Health (2026), «Why do I have bad breath in the morning?»: millones de bacterias en la boca; la saliva se seca y se multiplican; incluso con dientes y encías sanos, son las bacterias de la lengua; respirar por la boca al dormir lo causa"
+ ],
+ "remate": "",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "viral": true,
+  "sfx": [
+   [
+    0.2,
+    "golpe"
+   ],
+   [
+    2.6,
+    "zoom"
+   ],
+   [
+    5.0,
+    "pop"
+   ],
+   [
+    5.8,
+    "zoom"
+   ],
+   [
+    8.1,
+    "zoom"
+   ],
+   [
+    13.5,
+    "zoom"
+   ],
+   [
+    15.0,
+    "pop"
+   ],
+   [
+    17.0,
+    "zoom"
+   ],
+   [
+    19.5,
+    "zoom"
+   ],
+   [
+    22.5,
+    "golpe"
+   ],
+   [
+    23.4,
+    "zoom_out"
+   ]
+  ],
+  "gancho_lugar": "boca_hd",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "boca_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "boca_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "boca_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "publicacion": {
+  "yt_title": "¿Por qué APESTA tu boca al despertar? 🤢 #Shorts",
+  "cat": 28,
+  "tags": [
+   "chispazo",
+   "aliento",
+   "mal aliento",
+   "boca",
+   "bacterias",
+   "cuerpo humano",
+   "curiosidades",
+   "ciencia"
+  ],
+  "text": "El mal aliento de por la mañana es normal. De noche casi no fabricas saliva, que de día va arrastrando restos de comida y bacterias. Las bacterias de la lengua se multiplican, se comen esos restos y sueltan gases que huelen a azufre. Si duermes con la boca abierta, la boca se seca más y es peor.\n\nFuentes: Cleveland Clinic (How To Stop Morning Breath); Harvard Health (Why do I have bad breath in the morning?).\nVídeo divulgativo: no sustituye la consulta médica.\n\n¿A quién le has dado hoy los buenos días? 👇\n\n📤 Mándaselo a quien te da los buenos días.\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#aliento #cuerpohumano #curiosidades #chispazo",
+  "tiktok": "Etiqueta a quien te da los buenos días 🤢 #aliento #cuerpohumano #curiosidades #chispazo",
+  "instagram": "Por qué tu boca apesta al despertar 🤢 Mándaselo a quien te da los buenos días. Voz sintética y animación hechas con herramientas digitales. #aliento #cuerpohumano #curiosidades #chispazo"
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "boca_hd",
+   "escenas": [
+    {
+     "texto": "Por la mañana tu boca APESTA.",
+     "tipo": "titulo",
+     "destacar": [
+      "APESTA."
+     ],
+     "accion": "apesta",
+     "texto_grande": "¿POR QUÉ APESTA TU BOCA?",
+     "lineas": [
+      "¿POR QUÉ APESTA",
+      "TU BOCA?"
+     ],
+     "at": [
+      0.08,
+      0.24,
+      0.4,
+      0.96,
+      1.12,
+      1.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "boca_hd",
+   "escenas": [
+    {
+     "texto": "Y no es culpa de los dientes: es tu LENGUA.",
+     "tipo": "icono",
+     "destacar": [
+      "LENGUA."
+     ],
+     "accion": "lengua",
+     "at": [
+      0.12,
+      0.227,
+      0.387,
+      0.547,
+      0.787,
+      0.947,
+      1.067,
+      1.947,
+      2.147,
+      2.387
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "boca_hd",
+   "escenas": [
+    {
+     "texto": "Ahí viven millones de bacterias.",
+     "tipo": "icono",
+     "destacar": [
+      "millones"
+     ],
+     "accion": "bacterias",
+     "at": [
+      0.12,
+      0.28,
+      0.68,
+      1.28,
+      1.36
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "boca_hd",
+   "escenas": [
+    {
+     "texto": "De día, la saliva las va barriendo… pero al dormir, casi se apaga.",
+     "tipo": "icono",
+     "destacar": [
+      "saliva",
+      "apaga."
+     ],
+     "accion": "saliva",
+     "at": [
+      0.12,
+      0.32,
+      0.64,
+      0.76,
+      1.16,
+      1.32,
+      1.48,
+      2.44,
+      2.627,
+      2.72,
+      3.44,
+      3.8,
+      3.96
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "boca_hd",
+   "escenas": [
+    {
+     "texto": "Sin saliva, se dan un FESTÍN con los restos de comida.",
+     "tipo": "icono",
+     "destacar": [
+      "FESTÍN"
+     ],
+     "accion": "festin",
+     "at": [
+      0.12,
+      0.28,
+      0.88,
+      1.0,
+      1.16,
+      1.4,
+      2.04,
+      2.2,
+      2.4,
+      2.68,
+      2.76
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "boca_hd",
+   "escenas": [
+    {
+     "texto": "Y sueltan gases que huelen a azufre.",
+     "tipo": "icono",
+     "destacar": [
+      "azufre."
+     ],
+     "accion": "gases",
+     "at": [
+      0.12,
+      0.211,
+      0.691,
+      1.091,
+      1.251,
+      1.611,
+      1.811
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "boca_hd",
+   "escenas": [
+    {
+     "texto": "Y hay más: si duermes con la boca abierta, es PEOR.",
+     "tipo": "icono",
+     "destacar": [
+      "PEOR."
+     ],
+     "accion": "abierta",
+     "at": [
+      0.12,
+      0.211,
+      0.411,
+      1.091,
+      1.251,
+      1.611,
+      1.731,
+      1.864,
+      2.051,
+      2.771,
+      3.011
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "lugar": "boca_hd",
+   "escenas": [
+    {
+     "texto": "¿Ya le has dado los buenos días a alguien?",
+     "tipo": "icono",
+     "destacar": [
+      "buenos"
+     ],
+     "accion": "fin",
+     "at": [
+      0.12,
+      0.28,
+      0.44,
+      0.6,
+      0.84,
+      1.0,
+      1.32,
+      1.6,
+      1.72
+     ]
+    }
+   ]
+  }
+ ]
+}
