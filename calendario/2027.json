@@ -1,0 +1,2821 @@
+{
+ "version": "27/12/2026",
+ "como_usar": "La tarea diaria busca la entrada de hoy. Si tiene «evento», ese tema manda en el Short que mejor encaje (normalmente el de las 13:00 o el de las 17:00). Si no, el Short 1 usa la categoría s1_13h y saca la PRIMERA idea de su banco que no esté hecha en guiones/ (verificando antes los datos en fuentes serias; si no se pueden verificar, pasa a la siguiente). El Short 2 es actualidad del día (Trends) o, si toca historia, un caso del banco historia. El Short 3, deportes o entretenimiento con resultado cerrado (o del banco deportes). Las fechas con «comprobar» se verifican ese mes.",
+ "bancos": {
+  "experimento": [
+   "Hay un dedo (el anular) que no puedes levantar con el corazón doblado (fuente anatómica seria: tendones unidos, juncturae tendinum)",
+   "Cruza los dedos y tócate la nariz: tienes dos narices (ilusión de Aristóteles)",
+   "Di el COLOR, no la palabra (efecto Stroop) con cuenta atrás",
+   "Mira el punto 20 segundos y lo de alrededor desaparece (efecto Troxler)",
+   "Mira la imagen 30 s y luego la pared: aparece en otros colores (postimagen)",
+   "Descubre tu ojo dominante con un dedo y un objeto lejano",
+   "Tápate la nariz y come una gominola: el sabor desaparece (el olfato hace casi todo el sabor)",
+   "Mira por un tubo de papel con un ojo y la mano abierta con el otro: agujero en la mano",
+   "Junta los índices delante de los ojos y aparece una salchicha flotante",
+   "Cuenta tus pulsaciones 15 segundos (y por qué suben al levantarte)",
+   "Cierra los ojos y tócate la nariz: lo sabes sin mirar (propiocepción)",
+   "Haz círculos con un pie y con la mano contraria sí puedes (lado contrario)",
+   "Lee este texto con las letras desordenadas: tu cerebro lo arregla",
+   "Pon la mano en el pecho y tararea: notas la vibración",
+   "Intenta mover solo el dedo pequeño del pie",
+   "Escucha tu voz con las orejas tapadas (conducción ósea)"
+  ],
+  "reto_aguante": [
+   "Intenta no bostezar con este vídeo (bostezo contagioso)",
+   "No pienses en un oso blanco durante 20 segundos (Wegner, 1987)",
+   "Aguanta sin parpadear 20 segundos (y por qué te lloran los ojos)",
+   "Aguanta sin reírte con estas cosquillas mentales",
+   "Mira el punto sin apartar la vista: la imagen cambia sola",
+   "Lee esto sin mover los labios ni la lengua"
+  ],
+  "asco": [
+   "Legañas: qué son y por qué salen de noche",
+   "Cerumen: tu oreja se limpia sola",
+   "Pelusa del ombligo: de dónde sale",
+   "Caspa: piel que se cae en copos",
+   "Por qué huelen los pedos (y cuántos te tiras al día)",
+   "Eructos: el aire que tragas sin darte cuenta",
+   "Mocos verdes: qué significa el color",
+   "Olor de pies: bacterias y sudor",
+   "Babas al dormir",
+   "Cuánta caca haces en un año",
+   "Por qué el pipí huele raro después de comer espárragos",
+   "Cuánta saliva fabricas al día",
+   "El polvo de tu casa: ¿es piel tuya? (comprobar el mito)",
+   "Sarro: la piedra que crece en tus dientes"
+  ],
+  "que_pasaria": [
+   "¿Qué pasaría si no durmieras 3 días?",
+   "¿Qué pasaría si dejaras de beber agua?",
+   "¿Qué pasaría si la Tierra dejara de girar un segundo?",
+   "¿Qué pasaría si no te cortaras las uñas en un año?",
+   "¿Qué pasaría si intentaras aguantar la respiración para siempre? (el reflejo te lo impide)",
+   "¿Qué pasaría si no tuvieras saliva?",
+   "¿Qué pasaría si la Luna desapareciera?",
+   "¿Qué pasaría si te comieras un chicle? (el mito de los 7 años)",
+   "¿Qué pasaría si caminaras 10.000 pasos al día un mes?",
+   "¿Qué pasaría si estuvieras una semana sin móvil? (solo datos de estudios)"
+  ],
+  "proceso": [
+   "Moratón: por qué cambia de color",
+   "Herida: cómo se cierra la piel",
+   "Ampolla: por qué sale agua",
+   "Quemadura del sol (verano)",
+   "Picadura de mosquito: por qué pica (verano)",
+   "Fiebre: el termostato del cerebro",
+   "Café: por qué despierta (adenosina)",
+   "Alergia al polen (primavera)",
+   "Agujetas (hecho el 26/12: no repetir)",
+   "Sabañones y frío en los dedos (invierno)",
+   "Sangre de la nariz: por qué pasa en invierno",
+   "Cicatriz: por qué no tiene pelo"
+  ],
+  "historia": [
+   "La Gran Plaga de Londres (1665)",
+   "La inundación de cerveza de Londres (1814)",
+   "La epidemia de risa de Tanganica (1962)",
+   "Phineas Gage, la barra de hierro (1848)",
+   "La guerra del emú de Australia (1932)",
+   "La guerra del cerdo de la isla de San Juan (1859)",
+   "El año sin verano (1816)",
+   "La Gran Niebla de Londres (1952)",
+   "El robo de la Mona Lisa (1911)",
+   "El misterio del Mary Celeste (1872)",
+   "El caballo que sabía contar, Hans el Listo (1904)",
+   "La noche que llovieron estrellas (Leónidas de 1833)",
+   "La tulipomanía (1637)",
+   "El gran incendio de Londres (1666)"
+  ],
+  "deportes": [
+   "El maratón olímpico más raro de la historia (San Luis 1904)",
+   "El salto de Bob Beamon (1968)",
+   "Fosbury y el salto de espaldas (1968)",
+   "El Maracanazo (1950)",
+   "El portero que marcó más de 100 goles (Rogério Ceni)",
+   "Las trampas del Tour de Francia de 1904",
+   "El gol más rápido de la historia (récord Guinness)",
+   "El partido de fútbol más largo",
+   "El récord de la final de Wimbledon más larga"
+  ]
+ },
+ "dias": [
+  {
+   "fecha": "2027-01-01",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "evento": "Año Nuevo: por qué el año empieza el 1 de enero"
+  },
+  {
+   "fecha": "2027-01-02",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-01-03",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true,
+   "evento": "Perihelio: hoy la Tierra está más cerca del Sol del año (147.104.515 km, IGN)… y es invierno"
+  },
+  {
+   "fecha": "2027-01-04",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true,
+   "evento": "Cuadrántidas: lluvia de estrellas de enero (comprobar la fecha del máximo en el IGN)"
+  },
+  {
+   "fecha": "2027-01-05",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento",
+   "evento": "Noche de Reyes"
+  },
+  {
+   "fecha": "2027-01-06",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes",
+   "evento": "Reyes y Sorteo del Niño (+18, juega con responsabilidad; verificar reglas en Loterías y Apuestas del Estado)"
+  },
+  {
+   "fecha": "2027-01-07",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-01-08",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-01-09",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-01-10",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-01-11",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-01-12",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-01-13",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-01-14",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-01-15",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-01-16",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-01-17",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-01-18",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-01-19",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-01-20",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-01-21",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-01-22",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-01-23",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-01-24",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-01-25",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-01-26",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-01-27",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-01-28",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-01-29",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-01-30",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-01-31",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-02-01",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-02-02",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-02-03",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-02-04",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-02-05",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-02-06",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-02-07",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-02-08",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-02-09",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento",
+   "evento": "Martes de Carnaval (Semana Santa el 28/03: por qué cambia la fecha)"
+  },
+  {
+   "fecha": "2027-02-10",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-02-11",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-02-12",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-02-13",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-02-14",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true,
+   "evento": "San Valentín: qué pasa en tu cuerpo cuando te enamoras (fuentes científicas)"
+  },
+  {
+   "fecha": "2027-02-15",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-02-16",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-02-17",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-02-18",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-02-19",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-02-20",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento",
+   "evento": "Eclipse penumbral de Luna visible en toda España (IGN): cómo notarlo"
+  },
+  {
+   "fecha": "2027-02-21",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-02-22",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-02-23",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-02-24",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-02-25",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-02-26",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-02-27",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-02-28",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-03-01",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-03-02",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-03-03",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-03-04",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-03-05",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-03-06",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-03-07",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-03-08",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-03-09",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-03-10",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-03-11",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-03-12",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-03-13",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-03-14",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-03-15",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true,
+   "evento": "Fallas (15-19/03): la ciencia del fuego y la pólvora, sin sucesos"
+  },
+  {
+   "fecha": "2027-03-16",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-03-17",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-03-18",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-03-19",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "evento": "San José (festivo en Galicia, Madrid, Murcia, Navarra y C. Valenciana)"
+  },
+  {
+   "fecha": "2027-03-20",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento",
+   "evento": "Equinoccio de primavera a las 21:24 (IGN): ¿día y noche iguales?"
+  },
+  {
+   "fecha": "2027-03-21",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-03-22",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-03-23",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-03-24",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-03-25",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento",
+   "evento": "Jueves Santo"
+  },
+  {
+   "fecha": "2027-03-26",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "evento": "Viernes Santo: por qué la Semana Santa cambia de fecha cada año (la luna llena)"
+  },
+  {
+   "fecha": "2027-03-27",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento",
+   "evento": "MAÑANA cambio de hora: a las 2:00 serán las 3:00 (dormimos una hora menos)"
+  },
+  {
+   "fecha": "2027-03-28",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true,
+   "evento": "Cambio de hora (verano) + Domingo de Resurrección: tu cuerpo y el jet lag social"
+  },
+  {
+   "fecha": "2027-03-29",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true,
+   "evento": "Lunes de Pascua"
+  },
+  {
+   "fecha": "2027-03-30",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-03-31",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-04-01",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-04-02",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-04-03",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-04-04",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-04-05",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-04-06",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-04-07",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-04-08",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-04-09",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-04-10",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-04-11",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-04-12",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-04-13",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-04-14",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-04-15",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-04-16",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-04-17",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-04-18",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-04-19",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-04-20",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-04-21",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-04-22",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento",
+   "evento": "Líridas (comprobar el máximo en el IGN)"
+  },
+  {
+   "fecha": "2027-04-23",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "evento": "Día del Libro: qué pasa en tu cerebro cuando lees"
+  },
+  {
+   "fecha": "2027-04-24",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-04-25",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-04-26",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-04-27",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-04-28",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-04-29",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-04-30",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-05-01",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento",
+   "evento": "Fiesta del Trabajo"
+  },
+  {
+   "fecha": "2027-05-02",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-05-03",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-05-04",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-05-05",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-05-06",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-05-07",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-05-08",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-05-09",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-05-10",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-05-11",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-05-12",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-05-13",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-05-14",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-05-15",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-05-16",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-05-17",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-05-18",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-05-19",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-05-20",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-05-21",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-05-22",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-05-23",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-05-24",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-05-25",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-05-26",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-05-27",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-05-28",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-05-29",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-05-30",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-05-31",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-06-01",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-06-02",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-06-03",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-06-04",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "evento": "Mañana, final de la Champions en el Metropolitano (Madrid): dato curioso de finales"
+  },
+  {
+   "fecha": "2027-06-05",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento",
+   "evento": "Final de la Champions en el Metropolitano de Madrid (UEFA): dato curioso cerrado; el resultado, al día siguiente"
+  },
+  {
+   "fecha": "2027-06-06",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true,
+   "evento": "Resultado de la final de la Champions (solo con el partido terminado)"
+  },
+  {
+   "fecha": "2027-06-07",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-06-08",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-06-09",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-06-10",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-06-11",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-06-12",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-06-13",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-06-14",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-06-15",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-06-16",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-06-17",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-06-18",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-06-19",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-06-20",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-06-21",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true,
+   "evento": "Solsticio de verano a las 16:11 (IGN): el día más largo"
+  },
+  {
+   "fecha": "2027-06-22",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-06-23",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes",
+   "evento": "Noche de San Juan: la ciencia de las hogueras, sin sucesos"
+  },
+  {
+   "fecha": "2027-06-24",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento",
+   "evento": "Empieza el Mundial femenino de Brasil (24/06-25/07)"
+  },
+  {
+   "fecha": "2027-06-25",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-06-26",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-06-27",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-06-28",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-06-29",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-06-30",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-07-01",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-07-02",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-07-03",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-07-04",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-07-05",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true,
+   "evento": "Afelio: hoy la Tierra está más lejos del Sol del año (152.100.479 km, IGN)… y es verano"
+  },
+  {
+   "fecha": "2027-07-06",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento",
+   "evento": "San Fermín (6-14/07): dato histórico, sin sucesos"
+  },
+  {
+   "fecha": "2027-07-07",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-07-08",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-07-09",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-07-10",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-07-11",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-07-12",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-07-13",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-07-14",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-07-15",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-07-16",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-07-17",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-07-18",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-07-19",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-07-20",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-07-21",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-07-22",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-07-23",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-07-24",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-07-25",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true,
+   "evento": "Final del Mundial femenino (solo con el partido terminado)"
+  },
+  {
+   "fecha": "2027-07-26",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true,
+   "evento": "ECLIPSE TOTAL 2/08 (1/7): cuenta atrás. Qué es y por qué es el más largo del siglo sobre tierra"
+  },
+  {
+   "fecha": "2027-07-27",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento",
+   "evento": "ECLIPSE (2/7): por dónde pasa la totalidad (Cádiz, Málaga, Granada, Almería, Ceuta, Melilla)"
+  },
+  {
+   "fecha": "2027-07-28",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes",
+   "evento": "ECLIPSE (3/7): gafas homologadas: por qué NUNCA mirar el Sol sin protección (fuentes oficiales)"
+  },
+  {
+   "fecha": "2027-07-29",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento",
+   "evento": "ECLIPSE (4/7): a qué hora en tu ciudad (Cádiz 10:45, Málaga 10:48, Ceuta 10:45-10:50; IGN)"
+  },
+  {
+   "fecha": "2027-07-30",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "evento": "ECLIPSE (5/7): qué pasa cuando se hace de noche a las 11 (animales, temperatura)"
+  },
+  {
+   "fecha": "2027-07-31",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento",
+   "evento": "ECLIPSE (6/7): por qué no habrá otro total en España hasta 2053 (IGN)"
+  },
+  {
+   "fecha": "2027-08-01",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true,
+   "evento": "ECLIPSE (7/7): mañana: cómo verlo seguro, en 25 segundos"
+  },
+  {
+   "fecha": "2027-08-02",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true,
+   "evento": "ECLIPSE TOTAL DE SOL hoy en España (~10:45-10:50; 4 min 48 s en Ceuta). Publicar a las 9:01"
+  },
+  {
+   "fecha": "2027-08-03",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento",
+   "evento": "Lo que pasó ayer en el eclipse (con datos cerrados)"
+  },
+  {
+   "fecha": "2027-08-04",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-08-05",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-08-06",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-08-07",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-08-08",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-08-09",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-08-10",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-08-11",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-08-12",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento",
+   "evento": "Perseidas: la noche de las lágrimas de San Lorenzo (comprobar el máximo en el IGN)"
+  },
+  {
+   "fecha": "2027-08-13",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-08-14",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-08-15",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true,
+   "evento": "Asunción (festivo)"
+  },
+  {
+   "fecha": "2027-08-16",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-08-17",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento",
+   "evento": "Eclipse penumbral de Luna (final visible en el suroeste, Ceuta, Melilla y Canarias según la agenda del IGN: comprobar)"
+  },
+  {
+   "fecha": "2027-08-18",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-08-19",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-08-20",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-08-21",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-08-22",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-08-23",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-08-24",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-08-25",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes",
+   "evento": "La Tomatina (último miércoles de agosto: comprobar)"
+  },
+  {
+   "fecha": "2027-08-26",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-08-27",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-08-28",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-08-29",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-08-30",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-08-31",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-09-01",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-09-02",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-09-03",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-09-04",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-09-05",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-09-06",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-09-07",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-09-08",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-09-09",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-09-10",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-09-11",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-09-12",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-09-13",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-09-14",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-09-15",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-09-16",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-09-17",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-09-18",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-09-19",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-09-20",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-09-21",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-09-22",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-09-23",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento",
+   "evento": "Equinoccio de otoño a las 8:01 (IGN)"
+  },
+  {
+   "fecha": "2027-09-24",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-09-25",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-09-26",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-09-27",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-09-28",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-09-29",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-09-30",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-10-01",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-10-02",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-10-03",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-10-04",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-10-05",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-10-06",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-10-07",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-10-08",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-10-09",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-10-10",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-10-11",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-10-12",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento",
+   "evento": "Fiesta Nacional"
+  },
+  {
+   "fecha": "2027-10-13",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-10-14",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-10-15",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-10-16",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-10-17",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-10-18",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-10-19",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-10-20",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-10-21",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento",
+   "evento": "Oriónidas (comprobar el máximo en el IGN)"
+  },
+  {
+   "fecha": "2027-10-22",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-10-23",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-10-24",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-10-25",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-10-26",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-10-27",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-10-28",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-10-29",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-10-30",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento",
+   "evento": "MAÑANA cambio de hora: a las 3:00 serán las 2:00 (una hora más)"
+  },
+  {
+   "fecha": "2027-10-31",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true,
+   "evento": "Cambio de hora (invierno) + Halloween: la ciencia del miedo"
+  },
+  {
+   "fecha": "2027-11-01",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true,
+   "evento": "Todos los Santos"
+  },
+  {
+   "fecha": "2027-11-02",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-11-03",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-11-04",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-11-05",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-11-06",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-11-07",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-11-08",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-11-09",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-11-10",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-11-11",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-11-12",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-11-13",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-11-14",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-11-15",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-11-16",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-11-17",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes",
+   "evento": "Leónidas (comprobar el máximo en el IGN)"
+  },
+  {
+   "fecha": "2027-11-18",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-11-19",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-11-20",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-11-21",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-11-22",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-11-23",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-11-24",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-11-25",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-11-26",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "evento": "Black Friday: el truco de tu cerebro con los descuentos (fuentes de psicología del consumo)"
+  },
+  {
+   "fecha": "2027-11-27",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-11-28",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-11-29",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-11-30",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-12-01",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-12-02",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-12-03",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-12-04",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-12-05",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-12-06",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true,
+   "evento": "Día de la Constitución (puente hasta el 8)"
+  },
+  {
+   "fecha": "2027-12-07",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-12-08",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes",
+   "evento": "Inmaculada"
+  },
+  {
+   "fecha": "2027-12-09",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-12-10",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-12-11",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-12-12",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-12-13",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true,
+   "evento": "Gemínidas: la mejor lluvia de estrellas del año (comprobar el máximo en el IGN)"
+  },
+  {
+   "fecha": "2027-12-14",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-12-15",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-12-16",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-12-17",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes"
+  },
+  {
+   "fecha": "2027-12-18",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-12-19",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-12-20",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-12-21",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento",
+   "evento": "Mañana, Lotería de Navidad: probabilidades reales (+18)"
+  },
+  {
+   "fecha": "2027-12-22",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes",
+   "evento": "Lotería de Navidad (+18) y solsticio de invierno a las 3:42 (IGN)"
+  },
+  {
+   "fecha": "2027-12-23",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-12-24",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "evento": "Nochebuena"
+  },
+  {
+   "fecha": "2027-12-25",
+   "dia": "sábado",
+   "s1_13h": "proceso",
+   "s2_17h": "historia",
+   "s3_20h": "entretenimiento",
+   "evento": "Navidad"
+  },
+  {
+   "fecha": "2027-12-26",
+   "dia": "domingo",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "largo": true
+  },
+  {
+   "fecha": "2027-12-27",
+   "dia": "lunes",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "analisis_semanal": true
+  },
+  {
+   "fecha": "2027-12-28",
+   "dia": "martes",
+   "s1_13h": "asco",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento",
+   "evento": "Día de los Inocentes: bromas que engañan a tu cerebro"
+  },
+  {
+   "fecha": "2027-12-29",
+   "dia": "miércoles",
+   "s1_13h": "que_pasaria",
+   "s2_17h": "historia",
+   "s3_20h": "deportes",
+   "evento": "Ensayo de las campanadas para las uvas (como el de 2026)"
+  },
+  {
+   "fecha": "2027-12-30",
+   "dia": "jueves",
+   "s1_13h": "experimento",
+   "s2_17h": "actualidad",
+   "s3_20h": "entretenimiento"
+  },
+  {
+   "fecha": "2027-12-31",
+   "dia": "viernes",
+   "s1_13h": "reto_aguante",
+   "s2_17h": "actualidad",
+   "s3_20h": "deportes",
+   "evento": "Nochevieja: las campanadas paso a paso"
+  }
+ ]
+}
