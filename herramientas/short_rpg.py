@@ -58,7 +58,10 @@ if '--con-sub' not in sys.argv:
 if g.get('rpg', {}).get('reel'):
     jp = f'{R}/rpg/page/data/{gid}/Short1.json'; d = json.load(open(jp)); d['segs'] = [x for x in d['segs'] if x['kind'] == 'escena']; t0 = 0.0
     for x in d['segs']: x['dur'] = x['vozDur']; x['start'] = round(t0, 4); t0 += x['dur']
-    d['dur'] = round(t0, 4); json.dump(d, open(jp, 'w'), ensure_ascii=False)
+    d['dur'] = round(t0, 4)
+    if g['rpg'].get('viral') and d.get('rpg', {}).get('sfx') and len(cortes) + 1 == len(d['segs']):   # 27/12: los efectos siguen a su escena (cada trozo de mp3 añade ~0,03 s)
+        ini = [0] + cortes; d['rpg']['sfx'] = [[round(t + d['segs'][k]['start'] - ini[k], 3), y] for t, y in d['rpg']['sfx'] for k in [max(i for i, c in enumerate(ini) if c <= t + .06)]]
+    json.dump(d, open(jp, 'w'), ensure_ascii=False)
 
 # 5) render
 os.makedirs(f'{R}/rpg/out', exist_ok=True); o = f'{R}/rpg/out/{gid}'
