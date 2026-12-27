@@ -528,3 +528,4 @@ Object.assign(NOMBRE, { narizv_px: 'TU NARIZ', hedor_px: 'LONDRES · 1858' });
 Object.assign(BASE, { tenis_px: hoy }); Object.assign(NOMBRE, { tenis_px: 'LA PISTA' });
 // 27/12/2026: piloto en alta definición
 Object.assign(BASE, { mentira_hd: hoy }); Object.assign(NOMBRE, { mentira_hd: 'TU CEREBRO' });
+Object.assign(BASE, { pie_hd: hoy, cerda_hd: hoy, goles_hd: hoy }); Object.assign(NOMBRE, { pie_hd: 'TU PIE', cerda_hd: 'FALAISE', goles_hd: '149-0' });

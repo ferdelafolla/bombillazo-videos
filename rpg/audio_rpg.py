@@ -172,7 +172,9 @@ def _aire(sube=True):
     n = int(.5 * SR); x = noise(.5)[:n]; u = np.linspace(0, 1, n); k = u if sube else 1 - u; return (lp(x, 900) * (1 - k) + hp(lp(x, 6000), 1200) * k) * np.sin(np.pi * u) ** 2 * .7
 def _plop(): t = np.arange(int(.13 * SR)) / SR; return np.sin(2 * np.pi * (320 * t + 2600 * t * t)) * np.exp(-t * 22) * .8
 def _campana(): t = np.arange(int(.8 * SR)) / SR; return sum(np.sin(2 * np.pi * f * t) * np.exp(-t * d) * v for f, d, v in ((1568, 6, .3), (2349, 8, .22), (3136, 11, .14)))
-FXHD = {'golpe': _boom, 'zoom': lambda: _aire(True), 'zoom_out': lambda: _aire(False), 'pop': _plop, 'brillo': _campana}
+def _silbato(): t = np.arange(int(.45 * SR)) / SR; f = 2900 + 120 * np.sin(2 * np.pi * 38 * t); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, t * 60) * np.minimum(1, (.45 - t) * 30) * .32
+def _mazo(): t = np.arange(int(.35 * SR)) / SR; return (np.sin(2 * np.pi * 180 * t) * np.exp(-t * 30) + lp(noise(.35), 2500)[:len(t)] * np.exp(-t * 45) * .8) * .9
+FXHD = {'silbato': _silbato, 'mazo': _mazo, 'golpe': _boom, 'zoom': lambda: _aire(True), 'zoom_out': lambda: _aire(False), 'pop': _plop, 'brillo': _campana}
 
 def mp3(path):
     raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'])

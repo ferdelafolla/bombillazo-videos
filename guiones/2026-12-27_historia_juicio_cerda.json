@@ -1,0 +1,315 @@
+{
+ "id": "2026-12-27_historia_juicio_cerda",
+ "titulo": "En 1386 ahorcaron a una cerda (tras un juicio)",
+ "serie": "HISTORIA",
+ "tendencia": "Tarea diaria 27/12/2026 (estilo HD viral)",
+ "fuentes": [
+  "Discover Wildlife (BBC), «pig murder trial»: en Falaise (Normandía), 1386, una cerda que había herido mortalmente a un niño fue representada ante el tribunal, condenada a muerte y ahorcada en la plaza; se conserva el recibo del verdugo",
+  "History.co.uk, «The law is an ass: 8 famous animal trials from history»: en Falaise la llevaron a la plaza vestida con ropa de hombre; hubo abogados a favor y en contra; Barthélemy de Chasseneuz defendió a las ratas de Autun alegando que no podían acudir sin peligro por los gatos",
+  "Popular Science, «In medieval France, murderous pigs faced trial and execution»: juicios a cerdos en la Francia medieval"
+ ],
+ "remate": "",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "viral": true,
+  "sfx": [
+   [
+    0.2,
+    "golpe"
+   ],
+   [
+    3.3,
+    "zoom"
+   ],
+   [
+    5.9,
+    "mazo"
+   ],
+   [
+    6.25,
+    "mazo"
+   ],
+   [
+    9.1,
+    "zoom_out"
+   ],
+   [
+    10.6,
+    "zoom"
+   ],
+   [
+    11.4,
+    "pop"
+   ],
+   [
+    12.2,
+    "zoom"
+   ],
+   [
+    13.3,
+    "brillo"
+   ],
+   [
+    15.3,
+    "zoom"
+   ],
+   [
+    17.3,
+    "pop"
+   ],
+   [
+    19.2,
+    "zoom"
+   ],
+   [
+    21.0,
+    "no"
+   ],
+   [
+    22.9,
+    "zoom"
+   ]
+  ],
+  "gancho_lugar": "cerda_hd",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "cerda_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "cerda_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "cerda_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "publicacion": {
+  "yt_title": "En 1386 ahorcaron a una cerda… tras un JUICIO #Shorts",
+  "cat": 27,
+  "tags": [
+   "chispazo",
+   "historia",
+   "edad media",
+   "juicios a animales",
+   "falaise",
+   "curiosidades",
+   "historia rara"
+  ],
+  "text": "En 1386, en Falaise (Normandía, Francia), una cerda que había atacado a un niño fue juzgada, condenada y ahorcada en la plaza. En la Edad Media los animales podían ir a juicio, con abogado incluido, y según las crónicas a esta la llevaron vestida con ropa de hombre. En Autun, el jurista Barthélemy de Chasseneuz llegó a defender a unas ratas: dijo que no podían acudir al juicio por miedo a los gatos.\n\nFuentes: Discover Wildlife (BBC); History.co.uk; Popular Science.\n\n¿Qué animal crees que juzgarían hoy? 👇\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#historia #edadmedia #curiosidades #chispazo",
+  "tiktok": "En la Edad Media juzgaban a los animales… con abogado 🐷⚖️ ¿Lo sabías? #historia #edadmedia #curiosidades #chispazo",
+  "instagram": "En 1386 una cerda fue a juicio… y tuvo abogado 🐷⚖️ Voz sintética y animación hechas con herramientas digitales. #historia #edadmedia #curiosidades #chispazo"
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "cerda_hd",
+   "escenas": [
+    {
+     "texto": "En 1386 ahorcaron a una CERDA.",
+     "tipo": "titulo",
+     "destacar": [
+      "CERDA."
+     ],
+     "accion": "ahorca",
+     "texto_grande": "AHORCARON A UNA CERDA",
+     "lineas": [
+      "AHORCARON",
+      "A UNA CERDA"
+     ],
+     "at": [
+      0.14,
+      0.24,
+      1.92,
+      2.48,
+      2.56,
+      2.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "cerda_hd",
+   "escenas": [
+    {
+     "texto": "Fue en Falaise, en Francia, y tuvo JUICIO.",
+     "tipo": "icono",
+     "destacar": [
+      "JUICIO."
+     ],
+     "accion": "juicio",
+     "at": [
+      0.12,
+      0.29,
+      0.49,
+      1.09,
+      1.25,
+      1.97,
+      2.21,
+      2.61
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "cerda_hd",
+   "escenas": [
+    {
+     "texto": "Había atacado a un niño, que murió.",
+     "tipo": "icono",
+     "destacar": [],
+     "accion": "delito",
+     "at": [
+      0.12,
+      0.413,
+      0.773,
+      0.88,
+      1.053,
+      1.653,
+      1.773
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "cerda_hd",
+   "escenas": [
+    {
+     "texto": "Pero lo más raro: tuvo ABOGADO.",
+     "tipo": "icono",
+     "destacar": [
+      "ABOGADO."
+     ],
+     "accion": "abogado",
+     "at": [
+      0.12,
+      0.369,
+      0.489,
+      0.729,
+      1.409,
+      1.729
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "cerda_hd",
+   "escenas": [
+    {
+     "texto": "Según las crónicas, la llevaron vestida con ropa de HOMBRE.",
+     "tipo": "icono",
+     "destacar": [
+      "HOMBRE."
+     ],
+     "accion": "ropa",
+     "at": [
+      0.12,
+      0.44,
+      0.6,
+      1.16,
+      1.32,
+      1.64,
+      2.12,
+      2.28,
+      2.56,
+      2.68
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "cerda_hd",
+   "escenas": [
+    {
+     "texto": "Y hay más: hasta a las RATAS las defendían en juicio.",
+     "tipo": "icono",
+     "destacar": [
+      "RATAS"
+     ],
+     "accion": "ratas",
+     "at": [
+      0.12,
+      0.21,
+      0.45,
+      1.09,
+      1.41,
+      1.49,
+      1.73,
+      2.13,
+      2.29,
+      2.77,
+      2.93
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "cerda_hd",
+   "escenas": [
+    {
+     "texto": "Su abogado dijo que no venían… por miedo a los gatos.",
+     "tipo": "icono",
+     "destacar": [
+      "gatos."
+     ],
+     "accion": "gatos",
+     "at": [
+      0.12,
+      0.227,
+      0.667,
+      0.947,
+      1.107,
+      1.307,
+      2.014,
+      2.147,
+      2.427,
+      2.547,
+      2.707
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "lugar": "cerda_hd",
+   "escenas": [
+    {
+     "texto": "¿Quién defendería hoy a una cerda?",
+     "tipo": "icono",
+     "destacar": [
+      "cerda?"
+     ],
+     "accion": "fin",
+     "at": [
+      0.12,
+      0.36,
+      1.0,
+      1.16,
+      1.24,
+      1.48
+     ]
+    }
+   ]
+  }
+ ]
+}

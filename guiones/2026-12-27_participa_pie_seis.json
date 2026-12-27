@@ -1,0 +1,314 @@
+{
+ "id": "2026-12-27_participa_pie_seis",
+ "titulo": "Tu pie no te obedece: haz esta prueba",
+ "serie": "PARTICIPA",
+ "tendencia": "Tarea diaria 27/12/2026 (estilo HD viral)",
+ "fuentes": [
+  "Baldissera, Cavallari y Civaschi (1982), Neuroscience Letters 34:95-100, resumen en PubMed 7162702: mover a la vez la mano y el pie del mismo lado en sentidos opuestos exige mucha atención y tiende a volver solo al patrón «fácil», en el mismo sentido",
+  "Baldissera y Tesio (2017), Frontiers in Human Neuroscience 11:152 (PMC5374888): los movimientos isodireccionales de mano y pie del mismo lado son fáciles; los opuestos se invierten «irresistiblemente» al subir la velocidad; lo atribuyen a los ajustes posturales anticipatorios que el cerebro prepara para cada movimiento",
+  "Upworthy (A. Reneau, 2024) y M. Cobb, Why Evolution Is True (2014): la prueba de girar el pie derecho y dibujar un 6 con la mano derecha; con la mano contraria no pasa"
+ ],
+ "remate": "",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "viral": true,
+  "sfx": [
+   [
+    0.2,
+    "golpe"
+   ],
+   [
+    1.15,
+    "no"
+   ],
+   [
+    2.2,
+    "zoom"
+   ],
+   [
+    5.0,
+    "zoom"
+   ],
+   [
+    5.9,
+    "brillo"
+   ],
+   [
+    7.6,
+    "zoom"
+   ],
+   [
+    8.4,
+    "golpe"
+   ],
+   [
+    10.3,
+    "zoom"
+   ],
+   [
+    13.2,
+    "pop"
+   ],
+   [
+    14.2,
+    "zoom"
+   ],
+   [
+    16.6,
+    "zoom"
+   ],
+   [
+    19.2,
+    "brillo"
+   ],
+   [
+    19.8,
+    "zoom_out"
+   ]
+  ],
+  "gancho_lugar": "pie_hd",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "pie_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "pie_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "pie_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "publicacion": {
+  "yt_title": "Tu pie no te obedece: prueba esto 😳 #Shorts",
+  "cat": 28,
+  "tags": [
+   "chispazo",
+   "pruébalo",
+   "cerebro",
+   "pie",
+   "reto",
+   "ilusión",
+   "curiosidades",
+   "ciencia"
+  ],
+  "text": "Siéntate, levanta el pie derecho y gíralo en círculos, en el sentido del reloj. Ahora dibuja un 6 en el aire con la mano derecha: casi seguro que el pie cambia de sentido solo.\n\nNo es magia: los estudios de coordinación muestran que mover la mano y el pie del mismo lado en sentidos opuestos cuesta mucho y tiende a volver solo al mismo sentido. Con la mano izquierda sí se puede.\n\nFuentes: Baldissera, Cavallari y Civaschi, Neuroscience Letters (1982); Baldissera y Tesio, Frontiers in Human Neuroscience (2017); Upworthy; Why Evolution Is True.\n\n¿Te ha cambiado el pie de sentido? Cuéntalo 👇\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#pruébalo #cerebro #curiosidades #chispazo",
+  "tiktok": "¿A ti también se te da la vuelta el pie? 😳 Pruébalo y comenta #pruébalo #cerebro #curiosidades #chispazo",
+  "instagram": "Gira el pie derecho y dibuja un 6 con la mano derecha… ¿qué te pasa? 😳 Voz sintética y animación hechas con herramientas digitales. #pruébalo #cerebro #curiosidades #chispazo"
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "pie_hd",
+   "escenas": [
+    {
+     "texto": "Tu pie no te obedece.",
+     "tipo": "titulo",
+     "destacar": [
+      "obedece."
+     ],
+     "accion": "reto",
+     "texto_grande": "TU PIE NO TE OBEDECE",
+     "lineas": [
+      "TU PIE NO",
+      "TE OBEDECE"
+     ],
+     "at": [
+      0.213,
+      0.32,
+      0.64,
+      0.88,
+      1.04
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "pie_hd",
+   "escenas": [
+    {
+     "texto": "Siéntate y gira el pie derecho en círculos.",
+     "tipo": "icono",
+     "destacar": [
+      "derecho"
+     ],
+     "accion": "gira",
+     "at": [
+      0.12,
+      0.707,
+      0.947,
+      1.187,
+      1.307,
+      1.427,
+      1.827,
+      1.987
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "pie_hd",
+   "escenas": [
+    {
+     "texto": "Ahora dibuja un seis con la mano derecha.",
+     "tipo": "icono",
+     "destacar": [
+      "seis"
+     ],
+     "accion": "seis",
+     "at": [
+      0.12,
+      0.44,
+      0.76,
+      0.92,
+      1.24,
+      1.36,
+      1.48,
+      1.72
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "pie_hd",
+   "escenas": [
+    {
+     "texto": "¿Ves? ¡El pie se da la VUELTA solo!",
+     "tipo": "icono",
+     "destacar": [
+      "VUELTA"
+     ],
+     "accion": "vuelta",
+     "at": [
+      0.12,
+      0.76,
+      1.0,
+      1.24,
+      1.36,
+      1.44,
+      1.56,
+      1.96
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "pie_hd",
+   "escenas": [
+    {
+     "texto": "Pero no es magia: mano y pie del mismo lado van ENGANCHADOS.",
+     "tipo": "icono",
+     "destacar": [
+      "ENGANCHADOS."
+     ],
+     "accion": "engancha",
+     "at": [
+      0.12,
+      0.24,
+      0.4,
+      0.56,
+      1.44,
+      1.68,
+      1.84,
+      2.0,
+      2.12,
+      2.48,
+      2.72,
+      2.88
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "pie_hd",
+   "escenas": [
+    {
+     "texto": "Tu cerebro los prefiere en la MISMA dirección.",
+     "tipo": "icono",
+     "destacar": [
+      "MISMA"
+     ],
+     "accion": "misma",
+     "at": [
+      0.12,
+      0.24,
+      0.68,
+      0.92,
+      1.2,
+      1.32,
+      1.453,
+      1.72
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "pie_hd",
+   "escenas": [
+    {
+     "texto": "Y hay más: con la mano izquierda, sí puedes.",
+     "tipo": "icono",
+     "destacar": [
+      "izquierda,"
+     ],
+     "accion": "izquierda",
+     "at": [
+      0.12,
+      0.211,
+      0.411,
+      1.091,
+      1.211,
+      1.331,
+      1.491,
+      2.251,
+      2.451
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "lugar": "pie_hd",
+   "escenas": [
+    {
+     "texto": "¿Lo has conseguido con el pie derecho?",
+     "tipo": "icono",
+     "destacar": [
+      "conseguido"
+     ],
+     "accion": "fin",
+     "at": [
+      0.12,
+      0.289,
+      0.449,
+      0.969,
+      1.089,
+      1.249,
+      1.449
+     ]
+    }
+   ]
+  }
+ ]
+}

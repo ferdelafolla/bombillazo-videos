@@ -2177,3 +2177,4 @@ Object.assign(TRANS, { tn_como: 'zoomT', tn_regla: 'puertas', tn_dias: 'cuboV', 
 // 27/12/2026: escenas en alta definición (hd2d.js)
 Object.assign(PIX, HDE);
 Object.assign(TRANS, { esconde: 'latigo', cierra: 'punch', mancha: 'punch', borra: 'latigo', agujero: 'cuboV', bizco: 'punch', masm: 'latigo' });
+Object.assign(TRANS, { gira: 'punch', seis: 'latigo', vuelta: 'punch', engancha: 'cuboV', misma: 'latigo', izquierda: 'punch', fin: 'latigo', juicio: 'latigo', delito: 'puertas', abogado: 'punch', ropa: 'latigo', ratas: 'cuboV', gatos: 'punch', propia: 'punch', arbitro: 'latigo', penalti: 'libro', cada36: 'punch', publico: 'latigo', sancion: 'cuboV' });
