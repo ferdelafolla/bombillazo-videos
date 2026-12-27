@@ -24,7 +24,7 @@ if (png) {   // fotogramas sueltos para revisar
   }
   await browser.close(); srv.close(); process.exit(0);
 }
-const FPS = 24, t0 = +(opt('--desde') || 0), t1 = +(opt('--hasta') || DUR), N = Math.round((t1 - t0) * FPS);
+const FPS = +(opt('--fps') || 24), t0 = +(opt('--desde') || 0), t1 = +(opt('--hasta') || DUR), N = Math.round((t1 - t0) * FPS);
 const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(FPS), '-i', '-',
   '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', outPath], { stdio: ['pipe', 'inherit', 'inherit'] });
 const t00 = Date.now();

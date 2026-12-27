@@ -4,6 +4,7 @@
 // las épocas cambian la profundidad de color (1720 = 4 tonos, 2000 = 8-bit, hoy = 16-bit),
 // las transiciones varían (andar, mosaico, remolino, puertas, barrido, iris, miniatura, caída de paleta) y cada una suena distinta.
 import { W, H, FB, C, T, GBI, LUT, RGB, NPAL, makeOut, mosaic, darken, whiten, bayer, bayer8, clamp, ss, eo, eio, hash } from './px.js';
+import { capaHD, golpe } from './hd2d.js';
 import { text, textW, textOutlined, wrap } from './font.js';
 import { win, hand } from './ui.js';
 import { chispa, portrait } from './chispa.js';
@@ -54,7 +55,7 @@ function postFx(v3, sx, sy, sw, sh) {
 }
 function show(z = 1, fx = W / 2, fy = H / 2, overlay = false, lutO = null) {
   const sw = W / z, sh = H / z, sx = clamp(fx - sw / 2, 0, W - sw), sy = clamp(fy - sh / 2, 0, H - sh);
-  g2.imageSmoothingEnabled = false; g2.fillStyle = '#181425'; g2.fillRect(0, 0, BW, BH);
+  g2.imageSmoothingEnabled = !!(RPG && RPG.viral); g2.fillStyle = '#181425'; g2.fillRect(0, 0, BW, BH);
   const v3 = voxActivo() ? voxRender(T3) : null; if (v3) { g2.drawImage(v3, sx * VK, sy * VK, sw * VK, sh * VK, 0, 0, BW, BH); if (POSTFX) postFx(v3, sx, sy, sw, sh); }
   g2.drawImage(out.lo, sx, sy, sw, sh, 0, 0, BW, BH);
   if (DESTELLO > 0) { g2.globalAlpha = DESTELLO; g2.fillStyle = '#ffffff'; g2.fillRect(0, 0, BW, BH); g2.globalAlpha = 1; }
@@ -234,6 +235,7 @@ function subtReel(s, lt, fb) {
 }
 function dialogo(s, lt, th, fb) {
   const e = s.escena; if (!e) return;
+  if (RPG && RPG.viral) return;
   if (RPG && RPG.reel) { subtReel(s, lt, fb); return; }
   const { x, y, w, h } = L.dlg;
   win(fb, x, y, w, h, th.skin);
@@ -311,7 +313,7 @@ function narrativa(s, lt, th) {
 }
 function contenido(k, s, lt, th) {
   const e = s.escena, A = L.area, cx = A.x + A.w / 2, c = cues(k), bp = beatP(s.start + lt);
-  if (e.accion && voxActivo()) { narrativa(s, lt, th); return; }
+  if (e.accion && voxActivo()) { if (!(RPG && RPG.viral)) narrativa(s, lt, th); return; }
   switch (e.tipo) {
     case 'titulo': {
       const tt0 = e.texto_grande || limpiar((e.destacar || [''])[0]), dos = wrap(tt0, (A.w - 16) / 2).length > 1;
@@ -572,6 +574,7 @@ function frame(t) {
     let Lx = lut; if (!reel && t > D.dur - .4) Lx = darken(lut, (t - (D.dur - .4)) / .4);
     if (!reel && voxActivo() && t > D.dur - .4) FUNDIDO = (t - (D.dur - .4)) / .4;
     out.present(fb, Lx); const cz = segs[k].kind === 'escena' && segs[k].escena.tipo === 'microscopio' ? { z: 1, fx: W / 2, fy: H / 2 } : segs[k].kind === 'escena' ? camZoom(k, t - segs[k].start) : { z: 1 + .06 * Math.sin((t - segs[k].start) * 1.5) ** 2, fx: W / 2, fy: H / 2 };
+    if (RPG && RPG.viral) { const s = segs[k], lt = t - s.start; show(1 + golpe(s, lt), W / 2, H * .45, true, Lx); capaHD(g2, s, lt); return; }
     show(cz.z, cz.fx, cz.fy, true, Lx); return;
   }
   const ty = trans[b]; p = clamp(p, 0, 1);

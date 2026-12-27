@@ -64,13 +64,14 @@ if g.get('rpg', {}).get('reel'):
 os.makedirs(f'{R}/rpg/out', exist_ok=True); o = f'{R}/rpg/out/{gid}'
 if '--png' in sys.argv:
     run('node', 'render.mjs', 'Short1', f'{o}_mudo.mp4', '--d', gid, '--v', '--png', sys.argv[sys.argv.index('--png') + 1], cwd=f'{R}/rpg'); sys.exit()
-DT = json.load(open(f'{R}/rpg/page/data/{gid}/Short1.json'))['dur']; NT = 4; cs = [round(DT * k / NT * 24) / 24 for k in range(NT + 1)]
+VIR = bool(g.get('rpg', {}).get('viral')); FPS = 30 if VIR else 24   # 27/12: estilo HD a 30 fps
+DT = json.load(open(f'{R}/rpg/page/data/{gid}/Short1.json'))['dur']; NT = 4; cs = [round(DT * k / NT * FPS) / FPS for k in range(NT + 1)]
 # 22/12: ningún trozo empieza a mitad de una transición (necesita el último fotograma de la escena anterior)
 _ini = [x['start'] for x in json.load(open(f'{R}/rpg/page/data/{gid}/Short1.json'))['segs'][1:]]
 for _k in range(1, NT):
     for _x in _ini:
-        if _x - .1 < cs[_k] < _x + .75: cs[_k] = round((_x + .8) * 24) / 24
-ps = [subprocess.Popen(['node', 'render.mjs', 'Short1', f'{o}_p{k}.mp4', '--d', gid, '--v', '--desde', str(cs[k]), '--hasta', str(cs[k + 1])], cwd=f'{R}/rpg') for k in range(NT)]
+        if _x - .1 < cs[_k] < _x + .75: cs[_k] = round((_x + .8) * FPS) / FPS
+ps = [subprocess.Popen(['node', 'render.mjs', 'Short1', f'{o}_p{k}.mp4', '--d', gid, '--v', '--desde', str(cs[k]), '--hasta', str(cs[k + 1]), '--fps', str(FPS)], cwd=f'{R}/rpg') for k in range(NT)]
 if any(p.wait() for p in ps): sys.exit('fallo en un trozo del render')
 open(f'{o}_lista.txt', 'w').write(''.join(f"file '{o}_p{k}.mp4'\n" for k in range(NT)))
 run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{o}_lista.txt', '-c', 'copy', f'{o}_mudo.mp4')
@@ -79,6 +80,6 @@ os.replace(f'{o}_ev.ev.json', f'{o}_mudo.ev.json')
 run('python3', 'audio_rpg.py', f'page/data/{gid}/Short1.json', f'{o}_mudo.ev.json', VD, f'{o}.wav', cwd=f'{R}/rpg')
 run('sh', f'{R}/remotion/audio/unir.sh', f'{o}_mudo.mp4', f'{o}.wav', f'{o}_mix.mp4')
 os.makedirs(f'{R}/videos', exist_ok=True)
-run('ffmpeg', '-v', 'error', '-y', '-i', f'{o}_mix.mp4', '-vf', ('fps=12,fps=24,' if '--doce' in sys.argv else '') + 'scale=1080:1920:flags=neighbor', '-c:v', 'libx264', '-preset', 'medium', '-b:v', '9M', '-maxrate', '12M', '-bufsize', '18M',   # 22/12: el sandbox cambiaba crf 17 por crf 14 (105 MB por Short)
+run('ffmpeg', '-v', 'error', '-y', '-i', f'{o}_mix.mp4', '-vf', ('fps=12,fps=24,' if '--doce' in sys.argv else '') + ('null' if VIR else 'scale=1080:1920:flags=neighbor'), '-c:v', 'libx264', '-preset', 'medium', '-b:v', '12M' if VIR else '9M', '-maxrate', '16M' if VIR else '12M', '-bufsize', '18M',   # 22/12: el sandbox cambiaba crf 17 por crf 14 (105 MB por Short)
     '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', f'{R}/videos/{gid}.mp4')
 print('OK', f'videos/{gid}.mp4', dur(f'{R}/videos/{gid}.mp4'))

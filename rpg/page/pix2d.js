@@ -1,6 +1,7 @@
 // pix2d.js — escenas en PIXEL ART 2D (21/12/2026, decisión del usuario: «que ya no sea como vóxeles»).
 // Cada escena dibuja con canvas 2D a 270×480; el fotograma se ajusta a la paleta ENDESGA-32 (píxeles limpios)
 // y se amplía por vecino más cercano. Se usan desde el guion igual que las de vóxeles: lugar = nombre de PIX.
+import { ESCENAS as HDE, hdRender } from './hd2d.js';
 export let PW = 270, PH = 480;
 // —— modo horizontal (vídeos largos, 23/12/2026): DES = cuánto se desborda el decorado a cada lado; DENTRO = ya estamos dibujando un decorado ancho ——
 let EXT = true, DES = 0, DENTRO = false, TODOLEO = false; const GC = new Map();
@@ -1295,6 +1296,7 @@ const ESHD = HAYNB ? new Set(['cocina_px', 'piel_px']) : new Set();
 export function pixRender(nombre, acc, t, RW, RH) {
   if (!out) { out = document.createElement('canvas'); out.width = RW; out.height = RH; go = out.getContext('2d'); }
   const S = PIX[nombre], HD = ESHD.has(nombre);
+  if (S.hd) hdRender(go, S, acc, t, RW, RH); else {
   COLA = HD ? [] : null; if (HD) { if (!hd) { hd = document.createElement('canvas'); hd.width = RW; hd.height = RH; gh = hd.getContext('2d'); } g = gh; SCX = RW / PW; } else { g = g0; SCX = 1; }
   CY = 0; BASE(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, PW, PH); g.imageSmoothingEnabled = false;
   let z = 1; if (acc && S[acc.n]) { z = S[acc.n](acc.lt, acc.dur, t) || 1; } else S.idle(t);
@@ -1304,9 +1306,9 @@ export function pixRender(nombre, acc, t, RW, RH) {
   const sx = clamp(fx - sw / 2, 0, PW - sw), sy = fy == null ? (PH - sh) * .38 : clamp(fy - sh * .45, 0, PH - sh);
   go.imageSmoothingEnabled = HD; go.imageSmoothingQuality = 'high'; go.clearRect(0, 0, RW, RH); go.drawImage(src, sx * k, sy * k, sw * k, sh * k, 0, 0, RW, RH);
   if (COLA && COLA.length) { const q = COLA; COLA = null; g = go; g.setTransform(RW / PW, 0, 0, RW / PW, 0, 0); g.imageSmoothingEnabled = false; for (const a of q) CARTEL(...a); g.setTransform(1, 0, 0, 1, 0, 0); }
-  COLA = null; g = g0;
+  COLA = null; g = g0; }
   // —— transiciones entre acciones y escenas: disolución en píxeles (o iris al volver a la cocina) ——
-  const clave = nombre + ':' + (acc ? acc.n : 'idle'), lt = acc ? acc.lt : 99;
+  const clave = nombre + ':' + (acc ? acc.n : 'idle'), lt = acc ? acc.lt : 99, TD = S.hd ? .34 : TD0;
   if (clave !== ultClave) { if (ultClave !== null && lt < TD && !(acc && SIN_TR.has(acc.n))) { if (!prev) { prev = document.createElement('canvas'); prev.width = RW; prev.height = RH; gp = prev.getContext('2d'); } gp.globalCompositeOperation = 'copy'; gp.drawImage(last, 0, 0); gp.globalCompositeOperation = 'source-over'; trOK = true; } else trOK = false; ultClave = clave; }
   if (trOK && lt < TD) transicion(TRANS[acc && acc.n] || TIPOS[(clave.length * 7 + clave.charCodeAt(clave.length - 1)) % TIPOS.length], clamp(lt / TD, 0, 1), RW, RH);
   if (!last) { last = document.createElement('canvas'); last.width = RW; last.height = RH; gl = last.getContext('2d'); }
@@ -1314,7 +1316,7 @@ export function pixRender(nombre, acc, t, RW, RH) {
   return out;
 }
 // TRANS3D —— transiciones 3D con perspectiva real (22/12, pedido del usuario): dos imágenes, la que se va (prev) y la que llega (out) ——
-const TD = .62, SIN_TR = new Set(['dentro']), TIPOS = ['cubo', 'puertas', 'libro', 'losas', 'cuboV', 'panel'];
+const TD0 = .62, SIN_TR = new Set(['dentro']), TIPOS = ['cubo', 'puertas', 'libro', 'losas', 'cuboV', 'panel'];
 const TRANS = { duda: 'libro', gordo: 'puertas', reintegro: 'cuboV', unodiez: 'losas', dosultimas: 'cubo', cajon: 'panel', noparaba: 'cubo', contagio: 'puertas', miedo: 'losas', escenario: 'libro', caen: 'panel', vuelve: 'cuboI', cuantos: 'cubo', setenta: 'cuboV', cuatro: 'losas', raphinha: 'puertas', ocho: 'libro', navidad: 'panel', otra: 'cuboI', pecho: 'puertas', dia: 'cuboV', tiron: 'losas', porta: 'puertas', ruido: 'cubo', solo: 'libro', poros: 'puertas', tiran: 'cuboV', bulto: 'cubo', poco: 'panel', gato: 'libro', motivos: 'losas', hambre: 'libro', lava: 'puertas', lleno: 'cubo', tambor: 'losas', limpia: 'cuboV', peor: 'panel', linea: 'cubo', nervio: 'puertas', nada: 'libro', senal: 'losas', mueve: 'cuboV', encima: 'panel' };
 let ultClave = null, prev = null, gp = null, last = null, gl = null, trOK = false, tmp = null, gt = null;
 // Dibuja la franja [u0, u1] de una imagen sobre un segmento 3D que va de a a b (a, b = [eje, z]); el otro eje queda recto. vert = gira sobre el eje horizontal.
@@ -1345,6 +1347,10 @@ function transicion(tipo, k0, RW, RH) {
   } else if (tipo === 'losas') { // mosaico de losas que se voltean en diagonal: por detrás llevan la escena nueva
     fondo(); const nx = 4, ny = 7, w = RW / nx, T = []; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const q = suave(clamp(k0 * 1.9 - (i / nx + j / ny) * .45, 0, 1)); T.push([i, j, q]); } T.sort((a, b) => Math.abs(b[2] - .5) - Math.abs(a[2] - .5));
     for (const [i, j, q] of T) { const th = q * Math.PI, cx = (i + .5) * w - RW / 2, z = -Math.sin(th) * w * .55, c = Math.cos(th) * w / 2, s = Math.sin(th) * w / 2 * .9, u0 = i / nx, u1 = (i + 1) / nx; if (q < .5) cara3d(A, [cx - c, z + s], [cx + c, z - s], u0, u1, RW, RH, () => q * 1.1, false, j / ny, (j + 1) / ny); else cara3d(B, [cx + c, z - s], [cx - c, z + s], u0, u1, RW, RH, () => (1 - q) * 1.1, false, j / ny, (j + 1) / ny); }
+  } else if (tipo === 'latigo') { // 27/12: barrido de cámara rápido con desenfoque (estilo HD)
+    go.fillStyle = '#0d0620'; go.fillRect(0, 0, RW, RH); const v = Math.sin(k0 * Math.PI), n = 9; for (let i = 0; i < n; i++) { const q = clamp(k + (i / (n - 1) - .5) * .13 * v, 0, 1), x = -q * RW; go.globalAlpha = 1 / (i + 1); go.drawImage(A, x, 0); go.drawImage(B, x + RW, 0); } go.globalAlpha = 1;
+  } else if (tipo === 'punch') { // 27/12: la cámara atraviesa la imagen vieja y aterriza en la nueva
+    const za = 1 + k0 * k0 * 5, zb = 1.35 - .35 * k; go.drawImage(B, RW / 2 - RW * zb / 2, RH * .45 - RH * zb * .45, RW * zb, RH * zb); go.globalAlpha = clamp(1 - k0 * 2.2, 0, 1); go.drawImage(A, RW / 2 - RW * za / 2, RH * .45 - RH * za * .45, RW * za, RH * za); go.globalAlpha = 1; const fl = Math.max(0, 1 - Math.abs(k0 - .3) * 5); go.fillStyle = `rgba(255,255,255,${fl * .55})`; go.fillRect(0, 0, RW, RH);
   } else if (tipo === 'zoomT') { // 25/12: zoom de cámara: la vieja se acerca hasta fundirse en un destello y la nueva llega desde lejos
     fondo(); const za = 1 + k * 1.7, zb = .5 + .5 * k, aA = 1 - clamp(k0 * 1.7 - .35, 0, 1), aB = clamp(k0 * 1.7 - .45, 0, 1);
     go.globalAlpha = aA; go.drawImage(A, RW / 2 - RW * za / 2, RH * .45 - RH * za * .45, RW * za, RH * za); go.globalAlpha = aB; go.drawImage(B, RW / 2 - RW * zb / 2, RH * .45 - RH * zb * .45, RW * zb, RH * zb); go.globalAlpha = 1;
@@ -2167,3 +2173,7 @@ const TENIS = {
 };
 Object.assign(PIX, { tenis_px: TENIS });
 Object.assign(TRANS, { tn_como: 'zoomT', tn_regla: 'puertas', tn_dias: 'cuboV', tn_marcador: 'losas', tn_gana: 'libro', tn_fin: 'panel' });
+
+// 27/12/2026: escenas en alta definición (hd2d.js)
+Object.assign(PIX, HDE);
+Object.assign(TRANS, { esconde: 'latigo', cierra: 'punch', mancha: 'punch', borra: 'latigo', agujero: 'cuboV', bizco: 'punch', masm: 'latigo' });

@@ -148,6 +148,32 @@ FX2 = {
     'brillo': lambda: arp([84, 88, 91, 96, 100], .05, .25, .125, .25),
 }
 
+# 27/12/2026: música y efectos del estilo HD (rpg.viral): bajo hondo, marimba traviesa, chasquidos y platillo suave
+def musica_hd(dur):
+    n = int((dur + 2) * SR); L = np.zeros(n); R = np.zeros(n); compases = max(1, round(dur * 112 / 240)); bt = dur / (compases * 4)   # compases enteros: el bucle no se nota
+    T = lambda d: np.arange(int(d * SR)) / SR
+    def marimba(m, v): t = T(.5); f = hz(m); return (np.sin(2 * np.pi * f * t) * np.exp(-t * 9) + .35 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t * 28)) * v
+    def bajo(m, d): t = T(d); f = hz(m); return np.tanh(1.8 * np.sin(2 * np.pi * f * t) + .3 * np.sin(4 * np.pi * f * t)) * np.minimum(1, t * 150) * np.minimum(1, (d - t) * 40) * .5
+    def bombo(): t = T(.28); return np.sin(2 * np.pi * (48 * t + 90 * (1 - np.exp(-t * 32)) / 32)) * np.exp(-t * 13) * .95
+    def chasquido(): t = T(.16); return hp(lp(noise(.16), 5200), 1300)[:len(t)] * np.exp(-t * 34) * .7
+    def plato(v): t = T(.05); return hp(noise(.05), 7500)[:len(t)] * np.exp(-t * 90) * v
+    ac = [(45, [69, 72, 76]), (41, [69, 72, 77]), (38, [69, 74, 77]), (40, [68, 71, 76])]; pat = [0, None, 1, None, 2, 1, None, 0, None, 2, None, 1, 0, None, 1, None]
+    for c in range(compases):
+        r, no = ac[c % 4]; t0 = c * 4 * bt
+        for q, d in ((0, .75), (1.5, .4), (2.5, .7)): x = bajo(r - 0, d * bt); add(L, x, t0 + q * bt); add(R, x, t0 + q * bt)
+        for q in (0, 1.75, 2): x = bombo(); add(L, x, t0 + q * bt); add(R, x, t0 + q * bt)
+        for q in (1, 3): x = chasquido(); add(L, x, t0 + q * bt, .8); add(R, x, t0 + q * bt)
+        for i in range(8): x = plato(.22 if i % 2 else .1); add(L, x, t0 + i * bt / 2); add(R, x, t0 + i * bt / 2, .7)
+        for i, k in enumerate(pat):
+            if k is not None: x = marimba(no[k], .34); g = .5 + .4 * np.sin(i * 1.7); add(L, x, t0 + i * bt / 4, g); add(R, x, t0 + i * bt / 4, 1 - g)
+    return L, R
+def _boom(): t = np.arange(int(.7 * SR)) / SR; return np.sin(2 * np.pi * (40 * t + 70 * (1 - np.exp(-t * 18)) / 18)) * np.exp(-t * 6) + lp(noise(.7), 1500)[:len(t)] * np.exp(-t * 30) * .7
+def _aire(sube=True):
+    n = int(.5 * SR); x = noise(.5)[:n]; u = np.linspace(0, 1, n); k = u if sube else 1 - u; return (lp(x, 900) * (1 - k) + hp(lp(x, 6000), 1200) * k) * np.sin(np.pi * u) ** 2 * .7
+def _plop(): t = np.arange(int(.13 * SR)) / SR; return np.sin(2 * np.pi * (320 * t + 2600 * t * t)) * np.exp(-t * 22) * .8
+def _campana(): t = np.arange(int(.8 * SR)) / SR; return sum(np.sin(2 * np.pi * f * t) * np.exp(-t * d) * v for f, d, v in ((1568, 6, .3), (2349, 8, .22), (3136, 11, .14)))
+FXHD = {'golpe': _boom, 'zoom': lambda: _aire(True), 'zoom_out': lambda: _aire(False), 'pop': _plop, 'brillo': _campana}
+
 def mp3(path):
     raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'])
     return np.frombuffer(raw, np.float32).astype(np.float64)
@@ -176,11 +202,13 @@ def main(tl_path, ev_path, vdir, salida):
     for k in eras: eras[k] = uniform_filter1d(eras[k], int(.15 * SR))[:n]
     musL = (mono_gb[:n] * eras['gb'] + mono_nes[:n] * eras['nes'] + L[:n] * eras['snes']) * .09
     musR = (mono_gb[:n] * eras['gb'] + mono_nes[:n] * eras['nes'] + R[:n] * eras['snes']) * .09
+    hd = (tl.get('rpg') or {}).get('viral')
+    if hd: ml, mr = musica_hd(dur); musL, musR = ml[:n] * .2, mr[:n] * .2
     fi, fo = int(1 * SR), int(2.5 * SR); ramp = np.ones(n); ramp[:fi] = np.linspace(0, 1, fi); ramp[-fo:] = np.linspace(1, 0, fo)
     if (tl.get('rpg') or {}).get('reel'): ramp = np.ones(n); z = int(.05 * SR); ramp[:z] = np.linspace(0, 1, z); ramp[-z:] = np.linspace(1, 0, z)   # bucle sin fundidos
     # ducking bajo la voz
     env = uniform_filter1d(np.abs(voz), int(.2 * SR)); act = np.clip(env / (np.percentile(env, 90) + 1e-9) * 2, 0, 1)
-    duck = 1 - .75 * uniform_filter1d(act, int(.35 * SR))   # 18/11: música más baja (el usuario la oía alta)
+    duck = 1 - (.55 if hd else .75) * uniform_filter1d(act, int(.35 * SR))   # 18/11: música más baja (el usuario la oía alta)
     musL *= ramp * duck; musR *= ramp * duck
     # efectos
     fx = np.zeros(n)
@@ -189,7 +217,7 @@ def main(tl_path, ev_path, vdir, salida):
         if f: add(fx, f(e) if e['type'] in ('letters', 'slots') else f(), e['t'], .4)
     # 21/12/2026: efectos pedidos por el guion (rpg.sfx = [[segundo, tipo], ...]); sin la lista, el vídeo sigue sin efectos
     for t_, tipo in ((tl.get('rpg') or {}).get('sfx') or []):
-        f = FX2.get(tipo)
+        f = (FXHD.get(tipo) if hd else None) or FX2.get(tipo)
         if f: add(fx, f(), t_, .55)
     fx = np.tanh(fx * 1.5) / 1.5
     vv = 0 if os.environ.get('SIN_VOZ') else voz   # para HyperFrames: la voz va en sus propias pistas

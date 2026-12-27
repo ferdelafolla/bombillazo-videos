@@ -1,0 +1,311 @@
+{
+ "id": "2026-12-27_participa_cerebro_miente",
+ "titulo": "Tu cerebro te está mintiendo ahora mismo",
+ "serie": "PARTICIPA",
+ "tendencia": "Piloto del estilo HD y de los ganchos agresivos (27/12/2026)",
+ "fuentes": [
+  "Live Science (Why don't you usually see your nose?): cierra un ojo y mira al frente: verás una mancha borrosa en la visión periférica, tu nariz; el cerebro construye un modelo y descarta lo que ya conoce (M. Webster, Univ. de Nevada, Reno: «no eres consciente de tu nariz porque ya la conoces»; si intentas verla, la ves)",
+  "IFLScience (Why don't we see our own noses all the time?, 2026): la nariz tapa en torno al 15 % del campo de cada ojo; con los dos ojos, lo que tapa a uno lo ve el otro («transparencia binocular») y el cerebro la edita; está demasiado cerca para enfocarla",
+  "Live Science: el punto ciego de cada ojo mide unos 5 grados y el cerebro lo rellena"
+ ],
+ "remate": "",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "viral": true,
+  "sfx": [
+   [
+    1.24,
+    "golpe"
+   ],
+   [
+    2.5,
+    "zoom"
+   ],
+   [
+    3.24,
+    "pop"
+   ],
+   [
+    5.96,
+    "zoom"
+   ],
+   [
+    7.3,
+    "brillo"
+   ],
+   [
+    8.2,
+    "zoom_out"
+   ],
+   [
+    9.84,
+    "golpe"
+   ],
+   [
+    10.72,
+    "zoom"
+   ],
+   [
+    12.0,
+    "pelar"
+   ],
+   [
+    13.38,
+    "zoom"
+   ],
+   [
+    15.3,
+    "golpe"
+   ],
+   [
+    16.0,
+    "zoom_out"
+   ],
+   [
+    17.55,
+    "no"
+   ],
+   [
+    17.95,
+    "zoom"
+   ],
+   [
+    18.5,
+    "pop"
+   ],
+   [
+    19.9,
+    "brillo"
+   ],
+   [
+    20.75,
+    "zoom"
+   ]
+  ],
+  "gancho_lugar": "mentira_hd",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "mentira_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "mentira_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "mentira_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "mentira_hd",
+   "escenas": [
+    {
+     "texto": "Tu cerebro te está MINTIENDO.",
+     "tipo": "titulo",
+     "destacar": [
+      "MINTIENDO."
+     ],
+     "accion": "miente",
+     "texto_grande": "TU CEREBRO TE MIENTE",
+     "lineas": [
+      "TU CEREBRO",
+      "TE MIENTE"
+     ],
+     "at": [
+      0.137,
+      0.24,
+      0.8,
+      1.0,
+      1.28
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "mentira_hd",
+   "escenas": [
+    {
+     "texto": "Tienes algo DELANTE de la cara… y te lo esconde.",
+     "tipo": "icono",
+     "destacar": [
+      "DELANTE"
+     ],
+     "accion": "esconde",
+     "at": [
+      0.12,
+      0.573,
+      0.773,
+      1.213,
+      1.333,
+      1.493,
+      2.213,
+      2.293,
+      2.453,
+      2.613
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "mentira_hd",
+   "escenas": [
+    {
+     "texto": "¿No me crees? Cierra un ojo.",
+     "tipo": "icono",
+     "destacar": [
+      "Cierra"
+     ],
+     "accion": "cierra",
+     "at": [
+      0.12,
+      0.36,
+      0.52,
+      1.24,
+      1.52,
+      1.64
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "mentira_hd",
+   "escenas": [
+    {
+     "texto": "¿Ves esa mancha? ¡Es tu NARIZ!",
+     "tipo": "icono",
+     "destacar": [
+      "NARIZ!"
+     ],
+     "accion": "mancha",
+     "at": [
+      0.12,
+      0.36,
+      0.64,
+      1.24,
+      1.48,
+      1.68
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "mentira_hd",
+   "escenas": [
+    {
+     "texto": "Siempre está ahí, pero tu cerebro la BORRA.",
+     "tipo": "icono",
+     "destacar": [
+      "BORRA."
+     ],
+     "accion": "borra",
+     "at": [
+      0.12,
+      0.383,
+      0.623,
+      1.023,
+      1.263,
+      1.423,
+      1.823,
+      2.103
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "mentira_hd",
+   "escenas": [
+    {
+     "texto": "Y hay más: cada ojo tiene un AGUJERO… ¡y se inventa lo que falta!",
+     "tipo": "icono",
+     "destacar": [
+      "AGUJERO…",
+      "inventa"
+     ],
+     "accion": "agujero",
+     "at": [
+      0.12,
+      0.213,
+      0.413,
+      1.093,
+      1.333,
+      1.653,
+      1.853,
+      1.973,
+      2.653,
+      2.773,
+      2.933,
+      3.373,
+      3.493,
+      3.653
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "mentira_hd",
+   "escenas": [
+    {
+     "texto": "Ahora no puedes dejar de verla. De nada.",
+     "tipo": "icono",
+     "destacar": [
+      "verla."
+     ],
+     "accion": "bizco",
+     "at": [
+      0.12,
+      0.44,
+      0.6,
+      0.88,
+      1.16,
+      1.36,
+      2.04,
+      2.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "lugar": "mentira_hd",
+   "escenas": [
+    {
+     "texto": "¿Qué más te estará escondiendo?",
+     "tipo": "icono",
+     "destacar": [
+      "escondiendo?"
+     ],
+     "accion": "masm",
+     "at": [
+      0.12,
+      0.288,
+      0.528,
+      0.608,
+      0.928
+     ]
+    }
+   ]
+  }
+ ]
+}
