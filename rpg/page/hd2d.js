@@ -466,33 +466,33 @@ const visto = (x, y, k) => { if (k <= 0) return; en(x, y, muelle(k), 0, () => { 
 const aspaR = (x, y, k, s = 1) => { if (k <= 0) return; en(x, y, back(k) * s, 0, () => { tramo([[-80, -80], [80, 80]], '#ff3d5e', 36, 10); tramo([[80, -80], [-80, 80]], '#ff3d5e', 36, 10); }); };
 const DEDO = {
   hd: 1,
-  reto(lt, dur, t) { fondo(t, '#7a3cff', '#3a1391', '#120530', .14); const e = back(paso(lt, 0, .35)), y = lerp(1750, 1200, e);
+  reto(lt, dur, t) { fondo(t, '#7a3cff', '#3a1391', '#120530', .14); const e = back(paso(lt, 0, .35)), y = lerp(1750, 1090, e);
     luz(596, y - 520, 260, '#ffe14d', .7 + .25 * Math.sin(t * 7));
     manoA(540, y, 1.12, t, { cara: { mira: .5, miraV: -.9, cejas: .6, boca: lt > 1.0 ? 'o' : 'son' }, tiembla: lt > 1.0 ? .35 : 0 });
-    flecha(820, 640 + Math.sin(t * 9) * 14, .62, '#ffe14d', .85 * back(paso(lt, .5, .3))); return [1.03 + .05 * ss(lt / dur), 540, 960]; },
+    flecha(820, 540 + Math.sin(t * 9) * 14, .62, '#ffe14d', .85 * back(paso(lt, .5, .3))); return [1.03 + .05 * ss(lt / dur), 540, 960]; },
   mesa(lt, dur, t) { madera(t); const e = back(paso(lt, 0, .4)), dob = ss(paso(lt, 1.2, .8));
-    manoA(540, lerp(1500, 1150, e), 1.1, t, { dob, cara: { mira: -.3, miraV: -1, cejas: .3, boca: dob > .5 ? 'o' : 'son' } });
-    giro(485, 790, 90, 46, 1, t, '#ffe14d', ss(paso(lt, .9, .3)) * (1 - ss(paso(lt, 2.2, .3))));
+    manoA(540, lerp(1500, 1050, e), 1.1, t, { dob, cara: { mira: -.3, miraV: -1, cejas: .3, boca: dob > .5 ? 'o' : 'son' } });
+    giro(485, 690, 90, 46, 1, t, '#ffe14d', ss(paso(lt, .9, .3)) * (1 - ss(paso(lt, 2.2, .3))));
     pegata('DOBLA EL CORAZÓN', 540, 380, paso(lt, 1.3, .4), '#ff3d5e', 80); return [1.02 + .04 * ss(lt / dur), 540, 950]; },
   faciles(lt, dur, t) { madera(t); const k = T => ss(paso(lt, T, .22)) * (1 - .6 * ss(paso(lt, T + .9, .3)));
-    manoA(540, 1150, 1.1, t, { dob: 1, lift: [k(.92), k(1.88), 0, 0, k(2.68)], cara: { mira: Math.sin(t * 2) * .6, miraV: -.6, cejas: .2, boca: lt > 3.4 ? 'gr' : 'son' } });
-    visto(160, 900, paso(lt, 1.0, .3)); visto(375, 580, paso(lt, 1.95, .3)); visto(770, 640, paso(lt, 2.75, .3));
+    manoA(540, 1050, 1.1, t, { dob: 1, lift: [k(.92), k(1.88), 0, 0, k(2.68)], cara: { mira: Math.sin(t * 2) * .6, miraV: -.6, cejas: .2, boca: lt > 3.4 ? 'gr' : 'son' } });
+    visto(160, 800, paso(lt, 1.0, .3)); visto(375, 480, paso(lt, 1.95, .3)); visto(770, 540, paso(lt, 2.75, .3));
     pegata('¡FÁCIL!', 540, 380, paso(lt, 3.55, .35), '#2fd36b', 110, -.06); return [1.02 + .04 * ss(lt / dur), 540, 950]; },
-  anular(lt, dur, t) { const tb = ss(paso(lt, .25, .3)); madera(t, tb); manoA(540 + Math.sin(t * 40) * 4 * tb, 1150, 1.1, t, { dob: 1, tiembla: tb, cara: { cejas: 1, gran: lt > 1.3, mira: .4, miraV: -1, boca: lt > 1.3 ? 'o' : 'gr' } });
-    if (tb > 0) for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + (i - 2.5) * .35, q = (t * 3 + i / 6) % 1; G.globalAlpha = 1 - q; tramo([[596 + Math.cos(a) * (60 + q * 30), 640 + Math.sin(a) * (60 + q * 30)], [596 + Math.cos(a) * (95 + q * 30), 640 + Math.sin(a) * (95 + q * 30)]], '#ffe14d', 12, 0); G.globalAlpha = 1; }
-    aspaR(600, 560, paso(lt, 1.3, .3), .9); pegata('¡NO SE MUEVE!', 540, 380, paso(lt, 1.35, .4), '#1a1230', 96, -.05, '#ff3d5e'); return [1.03 + .05 * ss(lt / dur) + (lt > 1.3 && lt < 1.55 ? .02 * Math.sin(lt * 90) : 0), 540, 930]; },
+  anular(lt, dur, t) { const tb = ss(paso(lt, .25, .3)); madera(t, tb); manoA(540 + Math.sin(t * 40) * 4 * tb, 1050, 1.1, t, { dob: 1, tiembla: tb, cara: { cejas: 1, gran: lt > 1.3, mira: .4, miraV: -1, boca: lt > 1.3 ? 'o' : 'gr' } });
+    if (tb > 0) for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + (i - 2.5) * .35, q = (t * 3 + i / 6) % 1; G.globalAlpha = 1 - q; tramo([[596 + Math.cos(a) * (60 + q * 30), 540 + Math.sin(a) * (60 + q * 30)], [596 + Math.cos(a) * (95 + q * 30), 540 + Math.sin(a) * (95 + q * 30)]], '#ffe14d', 12, 0); G.globalAlpha = 1; }
+    aspaR(600, 470, paso(lt, 1.3, .3), .9); pegata('¡NO SE MUEVE!', 540, 380, paso(lt, 1.35, .4), '#1a1230', 96, -.05, '#ff3d5e'); return [1.03 + .05 * ss(lt / dur) + (lt > 1.3 && lt < 1.55 ? .02 * Math.sin(lt * 90) : 0), 540, 930]; },
   extra(lt, dur, t) { fondo(t, '#2fb8ff', '#1546b8', '#0b1240', .12); const rx = ss(paso(lt, 0, .45)), ex = ss(paso(lt, .5, .5));
-    manoA(540, 1060, 1.0, t, { rx, ext: ex, cara: { mira: 0, cejas: .3 } });
+    manoA(540, 1000, 1.0, t, { rx, ext: ex, cara: { mira: 0, cejas: .3 } });
     pegata('ÍNDICE', 205, 600, paso(lt, .5, .3), '#1a1230', 56, -.06, '#ffe14d'); pegata('MEÑIQUE', 870, 640, paso(lt, .9, .3), '#1a1230', 56, .06, '#ffe14d');
     pegata('TENDÓN EXTRA', 540, 380, paso(lt, 1.9, .4), '#1a1230', 92, -.05, '#ffe14d'); return [1.02 + .04 * ss(lt / dur), 540, 920]; },
   atado(lt, dur, t) { fondo(t, '#ff7a59', '#c22a55', '#3a0a35', .1); const j = ss(paso(lt, .5, .5)), tb = ss(paso(lt, 1.3, .3));
     manoA(540, 1260, 1.6, t, { rx: 1, dob: 1, jun: j, tiembla: tb });
     if (j > .3) { flecha(830, 930 + Math.sin(t * 9) * 12, .9, '#ffe14d', .7); }
     pegata('ATADOS', 540, 380, paso(lt, 1.2, .4), '#ff3d5e', 120, -.05); return [1.02 + .04 * ss(lt / dur), 540, 920]; },
-  pegado(lt, dur, t) { madera(t); manoA(540, 1150, 1.1, t, { dob: 1, tiembla: .5, cara: { cerrados: lt > .4 && lt < 1.6, cejas: .2, boca: 'risa' } });
-    G.save(); G.globalAlpha = .95; tramo([[485, 990], [540, 1004], [596, 990]], '#ff4d6d', 46, 9); tramo([[505, 980], [575, 980]], 'rgba(255,255,255,.6)', 8, 0); G.restore();
-    for (let i = 0; i < 3; i++) { const q = (t * .9 + i / 3) % 1; G.globalAlpha = 1 - q; txt(G, 'JA', 860 - i * 60, 900 - q * 260, 70 + i * 6, '#ffe14d'); G.globalAlpha = 1; }
-    pegata('CORAZÓN DOBLADO', 540, 360, paso(lt, .1, .35), '#7a3cff', 70, -.05); pegata('= ANULAR PEGADO', 540, 490, paso(lt, 1.15, .35), '#ff3d5e', 70, .04); return [1.02 + .04 * ss(lt / dur), 540, 950]; },
+  pegado(lt, dur, t) { madera(t); manoA(540, 1050, 1.1, t, { dob: 1, tiembla: .5, cara: { cerrados: lt > .4 && lt < 1.6, cejas: .2, boca: 'risa' } });
+    G.save(); G.globalAlpha = .95; tramo([[485, 890], [540, 904], [596, 890]], '#ff4d6d', 46, 9); tramo([[505, 880], [575, 880]], 'rgba(255,255,255,.6)', 8, 0); G.restore();
+    for (let i = 0; i < 3; i++) { const q = (t * .9 + i / 3) % 1; G.globalAlpha = 1 - q; txt(G, 'JA', 860 - i * 60, 800 - q * 260, 70 + i * 6, '#ffe14d'); G.globalAlpha = 1; }
+    pegata('CORAZÓN DOBLADO', 540, 360, paso(lt, .1, .35), '#7a3cff', 70, -.05); pegata('= ANULAR PEGADO', 540, 470, paso(lt, 1.15, .35), '#ff3d5e', 70, .04); return [1.02 + .04 * ss(lt / dur), 540, 950]; },
   prueba(lt, dur, t) { fondo(t, '#ffd23d', '#ff8a1f', '#8f1f3f', .16);
     persona(320, 1540, .8, t, { ropa: '#2fb8ff', ropa2: '#1546b8', pelo: '#5a2a18', sudor: 1, cejas: 1, mira: .6, miraV: .8, boca: 'gr', esfuerzo: .4, brazos: [[-20, -440], [150, -440]] });
     persona(790, 1540, .8, t, { ropa: '#ff4d6d', ropa2: '#a3203a', pelo: '#1a1230', cejas: .2, mira: -1, boca: 'risa', fase: 2, brazos: [[-300, -640, 1], [150, -385]] });
@@ -521,7 +521,7 @@ function arbolE(x, y, s, t, o = {}) { en(x, y, s, Math.sin(t * 1.1) * .012, () =
 function gorgojo(x, y, s, t, o = {}) { en(x, y, s, 0, () => { for (let i = 0; i < 3; i++) for (const d of [-1, 1]) { const a = Math.sin(t * 14 + i * 2) * .3; tramo([[-50 + i * 50, 20], [-50 + i * 50 + d * 10 + a * 30, 70]], '#3a2418', 9, 4); }
   forma(() => el(0, 0, 90, 56), gr(0, -56, 0, 56, ['#c98a4a', '#7a4a22']), 10); forma(() => { G.moveTo(70, -14); G.quadraticCurveTo(150, -10, 170, 30); G.quadraticCurveTo(140, 12, 70, 14); G.closePath(); }, '#8a5a2a', 8);
   ojos(56, -12, 16, 14, t, { tristes: o.triste, mira: 1 }); if (o.maleta) { forma(() => G.roundRect(-150, 10, 70, 56, 10), '#ff3d5e', 7); } }); }
-function teleV(cx, cy, w, h, f, o = {}) { const x = cx - w / 2, y = cy - h / 2; forma(() => G.roundRect(x - 50, y - 50, w + 100, h + 150, 40), gr(0, y, 0, y + h, ['#c98a4a', '#7a4424']), 13);
+function teleV(cx, cy, w, h, f, t = 0) { const x = cx - w / 2, y = cy - h / 2; forma(() => G.roundRect(x - 50, y - 50, w + 100, h + 150, 40), gr(0, y, 0, y + h, ['#c98a4a', '#7a4424']), 13);
   for (const d of [-1, 1]) tramo([[cx, y - 50], [cx + d * 160, y - 230]], '#3a2e5a', 12, 6); forma(() => el(cx, y - 50, 40, 22), '#3a2e5a', 8);
   monitor(x, y, w, h, () => { f(); G.save(); G.globalCompositeOperation = 'multiply'; G.fillStyle = 'rgba(200,190,170,.55)'; G.fillRect(-100, 300, 1280, 1400); G.restore(); G.fillStyle = 'rgba(0,0,0,.08)'; for (let yy = 500; yy < 1500; yy += 10) G.fillRect(0, yy + (t * 40) % 10, 1080, 4); });
   for (let i = 0; i < 2; i++) forma(() => el(x + w * (.38 + i * .24), y + h + 52, 22), '#3a2e5a', 7); }
@@ -540,16 +540,16 @@ function lata(x, y, s, t, o = {}) { en(x, y, s, 0, () => { const body = () => G.
 const ESPAG = {
   hd: 1,
   arbol(lt, dur, t) { fondo(t, '#ffd23d', '#ff8a1f', '#8f1f3f', .14); const e = back(paso(lt, 0, .35));
-    en(540, 900, e, 0, () => en(-540, -900, 1, 0, () => teleV(540, 900, 820, 620, () => { alpes(t); arbolE(540, 1330, .95, t, { cara: 1, boca: 'gr' }); })));
+    en(540, 900, e, 0, () => en(-540, -900, 1, 0, () => teleV(540, 900, 820, 620, () => { alpes(t); arbolE(540, 1330, .95, t, { cara: 1, boca: 'gr' }); }, t)));
     pegata('1957', 850, 600, paso(lt, .3, .3), '#ff3d5e', 84, .1); return [1.03 + .05 * ss(lt / dur), 540, 900]; },
   cosecha(lt, dur, t) { alpes(t); arbolE(540, 1280, 1.2, t, { cara: 1, boca: 'gr', n: 16 - Math.min(6, Math.floor(lt * 2)) });
     persona(215, 1580, .62, t, { ropa: '#ff8a1f', ropa2: '#c2551a', pelo: '#5a2a18', gorro: '#c22a55', mira: 1, miraV: -1, boca: 'gr', brazos: [[120, -980], [200, -900]] });
     persona(870, 1580, .62, t, { ropa: '#2fd36b', ropa2: '#13a05a', pelo: '#1a1230', fase: 1.5, mira: -1, boca: 'son', brazos: [[-160, -420], [120, -420]] });
     en(860, 1320, 1, 0, () => { for (let i = 0; i < 7; i++) espag(-110 + i * 36, -60 - (i % 2) * 12, 50, t * .2, i); forma(() => { G.moveTo(-150, -50); G.lineTo(150, -50); G.lineTo(115, 70); G.lineTo(-115, 70); G.closePath(); }, gr(0, -50, 0, 70, ['#e0a85a', '#9a6428']), 10); G.strokeStyle = 'rgba(90,50,15,.5)'; G.lineWidth = 6; for (let k = -2; k <= 2; k++) { G.beginPath(); G.moveTo(k * 55, -50); G.lineTo(k * 45, 70); G.stroke(); } });
     pegata('COSECHA RÉCORD', 540, 380, paso(lt, .25, .4), '#2fd36b', 84, -.05);
-    if (lt > 2.5) { const k = ss(paso(lt, 2.5, 1.2)); gorgojo(lerp(760, 1200, k), 640, .9, t, { maleta: 1, triste: 1 }); pegata('¡ADIÓS, GORGOJO!', 540, 520, paso(lt, 2.85, .3), '#1a1230', 62, .04, '#ffe14d'); }
+    if (lt > 2.3) { const k = ss(paso(lt, 2.3, 2.2)); gorgojo(lerp(600, 960, k), 660 + Math.abs(Math.sin(t * 7)) * -14, .9, t, { maleta: 1, triste: 1 }); pegata('¡ADIÓS, GORGOJO!', 540, 520, paso(lt, 2.85, .3), '#1a1230', 62, .04, '#ffe14d'); }
     return [1.02 + .04 * ss(lt / dur), 540, 940]; },
-  broma(lt, dur, t) { fondo(t, '#ff3d5e', '#a30f3f', '#2a0318', .14); teleV(540, 860, 760, 560, () => { alpes(t); arbolE(540, 1320, .85, t, { cara: 1, guino: lt > .6, boca: 'risa' }); });
+  broma(lt, dur, t) { fondo(t, '#ff3d5e', '#a30f3f', '#2a0318', .14); teleV(540, 860, 760, 560, () => { alpes(t); arbolE(540, 1320, .85, t, { cara: 1, guino: lt > .6, boca: 'risa' }); }, t);
     sello('¡BROMA!', 540, 860, paso(lt, .55, .25), '#ff3d5e', 150);
     const c = back(paso(lt, 1.45, .35)); if (c > 0) en(850, 1170, c, .12, () => { forma(() => G.roundRect(-140, -150, 280, 300, 26), '#fff', 12); G.fillStyle = '#ff3d5e'; G.beginPath(); G.roundRect(-140, -150, 280, 90, [26, 26, 0, 0]); G.fill(); txt(G, 'ABRIL', 0, -104, 54, '#fff', { w: 0, sombra: 0 }); txt(G, '1', 0, 40, 170, INK, { w: 0, sombra: 0 }); });
     pegata('INOCENTADA', 540, 380, paso(lt, 1.5, .4), '#7a3cff', 100, -.05); return [1.02 + .04 * ss(lt / dur), 540, 900]; },
@@ -611,7 +611,7 @@ function cinemato(x, y, s, t, o = {}) { en(x, y, s, 0, () => { tramo([[-60, 160]
   if (o.haz) { G.save(); G.globalCompositeOperation = 'screen'; G.fillStyle = gr(330, 0, 760, 0, ['rgba(255,245,200,.9)', 'rgba(255,245,200,.05)']); G.beginPath(); G.moveTo(330, -30); G.lineTo(760, -230 * o.haz); G.lineTo(760, 230 * o.haz); G.lineTo(330, 30); G.closePath(); G.fill(); G.restore(); } }); }
 const CINE = {
   hd: 1,
-  sotano(lt, dur, t) { paris(t); pegata('PARÍS · 1895', 540, 560, paso(lt, 1.0, .4), '#ff3d5e', 80, -.05); const k = ss(paso(lt, 2.6, 1.6));
+  sotano(lt, dur, t) { paris(t); G.fillStyle = gr(0, 120, 0, 600, ['rgba(18,10,58,.92)', 'rgba(18,10,58,.75)', 'rgba(18,10,58,0)']); G.fillRect(-100, -100, 1280, 700); pegata('PARÍS · 1895', 540, 560, paso(lt, 1.0, .4), '#ff3d5e', 80, -.05); const k = ss(paso(lt, 2.6, 1.6));
     if (lt > 2.8) { flecha(540, 1290 + Math.sin(t * 9) * 14, 0, '#ffe14d', .9); pegata('SÓTANO', 540, 1180, paso(lt, 2.9, .3), '#1a1230', 60, .04, '#ffe14d'); }
     return [1.03 + .25 * k, 540, lerp(950, 1350, k)]; },
   entrada(lt, dur, t) { const n = Math.min(30, Math.floor(paso(lt, 1.2, 1.7) * 30)); sala(t, { n, peli: (w, h) => { G.fillStyle = '#f4f0e6'; G.fillRect(0, 0, w, h); } });
