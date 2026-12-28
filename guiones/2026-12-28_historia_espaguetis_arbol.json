@@ -1,0 +1,287 @@
+{
+ "id": "2026-12-28_historia_espaguetis_arbol",
+ "titulo": "La tele dijo que los espaguetis crecen en árboles",
+ "serie": "HISTORIA",
+ "tendencia": "28/12/2026: Día de los Santos Inocentes; caso histórico de hace más de 50 años",
+ "fuentes": [
+  "Museum of Hoaxes, «The Swiss Spaghetti Harvest»: 1/04/1957, Panorama (BBC), tres minutos, Richard Dimbleby, Ticino; invierno suave y «virtual disappearance of the spaghetti weevil»; cientos de llamadas; respuesta: «place a sprig of spaghetti in a tin of tomato sauce and hope for the best»; los espaguetis no eran comida habitual en el Reino Unido; idea del cámara Charles de Jaeger",
+  "The Local (Suiza, 2020): emisión del 1/04/1957, tres minutos, familia del sur de Suiza, unos 8 millones de espectadores (estimación), cientos de llamadas al día siguiente, la misma respuesta de la ramita en salsa de tomate; en 1957 era un manjar exótico",
+  "NPR (2009), «When Spaghetti Grew On Trees»: tiempo cálido y casi extinción del gorgojo del espagueti; cientos de llamadas y la respuesta de la ramita"
+ ],
+ "remate": "",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "viral": true,
+  "sfx": [
+   [
+    0.15,
+    "golpe"
+   ],
+   [
+    6.1,
+    "zoom"
+   ],
+   [
+    9.1,
+    "pop"
+   ],
+   [
+    10.6,
+    "golpe"
+   ],
+   [
+    13.8,
+    "zoom"
+   ],
+   [
+    16.3,
+    "zoom"
+   ],
+   [
+    16.9,
+    "tic"
+   ],
+   [
+    17.5,
+    "tic"
+   ],
+   [
+    19.0,
+    "zoom"
+   ],
+   [
+    22.3,
+    "brillo"
+   ],
+   [
+    23.1,
+    "zoom_out"
+   ]
+  ],
+  "gancho_lugar": "espagueti_hd",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "espagueti_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "espagueti_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "espagueti_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "publicacion": {
+  "yt_title": "Espaguetis que crecen en árboles: la broma de 1957 🍝 #Shorts",
+  "cat": 27,
+  "tags": [
+   "chispazo",
+   "inocentes",
+   "día de los inocentes",
+   "inocentada",
+   "bbc",
+   "espaguetis",
+   "historia",
+   "curiosidades"
+  ],
+  "text": "El 1 de abril de 1957, el programa Panorama de la BBC emitió un reportaje de tres minutos sobre una cosecha récord de espaguetis en el sur de Suiza: familias recogiéndolos de los árboles, un invierno suave y casi ningún «gorgojo del espagueti». Era una broma del 1 de abril, el Día de los Inocentes británico. En el Reino Unido casi nadie comía espaguetis entonces y cientos de personas llamaron para saber cómo plantar uno. La respuesta: «pon una ramita de espagueti en una lata de salsa de tomate y espera lo mejor».\n\nFuentes: Museum of Hoaxes (The Swiss Spaghetti Harvest); The Local (2020); NPR (2009).\n\n¿Cuál es la mejor inocentada que te han hecho? 👇\n\n📤 Mándaselo a quien se cree todo.\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#inocentes #historia #curiosidades #chispazo",
+  "tiktok": "¿Te lo habrías tragado? 🍝 Cuéntanos tu mejor inocentada #inocentes #historia #curiosidades #chispazo",
+  "instagram": "En 1957 la tele dijo que los espaguetis crecen en árboles 🍝 ¿Te lo habrías tragado? Voz sintética y animación hechas con herramientas digitales. #inocentes #historia #curiosidades #chispazo"
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "espagueti_hd",
+   "escenas": [
+    {
+     "texto": "En 1957, la tele británica dijo que los espaguetis crecen en ÁRBOLES.",
+     "tipo": "titulo",
+     "destacar": [
+      "ÁRBOLES."
+     ],
+     "accion": "arbol",
+     "texto_grande": "ESPAGUETIS EN ÁRBOLES",
+     "lineas": [
+      "ESPAGUETIS",
+      "EN ÁRBOLES"
+     ],
+     "at": [
+      0.137,
+      0.24,
+      2.24,
+      2.48,
+      2.76,
+      3.24,
+      3.52,
+      3.6,
+      3.76,
+      4.48,
+      4.96,
+      5.12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "espagueti_hd",
+   "escenas": [
+    {
+     "texto": "Cosecha récord en Suiza, gracias a que desapareció el gorgojo del espagueti.",
+     "tipo": "icono",
+     "destacar": [
+      "gorgojo"
+     ],
+     "accion": "cosecha",
+     "at": [
+      0.12,
+      0.68,
+      1.08,
+      1.24,
+      1.72,
+      2.08,
+      2.16,
+      2.28,
+      2.88,
+      3.0,
+      3.52,
+      3.64
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "espagueti_hd",
+   "escenas": [
+    {
+     "texto": "Pero era una broma: su Día de los Inocentes.",
+     "tipo": "icono",
+     "destacar": [
+      "broma:",
+      "Inocentes."
+     ],
+     "accion": "broma",
+     "at": [
+      0.12,
+      0.37,
+      0.53,
+      0.69,
+      1.49,
+      1.61,
+      1.85,
+      1.97,
+      2.13
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "espagueti_hd",
+   "escenas": [
+    {
+     "texto": "Allí casi nadie comía espaguetis.",
+     "tipo": "icono",
+     "destacar": [
+      "nadie"
+     ],
+     "accion": "rara",
+     "at": [
+      0.12,
+      0.36,
+      0.76,
+      1.16,
+      1.48
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "espagueti_hd",
+   "escenas": [
+    {
+     "texto": "Cientos de personas llamaron para plantar uno.",
+     "tipo": "icono",
+     "destacar": [
+      "Cientos"
+     ],
+     "accion": "llamadas",
+     "at": [
+      0.12,
+      0.56,
+      0.8,
+      1.12,
+      1.52,
+      1.68,
+      2.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "espagueti_hd",
+   "escenas": [
+    {
+     "texto": "La respuesta: pon una ramita en salsa de tomate... y suerte.",
+     "tipo": "icono",
+     "destacar": [
+      "suerte."
+     ],
+     "accion": "ramita",
+     "at": [
+      0.12,
+      0.48,
+      1.24,
+      1.4,
+      1.56,
+      1.92,
+      2.04,
+      2.32,
+      2.44,
+      3.2,
+      3.32
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "espagueti_hd",
+   "escenas": [
+    {
+     "texto": "Hoy, ¿te lo habrías tragado?",
+     "tipo": "icono",
+     "destacar": [
+      "tragado?"
+     ],
+     "accion": "tragado",
+     "at": [
+      0.12,
+      0.638,
+      0.731,
+      0.811,
+      1.211
+     ]
+    }
+   ]
+  }
+ ]
+}

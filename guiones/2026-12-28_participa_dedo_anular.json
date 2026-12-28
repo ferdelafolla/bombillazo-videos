@@ -1,0 +1,303 @@
+{
+ "id": "2026-12-28_participa_dedo_anular",
+ "titulo": "Hay un dedo que NO puedes levantar",
+ "serie": "CUERPO",
+ "tendencia": "28/12/2026: experimento con el cuerpo (regla «Investigación para virales»: un experimento al día)",
+ "fuentes": [
+  "Al-Qattan (2015), «Extensor tendon anatomy of the hand…», PMC4461641: los tendones extrínsecos son el extensor común (EDC) para cada dedo, el extensor propio del índice (EIP) y el extensor del meñique (EDM); las juncturae tendinum son bandas de tejido que unen los tendones del EDC",
+  "PubMed 11210972: «Independent extension of each finger is not possible because of anatomic constraints including the juncturae tendinum and intertendinous fascia»",
+  "I'm a Scientist (2013, A. Barr): el corazón y el anular comparten tendones, por eso el anular no se mueve solo con facilidad"
+ ],
+ "remate": "",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "viral": true,
+  "sfx": [
+   [
+    0.15,
+    "golpe"
+   ],
+   [
+    2.4,
+    "zoom"
+   ],
+   [
+    4.2,
+    "pop"
+   ],
+   [
+    5.3,
+    "zoom"
+   ],
+   [
+    6.3,
+    "pop"
+   ],
+   [
+    7.3,
+    "pop"
+   ],
+   [
+    8.1,
+    "pop"
+   ],
+   [
+    9.7,
+    "golpe"
+   ],
+   [
+    12.4,
+    "zoom"
+   ],
+   [
+    15.0,
+    "latido"
+   ],
+   [
+    18.3,
+    "zoom"
+   ],
+   [
+    20.8,
+    "zoom_out"
+   ]
+  ],
+  "gancho_lugar": "dedo_hd",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "dedo_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "dedo_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "dedo_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "publicacion": {
+  "yt_title": "Hay un dedo que NO puedes levantar 😳 #Shorts",
+  "cat": 28,
+  "tags": [
+   "chispazo",
+   "dedo anular",
+   "reto",
+   "experimento",
+   "mano",
+   "tendones",
+   "cuerpo humano",
+   "curiosidades"
+  ],
+  "text": "Pon la mano en la mesa y dobla el dedo corazón debajo. El pulgar, el índice y el meñique se levantan sin problema… pero el anular no. El índice y el meñique tienen un tendón extensor extra solo para ellos; el anular depende del tendón común, que está unido al del corazón por puentes de tejido (juncturae tendinum). Con el corazón doblado, el anular se queda pegado.\n\nFuentes: Al-Qattan (2015), anatomía de los tendones extensores de la mano (PMC4461641); PubMed 11210972 (juncturae tendinum y extensión independiente de los dedos).\nVídeo divulgativo: no sustituye la consulta médica. No fuerces el dedo.\n\n¿Lo has conseguido? Sé sincero 👇\n\n📤 Mándaselo a quien dice que puede con todo.\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#reto #cuerpohumano #curiosidades #chispazo",
+  "tiktok": "¿Has podido levantar el anular? 😳 Pruébalo con alguien #reto #cuerpohumano #curiosidades #chispazo",
+  "instagram": "Hay un dedo que NO puedes levantar 😳 Pruébalo con alguien. Voz sintética y animación hechas con herramientas digitales. #reto #cuerpohumano #curiosidades #chispazo"
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "dedo_hd",
+   "escenas": [
+    {
+     "texto": "Hay un dedo que NO puedes levantar.",
+     "tipo": "titulo",
+     "destacar": [
+      "NO"
+     ],
+     "accion": "reto",
+     "texto_grande": "¿PUEDES LEVANTAR ESTE DEDO?",
+     "lineas": [
+      "¿PUEDES LEVANTAR",
+      "ESTE DEDO?"
+     ],
+     "at": [
+      0.137,
+      0.24,
+      0.4,
+      0.72,
+      0.96,
+      1.2,
+      1.72
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "dedo_hd",
+   "escenas": [
+    {
+     "texto": "Mano en la mesa, y dobla el dedo corazón debajo.",
+     "tipo": "icono",
+     "destacar": [
+      "debajo."
+     ],
+     "accion": "mesa",
+     "at": [
+      0.12,
+      0.36,
+      0.44,
+      0.52,
+      1.04,
+      1.16,
+      1.44,
+      1.56,
+      1.72,
+      2.24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "dedo_hd",
+   "escenas": [
+    {
+     "texto": "Ahora levanta el pulgar, el índice, el meñique: fácil.",
+     "tipo": "icono",
+     "destacar": [
+      "fácil."
+     ],
+     "accion": "faciles",
+     "at": [
+      0.12,
+      0.52,
+      0.8,
+      0.92,
+      1.72,
+      1.88,
+      2.56,
+      2.68,
+      3.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "dedo_hd",
+   "escenas": [
+    {
+     "texto": "Pero el ANULAR... ¡no se mueve!",
+     "tipo": "icono",
+     "destacar": [
+      "ANULAR...",
+      "mueve!"
+     ],
+     "accion": "anular",
+     "at": [
+      0.12,
+      0.291,
+      0.451,
+      1.358,
+      1.491,
+      1.731
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "dedo_hd",
+   "escenas": [
+    {
+     "texto": "El índice y el meñique tienen un tendón extra.",
+     "tipo": "icono",
+     "destacar": [
+      "extra."
+     ],
+     "accion": "extra",
+     "at": [
+      0.12,
+      0.28,
+      0.64,
+      0.72,
+      0.84,
+      1.32,
+      1.64,
+      1.8,
+      2.12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "dedo_hd",
+   "escenas": [
+    {
+     "texto": "El anular no: va atado al del corazón.",
+     "tipo": "icono",
+     "destacar": [
+      "atado"
+     ],
+     "accion": "atado",
+     "at": [
+      0.12,
+      0.24,
+      0.72,
+      1.24,
+      1.36,
+      1.72,
+      1.84,
+      2.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "dedo_hd",
+   "escenas": [
+    {
+     "texto": "Corazón doblado, anular pegado.",
+     "tipo": "icono",
+     "destacar": [
+      "pegado."
+     ],
+     "accion": "pegado",
+     "at": [
+      0.12,
+      0.52,
+      1.28,
+      1.72
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "lugar": "dedo_hd",
+   "escenas": [
+    {
+     "texto": "Pruébalo con alguien, porque...",
+     "tipo": "icono",
+     "destacar": [
+      "Pruébalo"
+     ],
+     "accion": "prueba",
+     "at": [
+      0.12,
+      0.536,
+      0.696,
+      1.256
+     ]
+    }
+   ]
+  }
+ ]
+}

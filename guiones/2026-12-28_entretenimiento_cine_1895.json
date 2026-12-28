@@ -1,0 +1,280 @@
+{
+ "id": "2026-12-28_entretenimiento_cine_1895",
+ "titulo": "Hoy hace 131 años nació el cine",
+ "serie": "ENTRETENIMIENTO",
+ "tendencia": "28/12/2026: aniversario (131 años de la primera sesión de cine de pago)",
+ "fuentes": [
+  "History.com, «First commercial movie screened»: 28/12/1895, Grand Café de París; el cinematógrafo era cámara y proyector a la vez",
+  "Guinness World Records, «First cinema in operation»: Salon Indien del Grand Café, 14 boulevard des Capucines, 28/12/1895, 35 espectadores a 1 franco",
+  "TCM (David Kalat), «Lumière's First Picture Shows 1895-1897»: sala del sótano, un franco, 33 personas, primero «La salida de la fábrica»; el pánico ante el tren «is of course nonsense»; el tren fue un añadido posterior",
+  "National Geographic: la primera sesión atrajo a unas 30 personas; primera película, «La sortie des ouvriers de l'usine Lumière»; el pánico ante el tren es una leyenda; el cinematógrafo grababa, revelaba y proyectaba"
+ ],
+ "remate": "",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "viral": true,
+  "sfx": [
+   [
+    0.15,
+    "golpe"
+   ],
+   [
+    4.6,
+    "zoom"
+   ],
+   [
+    5.0,
+    "tic"
+   ],
+   [
+    8.0,
+    "zoom"
+   ],
+   [
+    11.4,
+    "zoom"
+   ],
+   [
+    13.9,
+    "golpe"
+   ],
+   [
+    15.4,
+    "golpe"
+   ],
+   [
+    17.9,
+    "zoom"
+   ],
+   [
+    21.8,
+    "zoom_out"
+   ]
+  ],
+  "gancho_lugar": "cine_hd",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "cine_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "cine_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "cine_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "publicacion": {
+  "yt_title": "Hoy hace 131 años nació el cine (y lo del tren es mentira) 🎬 #Shorts",
+  "cat": 24,
+  "tags": [
+   "chispazo",
+   "cine",
+   "hermanos lumière",
+   "28 de diciembre",
+   "historia del cine",
+   "cinematógrafo",
+   "curiosidades",
+   "entretenimiento"
+  ],
+  "text": "El 28 de diciembre de 1895, los hermanos Lumière hicieron la primera proyección de cine de pago, en el Salon Indien, la sala del sótano del Grand Café de París. La entrada costaba un franco y fueron unas 30 personas (las fuentes dan entre 30 y 35). La primera película: obreros saliendo de la fábrica Lumière. Lo de que el público huyó aterrado al ver llegar un tren en la pantalla es una leyenda. Su cinematógrafo era cámara y proyector a la vez.\n\nFuentes: History.com; Guinness World Records (First cinema in operation); TCM (Lumière's First Picture Shows); National Geographic.\n\n¿Cuál fue la primera película que viste en el cine? 👇\n\n📤 Mándaselo a tu compañero de cine.\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#cine #historia #curiosidades #chispazo",
+  "tiktok": "¿Cuál fue la primera peli que viste en el cine? 🎬 #cine #historia #curiosidades #chispazo",
+  "instagram": "Hoy hace 131 años nació el cine 🎬 y lo del tren es una leyenda. Voz sintética y animación hechas con herramientas digitales. #cine #historia #curiosidades #chispazo"
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "cine_hd",
+   "escenas": [
+    {
+     "texto": "Hoy hace 131 años nació el cine, en un sótano de París.",
+     "tipo": "titulo",
+     "destacar": [
+      "cine,",
+      "sótano"
+     ],
+     "accion": "sotano",
+     "texto_grande": "EL CINE CUMPLE 131",
+     "lineas": [
+      "EL CINE",
+      "CUMPLE 131"
+     ],
+     "at": [
+      0.069,
+      0.24,
+      0.64,
+      1.68,
+      2.0,
+      2.4,
+      2.56,
+      3.2,
+      3.36,
+      3.52,
+      3.92,
+      4.08
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "cine_hd",
+   "escenas": [
+    {
+     "texto": "Un franco la entrada, y vinieron unas treinta personas.",
+     "tipo": "icono",
+     "destacar": [
+      "treinta"
+     ],
+     "accion": "entrada",
+     "at": [
+      0.12,
+      0.28,
+      0.6,
+      0.88,
+      1.32,
+      1.4,
+      1.96,
+      2.2,
+      2.52
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "cine_hd",
+   "escenas": [
+    {
+     "texto": "La primera película: obreros saliendo de una fábrica.",
+     "tipo": "icono",
+     "destacar": [
+      "fábrica."
+     ],
+     "accion": "obreros",
+     "at": [
+      0.12,
+      0.28,
+      0.6,
+      1.4,
+      1.88,
+      2.32,
+      2.44,
+      2.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "cine_hd",
+   "escenas": [
+    {
+     "texto": "Dicen que, con un tren en pantalla, la gente huyó aterrada.",
+     "tipo": "icono",
+     "destacar": [
+      "huyó"
+     ],
+     "accion": "tren",
+     "at": [
+      0.12,
+      0.56,
+      0.787,
+      0.92,
+      1.133,
+      1.32,
+      1.48,
+      2.147,
+      2.24,
+      2.56,
+      2.84
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "cine_hd",
+   "escenas": [
+    {
+     "texto": "Pero es una LEYENDA: no pasó así.",
+     "tipo": "icono",
+     "destacar": [
+      "LEYENDA:"
+     ],
+     "accion": "leyenda",
+     "at": [
+      0.12,
+      0.37,
+      0.53,
+      0.73,
+      1.41,
+      1.69,
+      1.89
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "cine_hd",
+   "escenas": [
+    {
+     "texto": "Su aparato, el cinematógrafo, grababa y proyectaba a la vez.",
+     "tipo": "icono",
+     "destacar": [
+      "cinematógrafo,"
+     ],
+     "accion": "aparato",
+     "at": [
+      0.12,
+      0.28,
+      0.92,
+      1.08,
+      2.2,
+      2.6,
+      2.76,
+      3.28,
+      3.36,
+      3.48
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "cine_hd",
+   "escenas": [
+    {
+     "texto": "¿Tú habrías salido corriendo?",
+     "tipo": "icono",
+     "destacar": [
+      "corriendo?"
+     ],
+     "accion": "corriendo",
+     "at": [
+      0.12,
+      0.28,
+      0.6,
+      0.92
+     ]
+    }
+   ]
+  }
+ ]
+}

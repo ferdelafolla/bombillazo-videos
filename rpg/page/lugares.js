@@ -530,3 +530,4 @@ Object.assign(BASE, { tenis_px: hoy }); Object.assign(NOMBRE, { tenis_px: 'LA PI
 Object.assign(BASE, { mentira_hd: hoy }); Object.assign(NOMBRE, { mentira_hd: 'TU CEREBRO' });
 Object.assign(BASE, { pie_hd: hoy, cerda_hd: hoy, goles_hd: hoy }); Object.assign(NOMBRE, { pie_hd: 'TU PIE', cerda_hd: 'FALAISE', goles_hd: '149-0' });
 Object.assign(BASE, { brazo_hd: hoy, ojo_hd: hoy, boca_hd: hoy }); Object.assign(NOMBRE, { brazo_hd: 'TU BRAZO', ojo_hd: 'TU OJO', boca_hd: 'TU BOCA' });
+Object.assign(BASE, { dedo_hd: hoy, espagueti_hd: hoy, cine_hd: hoy }); Object.assign(NOMBRE, { dedo_hd: 'TU DEDO', espagueti_hd: 'SUIZA · 1957', cine_hd: 'PARÍS · 1895' });
