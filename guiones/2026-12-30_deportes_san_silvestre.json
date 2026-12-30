@@ -1,0 +1,321 @@
+{
+ "id": "2026-12-30_deportes_san_silvestre",
+ "titulo": "¿Por qué se corre en Nochevieja?",
+ "serie": "DEPORTES",
+ "tendencia": "31/12/2026: San Silvestre Vallecana (mañana); historia cerrada y verificada",
+ "fuentes": [
+  "RTP (3/11/2025): São Silvestre organizada por primera vez en São Paulo en 1925 por Cásper Líbero, que había visto en París una carrera de noche con antorchas; hasta 1998 se corría al final de la noche para acabar con el cambio de año",
+  "Público: Líbero vio una competición nocturna con antorchas; idea de Antonio Sabugueiro, Carlos Roa y Manolo Fernández en una conversación de bar; 57 corredores; mujeres desde 1981 (Público fecha la primera en 1957; las demás fuentes, 1964)",
+  "Ayuntamiento de Madrid (diario.madrid.es, 18/10/2022): idea nacida en el bar Bella Luz de Vallecas; primera edición en 1964 como Gran Premio de Vallecas, 57 atletas federados; mujeres por primera vez en 1981",
+  "Web oficial de la San Silvestre Vallecana: 1964, Antonio Sabugueiro y sus amigos, 57 participantes; mujeres desde 1981"
+ ],
+ "remate": "",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "viral": true,
+  "sfx": [
+   [
+    0.1,
+    "golpe"
+   ],
+   [
+    2.36,
+    "zoom"
+   ],
+   [
+    6.26,
+    "zoom"
+   ],
+   [
+    6.67,
+    "pop"
+   ],
+   [
+    10.28,
+    "zoom"
+   ],
+   [
+    11.98,
+    "brillo"
+   ],
+   [
+    13.18,
+    "zoom"
+   ],
+   [
+    14.48,
+    "pop"
+   ],
+   [
+    17.48,
+    "zoom"
+   ],
+   [
+    20.34,
+    "zoom"
+   ],
+   [
+    22.14,
+    "pop"
+   ],
+   [
+    23.7,
+    "zoom"
+   ]
+  ],
+  "gancho_lugar": "sansil_hd",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "sansil_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "sansil_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "sansil_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "publicacion": {
+  "yt_title": "San Silvestre: por qué se corre en Nochevieja 🏃 #Shorts",
+  "cat": 17,
+  "tags": [
+   "chispazo",
+   "san silvestre",
+   "san silvestre vallecana",
+   "nochevieja",
+   "running",
+   "carrera",
+   "historia del deporte",
+   "são silvestre"
+  ],
+  "text": "La primera San Silvestre fue la de São Paulo, en 1925: el periodista Cásper Líbero había visto en París una carrera de noche con antorchas y la copió. Durante años se corrió de noche, para terminar con el cambio de año. La de Madrid, la San Silvestre Vallecana, nació en 1964 de una conversación de bar en Vallecas entre Antonio Sabugueiro y dos amigos; la primera edición, aún con el nombre de Gran Premio de Vallecas, tuvo solo 57 corredores. Las mujeres pudieron participar por primera vez en 1981.\n\nFuentes: web oficial de la San Silvestre Vallecana (historia); Ayuntamiento de Madrid (diario.madrid.es, «Aquí nació la San Silvestre Vallecana»); Público; RTP.\n\nY tú, mañana: ¿corres o miras? 👇\n\n📤 Mándaselo a quien corre la San Silvestre.\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#sansilvestre #running #nochevieja #chispazo",
+  "tiktok": "La San Silvestre nació con antorchas… y la de Madrid, en un bar 🏃 ¿Mañana corres o miras? #sansilvestre #running #nochevieja #chispazo",
+  "instagram": "¿Por qué se corre en Nochevieja? De París a São Paulo y a un bar de Vallecas 🏃 Voz sintética y animación hechas con herramientas digitales. #sansilvestre #running #nochevieja #chispazo"
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "sansil_hd",
+   "escenas": [
+    {
+     "texto": "¿Por qué hay gente que CORRE en Nochevieja?",
+     "tipo": "titulo",
+     "destacar": [
+      "CORRE"
+     ],
+     "accion": "pregunta",
+     "texto_grande": "¿POR QUÉ CORREN EN NOCHEVIEJA?",
+     "lineas": [
+      "¿POR QUÉ CORREN",
+      "EN NOCHEVIEJA?"
+     ],
+     "at": [
+      0.153,
+      0.25,
+      0.357,
+      0.5,
+      0.786,
+      0.929,
+      1.179,
+      1.286
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "sansil_hd",
+   "escenas": [
+    {
+     "texto": "Un periodista brasileño vio en París una carrera de noche, con antorchas.",
+     "tipo": "icono",
+     "destacar": [
+      "antorchas."
+     ],
+     "accion": "paris",
+     "at": [
+      0.12,
+      0.263,
+      0.692,
+      1.263,
+      1.477,
+      1.62,
+      1.834,
+      2.073,
+      2.299,
+      2.406,
+      2.906,
+      3.084
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "sansil_hd",
+   "escenas": [
+    {
+     "texto": "Y en 1925 la copió en São Paulo: la San Silvestre.",
+     "tipo": "icono",
+     "destacar": [
+      "1925"
+     ],
+     "accion": "saopaulo",
+     "at": [
+      0.12,
+      0.141,
+      0.284,
+      1.498,
+      1.641,
+      1.891,
+      1.998,
+      2.212,
+      2.855,
+      2.998,
+      3.212
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "sansil_hd",
+   "escenas": [
+    {
+     "texto": "Se corría de noche, para llegar a la meta con el año nuevo.",
+     "tipo": "icono",
+     "destacar": [
+      "nuevo."
+     ],
+     "accion": "meta",
+     "at": [
+      0.12,
+      0.199,
+      0.521,
+      0.628,
+      1.128,
+      1.271,
+      1.485,
+      1.556,
+      1.628,
+      1.913,
+      2.056,
+      2.128,
+      2.342
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "sansil_hd",
+   "escenas": [
+    {
+     "texto": "Pero la de Madrid nació en un BAR de Vallecas, en 1964.",
+     "tipo": "icono",
+     "destacar": [
+      "BAR"
+     ],
+     "accion": "bar",
+     "at": [
+      0.12,
+      0.224,
+      0.331,
+      0.438,
+      0.795,
+      1.057,
+      1.152,
+      1.295,
+      1.402,
+      1.509,
+      2.188,
+      2.367
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "sansil_hd",
+   "escenas": [
+    {
+     "texto": "Tres amigos, y solo 57 corredores.",
+     "tipo": "icono",
+     "destacar": [
+      "57"
+     ],
+     "accion": "cincuenta",
+     "at": [
+      0.12,
+      0.287,
+      0.823,
+      1.001,
+      1.287,
+      2.001
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "sansil_hd",
+   "escenas": [
+    {
+     "texto": "Las mujeres no pudieron correrla hasta 1981.",
+     "tipo": "icono",
+     "destacar": [
+      "1981."
+     ],
+     "accion": "mujeres",
+     "at": [
+      0.12,
+      0.212,
+      0.569,
+      0.712,
+      0.997,
+      1.39,
+      1.783
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "lugar": "sansil_hd",
+   "escenas": [
+    {
+     "texto": "¿Y tú? Mañana, ¿corres o miras?",
+     "tipo": "icono",
+     "destacar": [
+      "miras?"
+     ],
+     "accion": "tu",
+     "at": [
+      0.12,
+      0.21,
+      0.71,
+      1.257,
+      1.781,
+      1.924
+     ]
+    }
+   ]
+  }
+ ]
+}

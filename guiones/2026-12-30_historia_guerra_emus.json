@@ -1,0 +1,307 @@
+{
+ "id": "2026-12-30_historia_guerra_emus",
+ "titulo": "La guerra contra los emús (y la perdieron)",
+ "serie": "HISTORIA",
+ "tendencia": "Caso histórico de hace más de 50 años (Australia Occidental, noviembre de 1932)",
+ "fuentes": [
+  "National Geographic: el 2/11/1932 llegan tres soldados con dos ametralladoras Lewis; más de 20.000 emús; soldados convertidos en granjeros tras la Primera Guerra Mundial; Meredith: «could face machine guns with the invulnerability of tanks»",
+  "Australian Geographic: al menos 20.000 emús en las zonas de trigo; dos ametralladoras Lewis y 10.000 balas; el arma montada en un camión no podía seguir a los pájaros; a la semana se retiró a la tropa; la cita de los tanques; después, recompensas",
+  "History Hit: dos ametralladoras y 10.000 balas; el 8/11 Pearce retira a la tropa; camión demasiado lento; Meredith vuelve el 13/11; recompensas en 1934"
+ ],
+ "remate": "",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "viral": true,
+  "sfx": [
+   [
+    0.1,
+    "golpe"
+   ],
+   [
+    4.46,
+    "zoom"
+   ],
+   [
+    7.76,
+    "zoom"
+   ],
+   [
+    9.26,
+    "pop"
+   ],
+   [
+    11.71,
+    "zoom"
+   ],
+   [
+    12.31,
+    "pop"
+   ],
+   [
+    15.21,
+    "zoom"
+   ],
+   [
+    18.31,
+    "zoom"
+   ],
+   [
+    20.79,
+    "golpe"
+   ],
+   [
+    23.75,
+    "zoom"
+   ],
+   [
+    24.45,
+    "brillo"
+   ]
+  ],
+  "gancho_lugar": "emus_hd",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "emus_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "emus_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "emus_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "publicacion": {
+  "yt_title": "La guerra contra los emús: Australia, 1932 🪶 #Shorts",
+  "cat": 27,
+  "tags": [
+   "chispazo",
+   "guerra de los emús",
+   "emús",
+   "australia",
+   "historia",
+   "curiosidades",
+   "1932",
+   "historia rara"
+  ],
+  "text": "En noviembre de 1932, el ejército australiano mandó a tres soldados con dos ametralladoras Lewis y 10.000 balas a Australia Occidental: más de 20.000 emús estaban destrozando los cultivos de trigo de los granjeros, muchos de ellos veteranos de la Primera Guerra Mundial. Los emús se dispersaban en grupos pequeños, corrían más que los vehículos y casi no caían: montaron un arma en un camión, pero no los alcanzaba. A la semana se retiró a los soldados, y el mayor Meredith dijo que podían enfrentarse a las ametralladoras «con la invulnerabilidad de los tanques». Después hubo un segundo intento y, años más tarde, un sistema de recompensas.\n\nFuentes: National Geographic; Australian Geographic; History Hit.\n\n¿Quién crees que ganó? 👇\n\n📤 Mándaselo a quien dice que es invencible.\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#historia #curiosidades #australia #chispazo",
+  "tiktok": "Australia contra 20.000 emús en 1932: ¿quién ganó? 🪶 Dilo en comentarios #historia #curiosidades #australia #chispazo",
+  "instagram": "En 1932 Australia le declaró la guerra a los emús… y se retiró a la semana 🪶 Voz sintética y animación hechas con herramientas digitales. #historia #curiosidades #australia #chispazo"
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "emus_hd",
+   "escenas": [
+    {
+     "texto": "En 1932, Australia le declaró la guerra a los EMÚS.",
+     "tipo": "titulo",
+     "destacar": [
+      "EMÚS."
+     ],
+     "accion": "declara",
+     "texto_grande": "GUERRA CONTRA LOS EMÚS",
+     "lineas": [
+      "GUERRA CONTRA",
+      "LOS EMÚS"
+     ],
+     "at": [
+      0.075,
+      0.299,
+      2.093,
+      2.43,
+      2.542,
+      2.879,
+      2.991,
+      3.252,
+      3.364,
+      3.514
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "emus_hd",
+   "escenas": [
+    {
+     "texto": "Unos 20.000 se estaban comiendo el trigo de los granjeros.",
+     "tipo": "icono",
+     "destacar": [
+      "20.000"
+     ],
+     "accion": "trigo",
+     "at": [
+      0.12,
+      0.292,
+      0.89,
+      1.039,
+      1.413,
+      1.712,
+      1.824,
+      2.049,
+      2.161,
+      2.273
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "emus_hd",
+   "escenas": [
+    {
+     "texto": "El ejército mandó dos ametralladoras y 10.000 balas.",
+     "tipo": "icono",
+     "destacar": [
+      "10.000"
+     ],
+     "accion": "ejercito",
+     "at": [
+      0.12,
+      0.209,
+      0.733,
+      1.181,
+      1.331,
+      2.153,
+      2.303,
+      2.826
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "emus_hd",
+   "escenas": [
+    {
+     "texto": "Pero los emús se separaban y corrían... como locos.",
+     "tipo": "icono",
+     "destacar": [
+      "locos."
+     ],
+     "accion": "huyen",
+     "at": [
+      0.12,
+      0.295,
+      0.519,
+      0.818,
+      0.968,
+      1.454,
+      1.603,
+      2.314,
+      2.463
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "emus_hd",
+   "escenas": [
+    {
+     "texto": "Montaron un arma en un camión: ¡no los alcanzaba!",
+     "tipo": "icono",
+     "destacar": [
+      "alcanzaba!"
+     ],
+     "accion": "camion",
+     "at": [
+      0.12,
+      0.419,
+      0.531,
+      0.718,
+      0.83,
+      1.017,
+      1.702,
+      1.877,
+      2.026
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "emus_hd",
+   "escenas": [
+    {
+     "texto": "A la semana, retiraron a los soldados.",
+     "tipo": "icono",
+     "destacar": [
+      "retiraron"
+     ],
+     "accion": "retirada",
+     "at": [
+      0.12,
+      0.207,
+      0.356,
+      0.992,
+      1.44,
+      1.552,
+      1.739
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "emus_hd",
+   "escenas": [
+    {
+     "texto": "Su comandante dijo que aguantaban como TANQUES.",
+     "tipo": "icono",
+     "destacar": [
+      "TANQUES."
+     ],
+     "accion": "tanques",
+     "at": [
+      0.12,
+      0.27,
+      0.83,
+      1.092,
+      1.242,
+      1.952,
+      2.139
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "lugar": "emus_hd",
+   "escenas": [
+    {
+     "texto": "¿Quién ganó la guerra? Los emús.",
+     "tipo": "icono",
+     "destacar": [
+      "emús."
+     ],
+     "accion": "gana",
+     "at": [
+      0.12,
+      0.366,
+      0.553,
+      0.665,
+      1.45,
+      1.637
+     ]
+    }
+   ]
+  }
+ ]
+}

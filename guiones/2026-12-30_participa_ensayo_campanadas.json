@@ -1,0 +1,364 @@
+{
+ "id": "2026-12-30_participa_ensayo_campanadas",
+ "titulo": "Ensayo de las uvas: las campanadas en tiempo real",
+ "serie": "PARTICIPA",
+ "tendencia": "30/12/2026: víspera de Nochevieja; ensayo de las campanadas (calendario de participativos)",
+ "fuentes": [
+  "Wikipedia, «Campanadas de fin de año en televisión»: «28 segundos antes de las doce, baja una bola… sonando un carillón»; 23:59:32–23:59:39 carillón; 23:59:42–23:59:56 cuartos, cuatro campanadas dobles con 4 s entre cada uno; 00:00:00–00:00:33 campanadas cada 3 s",
+  "Holafly, «Nochevieja en la Puerta del Sol»: la bola baja unos 28 segundos antes de medianoche durante unos ocho segundos; cuatro toques dobles; doce golpes espaciados por tres segundos hasta las 0:00:33; reloj de 1866",
+  "Qué! (28/12/2026): bola 28 s antes, cuartos a 20 s, «quien arranca con los cuartos se queda sin uvas», una campanada cada tres segundos",
+  "Asociación Española de Pediatría y prensa (merca2, 27/12/2026; Noticias de Navarra): a menores de 5 años, uvas peladas, sin pepitas y en cuatro trozos a lo largo"
+ ],
+ "remate": "",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "viral": true,
+  "sfx": [
+   [
+    0.15,
+    "pop"
+   ],
+   [
+    4.6,
+    "carillon"
+   ],
+   [
+    14.6,
+    "cuarto"
+   ],
+   [
+    18.6,
+    "cuarto"
+   ],
+   [
+    22.6,
+    "cuarto"
+   ],
+   [
+    26.6,
+    "cuarto"
+   ],
+   [
+    30.3,
+    "zoom"
+   ],
+   [
+    32.6,
+    "campanada"
+   ],
+   [
+    35.6,
+    "campanada"
+   ],
+   [
+    38.6,
+    "campanada"
+   ],
+   [
+    41.6,
+    "campanada"
+   ],
+   [
+    44.6,
+    "campanada"
+   ],
+   [
+    47.6,
+    "campanada"
+   ],
+   [
+    50.6,
+    "campanada"
+   ],
+   [
+    53.6,
+    "campanada"
+   ],
+   [
+    56.6,
+    "campanada"
+   ],
+   [
+    59.6,
+    "campanada"
+   ],
+   [
+    62.6,
+    "campanada"
+   ],
+   [
+    65.6,
+    "campanada"
+   ],
+   [
+    68.2,
+    "brillo"
+   ],
+   [
+    72.7,
+    "zoom"
+   ],
+   [
+    76.3,
+    "zoom_out"
+   ]
+  ],
+  "gancho_lugar": "campanadas_hd",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "campanadas_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "campanadas_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "campanadas_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ],
+  "mus_off": [
+   [
+    4.4,
+    68.0
+   ]
+  ]
+ },
+ "publicacion": {
+  "yt_title": "Ensayo de las uvas: campanadas en tiempo real 🍇 #Shorts",
+  "cat": 24,
+  "tags": [
+   "chispazo",
+   "campanadas",
+   "uvas",
+   "nochevieja",
+   "puerta del sol",
+   "ensayo campanadas",
+   "cuartos",
+   "fin de año"
+  ],
+  "text": "Ensaya las uvas con los tiempos reales del reloj de la Puerta del Sol: la bola empieza a bajar 28 segundos antes de medianoche (23:59:32) con el carillón; después suenan los cuatro cuartos, que son campanadas dobles y NO cuentan; y a las 00:00:00 empiezan las doce campanadas, una cada 3 segundos (unos 33 segundos en total). Una uva por campanada.\n\nCon niños pequeños, los pediatras recomiendan darles las uvas peladas, sin pepitas y cortadas en trozos a lo largo: enteras son un riesgo de atragantamiento.\n\nFuentes: Wikipedia (Campanadas de fin de año en televisión); Holafly, guía de la Nochevieja en la Puerta del Sol; Qué! (28/12/2026); Asociación Española de Pediatría (recomendaciones contra atragantamientos en Navidad).\n\n¿Cuántas uvas te has comido en el ensayo? 👇\n\n📤 Mándaselo a quien siempre se adelanta con los cuartos.\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#nochevieja #campanadas #uvas #chispazo",
+  "tiktok": "Ensayo de las uvas con los tiempos reales 🍇 ¿Cuántas te has comido? Pruébalo con alguien #nochevieja #campanadas #uvas #chispazo",
+  "instagram": "Ensaya las uvas con los tiempos reales de la Puerta del Sol 🍇 ¿Cuántas te has comido? Voz sintética y animación hechas con herramientas digitales. #nochevieja #campanadas #uvas #chispazo"
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "campanadas_hd",
+   "escenas": [
+    {
+     "texto": "¡Ensayo de las uvas! Coge doce y prepárate.",
+     "tipo": "titulo",
+     "destacar": [
+      "uvas!"
+     ],
+     "accion": "intro",
+     "texto_grande": "ENSAYA LAS UVAS",
+     "lineas": [
+      "ENSAYA",
+      "LAS UVAS"
+     ],
+     "at": [
+      0.069,
+      0.64,
+      0.8,
+      0.96,
+      1.76,
+      2.12,
+      2.56,
+      2.84
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "campanadas_hd",
+   "escenas": [
+    {
+     "texto": "Baja la bola... todavía NO.",
+     "tipo": "icono",
+     "destacar": [
+      "NO."
+     ],
+     "accion": "bola",
+     "at": [
+      0.067,
+      0.4,
+      0.52,
+      1.28,
+      1.76
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "campanadas_hd",
+   "escenas": [
+    {
+     "texto": "Ahora, los cuartos: suenan dobles y NO cuentan.",
+     "tipo": "icono",
+     "destacar": [
+      "NO",
+      "cuentan."
+     ],
+     "accion": "cuartos",
+     "at": [
+      0.21,
+      0.72,
+      0.96,
+      1.72,
+      2.08,
+      2.64,
+      2.88,
+      3.12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "campanadas_hd",
+   "escenas": [
+    {
+     "texto": "Atención... ¡ahora sí!",
+     "tipo": "icono",
+     "destacar": [
+      "sí!"
+     ],
+     "accion": "atencion",
+     "at": [
+      0.2,
+      1.253,
+      1.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "campanadas_hd",
+   "escenas": [
+    {
+     "texto": "1 2 3 4 5 6 7 8 9 10 11 ¡12!",
+     "tipo": "icono",
+     "destacar": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "¡12!"
+     ],
+     "accion": "uvas",
+     "at": [
+      0.05,
+      3.05,
+      6.05,
+      9.05,
+      12.05,
+      15.05,
+      18.05,
+      21.05,
+      24.05,
+      27.05,
+      30.05,
+      33.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "campanadas_hd",
+   "escenas": [
+    {
+     "texto": "¡Feliz año! 12 uvas en 33 segundos: ¿lo has conseguido?",
+     "tipo": "icono",
+     "destacar": [
+      "año!"
+     ],
+     "accion": "feliz",
+     "at": [
+      0.171,
+      0.48,
+      1.28,
+      1.6,
+      1.92,
+      2.08,
+      2.64,
+      3.467,
+      3.6,
+      3.76
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "campanadas_hd",
+   "escenas": [
+    {
+     "texto": "Y a los niños pequeños, las uvas peladas y en trocitos.",
+     "tipo": "icono",
+     "destacar": [
+      "trocitos."
+     ],
+     "accion": "ninos",
+     "at": [
+      0.057,
+      0.08,
+      0.16,
+      0.32,
+      0.64,
+      1.36,
+      1.52,
+      1.84,
+      2.48,
+      2.56,
+      2.72
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "lugar": "campanadas_hd",
+   "escenas": [
+    {
+     "texto": "¿Lo repetimos?",
+     "tipo": "icono",
+     "destacar": [
+      "¿Lo",
+      "repetimos?"
+     ],
+     "accion": "repite",
+     "at": [
+      0.062,
+      0.231
+     ]
+    }
+   ]
+  }
+ ]
+}

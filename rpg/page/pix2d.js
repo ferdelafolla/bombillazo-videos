@@ -2182,3 +2182,4 @@ Object.assign(TRANS, { pared: 'punch', fuerte: 'latigo', ya: 'punch', sube: 'pun
 SIN_TR.add('sigue'); SIN_TR.add('suelta');
 // 28/12/2026: dedo, espaguetis y cine (HD)
 Object.assign(TRANS, { mesa: 'punch', faciles: 'latigo', anular: 'punch', extra: 'cuboV', atado: 'zoomT', pegado: 'latigo', prueba: 'puertas', cosecha: 'punch', broma: 'latigo', rara: 'cuboV', llamadas: 'punch', ramita: 'libro', tragado: 'latigo', entrada: 'punch', obreros: 'latigo', tren: 'zoomT', leyenda: 'punch', aparato: 'cuboV', corriendo: 'latigo' });
+Object.assign(TRANS, { bola: 'zoomT', cuartos: 'punch', atencion: 'zoomT', uvas: 'latigo', feliz: 'punch', ninos: 'cuboV', repite: 'latigo', trigo: 'zoomT', ejercito: 'latigo', huyen: 'punch', camion: 'cuboV', retirada: 'latigo', tanques: 'punch', gana: 'puertas', paris: 'zoomT', saopaulo: 'latigo', meta: 'punch', bar: 'puertas', cincuenta: 'punch', mujeres: 'latigo', tu: 'cuboV' });

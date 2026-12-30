@@ -176,6 +176,17 @@ def _silbato(): t = np.arange(int(.45 * SR)) / SR; f = 2900 + 120 * np.sin(2 * n
 def _mazo(): t = np.arange(int(.35 * SR)) / SR; return (np.sin(2 * np.pi * 180 * t) * np.exp(-t * 30) + lp(noise(.35), 2500)[:len(t)] * np.exp(-t * 45) * .8) * .9
 FXHD = {'silbato': _silbato, 'mazo': _mazo, 'golpe': _boom, 'zoom': lambda: _aire(True), 'zoom_out': lambda: _aire(False), 'pop': _plop, 'brillo': _campana}
 
+# 30/12/2026: campanas del reloj (ensayo de las uvas)
+def _bell(f0, d, v=.5, parc=((.5, .9, 1.0), (1, 1.0, .9), (1.19, .6, 1.3), (1.5, .45, 1.6), (2.0, .4, 2.0), (2.52, .25, 2.6), (3.0, .18, 3.2))):
+    t = np.arange(int(d * SR)) / SR; x = sum(np.sin(2 * np.pi * f0 * r * t + r) * a * np.exp(-t * k / d * 2.2) for r, a, k in parc); x[:int(.004 * SR)] *= np.linspace(0, 1, int(.004 * SR)); return x * v / 2.5
+def _campanada(): return _bell(196, 2.9, .9) + np.pad(lp(noise(.05), 2500) * .3, (0, int(2.85 * SR)))[:int(2.9 * SR)]
+def _cuarto(): a = _bell(523, 1.6, .55); b = _bell(440, 1.8, .55); n = int(.85 * SR); y = np.zeros(n + len(b)); y[:len(a)] += a; y[n:] += b; return y
+def _carillon():
+    notas = [88, 86, 84, 81, 84, 86, 88, 91, 88, 86, 84, 83, 81, 79, 81, 84, 86, 84, 81, 79, 76, 79, 81, 84, 81, 79, 76, 72, 76, 79, 81]; dt = 7.8 / len(notas); y = np.zeros(int(9.5 * SR))
+    for i, m in enumerate(notas): b = _bell(hz(m), 1.2, .28, ((1, 1.0, 1.0), (2.0, .35, 2.0), (3.01, .15, 3.0))); a = int(i * dt * SR); y[a:a + len(b)] += b[:len(y) - a]
+    return y
+FXHD.update({'campanada': _campanada, 'cuarto': _cuarto, 'carillon': _carillon})
+
 def mp3(path):
     raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'])
     return np.frombuffer(raw, np.float32).astype(np.float64)
@@ -212,6 +223,8 @@ def main(tl_path, ev_path, vdir, salida):
     env = uniform_filter1d(np.abs(voz), int(.2 * SR)); act = np.clip(env / (np.percentile(env, 90) + 1e-9) * 2, 0, 1)
     duck = 1 - (.55 if hd else .75) * uniform_filter1d(act, int(.35 * SR))   # 18/11: música más baja (el usuario la oía alta)
     musL *= ramp * duck; musR *= ramp * duck
+    for a_, b_ in ((tl.get('rpg') or {}).get('mus_off') or []):   # 30/12: tramos sin música (las campanadas se oyen solas)
+        m = np.ones(n); i0, i1 = int(a_ * SR), min(n, int(b_ * SR)); m[i0:i1] = 0; m = uniform_filter1d(m, int(.4 * SR)); musL *= m; musR *= m
     # efectos
     fx = np.zeros(n)
     for e in ([] if True else evj['ev']):   # sin efectos de sonido (decisión del usuario)
@@ -220,7 +233,7 @@ def main(tl_path, ev_path, vdir, salida):
     # 21/12/2026: efectos pedidos por el guion (rpg.sfx = [[segundo, tipo], ...]); sin la lista, el vídeo sigue sin efectos
     for t_, tipo in ((tl.get('rpg') or {}).get('sfx') or []):
         f = (FXHD.get(tipo) if hd else None) or FX2.get(tipo)
-        if f: add(fx, f(), t_, .55)
+        if f: add(fx, f(), t_, .9 if tipo in ('campanada', 'cuarto', 'carillon') else .55)
     fx = np.tanh(fx * 1.5) / 1.5
     vv = 0 if os.environ.get('SIN_VOZ') else voz   # para HyperFrames: la voz va en sus propias pistas
     mix = np.stack([vv + musL + fx, vv + musR + fx], 1)
