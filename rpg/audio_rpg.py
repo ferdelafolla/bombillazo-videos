@@ -186,6 +186,9 @@ def _carillon():
     for i, m in enumerate(notas): b = _bell(hz(m), 1.2, .28, ((1, 1.0, 1.0), (2.0, .35, 2.0), (3.01, .15, 3.0))); a = int(i * dt * SR); y[a:a + len(b)] += b[:len(y) - a]
     return y
 FXHD.update({'campanada': _campanada, 'cuarto': _cuarto, 'carillon': _carillon})
+# 31/12/2026: tic de reloj (relojería)
+def _tic(): t = np.arange(int(.09 * SR)) / SR; return (np.sin(2 * np.pi * 2400 * t) * np.exp(-t * 90) + hp(noise(.09), 3000)[:len(t)] * np.exp(-t * 120) * .5) * .5
+FXHD['tic'] = _tic
 
 def mp3(path):
     raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'])

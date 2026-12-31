@@ -1,0 +1,278 @@
+{
+ "id": "2026-12-31_historia_sin_nochevieja",
+ "titulo": "El país que se saltó la Nochevieja",
+ "serie": "HISTORIA",
+ "tendencia": "Nochevieja: curiosidad de calendario (Kiribati 1994, Samoa 2011)",
+ "fuentes": [
+  "IFLScience: algunas islas de Kiribati se saltaron el 31 de diciembre de 1994 y pasaron del 30 de diciembre al 1 de enero; el país estaba dividido por la línea internacional de cambio de fecha y se desvió la línea para que todas las islas tuvieran el mismo día",
+  "Sky HISTORY (history.co.uk, «Kiribati skips a day»): las islas de la Línea y Fénix se saltaron el último día de diciembre de 1994; por la división, solo había cuatro días a la semana para hacer gestiones oficiales; la línea se desplazó hacia el este",
+  "Wikipedia (International Date Line y Time in Samoa): Kiribati quitó el sábado 31/12/1994 en su mitad este; Samoa pasó del jueves 29 al sábado 31 de diciembre de 2011, saltándose el viernes 30, para mejorar el comercio con Nueva Zelanda, Australia y Asia",
+  "Al Jazeera (30/12/2011): Samoa y Tokelau se saltan el 30 de diciembre; los trabajadores cobran el día perdido",
+  "National Geographic: Kiritimati (Kiribati) es de los primeros en recibir el Año Nuevo; Samoa cambió de huso en 2011 para alinearse con Australia y Nueva Zelanda"
+ ],
+ "remate": "",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "viral": true,
+  "sfx": [
+   [
+    0.1,
+    "golpe"
+   ],
+   [
+    2.05,
+    "zoom"
+   ],
+   [
+    7.35,
+    "zoom"
+   ],
+   [
+    14.95,
+    "pop"
+   ],
+   [
+    17.5,
+    "pop"
+   ],
+   [
+    22.8,
+    "brillo"
+   ]
+  ],
+  "gancho_lugar": "fecha_hd",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "fecha_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "fecha_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "fecha_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "publicacion": {
+  "yt_title": "El país que se saltó la Nochevieja 🌴 #Shorts",
+  "cat": 27,
+  "tags": [
+   "chispazo",
+   "nochevieja",
+   "kiribati",
+   "samoa",
+   "línea de cambio de fecha",
+   "husos horarios",
+   "curiosidades",
+   "historia"
+  ],
+  "text": "En 1994, las islas del este de Kiribati se saltaron un día entero: pasaron del 30 de diciembre al 1 de enero de 1995, sin 31 de diciembre. El país estaba partido por la línea internacional de cambio de fecha: sus islas iban con un día de diferencia y solo compartían cuatro días laborables a la semana. La solución fue desviar la línea para que todo el país tuviera la misma fecha. En 2011, Samoa hizo algo parecido: pasó del jueves 29 al sábado 31 de diciembre, saltándose el viernes 30, para ir al mismo día que Australia y Nueva Zelanda, sus principales socios comerciales.\n\nFuentes: IFLScience; Sky HISTORY; Wikipedia (International Date Line, Time in Samoa); Al Jazeera; National Geographic.\n\n¿Qué día te saltarías tú del calendario? 👇\n\n📤 Mándaselo a quien no quiere que se acabe el año.\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#nochevieja #curiosidades #historia #chispazo",
+  "tiktok": "Un país se saltó la Nochevieja entera 🌴 ¿Qué día te saltarías tú? #nochevieja #curiosidades #historia #chispazo",
+  "instagram": "Kiribati se saltó el 31 de diciembre de 1994 🌴 Voz sintética y animación hechas con herramientas digitales. #nochevieja #curiosidades #historia #chispazo"
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "fecha_hd",
+   "escenas": [
+    {
+     "texto": "¡Un país se SALTÓ la Nochevieja!",
+     "tipo": "titulo",
+     "destacar": [
+      "SALTÓ"
+     ],
+     "accion": "fe_salta",
+     "texto_grande": "SE SALTÓ LA NOCHEVIEJA",
+     "lineas": [
+      "SE SALTÓ LA",
+      "NOCHEVIEJA"
+     ],
+     "at": [
+      0.064,
+      0.291,
+      0.582,
+      0.727,
+      0.982,
+      1.091
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "fecha_hd",
+   "escenas": [
+    {
+     "texto": "Kiribati, 1994: pasó del 30 de diciembre al 1 de enero.",
+     "tipo": "icono",
+     "destacar": [
+      "1994:"
+     ],
+     "accion": "fe_kiri",
+     "at": [
+      0.12,
+      0.92,
+      2.738,
+      2.992,
+      3.174,
+      3.465,
+      3.538,
+      4.229,
+      4.41,
+      4.556,
+      4.629
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "fecha_hd",
+   "escenas": [
+    {
+     "texto": "¿Por qué? La línea del cambio de fecha lo partía en dos.",
+     "tipo": "icono",
+     "destacar": [
+      "dos."
+     ],
+     "accion": "fe_linea",
+     "at": [
+      0.12,
+      0.291,
+      0.873,
+      0.982,
+      1.273,
+      1.419,
+      1.637,
+      1.855,
+      2.073,
+      2.255,
+      2.51,
+      2.691
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "fecha_hd",
+   "escenas": [
+    {
+     "texto": "Sus islas iban con un día de diferencia: solo coincidían cuatro días laborables.",
+     "tipo": "icono",
+     "destacar": [
+      "cuatro"
+     ],
+     "accion": "fe_cuatro",
+     "at": [
+      0.12,
+      0.265,
+      0.738,
+      0.92,
+      1.065,
+      1.211,
+      1.356,
+      1.502,
+      2.277,
+      2.447,
+      3.065,
+      3.356,
+      3.574
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "fecha_hd",
+   "escenas": [
+    {
+     "texto": "Así que movieron la línea… y borraron el 31.",
+     "tipo": "icono",
+     "destacar": [
+      "31."
+     ],
+     "accion": "fe_mueve",
+     "at": [
+      0.12,
+      0.338,
+      0.557,
+      0.957,
+      1.066,
+      1.684,
+      1.793,
+      2.12,
+      2.229
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "fecha_hd",
+   "escenas": [
+    {
+     "texto": "Y en 2011, Samoa borró un viernes entero, para ir al día con Australia.",
+     "tipo": "icono",
+     "destacar": [
+      "viernes"
+     ],
+     "accion": "fe_samoa",
+     "at": [
+      0.12,
+      0.202,
+      0.348,
+      1.148,
+      1.584,
+      1.948,
+      2.166,
+      2.602,
+      3.257,
+      3.366,
+      3.475,
+      3.62,
+      3.766,
+      3.911
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "fecha_hd",
+   "escenas": [
+    {
+     "texto": "Imagínate: sin uvas, sin campanadas… porque",
+     "tipo": "icono",
+     "destacar": [
+      "uvas,"
+     ],
+     "accion": "fe_imagina",
+     "at": [
+      0.12,
+      0.832,
+      1.014,
+      1.523,
+      1.704,
+      2.795
+     ]
+    }
+   ]
+  }
+ ]
+}

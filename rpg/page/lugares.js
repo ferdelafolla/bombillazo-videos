@@ -532,3 +532,5 @@ Object.assign(BASE, { pie_hd: hoy, cerda_hd: hoy, goles_hd: hoy }); Object.assig
 Object.assign(BASE, { brazo_hd: hoy, ojo_hd: hoy, boca_hd: hoy }); Object.assign(NOMBRE, { brazo_hd: 'TU BRAZO', ojo_hd: 'TU OJO', boca_hd: 'TU BOCA' });
 Object.assign(BASE, { dedo_hd: hoy, espagueti_hd: hoy, cine_hd: hoy }); Object.assign(NOMBRE, { dedo_hd: 'TU DEDO', espagueti_hd: 'SUIZA · 1957', cine_hd: 'PARÍS · 1895' });
 Object.assign(BASE, { campanadas_hd: hoy, emus_hd: hoy, sansil_hd: hoy }); Object.assign(NOMBRE, { campanadas_hd: 'LAS UVAS', emus_hd: 'AUSTRALIA · 1932', sansil_hd: 'SAN SILVESTRE' });
+
+Object.assign(BASE, { bostezo_hd: hoy, reloj_hd: hoy, fecha_hd: hoy }); Object.assign(NOMBRE, { bostezo_hd: 'BOSTEZO', reloj_hd: 'EL RELOJ DE SOL', fecha_hd: 'SIN NOCHEVIEJA' });

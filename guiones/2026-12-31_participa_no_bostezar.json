@@ -1,0 +1,285 @@
+{
+ "id": "2026-12-31_participa_no_bostezar",
+ "titulo": "Intenta NO bostezar (el bostezo se contagia)",
+ "serie": "PARTICIPA",
+ "tendencia": "Participativo (reto): bostezo contagioso",
+ "fuentes": [
+  "Live Science (Why is yawning contagious?): ver u oír a alguien bostezar hace bostezar; en vídeo, entre el 40 % y el 60 % de los voluntarios bostezaron; los perros bostezan más con el bostezo de su dueño que con el de un desconocido (2013); la teoría de que el bostezo enfría el cerebro (Gallup, 2007)",
+  "The Conversation (Christine Calder, Mississippi State University): ver bostezar, e incluso leer sobre bostezos, puede hacerte bostezar; en 2013 los perros respondían más al bostezo de una persona conocida; el consenso se movió hacia la idea de que el bostezo enfría el cerebro, aunque su función real no se conoce",
+  "Cleveland Clinic (Why do you yawn and is it contagious?): el bostezo contagioso existe; teoría de la regulación de la temperatura del cerebro; no hay una respuesta definitiva"
+ ],
+ "remate": "",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "viral": true,
+  "sfx": [
+   [
+    0.1,
+    "golpe"
+   ],
+   [
+    2.05,
+    "zoom"
+   ],
+   [
+    6.2,
+    "pop"
+   ],
+   [
+    9.1,
+    "zoom"
+   ],
+   [
+    14.7,
+    "pop"
+   ],
+   [
+    18.1,
+    "zoom"
+   ],
+   [
+    21.2,
+    "brillo"
+   ]
+  ],
+  "gancho_lugar": "bostezo_hd",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "bostezo_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "bostezo_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "bostezo_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "publicacion": {
+  "yt_title": "Intenta NO bostezar viendo esto 🥱 #Shorts",
+  "cat": 28,
+  "tags": [
+   "chispazo",
+   "bostezo",
+   "bostezo contagioso",
+   "intenta no bostezar",
+   "reto",
+   "cuerpo humano",
+   "curiosidades",
+   "perros"
+  ],
+  "text": "Reto: intenta no bostezar viendo este Short. El bostezo es contagioso: ver u oír a alguien bostezar, e incluso leer sobre bostezos, puede hacerte bostezar. En experimentos con vídeos, entre el 40 % y el 60 % de los voluntarios bostezaron. Los perros también se contagian de los humanos, y más de su dueño que de un desconocido. ¿Para qué sirve bostezar? Todavía no se sabe con certeza: una de las teorías con más apoyo es que ayuda a enfriar el cerebro.\n\nFuentes: Live Science; The Conversation (Mississippi State University); Cleveland Clinic.\n\n¿Has aguantado sin bostezar? Dime SÍ o NO 👇\n\n📤 Mándaselo a alguien y mira si aguanta.\nVídeo divulgativo: no sustituye la consulta médica.\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#bostezo #reto #curiosidades #chispazo",
+  "tiktok": "¿Has aguantado sin bostezar? 🥱 Dime SÍ o NO y pásaselo a alguien #bostezo #reto #curiosidades #chispazo",
+  "instagram": "Intenta no bostezar 🥱 Ver, oír o leer «bostezo» lo contagia. Voz sintética y animación hechas con herramientas digitales. #bostezo #reto #curiosidades #chispazo"
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "bostezo_hd",
+   "escenas": [
+    {
+     "texto": "¡Intenta NO bostezar!",
+     "tipo": "titulo",
+     "destacar": [
+      "NO"
+     ],
+     "accion": "bz_reto",
+     "texto_grande": "INTENTA NO BOSTEZAR",
+     "lineas": [
+      "INTENTA NO",
+      "BOSTEZAR"
+     ],
+     "at": [
+      0.071,
+      0.72,
+      0.84
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "bostezo_hd",
+   "escenas": [
+    {
+     "texto": "Mira a este chico…",
+     "tipo": "icono",
+     "destacar": [],
+     "accion": "bz_mira",
+     "at": [
+      0.12,
+      0.42,
+      0.54,
+      0.76
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "bostezo_hd",
+   "escenas": [
+    {
+     "texto": "¿Ya te pica la mandíbula?",
+     "tipo": "icono",
+     "destacar": [
+      "mandíbula?"
+     ],
+     "accion": "bz_pica",
+     "at": [
+      0.12,
+      0.227,
+      0.387,
+      0.627,
+      0.827
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "bostezo_hd",
+   "escenas": [
+    {
+     "texto": "Pero no es sueño: ¡es CONTAGIO!",
+     "tipo": "icono",
+     "destacar": [
+      "CONTAGIO!"
+     ],
+     "accion": "bz_contagio",
+     "at": [
+      0.12,
+      0.373,
+      0.533,
+      0.653,
+      1.333,
+      1.573
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "bostezo_hd",
+   "escenas": [
+    {
+     "texto": "Verlo, oírlo o incluso leer «bostezo» lo dispara en cerca de la mitad de la gente.",
+     "tipo": "icono",
+     "destacar": [
+      "«bostezo»",
+      "mitad"
+     ],
+     "accion": "bz_dispara",
+     "at": [
+      0.12,
+      0.68,
+      1.2,
+      1.32,
+      1.8,
+      2.2,
+      3.16,
+      3.32,
+      3.72,
+      3.88,
+      4.16,
+      4.24,
+      4.36,
+      4.68,
+      4.76,
+      4.92
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "bostezo_hd",
+   "escenas": [
+    {
+     "texto": "Y tu perro se contagia de ti… más que de un extraño.",
+     "tipo": "icono",
+     "destacar": [
+      "perro"
+     ],
+     "accion": "bz_perro",
+     "at": [
+      0.12,
+      0.211,
+      0.451,
+      0.691,
+      0.891,
+      1.251,
+      1.651,
+      1.971,
+      2.171,
+      2.291,
+      2.371,
+      2.651
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "bostezo_hd",
+   "escenas": [
+    {
+     "texto": "Una teoría: bostezar refresca el cerebro.",
+     "tipo": "icono",
+     "destacar": [
+      "refresca"
+     ],
+     "accion": "bz_cerebro",
+     "at": [
+      0.12,
+      0.253,
+      1.026,
+      1.773,
+      2.253,
+      2.333
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "lugar": "bostezo_hd",
+   "escenas": [
+    {
+     "texto": "Mándaselo a alguien… a ver si aguanta sin bostezar.",
+     "tipo": "icono",
+     "destacar": [
+      "bostezar."
+     ],
+     "accion": "bz_manda",
+     "at": [
+      0.12,
+      0.64,
+      0.76,
+      1.373,
+      1.48,
+      1.64,
+      1.8,
+      2.12,
+      2.28
+     ]
+    }
+   ]
+  }
+ ]
+}

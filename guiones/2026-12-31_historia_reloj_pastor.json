@@ -1,0 +1,275 @@
+{
+ "id": "2026-12-31_historia_reloj_pastor",
+ "titulo": "El reloj de las uvas lo hizo un pastor",
+ "serie": "HISTORIA",
+ "tendencia": "Nochevieja en España: el reloj de la Puerta del Sol (caso histórico, 1814-1866)",
+ "fuentes": [
+  "Comunidad de Madrid, «El reloj» (Descubre, PDF): José Rodríguez Losada nació en 1797 en Iruela (León); hacia 1814, con 17 años, cuidaba terneros, se le escapó una ternera, su dueño le dijo que no volviera sin ella y la encontró devorada por los lobos; un arriero lo recogió; como liberal tuvo que huir y llegó a Londres; empezó de mozo de limpieza en una relojería y acabó al frente del negocio; el reloj que regaló a Madrid se inauguró el 19/11/1866; tres campanas, dos para los cuartos y una para las horas; primeras campanadas televisadas en 1962",
+  "Revista Española de Defensa (diciembre de 2014): perdió una cabeza del ganado que pastoreaba y huyó; exiliado en 1828, llegó a Londres en 1830; abrió su tienda en Regent Street",
+  "Mirador Madrid: tardó tres años en construir el reloj en Londres y lo donó al pueblo de Madrid; inaugurado en 1866 con la reina Isabel II",
+  "IFEMA: el reloj de la Casa de Correos, instalado en 1866 por José Rodríguez Losada"
+ ],
+ "remate": "",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "viral": true,
+  "sfx": [
+   [
+    0.1,
+    "golpe"
+   ],
+   [
+    3.3,
+    "zoom"
+   ],
+   [
+    10.75,
+    "zoom"
+   ],
+   [
+    14.6,
+    "tic"
+   ],
+   [
+    15.1,
+    "tic"
+   ],
+   [
+    18.65,
+    "brillo"
+   ],
+   [
+    22.9,
+    "campanada"
+   ]
+  ],
+  "gancho_lugar": "reloj_hd",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "reloj_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "reloj_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "reloj_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "publicacion": {
+  "yt_title": "El reloj de las uvas lo hizo un pastor 🕛 #Shorts",
+  "cat": 27,
+  "tags": [
+   "chispazo",
+   "reloj de la puerta del sol",
+   "campanadas",
+   "nochevieja",
+   "uvas",
+   "losada",
+   "historia de madrid",
+   "historia"
+  ],
+  "text": "El reloj de la Puerta del Sol, el de las campanadas, lo construyó y lo regaló José Rodríguez Losada, nacido en 1797 en Iruela (León). Con 17 años cuidaba terneros: se le escapó una ternera, su dueño le dijo que no volviera sin ella y la encontró devorada por los lobos. No se atrevió a volver y un arriero lo recogió. Años después, perseguido por liberal, huyó a Londres, donde empezó como mozo de limpieza en una relojería y terminó al frente del negocio, uno de los más prestigiosos de la ciudad. El reloj que regaló a Madrid se inauguró en noviembre de 1866.\n\nFuentes: Comunidad de Madrid (folleto «El reloj»); Revista Española de Defensa (2014); Mirador Madrid; IFEMA.\n\n¿Dónde vas a tomar las uvas esta noche? 👇\n\n📤 Mándaselo a quien te vaya a acompañar con las uvas.\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#nochevieja #campanadas #historia #chispazo",
+  "tiktok": "El reloj de las campanadas lo hizo un pastor que perdió una ternera 🕛 ¿Dónde tomas las uvas hoy? #nochevieja #campanadas #historia #chispazo",
+  "instagram": "El reloj de las uvas lo hizo un pastor de León 🕛 Voz sintética y animación hechas con herramientas digitales. #nochevieja #campanadas #historia #chispazo"
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "reloj_hd",
+   "escenas": [
+    {
+     "texto": "El reloj de las uvas lo hizo un PASTOR.",
+     "tipo": "titulo",
+     "destacar": [
+      "PASTOR."
+     ],
+     "accion": "lo_pastor",
+     "texto_grande": "LO HIZO UN PASTOR",
+     "lineas": [
+      "LO HIZO",
+      "UN PASTOR"
+     ],
+     "at": [
+      0.08,
+      0.32,
+      0.72,
+      0.92,
+      1.12,
+      1.6,
+      1.8,
+      2.16,
+      2.32
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "reloj_hd",
+   "escenas": [
+    {
+     "texto": "Con 17 años, en León, se le escapó una ternera…",
+     "tipo": "icono",
+     "destacar": [
+      "ternera…"
+     ],
+     "accion": "lo_ternera",
+     "at": [
+      0.12,
+      0.36,
+      0.92,
+      1.48,
+      1.68,
+      2.2,
+      2.32,
+      2.44,
+      2.76,
+      3.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "reloj_hd",
+   "escenas": [
+    {
+     "texto": "y se la comieron los lobos. No se atrevió a volver.",
+     "tipo": "icono",
+     "destacar": [
+      "lobos."
+     ],
+     "accion": "lo_lobos",
+     "at": [
+      0.12,
+      0.213,
+      0.333,
+      0.453,
+      0.933,
+      1.093,
+      2.133,
+      2.293,
+      2.373,
+      2.733,
+      2.813
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "reloj_hd",
+   "escenas": [
+    {
+     "texto": "Pero un arriero lo recogió, y años después huyó a Londres.",
+     "tipo": "icono",
+     "destacar": [
+      "Londres."
+     ],
+     "accion": "lo_arriero",
+     "at": [
+      0.12,
+      0.293,
+      0.453,
+      0.853,
+      1.013,
+      1.733,
+      1.893,
+      2.253,
+      2.693,
+      3.013,
+      3.093
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "reloj_hd",
+   "escenas": [
+    {
+     "texto": "Allí empezó limpiando una relojería… ¡y acabó siendo el dueño!",
+     "tipo": "icono",
+     "destacar": [
+      "dueño!"
+     ],
+     "accion": "lo_tienda",
+     "at": [
+      0.12,
+      0.52,
+      0.92,
+      1.32,
+      1.48,
+      2.32,
+      2.44,
+      2.84,
+      3.16,
+      3.36
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "reloj_hd",
+   "escenas": [
+    {
+     "texto": "En 1866, regaló a Madrid este reloj.",
+     "tipo": "icono",
+     "destacar": [
+      "1866,"
+     ],
+     "accion": "lo_regalo",
+     "at": [
+      0.12,
+      0.227,
+      1.987,
+      2.36,
+      2.467,
+      2.947,
+      3.267
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "reloj_hd",
+   "escenas": [
+    {
+     "texto": "Así que esta noche, cuando suene, recuerda:",
+     "tipo": "icono",
+     "destacar": [
+      "recuerda:"
+     ],
+     "accion": "lo_noche",
+     "at": [
+      0.12,
+      0.36,
+      0.52,
+      0.84,
+      1.32,
+      1.64,
+      2.36
+     ]
+    }
+   ]
+  }
+ ]
+}
