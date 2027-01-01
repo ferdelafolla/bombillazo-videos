@@ -14,7 +14,36 @@
  "rpg": {
   "reel": true,
   "viral": true,
-  "sfx": [],
+  "sfx": [
+   [
+    0.1,
+    "golpe"
+   ],
+   [
+    1.9,
+    "zoom"
+   ],
+   [
+    7.0,
+    "zoom"
+   ],
+   [
+    11.75,
+    "mazo"
+   ],
+   [
+    17.8,
+    "zoom"
+   ],
+   [
+    21.4,
+    "pop"
+   ],
+   [
+    22.4,
+    "silbato"
+   ]
+  ],
   "gancho_lugar": "maraton_hd",
   "fin": [
    "",

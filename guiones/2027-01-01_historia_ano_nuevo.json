@@ -16,7 +16,36 @@
  "rpg": {
   "reel": true,
   "viral": true,
-  "sfx": [],
+  "sfx": [
+   [
+    0.1,
+    "golpe"
+   ],
+   [
+    2.1,
+    "zoom"
+   ],
+   [
+    6.2,
+    "pop"
+   ],
+   [
+    9.9,
+    "zoom"
+   ],
+   [
+    15.75,
+    "brillo"
+   ],
+   [
+    17.7,
+    "zoom"
+   ],
+   [
+    22.3,
+    "zoom_out"
+   ]
+  ],
   "gancho_lugar": "anyo_hd",
   "fin": [
    "",

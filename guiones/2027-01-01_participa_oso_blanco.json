@@ -13,7 +13,40 @@
  "rpg": {
   "reel": true,
   "viral": true,
-  "sfx": [],
+  "sfx": [
+   [
+    0.1,
+    "golpe"
+   ],
+   [
+    1.0,
+    "pop"
+   ],
+   [
+    2.4,
+    "zoom"
+   ],
+   [
+    5.6,
+    "zoom"
+   ],
+   [
+    10.15,
+    "pop"
+   ],
+   [
+    11.6,
+    "zoom"
+   ],
+   [
+    16.65,
+    "pop"
+   ],
+   [
+    19.4,
+    "zoom"
+   ]
+  ],
   "gancho_lugar": "oso_hd",
   "fin": [
    "",
