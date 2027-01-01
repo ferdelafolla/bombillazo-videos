@@ -1,0 +1,259 @@
+{
+ "id": "2027-01-01_participa_oso_blanco",
+ "titulo": "NO pienses en un oso blanco (el reto que casi nadie supera)",
+ "serie": "PARTICIPA",
+ "tendencia": "PARTICIPA",
+ "fuentes": [
+  "APA Monitor on Psychology (2011, «Suppressing the 'white bears'»): cinco minutos; más de una vez por minuto de media; rebote; procesos irónicos; Dostoievski 1863",
+  "PubMed 3612492 (Wegner et al. 1987, JPSP 53(1):5-13): no pensar en un oso blanco y tocar una campanilla; no pudieron; más pensamientos después en quienes lo suprimieron primero"
+ ],
+ "remate": "",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "viral": true,
+  "sfx": [],
+  "gancho_lugar": "oso_hd",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "oso_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "oso_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "oso_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "publicacion": {
+  "yt_title": "NO pienses en un oso blanco 🐻‍❄️ (casi nadie puede) #Shorts",
+  "cat": 28,
+  "tags": [
+   "chispazo",
+   "oso blanco",
+   "reto",
+   "no pienses en un oso blanco",
+   "psicología",
+   "cerebro",
+   "wegner",
+   "curiosidades"
+  ],
+  "text": "Reto: NO pienses en un oso blanco. ¿A que ya lo estás pensando? En 1987, el psicólogo Daniel Wegner pidió a unos voluntarios que no pensaran en un oso blanco durante cinco minutos y que tocaran una campanilla si lo hacían: de media, lo pensaron más de una vez por minuto. Y después, cuando se les dejó pensar en él, el oso volvía todavía más que a quienes podían pensarlo desde el principio (el efecto rebote). Wegner lo explicó con su teoría de los «procesos irónicos»: una parte de la mente evita el pensamiento y otra comprueba de vez en cuando que no aparece… y al comprobarlo, lo trae. La idea viene de Dostoievski, en 1863.\n\nFuentes: American Psychological Association (Monitor on Psychology, 2011); Wegner, Schneider, Carter y White (1987), Journal of Personality and Social Psychology (PubMed).\n\n¿Has aguantado aunque sea un segundo? Dime SÍ o NO 👇\n\n📤 Mándaselo a alguien y dile que NO piense en un oso blanco.\n\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#reto #psicologia #curiosidades #chispazo",
+  "tiktok": "¿Cuánto has aguantado sin pensar en el oso? 🐻‍❄️ Dímelo en segundos y pásaselo a alguien #reto #psicologia #curiosidades #chispazo",
+  "instagram": "NO pienses en un oso blanco 🐻‍❄️ Tu cerebro lo vigila… y así lo trae. Voz sintética y animación hechas con herramientas digitales. #reto #psicologia #curiosidades #chispazo"
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "oso_hd",
+   "escenas": [
+    {
+     "texto": "¡NO pienses en un oso blanco!",
+     "tipo": "titulo",
+     "destacar": [
+      "NO"
+     ],
+     "accion": "ob_reto",
+     "texto_grande": "¡NO PIENSES EN UN OSO!",
+     "lineas": [
+      "¡NO PIENSES",
+      "EN UN OSO!"
+     ],
+     "at": [
+      0.16,
+      0.48,
+      1.04,
+      1.16,
+      1.28,
+      1.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "oso_hd",
+   "escenas": [
+    {
+     "texto": "Ni en su hocico negro.",
+     "tipo": "icono",
+     "destacar": [
+      "hocico"
+     ],
+     "accion": "ob_hocico",
+     "at": [
+      0.12,
+      0.28,
+      0.44,
+      0.6,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "oso_hd",
+   "escenas": [
+    {
+     "texto": "¿Ya está en tu cabeza?",
+     "tipo": "icono",
+     "destacar": [
+      "cabeza?"
+     ],
+     "accion": "ob_cabeza",
+     "at": [
+      0.12,
+      0.293,
+      0.453,
+      0.573,
+      0.693
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "oso_hd",
+   "escenas": [
+    {
+     "texto": "Pero no es culpa tuya: ¡es tu cerebro!",
+     "tipo": "icono",
+     "destacar": [
+      "cerebro!"
+     ],
+     "accion": "ob_cerebro",
+     "at": [
+      0.12,
+      0.246,
+      0.326,
+      0.486,
+      0.726,
+      1.366,
+      1.606,
+      1.806
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "oso_hd",
+   "escenas": [
+    {
+     "texto": "Una parte vigila si aparece… ¡y así lo LLAMA!",
+     "tipo": "icono",
+     "destacar": [
+      "LLAMA!"
+     ],
+     "accion": "ob_vigila",
+     "at": [
+      0.12,
+      0.36,
+      0.72,
+      1.04,
+      1.16,
+      1.92,
+      2.04,
+      2.36,
+      2.52
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "oso_hd",
+   "escenas": [
+    {
+     "texto": "En 1987, quien lo intentaba lo pensaba más de una vez por minuto.",
+     "tipo": "icono",
+     "destacar": [
+      "minuto."
+     ],
+     "accion": "ob_1987",
+     "at": [
+      0.12,
+      0.32,
+      1.96,
+      2.16,
+      2.4,
+      2.8,
+      2.92,
+      3.48,
+      3.72,
+      3.88,
+      4.08,
+      4.28,
+      4.44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "oso_hd",
+   "escenas": [
+    {
+     "texto": "Y después, el oso volvía aún MÁS.",
+     "tipo": "icono",
+     "destacar": [
+      "MÁS."
+     ],
+     "accion": "ob_rebote",
+     "at": [
+      0.12,
+      0.251,
+      0.851,
+      1.131,
+      1.331,
+      1.691,
+      2.051
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "lugar": "oso_hd",
+   "escenas": [
+    {
+     "texto": "Mándaselo a alguien y dile: ¡NO pienses en un oso blanco!",
+     "tipo": "icono",
+     "destacar": [
+      "NO"
+     ],
+     "accion": "ob_manda",
+     "at": [
+      0.12,
+      0.57,
+      0.69,
+      0.97,
+      1.05,
+      1.623,
+      1.97,
+      2.41,
+      2.53,
+      2.73,
+      2.93
+     ]
+    }
+   ]
+  }
+ ]
+}

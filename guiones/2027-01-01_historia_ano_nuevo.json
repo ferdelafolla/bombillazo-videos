@@ -1,0 +1,253 @@
+{
+ "id": "2027-01-01_historia_ano_nuevo",
+ "titulo": "¿Por qué el año empieza el 1 de enero? (la culpa es de Zaragoza)",
+ "serie": "HISTORIA",
+ "tendencia": "HISTORIA",
+ "fuentes": [
+  "History.com (When the New Year Wasn't in January): el año romano empezaba en marzo; septiembre y diciembre = séptimo y décimo; en 153 a. C. los cargos empiezan el 1 de enero; el calendario juliano mantuvo el 1 de enero; Jano",
+  "National Geographic: el año de 304 días empezaba en marzo; el 45 a. C. de César con el año el 1 de enero; Jano con dos caras",
+  "Encyclopaedia Romana (UChicago): en 153 a. C. los cónsules asumen el 1 de enero por la Segunda Guerra Celtíbera (Nobilior)",
+  "Wikipedia (Segeda): el Senado cambió el primer día del año consular al 1 de enero para atacar Segeda, entre Belmonte de Gracián y Mara (Zaragoza)",
+  "Xataka: matiz, no hay consenso sobre cuándo enero pasó a ser el primer mes del año civil"
+ ],
+ "remate": "",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "viral": true,
+  "sfx": [],
+  "gancho_lugar": "anyo_hd",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "anyo_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "anyo_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "anyo_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "publicacion": {
+  "yt_title": "¿Por qué el año empieza el 1 de enero? La culpa es de Zaragoza #Shorts",
+  "cat": 27,
+  "tags": [
+   "chispazo",
+   "año nuevo",
+   "1 de enero",
+   "por qué enero",
+   "segeda",
+   "roma",
+   "calendario",
+   "historia",
+   "curiosidades"
+  ],
+  "text": "¿Por qué el año empieza el 1 de enero? En la antigua Roma, el año empezaba en marzo: por eso septiembre y diciembre significan «séptimo» y «décimo» mes. En el año 153 antes de Cristo, los cónsules romanos empezaron a tomar el cargo el 1 de enero y no en marzo; según los historiadores, para poder salir antes a la guerra contra los celtíberos de Segeda, una ciudad que estaba en la actual provincia de Zaragoza. Julio César mantuvo el 1 de enero en su calendario, y enero debe su nombre a Jano, el dios de los comienzos, con dos caras: una mira atrás y otra adelante. (Ojo: los historiadores discuten si enero ya era antes el primer mes del año civil; lo que cambió seguro en el 153 a. C. fue el año de los cónsules.)\n\nFuentes: History.com; National Geographic; Encyclopaedia Romana (Universidad de Chicago); Wikipedia (Segeda y Quinto Fulvio Nobilior); Xataka.\n\n¿Qué miras tú hoy: atrás o adelante? 👇\n\n📤 Mándaselo a alguien de Zaragoza.\n\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#añonuevo #historia #curiosidades #chispazo",
+  "tiktok": "¿Sabías que el 1 de enero tiene culpa zaragozana? 🗓️ Dime de dónde eres y pásaselo a alguien de Zaragoza #añonuevo #historia #curiosidades #chispazo",
+  "instagram": "¿Por qué el año empieza el 1 de enero? La culpa es de Segeda (Zaragoza) 🗓️ Voz sintética y animación hechas con herramientas digitales. #añonuevo #historia #curiosidades #chispazo"
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "anyo_hd",
+   "escenas": [
+    {
+     "texto": "¿Por qué el año empieza HOY?",
+     "tipo": "titulo",
+     "destacar": [
+      "HOY?"
+     ],
+     "accion": "an_hoy",
+     "texto_grande": "¿POR QUÉ EMPIEZA HOY?",
+     "lineas": [
+      "¿POR QUÉ",
+      "EMPIEZA HOY?"
+     ],
+     "at": [
+      0.171,
+      0.28,
+      0.4,
+      0.56,
+      0.8,
+      1.36
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "anyo_hd",
+   "escenas": [
+    {
+     "texto": "En Roma empezaba en marzo: por eso diciembre era el mes diez.",
+     "tipo": "icono",
+     "destacar": [
+      "diez."
+     ],
+     "accion": "an_marzo",
+     "at": [
+      0.12,
+      0.36,
+      0.68,
+      1.16,
+      1.36,
+      2.04,
+      2.24,
+      2.44,
+      3.0,
+      3.16,
+      3.32,
+      3.48
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "anyo_hd",
+   "escenas": [
+    {
+     "texto": "Pero en el año 153 antes de Cristo…",
+     "tipo": "icono",
+     "destacar": [
+      "153"
+     ],
+     "accion": "an_153",
+     "at": [
+      0.12,
+      0.329,
+      0.449,
+      0.609,
+      0.929,
+      2.209,
+      2.529,
+      2.689
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "anyo_hd",
+   "escenas": [
+    {
+     "texto": "Segeda, en Zaragoza, desafió a Roma… ¡y Roma adelantó a sus cónsules al uno de enero!",
+     "tipo": "icono",
+     "destacar": [
+      "Segeda,",
+      "enero!"
+     ],
+     "accion": "an_segeda",
+     "at": [
+      0.12,
+      0.68,
+      0.8,
+      1.6,
+      2.08,
+      2.16,
+      2.907,
+      3.12,
+      3.52,
+      3.973,
+      4.12,
+      4.28,
+      4.8,
+      5.12,
+      5.28,
+      5.44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "anyo_hd",
+   "escenas": [
+    {
+     "texto": "Julio César lo mantuvo.",
+     "tipo": "icono",
+     "destacar": [
+      "César"
+     ],
+     "accion": "an_cesar",
+     "at": [
+      0.12,
+      0.44,
+      0.8,
+      0.92
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "anyo_hd",
+   "escenas": [
+    {
+     "texto": "Y enero viene de Jano: un dios con una cara atrás y otra adelante.",
+     "tipo": "icono",
+     "destacar": [
+      "Jano:"
+     ],
+     "accion": "an_jano",
+     "at": [
+      0.12,
+      0.293,
+      0.613,
+      0.893,
+      1.093,
+      1.773,
+      1.893,
+      2.293,
+      2.453,
+      2.613,
+      2.893,
+      3.333,
+      3.493,
+      3.733
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "anyo_hd",
+   "escenas": [
+    {
+     "texto": "Así que hoy mira atrás, mira adelante… y pregúntate:",
+     "tipo": "icono",
+     "destacar": [
+      "adelante…"
+     ],
+     "accion": "an_fin",
+     "at": [
+      0.12,
+      0.28,
+      0.48,
+      0.92,
+      1.24,
+      1.92,
+      2.12,
+      3.12,
+      3.24
+     ]
+    }
+   ]
+  }
+ ]
+}
