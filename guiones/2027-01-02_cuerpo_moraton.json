@@ -1,0 +1,281 @@
+{
+ "id": "2027-01-02_cuerpo_moraton",
+ "titulo": "¿Por qué tu moratón se pone verde?",
+ "serie": "CUERPO",
+ "tendencia": "CUERPO",
+ "fuentes": [
+  "Cleveland Clinic (Bruises): vasos sanguíneos rotos; negro y azul o rojo a morado; la mayoría se van en dos semanas",
+  "MedlinePlus (Bruise healing): rosado/rojo → azul oscuro o morado → violeta, verde, amarillo oscuro → amarillo pálido; se cura en 2 semanas",
+  "KidsHealth (Nemours): capilares dañados; 5-10 días verde o amarillo; 10-14 días amarillo-marrón",
+  "The Scientist: la hemoglobina pierde oxígeno (negro y azul); enzimas de células inmunitarias → biliverdina (verde) → bilirrubina (amarilla); el hierro deja el marrón"
+ ],
+ "remate": "",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "viral": true,
+  "sfx": [
+   [
+    0.1,
+    "golpe"
+   ],
+   [
+    2.8,
+    "golpe"
+   ],
+   [
+    4.0,
+    "zoom"
+   ],
+   [
+    5.3,
+    "pop"
+   ],
+   [
+    9.5,
+    "zoom"
+   ],
+   [
+    11.0,
+    "pop"
+   ],
+   [
+    11.9,
+    "brillo"
+   ],
+   [
+    15.5,
+    "brillo"
+   ],
+   [
+    18.3,
+    "zoom_out"
+   ]
+  ],
+  "gancho_lugar": "moraton_hd",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "moraton_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "moraton_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "moraton_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "publicacion": {
+  "yt_title": "¿Por qué tu moratón se pone verde? #Shorts",
+  "cat": 28,
+  "tags": [
+   "chispazo",
+   "moratón",
+   "moraton verde",
+   "por qué los moratones cambian de color",
+   "hematoma",
+   "biliverdina",
+   "bilirrubina",
+   "cuerpo humano",
+   "curiosidades",
+   "ciencia"
+  ],
+  "text": "¿Por qué un moratón cambia de color? Con el golpe se rompen vasos sanguíneos muy pequeños (capilares) bajo la piel y la sangre se escapa. Al perder el oxígeno, la hemoglobina se ve roja, morada o casi negra. Después, las células de defensa del cuerpo la van limpiando: rompen la hemoglobina en biliverdina, un pigmento verde, y luego en bilirrubina, amarilla; al final queda un tono marrón claro. La mayoría de los moratones desaparecen en unas dos semanas.\n\nSi un moratón aparece sin motivo, es muy grande, duele mucho o no se va, consulta con un profesional sanitario.\n\nFuentes: Cleveland Clinic (Bruises); MedlinePlus (Bruise healing); KidsHealth (Nemours); The Scientist.\n\nVídeo divulgativo: no sustituye la consulta médica.\n\n¿De qué color tienes ahora mismo tu último moratón? 👇\n\n📤 Mándaselo a ese amigo que siempre tiene moratones y no sabe de qué.\n\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#moratón #cuerpohumano #curiosidades #chispazo",
+  "tiktok": "¿De qué color tienes tu último moratón? 🟣🟢🟡 Dímelo y mándaselo a quien siempre va lleno de moratones #moratón #cuerpohumano #curiosidades #chispazo",
+  "instagram": "¿Por qué tu moratón se pone verde? 🟣➡️🟢➡️🟡 Vídeo divulgativo. Voz sintética y animación hechas con herramientas digitales. #moratón #cuerpohumano #curiosidades #chispazo"
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "moraton_hd",
+   "escenas": [
+    {
+     "texto": "¿Por qué tu moratón se pone VERDE?",
+     "tipo": "titulo",
+     "destacar": [
+      "VERDE?"
+     ],
+     "accion": "mo_verde",
+     "texto_grande": "¿POR QUÉ SE PONE VERDE?",
+     "lineas": [
+      "¿POR QUÉ SE",
+      "PONE VERDE?"
+     ],
+     "at": [
+      0.114,
+      0.24,
+      0.4,
+      0.56,
+      1.04,
+      1.24,
+      1.48
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "moraton_hd",
+   "escenas": [
+    {
+     "texto": "Te das un golpe y se rompen vasitos bajo la piel.",
+     "tipo": "icono",
+     "destacar": [
+      "golpe"
+     ],
+     "accion": "mo_golpe",
+     "at": [
+      0.12,
+      0.213,
+      0.373,
+      0.493,
+      1.013,
+      1.093,
+      1.253,
+      1.653,
+      2.133,
+      2.373,
+      2.453
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "moraton_hd",
+   "escenas": [
+    {
+     "texto": "La sangre se escapa, se queda sin oxígeno… y se ve morada.",
+     "tipo": "icono",
+     "destacar": [
+      "morada."
+     ],
+     "accion": "mo_sangre",
+     "at": [
+      0.12,
+      0.24,
+      0.56,
+      0.68,
+      1.4,
+      1.6,
+      1.8,
+      2.0,
+      2.84,
+      2.92,
+      3.12,
+      3.24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "moraton_hd",
+   "escenas": [
+    {
+     "texto": "Pero tu cuerpo manda unos limpiadores.",
+     "tipo": "icono",
+     "destacar": [
+      "limpiadores."
+     ],
+     "accion": "mo_limpia",
+     "at": [
+      0.12,
+      0.236,
+      0.476,
+      0.876,
+      1.196,
+      1.436
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "moraton_hd",
+   "escenas": [
+    {
+     "texto": "Rompen la hemoglobina y sale la biliverdina: ¡VERDE!",
+     "tipo": "icono",
+     "destacar": [
+      "¡VERDE!"
+     ],
+     "accion": "mo_verde2",
+     "at": [
+      0.12,
+      0.56,
+      0.68,
+      1.4,
+      1.56,
+      1.84,
+      1.96,
+      2.813
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "moraton_hd",
+   "escenas": [
+    {
+     "texto": "Luego se convierte en bilirrubina: amarilla.",
+     "tipo": "icono",
+     "destacar": [
+      "amarilla."
+     ],
+     "accion": "mo_amarillo",
+     "at": [
+      0.12,
+      0.44,
+      0.6,
+      0.96,
+      1.08,
+      1.96
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "moraton_hd",
+   "escenas": [
+    {
+     "texto": "En unas dos semanas se va. Y la próxima vez, pregúntate…",
+     "tipo": "icono",
+     "destacar": [
+      "semanas"
+     ],
+     "accion": "mo_fin",
+     "at": [
+      0.12,
+      0.21,
+      0.53,
+      0.69,
+      1.09,
+      1.41,
+      1.703,
+      1.81,
+      1.93,
+      2.53,
+      2.77
+     ]
+    }
+   ]
+  }
+ ]
+}

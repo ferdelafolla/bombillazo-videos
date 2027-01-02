@@ -1,0 +1,285 @@
+{
+ "id": "2027-01-02_historia_gran_plaga",
+ "titulo": "Londres, 1665: ¡matad a los gatos!",
+ "serie": "HISTORIA",
+ "tendencia": "HISTORIA",
+ "fuentes": [
+  "The National Archives (Great Plague of 1665-1666): pudo matar a más de 100.000 londinenses; casas cerradas 40 días con cruz roja y 'Lord have mercy upon us'; pulga de la rata negra con Yersinia pestis",
+  "Royal Museums Greenwich (The Great Plague): oficialmente 68.595 muertos, probablemente cerca de 100.000, una quinta parte de la ciudad; pulgas de las ratas negras, no se supo en siglos; prohibido tener perros y gatos",
+  "History Today (The War on Dogs): el Common Council ordenó matar inmediatamente a todos los perros y gatos",
+  "London Museum: se culpaba a gatos, perros y pozos envenenados"
+ ],
+ "remate": "",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "viral": true,
+  "sfx": [
+   [
+    0.09,
+    "golpe"
+   ],
+   [
+    2.83,
+    "tic"
+   ],
+   [
+    4.25,
+    "zoom"
+   ],
+   [
+    9.62,
+    "golpe"
+   ],
+   [
+    10.66,
+    "zoom"
+   ],
+   [
+    14.43,
+    "no"
+   ],
+   [
+    18.11,
+    "zoom"
+   ],
+   [
+    19.81,
+    "pop"
+   ],
+   [
+    20.94,
+    "zoom_out"
+   ]
+  ],
+  "gancho_lugar": "peste_hd",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "peste_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "peste_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "peste_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "publicacion": {
+  "yt_title": "Londres, 1665: ¡matad a los gatos! (el error de la peste) #Shorts",
+  "cat": 27,
+  "tags": [
+   "chispazo",
+   "gran peste de londres",
+   "peste 1665",
+   "historia",
+   "peste negra",
+   "gatos",
+   "ratas",
+   "pulgas",
+   "curiosidades",
+   "historia truculenta"
+  ],
+  "text": "En 1665 llegó a Londres la Gran Peste. Cuando alguien enfermaba, su casa se cerraba 40 días con la familia dentro, con una cruz roja y el letrero «Lord have mercy upon us» («Señor, ten piedad de nosotros») en la puerta y un vigilante delante. Como se pensaba que los perros y los gatos la contagiaban, la ciudad ordenó matarlos. Pero la peste bubónica la transmitían las pulgas que llevaban las ratas negras, algo que no se supo hasta siglos después… y los gatos eran justo los que cazaban ratas. Se calcula que murieron unas 100.000 personas, cerca de una de cada cinco en Londres.\n\nFuentes: The National Archives (Great Plague of 1665-1666); Royal Museums Greenwich (The Great Plague); London Museum; History Today (The War on Dogs).\n\n¿Tienes gato? ¿Cómo se llama? 🐈👇\n\n📤 Mándaselo a alguien que tenga gato.\n\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#historia #peste #londres #chispazo",
+  "tiktok": "Londres, 1665: la orden más absurda contra la peste 🐈🐀 ¿Cómo se llama tu gato? Mándaselo a alguien con gato #historia #peste #gatos #chispazo",
+  "instagram": "Londres, 1665: ¡matad a los gatos! El gran error contra la peste 🐈🐀 Voz sintética y animación hechas con herramientas digitales. #historia #peste #gatos #chispazo"
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "peste_hd",
+   "escenas": [
+    {
+     "texto": "Londres, 1665: ¡matad a los GATOS!",
+     "tipo": "titulo",
+     "destacar": [
+      "GATOS!"
+     ],
+     "accion": "pe_gatos",
+     "texto_grande": "¡MATAD A LOS GATOS!",
+     "lineas": [
+      "¡MATAD A",
+      "LOS GATOS!"
+     ],
+     "at": [
+      0.151,
+      0.906,
+      2.943,
+      3.283,
+      3.396,
+      3.547
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "peste_hd",
+   "escenas": [
+    {
+     "texto": "Había llegado la peste.",
+     "tipo": "icono",
+     "destacar": [
+      "peste."
+     ],
+     "accion": "pe_llega",
+     "at": [
+      0.12,
+      0.434,
+      0.811,
+      0.962
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "peste_hd",
+   "escenas": [
+    {
+     "texto": "Si alguien enfermaba, encerraban a su familia 40 días con una cruz roja.",
+     "tipo": "icono",
+     "destacar": [
+      "40",
+      "roja."
+     ],
+     "accion": "pe_cruz",
+     "at": [
+      0.12,
+      0.271,
+      0.573,
+      1.365,
+      1.818,
+      1.931,
+      2.082,
+      2.535,
+      3.063,
+      3.365,
+      3.516,
+      3.667,
+      3.969
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "peste_hd",
+   "escenas": [
+    {
+     "texto": "Y la ciudad ordenó matar perros y gatos, por si la contagiaban.",
+     "tipo": "icono",
+     "destacar": [
+      "ordenó"
+     ],
+     "accion": "pe_orden",
+     "at": [
+      0.12,
+      0.17,
+      0.321,
+      0.849,
+      1.075,
+      1.453,
+      1.83,
+      1.906,
+      2.396,
+      2.509,
+      2.623,
+      2.736
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "peste_hd",
+   "escenas": [
+    {
+     "texto": "Pero… ¡ERROR! La peste viajaba en las pulgas de las ratas.",
+     "tipo": "icono",
+     "destacar": [
+      "¡ERROR!",
+      "pulgas"
+     ],
+     "accion": "pe_error",
+     "at": [
+      0.12,
+      0.858,
+      1.752,
+      1.94,
+      2.318,
+      2.657,
+      2.77,
+      2.997,
+      3.337,
+      3.45,
+      3.601
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "peste_hd",
+   "escenas": [
+    {
+     "texto": "Y los gatos… eran los que cazaban ratas.",
+     "tipo": "icono",
+     "destacar": [
+      "cazaban"
+     ],
+     "accion": "pe_cazan",
+     "at": [
+      0.12,
+      0.204,
+      0.431,
+      1.11,
+      1.374,
+      1.487,
+      1.638,
+      2.129
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "peste_hd",
+   "escenas": [
+    {
+     "texto": "Murieron unas 100.000 personas… y la orden seguía siendo…",
+     "tipo": "icono",
+     "destacar": [
+      "100.000"
+     ],
+     "accion": "pe_fin",
+     "at": [
+      0.12,
+      0.443,
+      0.707,
+      1.311,
+      2.141,
+      2.254,
+      2.405,
+      2.783,
+      3.198
+     ]
+    }
+   ]
+  }
+ ]
+}

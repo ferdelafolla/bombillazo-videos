@@ -1,0 +1,286 @@
+{
+ "id": "2027-01-02_deportes_beamon",
+ "titulo": "Bob Beamon: saltó tan lejos que la máquina no llegaba",
+ "serie": "DEPORTES",
+ "tendencia": "DEPORTES",
+ "fuentes": [
+  "Olympics.com (Classics finals: the measuring device wasn't long enough for Bob Beamon): 18/10/1968, 55 cm más que el récord, el instrumento no llegaba a la marca, 20 minutos midiendo a la antigua, récord 23 años",
+  "Olympics.com (Bob Beamon): el aparato se salió del raíl, cinta de acero, se desplomó emocionado, ayudado por la altitud",
+  "Wikipedia (Athletics at the 1968 Summer Olympics – Men's long jump): 8,90 m, 55 cm más, cinta métrica, cayó de rodillas, récord casi 23 años hasta Powell 8,95 en 1991, sigue siendo récord olímpico, viento 2,0 m/s"
+ ],
+ "remate": "",
+ "lang": "es",
+ "voz": "ElevenLabs Carolina, eleven_v4 con indicaciones de actuación",
+ "rpg": {
+  "reel": true,
+  "viral": true,
+  "sfx": [
+   [
+    0.09,
+    "golpe"
+   ],
+   [
+    2.55,
+    "zoom"
+   ],
+   [
+    6.27,
+    "zoom"
+   ],
+   [
+    7.18,
+    "golpe"
+   ],
+   [
+    7.82,
+    "zoom"
+   ],
+   [
+    9.82,
+    "no"
+   ],
+   [
+    10.73,
+    "pelar"
+   ],
+   [
+    13.18,
+    "brillo"
+   ],
+   [
+    13.82,
+    "golpe"
+   ],
+   [
+    17.36,
+    "golpe"
+   ],
+   [
+    19.0,
+    "zoom_out"
+   ]
+  ],
+  "gancho_lugar": "beamon_hd",
+  "fin": [
+   "",
+   ""
+  ],
+  "partidas": [
+   {
+    "lugar": "beamon_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "beamon_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   },
+   {
+    "lugar": "beamon_hd",
+    "era": "snes",
+    "nombre": "A",
+    "nota": ""
+   }
+  ]
+ },
+ "publicacion": {
+  "yt_title": "Bob Beamon: saltó tan lejos que la máquina no llegaba #Shorts",
+  "cat": 17,
+  "tags": [
+   "chispazo",
+   "bob beamon",
+   "salto de longitud",
+   "méxico 1968",
+   "récord olímpico",
+   "8,90",
+   "atletismo",
+   "juegos olímpicos",
+   "curiosidades",
+   "deportes"
+  ],
+  "text": "El 18 de octubre de 1968, en los Juegos de México, Bob Beamon saltó 8,90 metros en salto de longitud: 55 centímetros más que el récord del mundo. El aparato óptico que tenían los jueces para medir no estaba pensado para un salto tan largo, y tuvieron que medirlo a la antigua, con una cinta métrica. Cuando lo supo, Beamon se cayó de rodillas. El récord del mundo aguantó casi 23 años (Mike Powell, 8,95 m en 1991) y sus 8,90 siguen siendo el récord olímpico. Le ayudaron la altitud de Ciudad de México y un viento justo en el límite permitido (2,0 m/s).\n\nFuentes: Olympics.com (Bob Beamon y «The measuring device wasn't long enough»); Wikipedia (Athletics at the 1968 Summer Olympics – Men's long jump).\n\n¿Cuánto crees que saltas tú? 👇\n\n📤 Mándaselo a ese amigo que dice que salta mucho.\n\nSuscríbete 💡\nVoz sintética y animación hechas con herramientas digitales.\n#atletismo #récord #deportes #chispazo",
+  "tiktok": "Saltó 8,90 m y la máquina de medir no llegaba 😳 ¿Cuánto saltas tú? Mándaselo al amigo que presume de saltar #atletismo #récord #deportes #chispazo",
+  "instagram": "Saltó tan lejos que la máquina no llegaba: 8,90 m en México 1968 😳 Voz sintética y animación hechas con herramientas digitales. #atletismo #récord #deportes #chispazo"
+ },
+ "capitulos": [
+  {
+   "id": "c0",
+   "lugar": "beamon_hd",
+   "escenas": [
+    {
+     "texto": "Saltó tan lejos que la máquina NO llegaba.",
+     "tipo": "titulo",
+     "destacar": [
+      "NO"
+     ],
+     "accion": "bm_lejos",
+     "texto_grande": "LA MÁQUINA NO LLEGABA",
+     "lineas": [
+      "LA MÁQUINA",
+      "NO LLEGABA"
+     ],
+     "at": [
+      0.073,
+      0.509,
+      0.8,
+      1.2,
+      1.309,
+      1.455,
+      1.891,
+      2.036
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "lugar": "beamon_hd",
+   "escenas": [
+    {
+     "texto": "México, 1968. Bob Beamon corre, salta… ¡y vuela!",
+     "tipo": "icono",
+     "destacar": [
+      "vuela!"
+     ],
+     "accion": "bm_salta",
+     "at": [
+      0.12,
+      0.847,
+      2.738,
+      2.956,
+      3.465,
+      4.047,
+      4.774,
+      4.92
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lugar": "beamon_hd",
+   "escenas": [
+    {
+     "texto": "Los jueces sacan su aparato óptico… pero no llega.",
+     "tipo": "icono",
+     "destacar": [
+      "llega."
+     ],
+     "accion": "bm_optico",
+     "at": [
+      0.12,
+      0.265,
+      0.592,
+      0.92,
+      1.029,
+      1.392,
+      2.265,
+      2.52,
+      2.665
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lugar": "beamon_hd",
+   "escenas": [
+    {
+     "texto": "¡Tienen que medirlo con una cinta métrica!",
+     "tipo": "icono",
+     "destacar": [
+      "métrica!"
+     ],
+     "accion": "bm_cinta",
+     "at": [
+      0.12,
+      0.411,
+      0.557,
+      0.92,
+      1.066,
+      1.211,
+      1.575
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lugar": "beamon_hd",
+   "escenas": [
+    {
+     "texto": "8,90: ¡55 centímetros más que el récord del mundo!",
+     "tipo": "icono",
+     "destacar": [
+      "8,90:",
+      "¡55"
+     ],
+     "accion": "bm_cifra",
+     "at": [
+      0.12,
+      1.479,
+      2.327,
+      2.945,
+      3.127,
+      3.236,
+      3.345,
+      3.636,
+      3.781
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lugar": "beamon_hd",
+   "escenas": [
+    {
+     "texto": "Al saberlo, se cayó de rodillas.",
+     "tipo": "icono",
+     "destacar": [
+      "rodillas."
+     ],
+     "accion": "bm_rodillas",
+     "at": [
+      0.12,
+      0.214,
+      0.868,
+      1.086,
+      1.341,
+      1.45
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "lugar": "beamon_hd",
+   "escenas": [
+    {
+     "texto": "Casi 60 años después, sigue siendo récord olímpico. ¿Por qué? Porque…",
+     "tipo": "icono",
+     "destacar": [
+      "olímpico."
+     ],
+     "accion": "bm_fin",
+     "at": [
+      0.12,
+      0.26,
+      0.691,
+      1.019,
+      1.564,
+      1.855,
+      2.219,
+      2.51,
+      3.285,
+      3.455,
+      4.073
+     ]
+    }
+   ]
+  }
+ ]
+}

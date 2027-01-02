@@ -536,3 +536,5 @@ Object.assign(BASE, { campanadas_hd: hoy, emus_hd: hoy, sansil_hd: hoy }); Objec
 Object.assign(BASE, { bostezo_hd: hoy, reloj_hd: hoy, fecha_hd: hoy }); Object.assign(NOMBRE, { bostezo_hd: 'BOSTEZO', reloj_hd: 'EL RELOJ DE SOL', fecha_hd: 'SIN NOCHEVIEJA' });
 
 Object.assign(BASE, { oso_hd: hoy, anyo_hd: hoy, maraton_hd: hoy }); Object.assign(NOMBRE, { oso_hd: 'OSO BLANCO', anyo_hd: 'AÑO NUEVO', maraton_hd: 'MARATÓN 1904' });
+
+Object.assign(BASE, { moraton_hd: hoy, peste_hd: hoy, beamon_hd: hoy }); Object.assign(NOMBRE, { moraton_hd: 'MORATÓN', peste_hd: 'PESTE 1665', beamon_hd: 'BEAMON 1968' });
