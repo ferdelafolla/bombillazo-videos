@@ -1184,30 +1184,30 @@ function perrera(x, y, s, t, k) { persona(x, y, s, t, { ropa: '#5a6a3a', ropa2: 
 const PESTE = {
   hd: 1,
   pe_gatos(lt, dur, t) { londres65(t); pregonero(360, 1660, .7, t, 1); const k = paso(lt, 2.9, .2);
-    gatoH(800, 1500, .8, t, { col: '#ff9a3d', miedo: k > 0, salto: k > 0, mira: -1, boca: k > 0 ? 'o' : 'son' }); gatoH(960, 1560, .6, t + .5, { col: '#7a7a8a', col2: '#4a4a5a', miedo: k > 0, salto: k > 0, mira: -1, boca: k > 0 ? 'o' : 'son' });
-    pegata('LONDRES · 1665', 540, 560, paso(lt, .6, .3), '#1a1230', 66, -.04, '#ffe14d'); if (k > 0) chispas(860, 1250, t, 10, '#fff', 160); return [1.02 + .04 * ss(lt / dur), 540, 1000]; },
-  pe_llega(lt, dur, t) { londres65(t, ['#8a9a8a', '#4a5a5a', '#1a2a3a'], 1); for (let i = 0; i < 4; i++) { const x = ((lt * 420 + i * 300) % 1500) - 200; rataG(x, 1500 + (i % 2) * 120, .45, t + i, { boca: 'gr', mira: 1 }); }
+    gatoH(790, 1330, .9, t, { col: '#ff9a3d', miedo: k > 0, salto: k > 0, mira: -1, boca: k > 0 ? 'o' : 'son' }); gatoH(960, 1400, .7, t + .5, { col: '#7a7a8a', col2: '#4a4a5a', miedo: k > 0, salto: k > 0, mira: -1, boca: k > 0 ? 'o' : 'son' });
+    pegata('LONDRES · 1665', 540, 840, paso(lt, .6, .3), '#1a1230', 66, -.04, '#ffe14d'); if (k > 0) chispas(860, 1250, t, 10, '#fff', 160); return [1.02 + .04 * ss(lt / dur), 540, 1000]; },
+  pe_llega(lt, dur, t) { londres65(t, ['#8a9a8a', '#4a5a5a', '#1a2a3a'], 1); for (let i = 0; i < 4; i++) { const x = ((lt * 420 + i * 300) % 1500) - 200; rataG(x, 1290 + (i % 2) * 90, .5, t + i, { boca: 'gr', mira: 1 }); }
     pegata('LA PESTE', 540, 700, paso(lt, .3, .3), '#2a3a2a', 100, -.05, '#a8e05a'); return [1.03 + .04 * ss(lt / dur), 540, 1000]; },
-  pe_cruz(lt, dur, t) { G.fillStyle = gr(0, 0, 0, 1920, ['#cfc0a0', '#8a7a6a']); G.fillRect(-100, -100, 1280, 2120); puerta65(540, 1240, 1.05, t, ss(paso(lt, 3.6, .8)));
+  pe_cruz(lt, dur, t) { G.fillStyle = gr(0, 0, 0, 1920, ['#cfc0a0', '#8a7a6a']); G.fillRect(-100, -100, 1280, 2120); puerta65(540, 1240, 1.05, t, ss(paso(lt, 3.1, .8)));
     for (let i = 0; i < 3; i++) { const x = 330 + i * 190; forma(() => G.rect(x - 70, 470, 140, 120), '#3a2a30', 7); en(x, 560, .6, 0, () => { forma(() => el(0, 0, 60, 66), '#ffc9a0', 8); ojos(0, -8, 20, 12, t + i, { tristes: 1, cejas: .6, mira: Math.sin(t + i) }); boca(0, 30, 14, 'triste', t); }); G.strokeStyle = '#3a2418'; G.lineWidth = 10; G.beginPath(); G.moveTo(x, 470); G.lineTo(x, 590); G.stroke(); }
     persona(930, 1660, .55, t, { ropa: '#3a3a5a', ropa2: '#1a1a30', pelo: '#2a1a10', boca: 'raya', cejas: .2, mira: -1, extra: sombrero17, brazos: [[-150, -385], [170, -560]], obj: [null, (hx, hy) => alabarda(hx, hy)] });
     const d = Math.round(40 * ss(paso(lt, 1.4, 1.8))); if (lt > 1.3) en(180, 900, back(paso(lt, 1.3, .3)), -.06, () => { forma(() => G.roundRect(-120, -100, 240, 200, 24), '#1a1230', 9); txt(G, String(d), 0, -14, 100, '#ffe14d', { w: 0, sombra: 0 }); txt(G, 'DÍAS', 0, 62, 40, '#fff', { w: 0, sombra: 0 }); });
     etapa('CASA CERRADA', paso(lt, 0, .3), '#d8202f', '#fff'); return [1.02 + .03 * ss(lt / dur), 540, 960]; },
-  pe_orden(lt, dur, t) { londres65(t, ['#ffcf9a', '#d08a6a', '#5a3a5a']); const x = lerp(1250, 760, ss(paso(lt, 0, 1.4)));
-    perrera(x + 160, 1680, .6, t, 1); perroB(x - 320, 1600, .55, t, { corre: 1, miedo: 1 }); gatoH(x - 520, 1560, .5, t, { corre: 1, miedo: 1, d: -1, col: '#ff9a3d' }); gatoH(x - 700, 1640, .42, t + .4, { corre: 1, miedo: 1, d: -1, col: '#3a3a4a', col2: '#1a1a2a' });
+  pe_orden(lt, dur, t) { londres65(t, ['#ffcf9a', '#d08a6a', '#5a3a5a']); const x = lerp(1150, 700, ss(paso(lt, 0, 1.4)));
+    perrera(x + 120, 1600, .58, t, 1); perroB(x - 300, 1400, .5, t, { corre: 1, miedo: 1 }); gatoH(x - 500, 1360, .55, t, { corre: 1, miedo: 1, d: -1, col: '#ff9a3d' }); gatoH(x - 680, 1420, .45, t + .4, { corre: 1, miedo: 1, d: -1, col: '#3a3a4a', col2: '#1a1a2a' });
     en(540, 800, back(paso(lt, .3, .35)), -.05, () => { forma(() => G.roundRect(-250, -150, 500, 300, 20), '#fff3d6', 10); txt(G, 'ORDEN', 0, -80, 60, '#8a2a3a', { w: 0, sombra: 0 }); txt(G, 'PERROS Y GATOS', 0, 0, 50, INK, { w: 0, sombra: 0 }); forma(() => el(170, 90, 44), '#c0203a', 7); }); pegata('¿CONTAGIAN?', 540, 1110, paso(lt, 2.2, .3), '#1a1230', 64, .04, '#ffe14d');
     return [1.02 + .03 * ss(lt / dur), 540, 980]; },
   pe_error(lt, dur, t) { G.fillStyle = rd(540, 860, 1200, ['#ffe08a', '#ff9a5a', '#8a2a4a']); G.fillRect(-100, -100, 1280, 2120); fondo(t, 'rgba(0,0,0,0)', 'rgba(0,0,0,0)', 'rgba(0,0,0,0)', .1);
     rataG(540, 1300, 1.3, t, { boca: 'gr', mira: .5 }); const k = paso(lt, 1.5, .5); if (k > 0) lupa(600, 820, 300 * back(k), () => { G.fillStyle = '#c9c2dc'; G.fillRect(200, 400, 800, 900); G.strokeStyle = '#8f86ad'; G.lineWidth = 10; for (let i = 0; i < 30; i++) { const a = H(i, 3) * 800 + 200, b = H(i, 4) * 900 + 400; G.beginPath(); G.moveTo(a, b); G.lineTo(a + 20, b - 50); G.stroke(); } pulgaG(600, 860, 1.1, t, { bac: lt > 2.3, boca: 'gr' }); });
-    sello('¡ERROR!', 540, 720, paso(lt, .55, .35) * (1 - paso(lt, 1.4, .2)), '#ff3d5e', 150); etq('PULGA', 250, 560, 470, 800, paso(lt, 2.1, .3)); etq('BACTERIA', 830, 1170, 760, 820, paso(lt, 2.6, .3), '#a8e05a'); if (lt > 1.5) etapa('EL CULPABLE', paso(lt, 1.5, .3), '#1a1230', '#ffe14d');
+    sello('¡ERROR!', 540, 720, paso(lt, .55, .35) * (1 - paso(lt, 1.4, .2)), '#ff3d5e', 118); etq('PULGA', 250, 560, 470, 800, paso(lt, 2.1, .3)); etq('BACTERIA', 830, 1170, 760, 820, paso(lt, 2.6, .3), '#a8e05a'); if (lt > 1.5) etapa('EL CULPABLE', paso(lt, 1.5, .3), '#1a1230', '#ffe14d');
     return [1.02 + .03 * ss(lt / dur), 540, 940]; },
   pe_cazan(lt, dur, t) { londres65(t, ['#ffd8a0', '#e8a070', '#7a4a5a']); const x = lerp(-200, 1300, (lt / dur));
-    rataG(x + 260, 1600, .5, t, { miedo: 1 }); rataG(x + 430, 1560, .42, t + .3, { miedo: 1 }); gatoH(x, 1620, .7, t, { corre: 1, boca: 'gr', mira: 1 });
+    rataG(x + 300, 1330, .6, t, { miedo: 1 }); rataG(x + 500, 1290, .5, t + .3, { miedo: 1 }); gatoH(x, 1360, .85, t, { corre: 1, boca: 'gr', mira: 1 });
     pegata('CAZARRATAS', 540, 760, paso(lt, .3, .3), '#2fae5a', 80, -.05); visto(800, 640, paso(lt, .8, .3)); return [1.02 + .03 * ss(lt / dur), 540, 980]; },
   pe_fin(lt, dur, t) { londres65(t, ['#a8a0a8', '#6a6070', '#2a2030']); const vuelve = lt > 2.6;
     if (!vuelve) { for (let i = 0; i < 6; i++) { const s = 1 - i * .13, x = i % 2 ? 540 + 260 * s : 540 - 260 * s; en(x, 1500 - i * 85, s * .32, 0, () => puerta65(0, 0, 1, t, 1)); } const n = Math.round(100000 * ss(paso(lt, .2, 1.6)));
       en(540, 760, back(paso(lt, .1, .35)), -.04, () => { forma(() => G.roundRect(-330, -110, 660, 220, 30), '#1a1230', 10); txt(G, '≈ ' + n.toLocaleString('es-ES'), 0, 4, 110, '#fff', { w: 0, sombra: 0 }); }); pegata('1 DE CADA 5', 540, 960, paso(lt, 1.5, .3), '#d8202f', 56, .04); }
-    else { pregonero(360, 1660, .7, t, 1); gatoH(820, 1520, .75, t, { miedo: 1, salto: 1, mira: -1, boca: 'o' }); } return [1.02 + .04 * ss(lt / dur), 540, 980]; },
+    else { pregonero(360, 1660, .7, t, 1); gatoH(800, 1340, .85, t, { miedo: 1, salto: 1, mira: -1, boca: 'o' }); } return [1.02 + .04 * ss(lt / dur), 540, 980]; },
 };
 // ——— 02/01/2027: Bob Beamon, México 1968 ———
 function estadioD(t) { G.fillStyle = gr(0, 0, 0, 700, ['#5ab8ff', '#a8e0ff', '#e8f6ff']); G.fillRect(-100, -100, 1280, 800); for (let i = 0; i < 3; i++) nube(((t * 14 + i * 450) % 1500) - 200, 160 + i * 70, .9, t + i, '#ffffff', .9);
